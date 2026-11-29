@@ -1,0 +1,68 @@
+{
+  "values": {
+    "minecraft:apple": {
+      "seconds": 180,
+      "temperature": "cold"
+    },
+    "minecraft:baked_potato": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "minecraft:cake": {
+      "seconds": 300,
+      "temperature": "cold"
+    },
+    "minecraft:cooked_beef": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "minecraft:cooked_chicken": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "minecraft:cooked_cod": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "minecraft:cooked_mutton": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "minecraft:cooked_porkchop": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "minecraft:cooked_rabbit": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "minecraft:cooked_salmon": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "minecraft:cookie": {
+      "seconds": 180,
+      "temperature": "cold"
+    },
+    "minecraft:glow_berries": {
+      "seconds": 180,
+      "temperature": "cold"
+    },
+    "minecraft:melon_slice": {
+      "seconds": 240,
+      "temperature": "cold"
+    },
+    "minecraft:pumpkin_pie": {
+      "seconds": 240,
+      "temperature": "cold"
+    },
+    "minecraft:sweet_berries": {
+      "seconds": 180,
+      "temperature": "cold"
+    },
+    "projectcookbook:bread_sourdough": {
+      "seconds": 120,
+      "temperature": "hot"
+    }
+  }
+}

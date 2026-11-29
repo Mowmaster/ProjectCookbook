@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:bone_meal",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "projectcookbook:unfired_porcelain_plate"
+  }
+}

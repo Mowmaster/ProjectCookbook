@@ -2,6 +2,8 @@ package com.mowmaster.projectcookbook.PCDataGeneration;
 
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Plating.PlateTier;
+import com.mowmaster.projectcookbook.Registry.PCBlocks;
 import com.mowmaster.projectcookbook.Recipes.QualityCampfireRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmeltingRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmokingRecipe;
@@ -15,6 +17,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -52,6 +55,8 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                         FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get(), 0.1f, 400, QualitySmeltingRecipe::new)
                 .unlockedBy(getHasName(FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE.get()), has(FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE.get()))
                 .save(output, "bread_sourdough_from_smelting_dough_sourdough");
+
+        plates();
 
         // Vanilla meat, fish and potato cooking, replaced (same ids) so cooked food keeps the raw ingredient's quality
         vanillaQualityCooking(Items.BEEF, Items.COOKED_BEEF);
@@ -177,5 +182,73 @@ public class PCBasicRecipeProvider extends RecipeProvider {
         SimpleCookingRecipeBuilder.generic(Ingredient.of(raw), RecipeCategory.FOOD, CookingBookCategory.FOOD, cooked, 0.35f, 600, QualityCampfireRecipe::new)
                 .unlockedBy(getHasName(raw), has(raw))
                 .save(output, name + "_from_campfire_cooking");
+    }
+
+    private void plates() {
+        Item trencher = PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER).get();
+        Item wood = PCBlocks.PLATE_ITEMS.get(PlateTier.WOOD).get();
+        Item terracotta = PCBlocks.PLATE_ITEMS.get(PlateTier.TERRACOTTA).get();
+        Item porcelain = PCBlocks.PLATE_ITEMS.get(PlateTier.PORCELAIN).get();
+        Item copper = PCBlocks.PLATE_ITEMS.get(PlateTier.COPPER).get();
+        Item iron = PCBlocks.PLATE_ITEMS.get(PlateTier.IRON).get();
+        Item gold = PCBlocks.PLATE_ITEMS.get(PlateTier.GOLD).get();
+        Item netherite = PCBlocks.PLATE_ITEMS.get(PlateTier.NETHERITE).get();
+
+        // Trenchers: a loaf of bread sliced into two edible plates
+        shapeless(RecipeCategory.FOOD, trencher, 2)
+                .requires(Items.BREAD)
+                .unlockedBy(getHasName(Items.BREAD), has(Items.BREAD))
+                .save(output, PCReferences.MODID + ".trencher_from_bread");
+        shapeless(RecipeCategory.FOOD, trencher, 2)
+                .requires(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get())
+                .unlockedBy(getHasName(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get()), has(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get()))
+                .save(output, PCReferences.MODID + ".trencher_from_sourdough");
+
+        shapeless(RecipeCategory.MISC, wood, 3)
+                .requires(ItemTags.WOODEN_SLABS)
+                .requires(ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_wooden_slab", has(ItemTags.WOODEN_SLABS))
+                .save(output, PCReferences.MODID + ".plate_wood");
+
+        // Fired plates: shape the clay, then smelt it
+        shapeless(RecipeCategory.MISC, PCBlocks.UNFIRED_CLAY_PLATE.get(), 1)
+                .requires(Items.CLAY_BALL)
+                .requires(Items.CLAY_BALL)
+                .unlockedBy(getHasName(Items.CLAY_BALL), has(Items.CLAY_BALL))
+                .save(output, PCReferences.MODID + ".unfired_clay_plate");
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(PCBlocks.UNFIRED_CLAY_PLATE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, terracotta, 0.1f, 200)
+                .unlockedBy(getHasName(PCBlocks.UNFIRED_CLAY_PLATE.get()), has(PCBlocks.UNFIRED_CLAY_PLATE.get()))
+                .save(output, PCReferences.MODID + ".plate_terracotta");
+
+        // Porcelain: clay with bone ash and quartz
+        shapeless(RecipeCategory.MISC, PCBlocks.UNFIRED_PORCELAIN_PLATE.get(), 1)
+                .requires(Items.CLAY_BALL)
+                .requires(Items.BONE_MEAL)
+                .requires(Items.QUARTZ)
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(output, PCReferences.MODID + ".unfired_porcelain_plate");
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(PCBlocks.UNFIRED_PORCELAIN_PLATE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, porcelain, 0.2f, 200)
+                .unlockedBy(getHasName(PCBlocks.UNFIRED_PORCELAIN_PLATE.get()), has(PCBlocks.UNFIRED_PORCELAIN_PLATE.get()))
+                .save(output, PCReferences.MODID + ".plate_porcelain");
+
+        metalPlate(copper, Items.COPPER_INGOT);
+        metalPlate(iron, Items.IRON_INGOT);
+        metalPlate(gold, Items.GOLD_INGOT);
+        // Netherite: upgrade a gold plate at the smithing table
+        netheriteSmithing(gold, RecipeCategory.MISC, netherite);
+
+        shapeless(RecipeCategory.MISC, PCBlocks.SERVING_DISH_ITEM.get(), 1)
+                .requires(Items.TERRACOTTA)
+                .requires(Items.CLAY_BALL)
+                .unlockedBy(getHasName(Items.TERRACOTTA), has(Items.TERRACOTTA))
+                .save(output, PCReferences.MODID + ".serving_dish");
+    }
+
+    private void metalPlate(Item plate, Item ingot) {
+        shapeless(RecipeCategory.MISC, plate, 1)
+                .requires(ingot)
+                .requires(ingot)
+                .unlockedBy(getHasName(ingot), has(ingot))
+                .save(output, PCReferences.MODID + "." + getItemName(plate));
     }
 }

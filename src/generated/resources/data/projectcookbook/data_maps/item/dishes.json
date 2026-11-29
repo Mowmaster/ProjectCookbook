@@ -1,0 +1,24 @@
+{
+  "values": {
+    "minecraft:beetroot_soup": {
+      "portions": 2
+    },
+    "minecraft:cake": {
+      "nutrition": 2,
+      "portions": 7,
+      "saturation": 0.4
+    },
+    "minecraft:mushroom_stew": {
+      "portions": 2
+    },
+    "minecraft:pumpkin_pie": {
+      "portions": 2
+    },
+    "minecraft:rabbit_stew": {
+      "portions": 2
+    },
+    "projectcookbook:bread_sourdough": {
+      "portions": 3
+    }
+  }
+}

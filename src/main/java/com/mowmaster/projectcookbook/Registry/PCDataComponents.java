@@ -1,7 +1,9 @@
 package com.mowmaster.projectcookbook.Registry;
 
 import com.mojang.serialization.Codec;
+import com.mowmaster.projectcookbook.Food.FreshState;
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Plating.PlateContents;
 import com.mowmaster.projectcookbook.Quality.QualityTier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -16,6 +18,14 @@ public class PCDataComponents {
     /** Quality level of an ingredient or food, 0 (Poor 1 star) to 14 (Masterwork 3 stars). Missing means 0. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> QUALITY = COMPONENTS.registerComponentType("quality",
             builder -> builder.persistent(Codec.intRange(QualityTier.MIN_LEVEL, QualityTier.MAX_LEVEL)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** What's on a plate item (a served meal you can carry and set down again). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<PlateContents>> PLATE_CONTENTS = COMPONENTS.registerComponentType("plate_contents",
+            builder -> builder.persistent(PlateContents.CODEC).networkSynchronized(PlateContents.STREAM_CODEC));
+
+    /** Warm or chilled food, and until when (Food/Freshness). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<FreshState>> FRESH = COMPONENTS.registerComponentType("fresh",
+            builder -> builder.persistent(FreshState.CODEC).networkSynchronized(FreshState.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

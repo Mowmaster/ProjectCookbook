@@ -1,0 +1,13 @@
+{
+  "values": {
+    "minecraft:azure_bluet": {},
+    "minecraft:cornflower": {},
+    "minecraft:dandelion": {},
+    "minecraft:glow_berries": {
+      "presentation": 2
+    },
+    "minecraft:oxeye_daisy": {},
+    "minecraft:poppy": {},
+    "minecraft:sweet_berries": {}
+  }
+}

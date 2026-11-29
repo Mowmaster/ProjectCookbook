@@ -29,8 +29,12 @@ public class NutritionEvents {
     public static void onFinishUsingItem(LivingEntityUseItemEvent.Finish event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ItemStack eaten = event.getItem();
+        recordMeal(player, eaten, NutritionRules.pointsFor(eaten));
+    }
+
+    /** Counts a meal toward the player's diet. Also used for meals eaten off plates, which give their own points. */
+    public static void recordMeal(ServerPlayer player, ItemStack eaten, float points) {
         FoodGroups groups = NutritionRules.groupsFor(eaten);
-        float points = NutritionRules.pointsFor(eaten);
         if (groups == null || points <= 0) return;
 
         NutritionData data = player.getData(PCAttachments.NUTRITION);

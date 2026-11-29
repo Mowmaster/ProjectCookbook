@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.2,
+  "ingredient": "projectcookbook:unfired_porcelain_plate",
+  "result": {
+    "id": "projectcookbook:plate_porcelain"
+  }
+}

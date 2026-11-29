@@ -1,5 +1,6 @@
 package com.mowmaster.projectcookbook.Recipes;
 
+import com.mowmaster.projectcookbook.Food.Freshness;
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import com.mowmaster.projectcookbook.Registry.PCRecipeSerializers;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +20,8 @@ public class QualitySmeltingRecipe extends SmeltingRecipe {
 
     @Override
     public ItemStack assemble(SingleRecipeInput input) {
-        return QualityHelper.copyLevel(input.item(), super.assemble(input));
+        // Hot foods come out fresh; the warm timer starts once they leave the furnace (Food/Freshness).
+        return Freshness.markCooked(QualityHelper.copyLevel(input.item(), super.assemble(input)));
     }
 
     // SmeltingRecipe declares RecipeSerializer<SmeltingRecipe>; ours makes QualitySmeltingRecipe instances, which are SmeltingRecipes.

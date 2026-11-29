@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:terracotta",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "projectcookbook:serving_dish"
+  }
+}

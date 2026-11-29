@@ -2,6 +2,9 @@ package com.mowmaster.projectcookbook;
 
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.Registry.PCAttachments;
+import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
+import com.mowmaster.projectcookbook.Registry.PCBlocks;
+import com.mowmaster.projectcookbook.Registry.PCMobEffects;
 import com.mowmaster.projectcookbook.Registry.PCConsumeEffects;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
@@ -37,6 +40,9 @@ public class ProjectCookbook {
         PCRecipeSerializers.register(modEventBus);
         PCConsumeEffects.register(modEventBus);
         PCAttachments.register(modEventBus);
+        PCBlocks.register(modEventBus);
+        PCBlockEntities.register(modEventBus);
+        PCMobEffects.register(modEventBus);
 
 
         NeoForge.EVENT_BUS.register(this);
@@ -65,6 +71,10 @@ public class ProjectCookbook {
             event.accept(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get());
             event.accept(FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE.get());
             event.accept(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
+            PCBlocks.PLATE_ITEMS.values().forEach(item -> event.accept(item.get()));
+            event.accept(PCBlocks.SERVING_DISH_ITEM.get());
+            event.accept(PCBlocks.UNFIRED_CLAY_PLATE.get());
+            event.accept(PCBlocks.UNFIRED_PORCELAIN_PLATE.get());
         }
     }
 

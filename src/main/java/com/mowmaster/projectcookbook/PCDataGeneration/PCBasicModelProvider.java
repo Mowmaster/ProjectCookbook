@@ -2,11 +2,19 @@ package com.mowmaster.projectcookbook.PCDataGeneration;
 
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Plating.PlateBlock;
+import com.mowmaster.projectcookbook.Plating.PlateTier;
+import com.mowmaster.projectcookbook.Registry.PCBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
+
+import java.util.Map;
 
 public class PCBasicModelProvider extends ModelProvider {
     public PCBasicModelProvider(PackOutput output) {
@@ -25,6 +33,20 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get(), ModelTemplates.FLAT_ITEM);
 
+        // Plates and the serving dish use hand-made models in src/main/resources/assets/projectcookbook/models/block
+        for (Map.Entry<PlateTier, DeferredBlock<PlateBlock>> plate : PCBlocks.PLATES.entrySet()) {
+            customModelBlock(blockModels, plate.getValue().get(), "plate_" + plate.getKey().getName());
+        }
+        customModelBlock(blockModels, PCBlocks.SERVING_DISH.get(), "serving_dish");
+        itemModels.generateFlatItem(PCBlocks.UNFIRED_CLAY_PLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCBlocks.UNFIRED_PORCELAIN_PLATE.get(), ModelTemplates.FLAT_ITEM);
+
+    }
+
+    /** Blockstate and item model pointing at a hand-made block model (block/<name>.json). */
+    private static void customModelBlock(BlockModelGenerators blockModels, Block block, String modelName) {
+        Identifier model = Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/" + modelName);
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
+        blockModels.registerSimpleItemModel(block, model);
     }
 }
-

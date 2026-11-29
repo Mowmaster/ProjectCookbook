@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:wooden_slabs",
+    "#minecraft:wooden_slabs"
+  ],
+  "result": {
+    "count": 3,
+    "id": "projectcookbook:plate_wood"
+  }
+}

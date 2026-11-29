@@ -78,6 +78,9 @@
     "projectcookbook:flour_wheat_whole": {
       "grain": 1.0
     },
+    "projectcookbook:plate_trencher": {
+      "grain": 1.0
+    },
     "projectcookbook:sourdough_starter": {
       "grain": 1.0
     }

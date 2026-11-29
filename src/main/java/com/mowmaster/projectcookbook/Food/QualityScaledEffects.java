@@ -59,7 +59,8 @@ public record QualityScaledEffects(List<MobEffectInstance> effects, float probab
     @Override
     public boolean apply(Level level, ItemStack stack, LivingEntity entity) {
         if (level.isClientSide()) return false;
-        int qualityLevel = QualityHelper.getLevel(stack);
+        // A warm meal or chilled treat eaten fresh counts as one star better.
+        int qualityLevel = QualityHelper.getLevel(stack) + Freshness.qualityBonus(stack, level);
         boolean applied = false;
 
         if (!effects.isEmpty() && level.getRandom().nextFloat() < Math.min(1.0F, probability * QualityTier.chanceMultiplier(qualityLevel))) {
