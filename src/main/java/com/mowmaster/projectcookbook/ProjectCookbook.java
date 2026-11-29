@@ -1,6 +1,7 @@
 package com.mowmaster.projectcookbook;
 
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
+import com.mowmaster.projectcookbook.Registry.PCAttachments;
 import com.mowmaster.projectcookbook.Registry.PCConsumeEffects;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
@@ -35,6 +36,7 @@ public class ProjectCookbook {
         PCDataMaps.register(modEventBus);
         PCRecipeSerializers.register(modEventBus);
         PCConsumeEffects.register(modEventBus);
+        PCAttachments.register(modEventBus);
 
 
         NeoForge.EVENT_BUS.register(this);
