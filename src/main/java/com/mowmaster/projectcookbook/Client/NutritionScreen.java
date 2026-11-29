@@ -8,9 +8,7 @@ import com.mowmaster.projectcookbook.Registry.PCAttachments;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -57,6 +55,9 @@ public class NutritionScreen extends Screen {
     protected void init() {
         left = (width - WIDTH) / 2;
         top = (height - HEIGHT) / 2;
+        for (NutritionTabs.TabWidget tab : NutritionTabs.create(left, top, NutritionTabs.NUTRITION, NutritionTabs::openInventory, NutritionTabs::openNutrition)) {
+            addRenderableWidget(tab);
+        }
     }
 
     @Override
@@ -90,7 +91,6 @@ public class NutritionScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         if (minecraft.player == null) return;
         NutritionData data = minecraft.player.getData(PCAttachments.NUTRITION);
         float[] window = data.window();
@@ -103,7 +103,8 @@ public class NutritionScreen extends Screen {
         graphics.fill(left + 1, top + 1, left + 3, top + HEIGHT - 1, 0xFFFFFFFF);
         graphics.fill(left + WIDTH - 3, top + 3, left + WIDTH - 1, top + HEIGHT - 1, 0xFF555555);
         graphics.fill(left + 3, top + HEIGHT - 3, left + WIDTH - 1, top + HEIGHT - 1, 0xFF555555);
-        NutritionTabs.draw(graphics, left, top, NutritionTabs.NUTRITION, mouseX, mouseY);
+        // Widgets (the tabs) after the panel, so the selected tab covers the panel's top edge
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
         graphics.text(font, Component.translatable(KEY + "chart_title", NutritionRules.WINDOW_DAYS), left + 8, top + 7, TEXT, false);
 
@@ -189,16 +190,6 @@ public class NutritionScreen extends Screen {
         }
         lines.add(Component.translatable(KEY + "tooltip.points", String.format("%.1f", window[group.ordinal()]), String.format("%.1f", total)).withStyle(ChatFormatting.DARK_GRAY));
         return lines;
-    }
-
-    @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && NutritionTabs.tabAt(left, top, event.x(), event.y()) == NutritionTabs.INVENTORY && minecraft.player != null) {
-            NutritionTabs.playClick();
-            minecraft.gui.setScreen(new InventoryScreen(minecraft.player));
-            return true;
-        }
-        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
