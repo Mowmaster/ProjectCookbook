@@ -167,9 +167,10 @@ public class PCBasicRecipeProvider extends RecipeProvider {
     /** Furnace, smoker and campfire recipes with vanilla's ids, times and experience, as quality recipes. */
     private void vanillaQualityCooking(Item raw, Item cooked) {
         String name = getItemName(cooked);
+        // The furnace recipe's id is the default one (the result's id), which save(output, name) refuses
         SimpleCookingRecipeBuilder.generic(Ingredient.of(raw), RecipeCategory.FOOD, CookingBookCategory.FOOD, cooked, 0.35f, 200, QualitySmeltingRecipe::new)
                 .unlockedBy(getHasName(raw), has(raw))
-                .save(output, name);
+                .save(output);
         SimpleCookingRecipeBuilder.generic(Ingredient.of(raw), RecipeCategory.FOOD, CookingBookCategory.FOOD, cooked, 0.35f, 100, QualitySmokingRecipe::new)
                 .unlockedBy(getHasName(raw), has(raw))
                 .save(output, name + "_from_smoking");

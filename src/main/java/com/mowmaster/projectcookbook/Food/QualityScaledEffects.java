@@ -59,18 +59,18 @@ public record QualityScaledEffects(List<MobEffectInstance> effects, float probab
     @Override
     public boolean apply(Level level, ItemStack stack, LivingEntity entity) {
         if (level.isClientSide()) return false;
-        int level = QualityHelper.getLevel(stack);
+        int qualityLevel = QualityHelper.getLevel(stack);
         boolean applied = false;
 
-        if (!effects.isEmpty() && level.getRandom().nextFloat() < Math.min(1.0F, probability * QualityTier.chanceMultiplier(level))) {
+        if (!effects.isEmpty() && level.getRandom().nextFloat() < Math.min(1.0F, probability * QualityTier.chanceMultiplier(qualityLevel))) {
             for (MobEffectInstance effect : effects) {
-                int duration = effect.isInfiniteDuration() ? effect.getDuration() : Math.max(1, Math.round(effect.getDuration() * QualityTier.durationMultiplier(level)));
-                int amplifier = Math.min(effect.getAmplifier() + QualityTier.amplifierBonus(level), MobEffectInstance.MAX_AMPLIFIER);
+                int duration = effect.isInfiniteDuration() ? effect.getDuration() : Math.max(1, Math.round(effect.getDuration() * QualityTier.durationMultiplier(qualityLevel)));
+                int amplifier = Math.min(effect.getAmplifier() + QualityTier.amplifierBonus(qualityLevel), MobEffectInstance.MAX_AMPLIFIER);
                 applied |= entity.addEffect(new MobEffectInstance(effect.getEffect(), duration, amplifier, effect.isAmbient(), effect.isVisible(), effect.showIcon()));
             }
         }
 
-        float extraSaturation = QualityTier.bonusSaturation(level);
+        float extraSaturation = QualityTier.bonusSaturation(qualityLevel);
         if (bonusSaturation && extraSaturation > 0.0F && entity instanceof Player player) {
             FoodProperties food = stack.get(DataComponents.FOOD);
             if (food != null) {
