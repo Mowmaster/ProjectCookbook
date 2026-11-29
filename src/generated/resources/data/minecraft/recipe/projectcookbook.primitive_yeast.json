@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "projectcookbook:quality_shapeless",
   "ingredients": [
     "projectcookbook:bottle_sourdough_starter"
   ],

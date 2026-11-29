@@ -21,6 +21,8 @@ public class FirstDraftItemRegistry {
     public static final DeferredRegister.Items FIRST_DRAFT_ITEMS = DeferredRegister.createItems(PCReferences.MODID);
 
     public static final DeferredItem<Item> FIRSTDRAFT_MORTAR_AND_PESTLE = FIRST_DRAFT_ITEMS.registerItem("mortar_and_pestle", properties -> new BasicMnP(properties.durability(100).stacksTo(1)));
+    // Second mortar tier: higher quality cap and +1 quality bonus (projectcookbook:quality_tools data map)
+    public static final DeferredItem<Item> STONE_MORTAR_AND_PESTLE = FIRST_DRAFT_ITEMS.registerItem("stone_mortar_and_pestle", properties -> new BasicMnP(properties.durability(250).stacksTo(1)));
     public static final DeferredItem<Item> FIRSTDRAFT_FLOUR_WHEAT_WHOLE = FIRST_DRAFT_ITEMS.registerSimpleItem("flour_wheat_whole", properties -> properties);
     public static final DeferredItem<Item> FIRSTDRAFT_TOOL_YEAST_PRIMITIVE = FIRST_DRAFT_ITEMS.registerItem("bottle_sourdough_starter", properties -> new BasicYeast(properties.durability(5).stacksTo(1)));
     public static final DeferredItem<Item> FIRSTDRAFT_YEAST_PRIMITIVE = FIRST_DRAFT_ITEMS.registerSimpleItem("sourdough_starter", properties -> properties);

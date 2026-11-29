@@ -1,0 +1,33 @@
+package com.mowmaster.projectcookbook.Registry;
+
+import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Recipes.QualityCampfireRecipe;
+import com.mowmaster.projectcookbook.Recipes.QualityShapelessRecipe;
+import com.mowmaster.projectcookbook.Recipes.QualitySmeltingRecipe;
+import com.mowmaster.projectcookbook.Recipes.QualitySmokingRecipe;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class PCRecipeSerializers {
+    public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, PCReferences.MODID);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<QualityShapelessRecipe>> QUALITY_SHAPELESS = SERIALIZERS.register("quality_shapeless",
+            () -> new RecipeSerializer<>(QualityShapelessRecipe.MAP_CODEC, QualityShapelessRecipe.STREAM_CODEC));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<QualitySmeltingRecipe>> QUALITY_SMELTING = SERIALIZERS.register("quality_smelting",
+            () -> new RecipeSerializer<>(AbstractCookingRecipe.cookingMapCodec(QualitySmeltingRecipe::new), AbstractCookingRecipe.cookingStreamCodec(QualitySmeltingRecipe::new)));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<QualitySmokingRecipe>> QUALITY_SMOKING = SERIALIZERS.register("quality_smoking",
+            () -> new RecipeSerializer<>(AbstractCookingRecipe.cookingMapCodec(QualitySmokingRecipe::new), AbstractCookingRecipe.cookingStreamCodec(QualitySmokingRecipe::new)));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<QualityCampfireRecipe>> QUALITY_CAMPFIRE = SERIALIZERS.register("quality_campfire_cooking",
+            () -> new RecipeSerializer<>(AbstractCookingRecipe.cookingMapCodec(QualityCampfireRecipe::new), AbstractCookingRecipe.cookingStreamCodec(QualityCampfireRecipe::new)));
+
+    public static void register(IEventBus eventBus) {
+        SERIALIZERS.register(eventBus);
+    }
+}

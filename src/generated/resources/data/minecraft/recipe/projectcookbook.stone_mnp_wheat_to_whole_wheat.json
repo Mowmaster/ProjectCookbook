@@ -1,0 +1,10 @@
+{
+  "type": "projectcookbook:quality_shapeless",
+  "ingredients": [
+    "projectcookbook:stone_mortar_and_pestle",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "projectcookbook:flour_wheat_whole"
+  }
+}

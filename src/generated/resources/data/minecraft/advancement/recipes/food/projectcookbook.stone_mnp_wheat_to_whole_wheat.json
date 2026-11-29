@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stone_mortar_and_pestle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "projectcookbook:stone_mortar_and_pestle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:projectcookbook.stone_mnp_wheat_to_whole_wheat"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stone_mortar_and_pestle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:projectcookbook.stone_mnp_wheat_to_whole_wheat"
+    ]
+  }
+}

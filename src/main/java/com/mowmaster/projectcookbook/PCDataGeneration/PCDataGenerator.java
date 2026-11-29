@@ -25,6 +25,7 @@ public class PCDataGenerator
         var lookupProvider = event.getReloadableLookupProvider();
 
         generator.addProvider(true, new PCBasicModelProvider(packOutput));
+        generator.addProvider(true, new PCDataMapProvider(packOutput, lookupProvider));
     }
 
     @SubscribeEvent

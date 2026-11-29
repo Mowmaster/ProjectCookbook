@@ -1,6 +1,10 @@
 package com.mowmaster.projectcookbook;
 
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
+import com.mowmaster.projectcookbook.Registry.PCConsumeEffects;
+import com.mowmaster.projectcookbook.Registry.PCDataComponents;
+import com.mowmaster.projectcookbook.Registry.PCDataMaps;
+import com.mowmaster.projectcookbook.Registry.PCRecipeSerializers;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -43,6 +47,10 @@ public class ProjectCookbook {
         modEventBus.addListener(this::commonSetup);
 
         FirstDraftItemRegistry.register(modEventBus);
+        PCDataComponents.register(modEventBus);
+        PCDataMaps.register(modEventBus);
+        PCRecipeSerializers.register(modEventBus);
+        PCConsumeEffects.register(modEventBus);
 
 
         NeoForge.EVENT_BUS.register(this);
@@ -63,6 +71,7 @@ public class ProjectCookbook {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(FirstDraftItemRegistry.FIRSTDRAFT_MORTAR_AND_PESTLE.get());
+            event.accept(FirstDraftItemRegistry.STONE_MORTAR_AND_PESTLE.get());
             event.accept(FirstDraftItemRegistry.FIRSTDRAFT_TOOL_YEAST_PRIMITIVE.get());
             event.accept(FirstDraftItemRegistry.FIRSTDRAFT_WATER.get());
             event.accept(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get());

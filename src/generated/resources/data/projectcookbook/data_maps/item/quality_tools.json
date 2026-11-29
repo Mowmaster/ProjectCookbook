@@ -1,0 +1,14 @@
+{
+  "values": {
+    "projectcookbook:bottle_sourdough_starter": {
+      "max_quality": "common"
+    },
+    "projectcookbook:mortar_and_pestle": {
+      "max_quality": "common"
+    },
+    "projectcookbook:stone_mortar_and_pestle": {
+      "bonus": 1,
+      "max_quality": "exquisite"
+    }
+  }
+}

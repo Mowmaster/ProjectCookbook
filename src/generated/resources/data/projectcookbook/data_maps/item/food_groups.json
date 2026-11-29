@@ -1,0 +1,85 @@
+{
+  "values": {
+    "#c:foods/berry": {
+      "fruit": 1.0
+    },
+    "#c:foods/bread": {
+      "grain": 1.0
+    },
+    "#c:foods/candy": {
+      "sugar": 1.0
+    },
+    "#c:foods/cooked_fish": {
+      "protein": 1.0
+    },
+    "#c:foods/cooked_meat": {
+      "protein": 1.0
+    },
+    "#c:foods/cookie": {
+      "grain": 0.5,
+      "sugar": 0.5
+    },
+    "#c:foods/dough": {
+      "grain": 1.0
+    },
+    "#c:foods/fruit": {
+      "fruit": 1.0
+    },
+    "#c:foods/raw_fish": {
+      "protein": 1.0
+    },
+    "#c:foods/raw_meat": {
+      "protein": 1.0
+    },
+    "#c:foods/vegetable": {
+      "vegetable": 1.0
+    },
+    "minecraft:beetroot_soup": {
+      "vegetable": 1.0
+    },
+    "minecraft:cake": {
+      "dairy": 0.3,
+      "grain": 0.4,
+      "sugar": 0.3
+    },
+    "minecraft:egg": {
+      "protein": 1.0
+    },
+    "minecraft:honey_bottle": {
+      "sugar": 1.0
+    },
+    "minecraft:milk_bucket": {
+      "dairy": 1.0
+    },
+    "minecraft:mushroom_stew": {
+      "vegetable": 1.0
+    },
+    "minecraft:pumpkin_pie": {
+      "grain": 0.25,
+      "sugar": 0.25,
+      "vegetable": 0.5
+    },
+    "minecraft:rabbit_stew": {
+      "protein": 0.5,
+      "vegetable": 0.5
+    },
+    "minecraft:sugar": {
+      "sugar": 1.0
+    },
+    "minecraft:wheat": {
+      "grain": 1.0
+    },
+    "projectcookbook:bread_sourdough": {
+      "grain": 1.0
+    },
+    "projectcookbook:dough_sourdough": {
+      "grain": 1.0
+    },
+    "projectcookbook:flour_wheat_whole": {
+      "grain": 1.0
+    },
+    "projectcookbook:sourdough_starter": {
+      "grain": 1.0
+    }
+  }
+}

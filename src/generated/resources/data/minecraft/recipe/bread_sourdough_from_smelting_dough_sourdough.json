@@ -1,9 +1,8 @@
 {
-  "type": "minecraft:smelting",
+  "type": "projectcookbook:quality_smelting",
   "category": "food",
   "cookingtime": 400,
   "experience": 0.1,
-  "group": "projectcookbook",
   "ingredient": "projectcookbook:dough_sourdough",
   "result": {
     "id": "projectcookbook:bread_sourdough"

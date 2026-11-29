@@ -7,5 +7,21 @@
   "item.projectcookbook.dough_sourdough": "Sourdough Dough",
   "item.projectcookbook.simplified_water": "Bowl of Water",
   "item.projectcookbook.basic_salt": "Salt",
-  "item.projectcookbook.bread_sourdough": "Sourdough Bread"
+  "item.projectcookbook.bread_sourdough": "Sourdough Bread",
+  "item.projectcookbook.stone_mortar_and_pestle": "Stone Mortar and Pestle",
+  "quality.projectcookbook.poor": "Poor",
+  "quality.projectcookbook.common": "Common",
+  "quality.projectcookbook.fine": "Fine",
+  "quality.projectcookbook.exquisite": "Exquisite",
+  "quality.projectcookbook.masterwork": "Masterwork",
+  "food_group.projectcookbook.grain": "Grain",
+  "food_group.projectcookbook.protein": "Protein",
+  "food_group.projectcookbook.vegetable": "Vegetable",
+  "food_group.projectcookbook.fruit": "Fruit",
+  "food_group.projectcookbook.dairy": "Dairy",
+  "food_group.projectcookbook.sugar": "Sugar",
+  "tooltip.projectcookbook.quality": "Quality: %s",
+  "tooltip.projectcookbook.food_groups": "Food Groups: %s",
+  "tooltip.projectcookbook.tool_max_quality": "Max Quality: %s",
+  "tooltip.projectcookbook.tool_bonus": "Quality Bonus: +%s ★ per use"
 }
