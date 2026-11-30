@@ -89,6 +89,7 @@ public class ProjectCookbook {
             event.accept(PCCooking.FRIED_EGG.get());
             event.accept(PCCooking.BURNT_FOOD.get());
             event.accept(PCButchery.BUTCHER_KNIFE.get());
+            event.accept(PCButchery.GUIDE_TO_BUTCHERING.get());
             event.accept(PCButchery.MEAT_HOOK_ITEM.get());
             event.accept(PCButchery.CURING_RACK_ITEM.get());
             event.accept(PCButchery.RAW_BACON.get());

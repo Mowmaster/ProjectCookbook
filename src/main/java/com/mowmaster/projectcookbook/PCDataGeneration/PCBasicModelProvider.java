@@ -66,6 +66,7 @@ public class PCBasicModelProvider extends ModelProvider {
         facingModelBlock(blockModels, PCButchery.MEAT_HOOK.get(), "meat_hook");
         facingModelBlock(blockModels, PCButchery.CURING_RACK.get(), "curing_rack");
         itemModels.generateFlatItem(PCButchery.BUTCHER_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(PCButchery.GUIDE_TO_BUTCHERING.get(), ModelTemplates.FLAT_ITEM);
         for (Item item : new Item[] {PCButchery.CARCASS.get(), PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(),
                 PCButchery.JERKY.get(), PCButchery.SALT_PORK.get(), PCButchery.DRIED_FISH.get(), PCButchery.BLOOD_BUCKET.get(), PCButchery.BLOOD_BOTTLE.get(),
                 PCButchery.BRISKET.get(), PCButchery.COOKED_BRISKET.get(), PCButchery.RIBEYE.get(), PCButchery.COOKED_RIBEYE.get(),

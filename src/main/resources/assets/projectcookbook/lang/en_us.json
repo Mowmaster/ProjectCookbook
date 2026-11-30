@@ -161,5 +161,7 @@
   "cut.projectcookbook.legs": "Legs",
   "carcass.projectcookbook.cuts": "Cuts: %s/%s",
   "carcass.projectcookbook.nothing_left": "Nothing more to cut there",
-  "carcass.projectcookbook.empty": "This carcass didn't come from a mob"
+  "carcass.projectcookbook.empty": "This carcass didn't come from a mob",
+  "item.projectcookbook.guide_to_butchering": "Guide to Butchering",
+  "guide.projectcookbook.skin_first": "Skin it first"
 }

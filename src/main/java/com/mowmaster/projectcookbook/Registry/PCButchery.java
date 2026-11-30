@@ -26,6 +26,9 @@ public class PCButchery {
     /** A weapon (iron sword damage, a little faster) and a quality tool; animals it kills drop carcasses (Butchery/ButcheryEvents). */
     public static final DeferredItem<Item> BUTCHER_KNIFE = ITEMS.registerSimpleItem("butcher_knife", properties -> properties.sword(ToolMaterial.IRON, 2.5F, -2.2F));
 
+    /** Held in the off hand, shows where to cut on hanging carcasses (Client/CarcassRenderer). */
+    public static final DeferredItem<Item> GUIDE_TO_BUTCHERING = ITEMS.registerSimpleItem("guide_to_butchering", properties -> properties.stacksTo(1));
+
     /** A carcass picked up; which mob (and how it looked) is in projectcookbook:carcass. */
     public static final DeferredItem<Item> CARCASS = ITEMS.registerSimpleItem("carcass", properties -> properties.stacksTo(1));
 

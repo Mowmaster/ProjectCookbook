@@ -295,6 +295,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.LEATHER)
                 .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                 .save(output, PCReferences.MODID + ".butcher_knife");
+        shapeless(RecipeCategory.MISC, PCButchery.GUIDE_TO_BUTCHERING.get(), 1)
+                .requires(Items.BOOK)
+                .requires(Items.BONE)
+                .unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
+                .save(output, PCReferences.MODID + ".guide_to_butchering");
         shapeless(RecipeCategory.MISC, PCButchery.MEAT_HOOK_ITEM.get(), 1)
                 .requires(Items.IRON_INGOT)
                 .requires(Items.IRON_CHAIN)
