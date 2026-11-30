@@ -1,5 +1,7 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Cooking.CuttingBoardBlockEntity;
+import com.mowmaster.projectcookbook.Cooking.StoveBlockEntity;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.ServingDishBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +17,12 @@ public class PCBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ServingDishBlockEntity>> SERVING_DISH = BLOCK_ENTITIES.register("serving_dish",
             () -> new BlockEntityType<>(ServingDishBlockEntity::new, Set.of(PCBlocks.SERVING_DISH.get())));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StoveBlockEntity>> STOVE = BLOCK_ENTITIES.register("stove",
+            () -> new BlockEntityType<>(StoveBlockEntity::new, Set.of(PCCooking.STOVE.get())));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CuttingBoardBlockEntity>> CUTTING_BOARD = BLOCK_ENTITIES.register("cutting_board",
+            () -> new BlockEntityType<>(CuttingBoardBlockEntity::new, Set.of(PCCooking.CUTTING_BOARD.get())));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

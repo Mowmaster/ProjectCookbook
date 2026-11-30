@@ -1,0 +1,31 @@
+{
+  "values": {
+    "#minecraft:logs_that_burn": {
+      "seconds": 15
+    },
+    "#minecraft:planks": {
+      "seconds": 15
+    },
+    "minecraft:blaze_rod": {
+      "seconds": 120
+    },
+    "minecraft:charcoal": {
+      "seconds": 80
+    },
+    "minecraft:coal": {
+      "seconds": 80
+    },
+    "minecraft:coal_block": {
+      "seconds": 800
+    },
+    "minecraft:dried_kelp_block": {
+      "seconds": 200
+    },
+    "minecraft:stick": {
+      "seconds": 5
+    },
+    "projectcookbook:burnt_food": {
+      "seconds": 10
+    }
+  }
+}

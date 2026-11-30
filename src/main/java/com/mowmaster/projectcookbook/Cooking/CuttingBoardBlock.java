@@ -1,0 +1,91 @@
+package com.mowmaster.projectcookbook.Cooking;
+
+import com.mowmaster.projectcookbook.Quality.QualityHelper;
+import com.mowmaster.projectcookbook.Registry.PCCooking;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.List;
+
+/**
+ * A cutting board. Right-click with something choppable (projectcookbook:chopping) to put it on the board, then with
+ * a kitchen knife to chop it; the pieces pop off when it's done. The knife is a quality tool, so chopping can raise
+ * quality. Empty-handed takes the item back.
+ */
+public class CuttingBoardBlock extends BaseEntityBlock {
+    private static final VoxelShape SHAPE = box(1, 0, 3, 15, 1.5, 13);
+
+    public CuttingBoardBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new CuttingBoardBlockEntity(pos, state);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity board)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+
+        // Chop
+        if (stack.is(PCCooking.KITCHEN_KNIFE.get()) && board.item() != null && board.recipe() != null) {
+            if (level instanceof ServerLevel serverLevel) {
+                ItemStack item = board.item().create();
+                serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, board.item()), pos.getX() + 0.5, pos.getY() + 0.15, pos.getZ() + 0.5, 5, 0.1, 0.02, 0.1, 0.05);
+                serverLevel.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8F, 1.3F + level.getRandom().nextFloat() * 0.3F);
+                ChoppingRecipe recipe = board.recipe();
+                if (board.chop()) {
+                    // The knife counts as a quality tool for the pieces (QualityHelper.computeCraftedLevel)
+                    int quality = QualityHelper.computeCraftedLevel(List.of(item, stack));
+                    ItemStack pieces = recipe.result().create();
+                    QualityHelper.withLevel(pieces, quality);
+                    board.removeItem();
+                    Block.popResource(level, pos.above(), pieces);
+                    stack.hurtAndBreak(1, player, hand);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Put something on the board
+        if (board.item() == null && stack.typeHolder().getData(com.mowmaster.projectcookbook.Registry.PCDataMaps.CHOPPING) != null) {
+            if (!level.isClientSide()) {
+                board.setItem(stack);
+                stack.consume(1, player);
+                level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity board) || board.item() == null) return InteractionResult.PASS;
+        if (!level.isClientSide()) StoveBlock.give(player, board.removeItem(), level, pos);
+        return InteractionResult.SUCCESS;
+    }
+}

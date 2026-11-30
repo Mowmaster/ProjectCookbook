@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "projectcookbook:block/stove_side",
+    "north": "projectcookbook:block/stove_front",
+    "south": "projectcookbook:block/stove_side",
+    "east": "projectcookbook:block/stove_side",
+    "west": "projectcookbook:block/stove_side",
+    "up": "projectcookbook:block/stove_top",
+    "down": "projectcookbook:block/stove_bottom"
+  }
+}

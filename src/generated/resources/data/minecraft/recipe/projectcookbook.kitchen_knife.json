@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "projectcookbook:kitchen_knife"
+  }
+}

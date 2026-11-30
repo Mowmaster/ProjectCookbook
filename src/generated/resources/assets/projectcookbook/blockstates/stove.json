@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "projectcookbook:block/stove"
+    },
+    "lit=true": {
+      "model": "projectcookbook:block/stove_lit"
+    }
+  }
+}

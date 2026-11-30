@@ -8,6 +8,10 @@
       "seconds": 120,
       "temperature": "hot"
     },
+    "minecraft:beetroot_soup": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
     "minecraft:cake": {
       "seconds": 300,
       "temperature": "cold"
@@ -52,15 +56,27 @@
       "seconds": 240,
       "temperature": "cold"
     },
+    "minecraft:mushroom_stew": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
     "minecraft:pumpkin_pie": {
       "seconds": 240,
       "temperature": "cold"
+    },
+    "minecraft:rabbit_stew": {
+      "seconds": 180,
+      "temperature": "hot"
     },
     "minecraft:sweet_berries": {
       "seconds": 180,
       "temperature": "cold"
     },
     "projectcookbook:bread_sourdough": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:fried_egg": {
       "seconds": 120,
       "temperature": "hot"
     }

@@ -4,6 +4,7 @@ import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.PlateTier;
 import com.mowmaster.projectcookbook.Registry.PCBlocks;
+import com.mowmaster.projectcookbook.Registry.PCCooking;
 import com.mowmaster.projectcookbook.Recipes.QualityCampfireRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmeltingRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmokingRecipe;
@@ -244,11 +245,45 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
                 .save(output, PCReferences.MODID + ".silverware");
 
+        kitchen();
+
         shapeless(RecipeCategory.MISC, PCBlocks.SERVING_DISH_ITEM.get(), 1)
                 .requires(Items.TERRACOTTA)
                 .requires(Items.CLAY_BALL)
                 .unlockedBy(getHasName(Items.TERRACOTTA), has(Items.TERRACOTTA))
                 .save(output, PCReferences.MODID + ".serving_dish");
+    }
+
+    private void kitchen() {
+        shapeless(RecipeCategory.MISC, PCCooking.STOVE_ITEM.get(), 1)
+                .requires(Items.FURNACE)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT)
+                .unlockedBy(getHasName(Items.FURNACE), has(Items.FURNACE))
+                .save(output, PCReferences.MODID + ".stove");
+        shapeless(RecipeCategory.TOOLS, PCCooking.FRYING_PAN.get(), 1)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.STICK)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .save(output, PCReferences.MODID + ".frying_pan");
+        shapeless(RecipeCategory.TOOLS, PCCooking.COOKING_POT.get(), 1)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .save(output, PCReferences.MODID + ".cooking_pot");
+        shapeless(RecipeCategory.MISC, PCCooking.CUTTING_BOARD_ITEM.get(), 1)
+                .requires(ItemTags.WOODEN_SLABS)
+                .requires(Items.STICK)
+                .unlockedBy("has_wooden_slab", has(ItemTags.WOODEN_SLABS))
+                .save(output, PCReferences.MODID + ".cutting_board");
+        shapeless(RecipeCategory.TOOLS, PCCooking.KITCHEN_KNIFE.get(), 1)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.STICK)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .save(output, PCReferences.MODID + ".kitchen_knife");
     }
 
     private void metalPlate(Item plate, Item ingot) {

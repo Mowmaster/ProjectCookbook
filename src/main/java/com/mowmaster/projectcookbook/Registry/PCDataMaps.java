@@ -1,5 +1,9 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
+import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
+import com.mowmaster.projectcookbook.Cooking.PotRecipe;
+import com.mowmaster.projectcookbook.Cooking.StoveFuel;
 import com.mowmaster.projectcookbook.Food.ServingTemperature;
 import com.mowmaster.projectcookbook.Nutrition.FoodGroups;
 import com.mowmaster.projectcookbook.PCReferences;
@@ -43,6 +47,30 @@ public class PCDataMaps {
             .synced(ServingTemperature.CODEC, false)
             .build();
 
+    /** Pan cooking, keyed by the raw item. */
+    public static final DataMapType<Item, FryingRecipe> FRYING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "frying"), Registries.ITEM, FryingRecipe.CODEC)
+            .synced(FryingRecipe.CODEC, false)
+            .build();
+
+    /** Cutting board recipes, keyed by the item chopped. */
+    public static final DataMapType<Item, ChoppingRecipe> CHOPPING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "chopping"), Registries.ITEM, ChoppingRecipe.CODEC)
+            .synced(ChoppingRecipe.CODEC, false)
+            .build();
+
+    /** Cooking pot dishes, keyed by the dish made. */
+    public static final DataMapType<Item, PotRecipe> POT_RECIPES = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "pot_recipes"), Registries.ITEM, PotRecipe.CODEC)
+            .synced(PotRecipe.CODEC, false)
+            .build();
+
+    /** How long each fuel keeps a stove lit. */
+    public static final DataMapType<Item, StoveFuel> STOVE_FUELS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "stove_fuels"), Registries.ITEM, StoveFuel.CODEC)
+            .synced(StoveFuel.CODEC, false)
+            .build();
+
     public static void register(IEventBus eventBus) {
         eventBus.addListener(PCDataMaps::registerDataMaps);
     }
@@ -53,5 +81,9 @@ public class PCDataMaps {
         event.register(DISHES);
         event.register(GARNISHES);
         event.register(SERVING_TEMPERATURES);
+        event.register(FRYING);
+        event.register(CHOPPING);
+        event.register(POT_RECIPES);
+        event.register(STOVE_FUELS);
     }
 }

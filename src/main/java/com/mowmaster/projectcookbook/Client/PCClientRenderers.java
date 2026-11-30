@@ -14,5 +14,7 @@ public class PCClientRenderers {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(PCEntities.PLATE.get(), PlateEntityRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.SERVING_DISH.get(), ServingDishRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.STOVE.get(), StoveRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.CUTTING_BOARD.get(), CuttingBoardRenderer::new);
     }
 }

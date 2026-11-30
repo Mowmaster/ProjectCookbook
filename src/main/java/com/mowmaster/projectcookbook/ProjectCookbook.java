@@ -4,6 +4,7 @@ import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.Registry.PCAttachments;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
 import com.mowmaster.projectcookbook.Registry.PCBlocks;
+import com.mowmaster.projectcookbook.Registry.PCCooking;
 import com.mowmaster.projectcookbook.Registry.PCMobEffects;
 import com.mowmaster.projectcookbook.Registry.PCConsumeEffects;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
@@ -44,12 +45,14 @@ public class ProjectCookbook {
         PCBlocks.register(modEventBus);
         PCBlockEntities.register(modEventBus);
         PCEntities.register(modEventBus);
+        PCCooking.register(modEventBus);
         PCMobEffects.register(modEventBus);
 
 
         NeoForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, PCServerConfig.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -76,6 +79,13 @@ public class ProjectCookbook {
             PCBlocks.PLATE_ITEMS.values().forEach(item -> event.accept(item.get()));
             event.accept(PCBlocks.SERVING_DISH_ITEM.get());
             event.accept(PCBlocks.SILVERWARE.get());
+            event.accept(PCCooking.STOVE_ITEM.get());
+            event.accept(PCCooking.FRYING_PAN.get());
+            event.accept(PCCooking.COOKING_POT.get());
+            event.accept(PCCooking.CUTTING_BOARD_ITEM.get());
+            event.accept(PCCooking.KITCHEN_KNIFE.get());
+            event.accept(PCCooking.FRIED_EGG.get());
+            event.accept(PCCooking.BURNT_FOOD.get());
             event.accept(PCBlocks.UNFIRED_CLAY_PLATE.get());
             event.accept(PCBlocks.UNFIRED_PORCELAIN_PLATE.get());
         }

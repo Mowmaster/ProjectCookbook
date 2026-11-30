@@ -1,0 +1,58 @@
+{
+  "values": {
+    "minecraft:beef": {
+      "result": {
+        "id": "minecraft:cooked_beef"
+      },
+      "seconds": 20
+    },
+    "minecraft:chicken": {
+      "result": {
+        "id": "minecraft:cooked_chicken"
+      },
+      "seconds": 25
+    },
+    "minecraft:cod": {
+      "result": {
+        "id": "minecraft:cooked_cod"
+      },
+      "seconds": 15
+    },
+    "minecraft:egg": {
+      "result": {
+        "id": "projectcookbook:fried_egg"
+      },
+      "seconds": 10
+    },
+    "minecraft:mutton": {
+      "result": {
+        "id": "minecraft:cooked_mutton"
+      },
+      "seconds": 20
+    },
+    "minecraft:porkchop": {
+      "result": {
+        "id": "minecraft:cooked_porkchop"
+      },
+      "seconds": 20
+    },
+    "minecraft:potato": {
+      "result": {
+        "id": "minecraft:baked_potato"
+      },
+      "seconds": 20
+    },
+    "minecraft:rabbit": {
+      "result": {
+        "id": "minecraft:cooked_rabbit"
+      },
+      "seconds": 20
+    },
+    "minecraft:salmon": {
+      "result": {
+        "id": "minecraft:cooked_salmon"
+      },
+      "seconds": 15
+    }
+  }
+}

@@ -6,6 +6,9 @@ import com.mowmaster.projectcookbook.Plating.PlateItem;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Plating.PlateTier;
 import com.mowmaster.projectcookbook.Registry.PCBlocks;
+import com.mowmaster.projectcookbook.Registry.PCCooking;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -41,6 +44,19 @@ public class PCBasicModelProvider extends ModelProvider {
             plateItem(itemModels, plate.getValue().get(), plate.getKey());
         }
         itemModels.generateFlatItem(PCBlocks.SILVERWARE.get(), ModelTemplates.FLAT_ITEM);
+
+        // Kitchen: stove (lit/unlit), cutting board and cookware use hand-made models in src/main/resources
+        Identifier stove = Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/stove");
+        Identifier stoveLit = Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/stove_lit");
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(PCCooking.STOVE.get())
+                .with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.LIT, BlockModelGenerators.plainVariant(stoveLit), BlockModelGenerators.plainVariant(stove))));
+        blockModels.registerSimpleItemModel(PCCooking.STOVE.get(), stove);
+        customModelBlock(blockModels, PCCooking.CUTTING_BOARD.get(), "cutting_board");
+        itemModels.itemModelOutput.accept(PCCooking.FRYING_PAN.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/frying_pan")));
+        itemModels.itemModelOutput.accept(PCCooking.COOKING_POT.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cooking_pot")));
+        itemModels.generateFlatItem(PCCooking.KITCHEN_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(PCCooking.FRIED_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCCooking.BURNT_FOOD.get(), ModelTemplates.FLAT_ITEM);
         customModelBlock(blockModels, PCBlocks.SERVING_DISH.get(), "serving_dish");
         itemModels.generateFlatItem(PCBlocks.UNFIRED_CLAY_PLATE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCBlocks.UNFIRED_PORCELAIN_PLATE.get(), ModelTemplates.FLAT_ITEM);

@@ -1,0 +1,39 @@
+{
+  "values": {
+    "minecraft:beetroot_soup": {
+      "ingredients": [
+        "minecraft:beetroot",
+        "minecraft:beetroot",
+        "minecraft:beetroot",
+        "minecraft:beetroot",
+        "minecraft:beetroot",
+        "minecraft:beetroot"
+      ],
+      "seconds": 30,
+      "servings": 3
+    },
+    "minecraft:mushroom_stew": {
+      "ingredients": [
+        "minecraft:brown_mushroom",
+        "minecraft:red_mushroom",
+        "minecraft:brown_mushroom",
+        "minecraft:red_mushroom"
+      ],
+      "seconds": 30,
+      "servings": 3
+    },
+    "minecraft:rabbit_stew": {
+      "ingredients": [
+        "minecraft:cooked_rabbit",
+        "minecraft:carrot",
+        "minecraft:baked_potato",
+        [
+          "minecraft:brown_mushroom",
+          "minecraft:red_mushroom"
+        ]
+      ],
+      "seconds": 40,
+      "servings": 2
+    }
+  }
+}

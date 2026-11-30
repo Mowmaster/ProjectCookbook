@@ -1,6 +1,15 @@
 package com.mowmaster.projectcookbook.PCDataGeneration;
 
+import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
+import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
+import com.mowmaster.projectcookbook.Cooking.PotRecipe;
+import com.mowmaster.projectcookbook.Cooking.StoveFuel;
 import com.mowmaster.projectcookbook.Food.ServingTemperature;
+import com.mowmaster.projectcookbook.Registry.PCCooking;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Ingredient;
+import java.util.List;
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.Nutrition.FoodGroup;
 import com.mowmaster.projectcookbook.Nutrition.FoodGroups;
@@ -34,6 +43,7 @@ public class PCDataMapProvider extends DataMapProvider {
         dishes();
         garnishes();
         servingTemperatures();
+        kitchen();
     }
 
     private void qualityTools() {
@@ -44,6 +54,8 @@ public class PCDataMapProvider extends DataMapProvider {
         tools.add(FirstDraftItemRegistry.FIRSTDRAFT_TOOL_YEAST_PRIMITIVE, new QualityTool(QualityTier.POOR.lastLevel(), 1), false);
         // Stone: up to Common 3 stars.
         tools.add(FirstDraftItemRegistry.STONE_MORTAR_AND_PESTLE, new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);
+        // Kitchen knife (cutting board): up to Fine 3 stars
+        tools.add(PCCooking.KITCHEN_KNIFE, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);
     }
 
     private void foodGroups() {
@@ -55,6 +67,7 @@ public class PCDataMapProvider extends DataMapProvider {
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE, FoodGroups.of(GRAIN), false);
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, FoodGroups.of(GRAIN), false);
         groups.add(PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER), FoodGroups.of(GRAIN), false);
+        groups.add(PCCooking.FRIED_EGG, FoodGroups.of(PROTEIN), false);
 
         // Conventional tags, so other mods' foods get groups too
         groups.add(Tags.Items.FOODS_BREAD, FoodGroups.of(GRAIN), false);
@@ -111,6 +124,10 @@ public class PCDataMapProvider extends DataMapProvider {
             temps.add(cooked.builtInRegistryHolder(), ServingTemperature.hot(180), false);
         }
         temps.add(Items.BAKED_POTATO.builtInRegistryHolder(), ServingTemperature.hot(120), false);
+        temps.add(PCCooking.FRIED_EGG, ServingTemperature.hot(120), false);
+        temps.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), ServingTemperature.hot(180), false);
+        temps.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), ServingTemperature.hot(180), false);
+        temps.add(Items.RABBIT_STEW.builtInRegistryHolder(), ServingTemperature.hot(180), false);
         temps.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, ServingTemperature.hot(120), false);
 
         temps.add(Items.MELON_SLICE.builtInRegistryHolder(), ServingTemperature.cold(240), false);
@@ -120,6 +137,52 @@ public class PCDataMapProvider extends DataMapProvider {
         temps.add(Items.COOKIE.builtInRegistryHolder(), ServingTemperature.cold(180), false);
         temps.add(Items.PUMPKIN_PIE.builtInRegistryHolder(), ServingTemperature.cold(240), false);
         temps.add(Items.CAKE.builtInRegistryHolder(), ServingTemperature.cold(300), false);
+    }
+
+    private void kitchen() {
+        // Frying pan: raw item -> cooked, and seconds to cook
+        var frying = builder(PCDataMaps.FRYING);
+        fry(frying, Items.BEEF, Items.COOKED_BEEF, 20);
+        fry(frying, Items.PORKCHOP, Items.COOKED_PORKCHOP, 20);
+        fry(frying, Items.CHICKEN, Items.COOKED_CHICKEN, 25);
+        fry(frying, Items.MUTTON, Items.COOKED_MUTTON, 20);
+        fry(frying, Items.RABBIT, Items.COOKED_RABBIT, 20);
+        fry(frying, Items.COD, Items.COOKED_COD, 15);
+        fry(frying, Items.SALMON, Items.COOKED_SALMON, 15);
+        fry(frying, Items.POTATO, Items.BAKED_POTATO, 20);
+        fry(frying, Items.EGG, PCCooking.FRIED_EGG.get(), 10);
+
+        // Cutting board: item -> pieces, and chops
+        var chopping = builder(PCDataMaps.CHOPPING);
+        Item trencher = PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER).get();
+        chopping.add(Items.BREAD.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
+        chopping.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
+        chopping.add(Items.MELON.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(Items.MELON_SLICE, 9), 3), false);
+
+        // Cooking pot: more servings than crafting the same dish by hand
+        var pot = builder(PCDataMaps.POT_RECIPES);
+        pot.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.BROWN_MUSHROOM), Ingredient.of(Items.RED_MUSHROOM),
+                Ingredient.of(Items.BROWN_MUSHROOM), Ingredient.of(Items.RED_MUSHROOM)), 30, 3), false);
+        pot.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT),
+                Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT)), 30, 3), false);
+        pot.add(Items.RABBIT_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.COOKED_RABBIT), Ingredient.of(Items.CARROT),
+                Ingredient.of(Items.BAKED_POTATO), Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 40, 2), false);
+
+        // Stove fuel, in seconds
+        var fuels = builder(PCDataMaps.STOVE_FUELS);
+        fuels.add(Items.COAL.builtInRegistryHolder(), new StoveFuel(80), false);
+        fuels.add(Items.CHARCOAL.builtInRegistryHolder(), new StoveFuel(80), false);
+        fuels.add(Items.COAL_BLOCK.builtInRegistryHolder(), new StoveFuel(800), false);
+        fuels.add(Items.BLAZE_ROD.builtInRegistryHolder(), new StoveFuel(120), false);
+        fuels.add(Items.DRIED_KELP_BLOCK.builtInRegistryHolder(), new StoveFuel(200), false);
+        fuels.add(Items.STICK.builtInRegistryHolder(), new StoveFuel(5), false);
+        fuels.add(ItemTags.LOGS_THAT_BURN, new StoveFuel(15), false);
+        fuels.add(ItemTags.PLANKS, new StoveFuel(15), false);
+        fuels.add(PCCooking.BURNT_FOOD, new StoveFuel(10), false);
+    }
+
+    private static void fry(Builder<FryingRecipe, Item> builder, Item raw, Item cooked, int seconds) {
+        builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(cooked), seconds), false);
     }
 
     private static void add(Builder<FoodGroups, Item> builder, Item item, FoodGroups groups) {

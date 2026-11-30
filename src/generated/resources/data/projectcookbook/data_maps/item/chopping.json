@@ -1,0 +1,24 @@
+{
+  "values": {
+    "minecraft:bread": {
+      "chops": 4,
+      "result": {
+        "count": 2,
+        "id": "projectcookbook:plate_trencher"
+      }
+    },
+    "minecraft:melon": {
+      "result": {
+        "count": 9,
+        "id": "minecraft:melon_slice"
+      }
+    },
+    "projectcookbook:bread_sourdough": {
+      "chops": 4,
+      "result": {
+        "count": 2,
+        "id": "projectcookbook:plate_trencher"
+      }
+    }
+  }
+}
