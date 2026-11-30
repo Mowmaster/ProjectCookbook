@@ -1,0 +1,122 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.guide_book.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_animal_husbandry"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.guide_book.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:book",
+        "minecraft:wheat"
+      ],
+      "result": "projectcookbook:guide_to_animal_husbandry",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.5
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "item",
+      "id": "guide",
+      "item": "projectcookbook:guide_to_animal_husbandry",
+      "at": [
+        3.6,
+        2.2,
+        3.6
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.guide_book.2"
+      },
+      "ticks": 80,
+      "point": [
+        3.6,
+        2.2,
+        3.6
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.guide_book.3"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.guide_book.4"
+      },
+      "ticks": 100
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    }
+  ]
+}

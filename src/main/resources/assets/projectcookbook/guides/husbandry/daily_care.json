@@ -1,0 +1,239 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.daily_care.title"
+  },
+  "items": [
+    "projectcookbook:animal_tag",
+    "projectcookbook:guide_to_animal_husbandry"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.5
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.daily_care.1"
+      },
+      "ticks": 90,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "click",
+      "point": [
+        2.2,
+        2.0,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.daily_care.2"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "click",
+      "point": [
+        2.6,
+        2.1,
+        2.4
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:brush"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.daily_care.3"
+      },
+      "ticks": 70,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 70
+    },
+    {
+      "type": "click",
+      "point": [
+        2.4,
+        1.4,
+        2.6
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:bucket"
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "item",
+      "id": "milk",
+      "item": "minecraft:milk_bucket",
+      "at": [
+        2.5,
+        2.9,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false,
+      "from": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.daily_care.4"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        2.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "remove",
+      "id": "milk"
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:chicken",
+          "facing": "fixed",
+          "yaw": 30,
+          "size": 1.0
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "item",
+      "id": "egg",
+      "item": "minecraft:egg",
+      "at": [
+        3.5,
+        1.1,
+        0.8
+      ],
+      "ticks": 10,
+      "lasts": -1,
+      "scale": 0.5,
+      "spin": false,
+      "from": [
+        3.5,
+        1.3,
+        0.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.daily_care.5"
+      },
+      "ticks": 90,
+      "point": [
+        3.5,
+        1.1,
+        0.8
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.animal_tag.title"
+  },
+  "items": [
+    "projectcookbook:animal_tag"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.animal_tag.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:iron_nugget",
+        "minecraft:paper",
+        "minecraft:leather"
+      ],
+      "result": {
+        "id": "projectcookbook:animal_tag",
+        "count": 4
+      },
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.5
+        },
+        "tagged": false
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.animal_tag.2"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "click",
+      "point": [
+        2.2,
+        2.2,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:animal_tag"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "tagged": true
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.animal_tag.3"
+      },
+      "ticks": 100,
+      "point": [
+        2.2,
+        2.3,
+        2.9
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.animal_tag.4"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.animal_tag.5"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

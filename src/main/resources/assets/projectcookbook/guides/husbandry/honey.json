@@ -1,0 +1,161 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.honey.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_animal_husbandry"
+  ],
+  "order": 10,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:beehive[facing=south,honey_level=5]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.honey.1"
+      },
+      "ticks": 80,
+      "point": [
+        2.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "state": "minecraft:poppy",
+      "ticks": 8
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        1
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 8
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        4
+      ],
+      "state": "minecraft:cornflower",
+      "ticks": 8
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        4
+      ],
+      "state": "minecraft:allium",
+      "ticks": 8
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.honey.2"
+      },
+      "ticks": 100,
+      "point": [
+        0.5,
+        1.5,
+        0.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "item",
+      "id": "honey",
+      "item": "minecraft:honey_bottle",
+      "at": [
+        2.5,
+        2.8,
+        3.2
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false,
+      "from": [
+        2.5,
+        1.6,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.honey.3"
+      },
+      "ticks": 90,
+      "point": [
+        2.5,
+        2.8,
+        3.2
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

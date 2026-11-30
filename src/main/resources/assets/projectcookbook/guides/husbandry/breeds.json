@@ -1,0 +1,151 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.breeds.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_animal_husbandry"
+  ],
+  "order": 6,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 20,
+          "size": 1.4
+        },
+        "tagged": true,
+        "variant": "minecraft:cold"
+      },
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 20,
+          "size": 1.4
+        },
+        "tagged": true,
+        "variant": "minecraft:temperate"
+      },
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 20,
+          "size": 1.4
+        },
+        "tagged": true,
+        "variant": "minecraft:warm"
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.breeds.1"
+      },
+      "ticks": 80
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.breeds.2"
+      },
+      "ticks": 100,
+      "point": [
+        1.5,
+        2.2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.breeds.3"
+      },
+      "ticks": 100,
+      "point": [
+        3.5,
+        2.2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.breeds.4"
+      },
+      "ticks": 100,
+      "point": [
+        5.5,
+        2.2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.breeds.5"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    }
+  ]
+}

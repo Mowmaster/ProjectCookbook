@@ -1,0 +1,136 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.butchering.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_animal_husbandry",
+    "projectcookbook:butcher_knife"
+  ],
+  "order": 7,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.5
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.butchering.1"
+      },
+      "ticks": 80,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.9,
+        2.8
+      ],
+      "button": "left",
+      "ticks": 40,
+      "item": "projectcookbook:butcher_knife"
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "hide",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "ticks": 8
+    },
+    {
+      "type": "item",
+      "id": "carcass",
+      "item": "projectcookbook:carcass",
+      "at": [
+        2.5,
+        1.3,
+        2.5
+      ],
+      "ticks": 10,
+      "lasts": -1,
+      "scale": 0.8,
+      "spin": false,
+      "from": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.butchering.2"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        1.3,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.butchering.3"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        1.3,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    }
+  ]
+}

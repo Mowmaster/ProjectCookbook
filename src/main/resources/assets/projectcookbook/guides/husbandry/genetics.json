@@ -1,0 +1,225 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.genetics.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_animal_husbandry",
+    "projectcookbook:animal_tag"
+  ],
+  "order": 5,
+  "plate": {
+    "width": 7,
+    "depth": 7,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:sheep",
+          "facing": "fixed",
+          "yaw": -60,
+          "size": 1.2
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:sheep",
+          "facing": "fixed",
+          "yaw": 60,
+          "size": 1.2,
+          "sheep_color": "black"
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.genetics.1"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "idle",
+      "ticks": 12
+    },
+    {
+      "type": "click",
+      "point": [
+        4.5,
+        2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "idle",
+      "ticks": 25
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:sheep",
+          "facing": "fixed",
+          "yaw": 0,
+          "size": 1.0,
+          "age": "baby",
+          "sheep_color": "gray"
+        },
+        "tagged": true
+      },
+      "ticks": 15
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.genetics.2"
+      },
+      "ticks": 140,
+      "point": [
+        3.5,
+        1.6,
+        4.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.genetics.3"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "hide",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        4
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:sheep",
+          "facing": "fixed",
+          "yaw": -90,
+          "size": 1.2,
+          "sheep_color": "gray"
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "data",
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "data": {
+        "mob": {
+          "type": "minecraft:sheep",
+          "facing": "fixed",
+          "yaw": 0,
+          "size": 1.0,
+          "age": "adult",
+          "sheep_color": "gray"
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.genetics.4"
+      },
+      "ticks": 140,
+      "point": [
+        3.5,
+        2,
+        4.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    }
+  ]
+}

@@ -19,5 +19,6 @@ public class PCClientRenderers {
         event.registerEntityRenderer(PCEntities.CARCASS.get(), CarcassRenderer::new);
         event.registerEntityRenderer(PCEntities.HANGING_CARCASS.get(), CarcassRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.CURING_RACK.get(), CuringRackRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.GUIDE_ANIMAL.get(), GuideAnimalRenderer::new);
     }
 }

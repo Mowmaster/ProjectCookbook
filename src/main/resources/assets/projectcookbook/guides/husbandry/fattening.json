@@ -1,0 +1,328 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.fattening.title"
+  },
+  "items": [
+    "projectcookbook:fattening_grain_mix",
+    "projectcookbook:hog_slop",
+    "projectcookbook:poultry_mash"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:wheat",
+        "minecraft:wheat",
+        "minecraft:beetroot",
+        "minecraft:sugar"
+      ],
+      "result": {
+        "id": "projectcookbook:fattening_grain_mix",
+        "count": 4
+      },
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:potato",
+        "minecraft:carrot",
+        "minecraft:beetroot",
+        "minecraft:wheat"
+      ],
+      "result": {
+        "id": "projectcookbook:hog_slop",
+        "count": 4
+      },
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:wheat_seeds",
+        "minecraft:wheat_seeds",
+        "minecraft:melon_seeds",
+        "minecraft:bone_meal"
+      ],
+      "result": {
+        "id": "projectcookbook:poultry_mash",
+        "count": 4
+      },
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.5
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.4"
+      },
+      "ticks": 90,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "click",
+      "point": [
+        2.2,
+        2.0,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "idle",
+      "ticks": 12
+    },
+    {
+      "type": "click",
+      "point": [
+        2.2,
+        2.0,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:fattening_grain_mix"
+    },
+    {
+      "type": "idle",
+      "ticks": 12
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.5"
+      },
+      "ticks": 70,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 70
+    },
+    {
+      "type": "click",
+      "point": [
+        2.2,
+        2.0,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "idle",
+      "ticks": 12
+    },
+    {
+      "type": "click",
+      "point": [
+        2.2,
+        2.0,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:fattening_grain_mix"
+    },
+    {
+      "type": "idle",
+      "ticks": 12
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.6"
+      },
+      "ticks": 70,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 70
+    },
+    {
+      "type": "click",
+      "point": [
+        2.2,
+        2.0,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "idle",
+      "ticks": 12
+    },
+    {
+      "type": "click",
+      "point": [
+        2.2,
+        2.0,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:fattening_grain_mix"
+    },
+    {
+      "type": "idle",
+      "ticks": 12
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.7"
+      },
+      "ticks": 70,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 70
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.8"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.9"
+      },
+      "ticks": 100
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.10"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.fattening.11"
+      },
+      "ticks": 90,
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

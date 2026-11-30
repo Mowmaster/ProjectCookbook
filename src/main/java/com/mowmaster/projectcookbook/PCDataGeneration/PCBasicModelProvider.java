@@ -79,6 +79,9 @@ public class PCBasicModelProvider extends ModelProvider {
         }
 
         // Husbandry
+        // The guide-scene animal block is invisible; its blockstate points at an empty model
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(PCHusbandry.GUIDE_ANIMAL.get(),
+                BlockModelGenerators.plainVariant(Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/guide_animal"))));
         itemModels.generateFlatItem(PCHusbandry.ANIMAL_TAG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCHusbandry.GUIDE_TO_ANIMAL_HUSBANDRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCHusbandry.FATTENING_GRAIN_MIX.get(), ModelTemplates.FLAT_ITEM);

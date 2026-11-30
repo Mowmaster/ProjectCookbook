@@ -1,9 +1,12 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Husbandry.GuideAnimalBlock;
 import com.mowmaster.projectcookbook.Husbandry.GuideToAnimalHusbandryItem;
 import com.mowmaster.projectcookbook.PCReferences;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -13,7 +16,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * for is data (projectcookbook:fattening_feeds).
  */
 public class PCHusbandry {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(PCReferences.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PCReferences.MODID);
+
+    /** Only for MowLib guide scenes: an animal standing on an invisible block. No item. */
+    public static final DeferredBlock<GuideAnimalBlock> GUIDE_ANIMAL = BLOCKS.registerBlock("guide_animal", GuideAnimalBlock::new,
+            properties -> properties.noCollision().noOcclusion().noLootTable().instabreak().pushReaction(PushReaction.POPPED));
 
     /** Used on a farm animal: from then on its care is tracked (Husbandry). Shows as a red dot on its ear. */
     public static final DeferredItem<Item> ANIMAL_TAG = ITEMS.registerSimpleItem("animal_tag");
@@ -30,6 +38,7 @@ public class PCHusbandry {
     public static final DeferredItem<Item> POULTRY_MASH = ITEMS.registerSimpleItem("poultry_mash");
 
     public static void register(IEventBus eventBus) {
+        BLOCKS.register(eventBus);
         ITEMS.register(eventBus);
     }
 }
