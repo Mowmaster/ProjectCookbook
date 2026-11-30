@@ -3,6 +3,8 @@ package com.mowmaster.projectcookbook.Cooking;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -32,12 +34,18 @@ import org.jspecify.annotations.Nullable;
 public class StoveBlock extends BaseEntityBlock {
     public StoveBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.LIT, false).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.LIT);
+        builder.add(BlockStateProperties.LIT, BlockStateProperties.HORIZONTAL_FACING);
+    }
+
+    /** The oven door faces the player placing it, like a furnace. */
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, context.getHorizontalDirection().getOpposite());
     }
 
     @Override
@@ -74,7 +82,8 @@ public class StoveBlock extends BaseEntityBlock {
         if (stack.getItem() instanceof CookwareItem cookware) {
             if (stove.cookware() != null) return InteractionResult.FAIL;
             if (!level.isClientSide()) {
-                stove.setCookware(cookware.type(), stack);
+                // The handle points toward whoever set it down
+                stove.setCookware(cookware.type(), stack, player.getDirection().getOpposite());
                 stack.consume(1, player);
                 level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
             }

@@ -49,7 +49,8 @@ public class PCBasicModelProvider extends ModelProvider {
         Identifier stove = Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/stove");
         Identifier stoveLit = Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/stove_lit");
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(PCCooking.STOVE.get())
-                .with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.LIT, BlockModelGenerators.plainVariant(stoveLit), BlockModelGenerators.plainVariant(stove))));
+                .with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.LIT, BlockModelGenerators.plainVariant(stoveLit), BlockModelGenerators.plainVariant(stove)))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(PCCooking.STOVE.get(), stove);
         customModelBlock(blockModels, PCCooking.CUTTING_BOARD.get(), "cutting_board");
         itemModels.itemModelOutput.accept(PCCooking.FRYING_PAN.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/frying_pan")));

@@ -9,6 +9,7 @@ import com.mowmaster.projectcookbook.Registry.PCCooking;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -49,6 +50,8 @@ public class StoveBlockEntity extends BlockEntity {
     private int fuelTicks;
     private @Nullable CookwareType cookware;
     private @Nullable ItemStackTemplate cookwareItem;
+    /** Which way the pan or pot's handle points. */
+    private Direction handle = Direction.EAST;
 
     private final List<CookingSlot> pan = new ArrayList<>();
 
@@ -81,6 +84,11 @@ public class StoveBlockEntity extends BlockEntity {
     public @Nullable ItemStackTemplate cookwareItem() {
         return cookwareItem;
     }
+
+    public Direction handle() {
+        return handle;
+    }
+
 
     public List<CookingSlot> pan() {
         return pan;
@@ -138,9 +146,10 @@ public class StoveBlockEntity extends BlockEntity {
 
     // ---- Cookware ----
 
-    public void setCookware(CookwareType type, ItemStack item) {
+    public void setCookware(CookwareType type, ItemStack item, Direction handle) {
         cookware = type;
         cookwareItem = ItemStackTemplate.fromNonEmptyStack(item, 1);
+        this.handle = handle.getAxis().isHorizontal() ? handle : Direction.EAST;
         changed();
     }
 
@@ -437,6 +446,7 @@ public class StoveBlockEntity extends BlockEntity {
         fuelTicks = input.getIntOr("fuel", 0);
         cookware = input.read("cookware", CookwareType.CODEC).orElse(null);
         cookwareItem = input.read("cookware_item", ItemStackTemplate.CODEC).orElse(null);
+        handle = input.read("handle", Direction.CODEC).orElse(Direction.EAST);
         pan.clear();
         pan.addAll(input.read("pan", CookingSlot.CODEC.listOf()).orElse(List.of()));
         potIngredients.clear();
@@ -453,6 +463,7 @@ public class StoveBlockEntity extends BlockEntity {
         output.putInt("fuel", fuelTicks);
         output.storeNullable("cookware", CookwareType.CODEC, cookware);
         output.storeNullable("cookware_item", ItemStackTemplate.CODEC, cookwareItem);
+        output.store("handle", Direction.CODEC, handle);
         output.store("pan", CookingSlot.CODEC.listOf(), List.copyOf(pan));
         output.store("pot", ItemStackTemplate.CODEC.listOf(), List.copyOf(potIngredients));
         output.storeNullable("pot_result", ItemStackTemplate.CODEC, potResult);
