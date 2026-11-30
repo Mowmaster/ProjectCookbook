@@ -24,8 +24,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A serving dish. Right-click with a dish (projectcookbook:dishes) to set it down, then with an empty plate to serve
- * a portion onto it. Sneak empty-handed to take back a dish nobody has started.
+ * A serving dish. Right-click with a dish (projectcookbook:dishes) to set it down, then with a plate to serve
+ * a portion onto it. Sneak empty-handed to pick the serving dish up with its dish, to set it down elsewhere.
  */
 public class ServingDishBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 2.5, 15);
@@ -75,13 +75,13 @@ public class ServingDishBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
 
-        // Serve a portion onto an empty plate
-        if (dish.dish() != null && PlateBlock.isPlateItem(stack) && !stack.has(PCDataComponents.PLATE_CONTENTS.get())) {
+        // Serve a portion onto a plate (a clean one, or one still being filled)
+        if (dish.dish() != null && PlateBlock.isPlateItem(stack) && !PlateBlock.isDirty(stack)
+                && PlateContents.canAdd(stack.get(PCDataComponents.PLATE_CONTENTS.get()))) {
             if (!level.isClientSide()) {
-                ItemStack plated = stack.copyWithCount(1);
-                plated.set(PCDataComponents.PLATE_CONTENTS.get(), PlateContents.of(dish.takePortion(), true));
-                stack.consume(1, player);
-                PlateEating.give(player, plated, level, pos);
+                ItemStack plate = stack.getCount() > 1 ? stack.split(1) : stack;
+                plate.set(PCDataComponents.PLATE_CONTENTS.get(), PlateContents.add(plate.get(PCDataComponents.PLATE_CONTENTS.get()), dish.takePortion(), true));
+                if (plate != stack) PlateEating.give(player, plate, level, pos);
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.7F, 1.0F);
             }
             return InteractionResult.SUCCESS;
@@ -89,14 +89,17 @@ public class ServingDishBlock extends BaseEntityBlock {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
+    /** Sneak empty-handed: pick the serving dish up, dish and all. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof ServingDishBlockEntity dish && dish.isUntouched()) {
-            if (!level.isClientSide()) {
-                PlateEating.give(player, dish.removeDish(), level, pos);
-            }
-            return InteractionResult.SUCCESS;
+        if (!player.isSecondaryUseActive() || !(level.getBlockEntity(pos) instanceof ServingDishBlockEntity dish)) return InteractionResult.PASS;
+        if (!level.isClientSide()) {
+            ItemStack item = new ItemStack(asItem());
+            ServingDishContents contents = dish.toContents();
+            if (contents != null) item.set(PCDataComponents.SERVING_DISH_CONTENTS.get(), contents);
+            level.removeBlock(pos, false);
+            PlateEating.give(player, item, level, pos);
         }
-        return InteractionResult.PASS;
+        return InteractionResult.SUCCESS;
     }
 }

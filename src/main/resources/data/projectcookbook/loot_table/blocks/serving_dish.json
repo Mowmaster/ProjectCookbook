@@ -8,6 +8,13 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "projectcookbook:serving_dish_contents"
+            ],
+            "source": "block_entity"
+          },
           "name": "projectcookbook:serving_dish"
         }
       ],

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mowmaster.projectcookbook.Food.FreshState;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.PlateContents;
+import com.mowmaster.projectcookbook.Plating.ServingDishContents;
 import com.mowmaster.projectcookbook.Quality.QualityTier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -26,6 +27,10 @@ public class PCDataComponents {
     /** Warm or chilled food, and until when (Food/Freshness). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<FreshState>> FRESH = COMPONENTS.registerComponentType("fresh",
             builder -> builder.persistent(FreshState.CODEC).networkSynchronized(FreshState.STREAM_CODEC));
+
+    /** The dish on a carried serving dish. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ServingDishContents>> SERVING_DISH_CONTENTS = COMPONENTS.registerComponentType("serving_dish_contents",
+            builder -> builder.persistent(ServingDishContents.CODEC).networkSynchronized(ServingDishContents.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

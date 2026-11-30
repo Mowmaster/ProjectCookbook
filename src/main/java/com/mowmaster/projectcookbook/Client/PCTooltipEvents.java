@@ -10,6 +10,8 @@ import com.mowmaster.projectcookbook.Plating.DishData;
 import com.mowmaster.projectcookbook.Plating.Garnish;
 import com.mowmaster.projectcookbook.Plating.PlateBlock;
 import com.mowmaster.projectcookbook.Plating.PlateContents;
+import com.mowmaster.projectcookbook.Plating.Serving;
+import com.mowmaster.projectcookbook.Plating.ServingDishContents;
 import com.mowmaster.projectcookbook.Quality.QualityTier;
 import com.mowmaster.projectcookbook.Quality.QualityTool;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
@@ -77,15 +79,29 @@ public class PCTooltipEvents {
         // A served plate: what's on it
         PlateContents plated = stack.get(PCDataComponents.PLATE_CONTENTS.get());
         if (plated != null) {
-            ItemStack food = plated.foodStack();
-            Component name = food.getHoverName().copy().withStyle(ChatFormatting.WHITE);
-            Integer level = food.get(PCDataComponents.QUALITY.get());
-            if (level != null) name = Component.empty().append(name).append(" ").append(QualityTier.describe(level));
-            lines.add(Component.translatable(PREFIX + (plated.portion() ? "plate_portion" : "plate_food"), name).withStyle(ChatFormatting.GRAY));
-            FreshState platedFresh = food.get(PCDataComponents.FRESH.get());
             Level world = event.getEntity() != null ? event.getEntity().level() : null;
-            if (platedFresh != null && world != null && platedFresh.isActive(world.getGameTime())) lines.add(freshLine(platedFresh, world.getGameTime()));
+            for (Serving serving : plated.servings()) {
+                if (serving.isFinished()) continue;
+                ItemStack food = serving.foodStack();
+                MutableComponent name = Component.empty().append(food.getHoverName().copy().withStyle(ChatFormatting.WHITE));
+                Integer foodQuality = food.get(PCDataComponents.QUALITY.get());
+                if (foodQuality != null) name.append(" ").append(QualityTier.describe(foodQuality));
+                lines.add(Component.translatable(PREFIX + (serving.portion() ? "plate_portion" : "plate_food"), name).withStyle(ChatFormatting.GRAY));
+                FreshState foodFresh = food.get(PCDataComponents.FRESH.get());
+                if (foodFresh != null && world != null && foodFresh.isActive(world.getGameTime())) {
+                    lines.add(Component.literal("  ").append(freshLine(foodFresh, world.getGameTime())));
+                }
+            }
             plated.garnish().ifPresent(g -> lines.add(Component.translatable(PREFIX + "plate_garnish", g.create().getHoverName()).withStyle(ChatFormatting.GRAY)));
+        }
+        if (PlateBlock.isDirty(stack)) {
+            lines.add(Component.translatable(PREFIX + "dirty_plate").withStyle(ChatFormatting.DARK_GRAY));
+        }
+
+        // A carried serving dish
+        ServingDishContents carriedDish = stack.get(PCDataComponents.SERVING_DISH_CONTENTS.get());
+        if (carriedDish != null) {
+            lines.add(Component.translatable(PREFIX + "serving_dish_contents", carriedDish.dish().create().getHoverName(), carriedDish.portionsLeft()).withStyle(ChatFormatting.GRAY));
         }
 
         // Plates: presentation

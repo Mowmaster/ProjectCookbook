@@ -1,6 +1,20 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "projectcookbook:block/plate_wood"
+    "type": "minecraft:select",
+    "block_state_property": "dirty",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:block/plate_wood_dirty"
+        },
+        "when": "true"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:block/plate_wood"
+    },
+    "property": "minecraft:block_state"
   }
 }

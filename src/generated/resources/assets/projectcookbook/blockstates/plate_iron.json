@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "dirty=false": {
       "model": "projectcookbook:block/plate_iron"
+    },
+    "dirty=true": {
+      "model": "projectcookbook:block/plate_iron_dirty"
     }
   }
 }

@@ -6,6 +6,7 @@ import com.mowmaster.projectcookbook.Plating.PlateBlock;
 import com.mowmaster.projectcookbook.Plating.PlateBlockEntity;
 import com.mowmaster.projectcookbook.Plating.PlateContents;
 import com.mowmaster.projectcookbook.Plating.PlateEating;
+import com.mowmaster.projectcookbook.Plating.Serving;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -20,9 +21,19 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Draws the meal lying flat on a plate, shrinking with each bite, and the garnish beside it.
+ * Draws the meal lying flat on a plate: each food in its own spot, shrinking with each bite and gone once eaten,
+ * and the garnish at the edge.
  */
 public class PlateRenderer implements BlockEntityRenderer<PlateBlockEntity, PlateRenderer.State> {
+    private static final int MAX = PlateContents.MAX_SERVINGS;
+    /** Spots on the plate (x, z offsets from the centre) for 1 to 4 foods. */
+    private static final float[][][] LAYOUTS = {
+            {{0.0F, 0.0F}},
+            {{-0.14F, 0.0F}, {0.14F, 0.0F}},
+            {{0.0F, -0.14F}, {-0.14F, 0.11F}, {0.14F, 0.11F}},
+            {{-0.13F, -0.13F}, {0.13F, -0.13F}, {-0.13F, 0.13F}, {0.13F, 0.13F}}
+    };
+
     private final ItemModelResolver itemModelResolver;
 
     public PlateRenderer(BlockEntityRendererProvider.Context context) {
@@ -30,11 +41,17 @@ public class PlateRenderer implements BlockEntityRenderer<PlateBlockEntity, Plat
     }
 
     public static class State extends BlockEntityRenderState {
-        public final ItemStackRenderState food = new ItemStackRenderState();
+        public final ItemStackRenderState[] foods = new ItemStackRenderState[MAX];
+        public final float[] scales = new float[MAX];
+        public final float[] offsetX = new float[MAX];
+        public final float[] offsetZ = new float[MAX];
         public final ItemStackRenderState garnish = new ItemStackRenderState();
         public float surface;
-        public float foodScale;
         public float rotation;
+
+        public State() {
+            for (int i = 0; i < MAX; i++) foods[i] = new ItemStackRenderState();
+        }
     }
 
     @Override
@@ -50,40 +67,47 @@ public class PlateRenderer implements BlockEntityRenderer<PlateBlockEntity, Plat
         int seed = (int) plate.getBlockPos().asLong();
         state.rotation = Math.floorMod(seed * 31, 360);
 
+        for (ItemStackRenderState food : state.foods) food.clear();
+        state.garnish.clear();
         PlateContents contents = plate.contents();
-        if (contents == null) {
-            state.food.clear();
-            state.garnish.clear();
-            return;
+        if (contents == null) return;
+
+        int count = Math.min(contents.servings().size(), MAX);
+        float baseScale = count == 1 ? 0.55F : 0.36F;
+        for (int i = 0; i < count; i++) {
+            Serving serving = contents.servings().get(i);
+            if (serving.isFinished()) continue;
+            itemModelResolver.updateForTopItem(state.foods[i], serving.foodStack(), ItemDisplayContext.FIXED, plate.getLevel(), null, seed + i);
+            // Bites make the food smaller, never quite vanishing until the last one.
+            state.scales[i] = baseScale * (0.45F + 0.55F * PlateEating.remaining(serving));
+            state.offsetX[i] = LAYOUTS[count - 1][i][0];
+            state.offsetZ[i] = LAYOUTS[count - 1][i][1];
         }
-        itemModelResolver.updateForTopItem(state.food, contents.foodStack(), ItemDisplayContext.FIXED, plate.getLevel(), null, seed);
-        // Bites make the food smaller, never quite vanishing until the last one.
-        state.foodScale = 0.55F * (0.45F + 0.55F * PlateEating.remaining(contents));
         if (contents.garnish().isPresent()) {
-            itemModelResolver.updateForTopItem(state.garnish, contents.garnish().get().create(), ItemDisplayContext.FIXED, plate.getLevel(), null, seed + 1);
-        } else {
-            state.garnish.clear();
+            itemModelResolver.updateForTopItem(state.garnish, contents.garnish().get().create(), ItemDisplayContext.FIXED, plate.getLevel(), null, seed + MAX);
         }
     }
 
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-        if (!state.food.isEmpty()) {
+        for (int i = 0; i < MAX; i++) {
+            if (state.foods[i].isEmpty()) continue;
             poseStack.pushPose();
-            poseStack.translate(0.5F, state.surface + 0.02F, 0.5F);
+            poseStack.translate(0.5F, state.surface + 0.02F + i * 0.004F, 0.5F);
             poseStack.rotateDegrees(Axis.YP, state.rotation);
+            poseStack.translate(state.offsetX[i], 0.0F, state.offsetZ[i]);
             poseStack.rotateDegrees(Axis.XP, 90.0F);
-            poseStack.scale(state.foodScale, state.foodScale, state.foodScale);
-            state.food.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            poseStack.scale(state.scales[i], state.scales[i], state.scales[i]);
+            state.foods[i].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }
         if (!state.garnish.isEmpty()) {
             poseStack.pushPose();
-            poseStack.translate(0.5F, state.surface + 0.03F, 0.5F);
-            poseStack.rotateDegrees(Axis.YP, state.rotation);
-            poseStack.translate(0.22F, 0.0F, 0.22F);
+            poseStack.translate(0.5F, state.surface + 0.04F, 0.5F);
+            poseStack.rotateDegrees(Axis.YP, state.rotation + 45.0F);
+            poseStack.translate(0.0F, 0.0F, 0.3F);
             poseStack.rotateDegrees(Axis.XP, 90.0F);
-            poseStack.scale(0.22F, 0.22F, 0.22F);
+            poseStack.scale(0.2F, 0.2F, 0.2F);
             state.garnish.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }

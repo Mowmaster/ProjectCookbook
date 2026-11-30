@@ -78,5 +78,9 @@
   "tooltip.projectcookbook.dish": "Serves %s portions from a Serving Dish",
   "tooltip.projectcookbook.warm": "♨ Warm (%s): fresh bonus when eaten",
   "tooltip.projectcookbook.chilled": "❄ Chilled (%s): fresh bonus when eaten",
-  "tooltip.projectcookbook.fresh_from_oven": "♨ Fresh from the oven"
+  "tooltip.projectcookbook.fresh_from_oven": "♨ Fresh from the oven",
+  "item.projectcookbook.silverware": "Silverware",
+  "plate.projectcookbook.dirty": "This plate needs washing",
+  "tooltip.projectcookbook.dirty_plate": "Messy: wash it in a water cauldron",
+  "tooltip.projectcookbook.serving_dish_contents": "%s: %s portions left"
 }

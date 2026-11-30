@@ -7,15 +7,38 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:copy_components",
-            "include": [
-              "projectcookbook:plate_contents"
-            ],
-            "source": "block_entity"
-          },
-          "name": "projectcookbook:plate_porcelain"
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:block_state_property",
+                "block": "projectcookbook:plate_porcelain",
+                "properties": {
+                  "dirty": "true"
+                }
+              },
+              "modifier": {
+                "type": "minecraft:copy_state",
+                "block": "projectcookbook:plate_porcelain",
+                "properties": [
+                  "dirty"
+                ]
+              },
+              "name": "projectcookbook:plate_porcelain"
+            },
+            {
+              "type": "minecraft:item",
+              "modifier": {
+                "type": "minecraft:copy_components",
+                "include": [
+                  "projectcookbook:plate_contents"
+                ],
+                "source": "block_entity"
+              },
+              "name": "projectcookbook:plate_porcelain"
+            }
+          ]
         }
       ],
       "rolls": 1

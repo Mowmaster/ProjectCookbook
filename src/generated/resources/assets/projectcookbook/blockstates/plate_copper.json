@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "dirty=false": {
       "model": "projectcookbook:block/plate_copper"
+    },
+    "dirty=true": {
+      "model": "projectcookbook:block/plate_copper_dirty"
     }
   }
 }

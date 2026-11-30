@@ -7,15 +7,38 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:copy_components",
-            "include": [
-              "projectcookbook:plate_contents"
-            ],
-            "source": "block_entity"
-          },
-          "name": "projectcookbook:plate_gold"
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:block_state_property",
+                "block": "projectcookbook:plate_gold",
+                "properties": {
+                  "dirty": "true"
+                }
+              },
+              "modifier": {
+                "type": "minecraft:copy_state",
+                "block": "projectcookbook:plate_gold",
+                "properties": [
+                  "dirty"
+                ]
+              },
+              "name": "projectcookbook:plate_gold"
+            },
+            {
+              "type": "minecraft:item",
+              "modifier": {
+                "type": "minecraft:copy_components",
+                "include": [
+                  "projectcookbook:plate_contents"
+                ],
+                "source": "block_entity"
+              },
+              "name": "projectcookbook:plate_gold"
+            }
+          ]
         }
       ],
       "rolls": 1

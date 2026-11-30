@@ -1,7 +1,10 @@
 package com.mowmaster.projectcookbook.Plating;
 
 import com.mowmaster.projectcookbook.Food.Freshness;
+import com.mowmaster.projectcookbook.Nutrition.FoodGroup;
+import com.mowmaster.projectcookbook.Nutrition.FoodGroups;
 import com.mowmaster.projectcookbook.Nutrition.NutritionEvents;
+import com.mowmaster.projectcookbook.Nutrition.NutritionRules;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
 import net.minecraft.core.BlockPos;
@@ -23,27 +26,41 @@ import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+import java.util.EnumSet;
+import java.util.Set;
 
 /**
- * Eating off a plate, a bite per click. Each bite gives its share of the food's nutrition and saturation; the last
- * bite applies the food's own effects (quality buffs), counts the meal toward the diet, applies the plate's comfort
- * effects and hands back any container (bowl).
+ * Eating a plated meal, one bite at a time, from a placed plate or a held one.
+ * Each bite gives its share of the current food's nutrition and saturation. Finishing a food applies its own effects
+ * (quality buffs), counts it toward the diet, gives the fresh bonus and hands back any bowl. Finishing the whole meal
+ * applies the comfort effects: plate presentation, garnish, and a bonus for a meal covering several food groups.
  */
 public final class PlateEating {
     private PlateEating() {}
 
     public static final int MAX_BITES = 4;
+    /** Extra presentation for each food group in the meal beyond the first, up to this much. */
+    public static final int MAX_VARIETY_BONUS = 2;
 
-    /** Total nutrition and saturation of what's on the plate. */
     public record Nutrition(int nutrition, float saturation, boolean canAlwaysEat) {}
 
-    public static Nutrition nutritionOf(PlateContents contents) {
-        ItemStack food = contents.foodStack();
+    /** What a bite did. contents is the meal afterwards (null once the meal is finished). */
+    public record BiteResult(boolean ate, @Nullable PlateContents contents) {
+        static BiteResult notEaten(PlateContents contents) {
+            return new BiteResult(false, contents);
+        }
+    }
+
+    public static Nutrition nutritionOf(Serving serving) {
+        ItemStack food = serving.foodStack();
         FoodProperties props = food.get(DataComponents.FOOD);
         int nutrition = props != null ? props.nutrition() : 0;
         float saturation = props != null ? props.saturation() : 0.0F;
         boolean canAlwaysEat = props != null && props.canAlwaysEat();
-        if (contents.portion()) {
+        if (serving.portion()) {
             DishData dish = food.typeHolder().getData(PCDataMaps.DISHES);
             int portions = dish != null ? dish.portions() : 1;
             nutrition = dish != null && dish.nutrition().isPresent() ? dish.nutrition().get() : Math.max(1, nutrition / portions);
@@ -52,43 +69,56 @@ public final class PlateEating {
         return new Nutrition(nutrition, saturation, canAlwaysEat);
     }
 
-    /** Bites for a meal: about one per two nutrition, 1 to MAX_BITES. */
-    public static int totalBites(PlateContents contents) {
-        return Math.clamp((nutritionOf(contents).nutrition() + 1) / 2, 1, MAX_BITES);
+    /** Bites for one food: about one per two nutrition, 1 to MAX_BITES. */
+    public static int totalBites(Serving serving) {
+        return Math.clamp((nutritionOf(serving).nutrition() + 1) / 2, 1, MAX_BITES);
     }
 
-    /** Fraction of the food still on the plate, for the renderer. */
-    public static float remaining(PlateContents contents) {
-        int bites = totalBites(contents);
-        return (float) (bites - contents.bitesTaken()) / bites;
+    /** Fraction of a food still on the plate, for the renderer. */
+    public static float remaining(Serving serving) {
+        int bites = totalBites(serving);
+        return Math.max(0.0F, (float) (bites - serving.bitesTaken()) / bites);
     }
 
-    /** Takes one bite (server). Returns false if the player is too full to eat. */
-    public static boolean takeBite(ServerLevel level, BlockPos pos, ServerPlayer player, PlateBlockEntity plate, PlateContents contents) {
-        Nutrition total = nutritionOf(contents);
+    /** Whether the player can take a bite right now (server and client agree). */
+    public static boolean canEat(Player player, @Nullable PlateContents contents) {
+        Serving current = contents != null ? contents.current() : null;
+        return current != null && player.canEat(nutritionOf(current).canAlwaysEat());
+    }
+
+    public static void tooFull(Player player) {
+        player.sendOverlayMessage(Component.translatable("plate." + PCReferences.MODID + ".full"));
+    }
+
+    /** Takes one bite of the meal (server). at: where the food is, for sounds and crumbs. */
+    public static BiteResult bite(ServerLevel level, ServerPlayer player, PlateContents contents, PlateTier tier, Vec3 at) {
+        Serving current = contents.current();
+        if (current == null) return new BiteResult(false, null);
+        Nutrition total = nutritionOf(current);
         if (!player.canEat(total.canAlwaysEat())) {
-            player.sendOverlayMessage(Component.translatable("plate." + PCReferences.MODID + ".full"));
-            return false;
+            tooFull(player);
+            return BiteResult.notEaten(contents);
         }
 
-        int bites = totalBites(contents);
-        int bite = contents.bitesTaken();
+        int bites = totalBites(current);
+        int bite = current.bitesTaken();
         // Spread whole nutrition points over the bites so they add up exactly.
         int biteNutrition = total.nutrition() * (bite + 1) / bites - total.nutrition() * bite / bites;
         player.getFoodData().eat(new FoodProperties(biteNutrition, total.saturation() / bites, total.canAlwaysEat()));
 
-        ItemStack food = contents.foodStack();
-        biteEffects(level, pos, player, food);
+        ItemStack food = current.foodStack();
+        biteEffects(level, at, player, food);
 
-        if (bite + 1 >= bites) {
-            finishMeal(level, player, plate, contents, food, total);
-        } else {
-            plate.setContents(contents.withBiteTaken());
+        PlateContents after = contents.withCurrentBiteTaken();
+        if (bite + 1 >= bites) finishServing(level, player, current, food, total, at);
+        if (after.isFinished()) {
+            finishMeal(level, player, after, tier, at);
+            return new BiteResult(true, null);
         }
-        return true;
+        return new BiteResult(true, after);
     }
 
-    private static void finishMeal(ServerLevel level, ServerPlayer player, PlateBlockEntity plate, PlateContents contents, ItemStack food, Nutrition total) {
+    private static void finishServing(ServerLevel level, ServerPlayer player, Serving serving, ItemStack food, Nutrition total, Vec3 at) {
         // The food's own effects, quality buffs included
         Consumable consumable = food.get(DataComponents.CONSUMABLE);
         if (consumable != null) {
@@ -96,46 +126,61 @@ public final class PlateEating {
                 effect.apply(level, food, player);
             }
         }
-
         NutritionEvents.recordMeal(player, food, total.nutrition());
         Freshness.applyEatingBonus(player, food, level, total.saturation());
 
-        int presentation = plate.tier().presentation();
-        if (contents.garnish().isPresent()) {
-            Garnish garnish = contents.garnish().get().typeHolder().getData(PCDataMaps.GARNISHES);
+        // A whole food served on a plate gives back its container (stew bowls); portions gave theirs at the serving dish.
+        if (!serving.portion()) {
+            UseRemainder remainder = food.get(DataComponents.USE_REMAINDER);
+            if (remainder != null) give(player, remainder.convertInto().create(), level, BlockPos.containing(at.x, at.y, at.z));
+        }
+    }
+
+    private static void finishMeal(ServerLevel level, ServerPlayer player, PlateContents meal, PlateTier tier, Vec3 at) {
+        int presentation = tier.presentation();
+        if (meal.garnish().isPresent()) {
+            Garnish garnish = meal.garnish().get().typeHolder().getData(PCDataMaps.GARNISHES);
             presentation += garnish != null ? garnish.presentation() : 1;
         }
+        presentation += varietyBonus(meal);
         Presentation.applyComfort(player, presentation);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, level.getRandom().nextFloat() * 0.1F + 0.9F);
+    }
 
-        // A whole food served on a plate gives back its container (stew bowls); portions already gave theirs at the serving dish.
-        if (!contents.portion()) {
-            UseRemainder remainder = food.get(DataComponents.USE_REMAINDER);
-            if (remainder != null) give(player, remainder.convertInto().create(), level, plate.getBlockPos());
+    /** +1 presentation per food group in the meal beyond the first, up to MAX_VARIETY_BONUS. */
+    public static int varietyBonus(PlateContents meal) {
+        Set<FoodGroup> groups = EnumSet.noneOf(FoodGroup.class);
+        for (Serving serving : meal.servings()) {
+            FoodGroups foodGroups = NutritionRules.groupsFor(serving.foodStack());
+            if (foodGroups != null) groups.addAll(foodGroups.values().keySet());
         }
-
-        level.playSound(null, plate.getBlockPos(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, level.getRandom().nextFloat() * 0.1F + 0.9F);
-        plate.setContents(null);
+        return Math.clamp(groups.size() - 1, 0, MAX_VARIETY_BONUS);
     }
 
     /** Eats an empty trencher (server). Returns false if the player is too full. */
     public static boolean eatTrencher(ServerLevel level, BlockPos pos, ServerPlayer player, ItemStack trencherItem) {
         FoodProperties props = trencherItem.get(DataComponents.FOOD);
         if (props == null || !player.canEat(false)) {
-            player.sendOverlayMessage(Component.translatable("plate." + PCReferences.MODID + ".full"));
+            tooFull(player);
             return false;
         }
         player.getFoodData().eat(props);
         NutritionEvents.recordMeal(player, trencherItem, props.nutrition());
-        biteEffects(level, pos, player, trencherItem);
+        biteEffects(level, Vec3.atCenterOf(pos), player, trencherItem);
         level.removeBlock(pos, false);
         return true;
     }
 
-    private static void biteEffects(ServerLevel level, BlockPos pos, Player player, ItemStack food) {
-        level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.8F, level.getRandom().nextFloat() * 0.2F + 0.9F);
+    /** Where a held meal is eaten from: just in front of the player's mouth. */
+    public static Vec3 mouth(Player player) {
+        return player.getEyePosition().add(player.getLookAngle().scale(0.4)).subtract(0, 0.15, 0);
+    }
+
+    public static void biteEffects(ServerLevel level, Vec3 at, Player player, ItemStack food) {
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.8F, level.getRandom().nextFloat() * 0.2F + 0.9F);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(food, 1)),
-                pos.getX() + 0.5, pos.getY() + 0.15, pos.getZ() + 0.5, 6, 0.12, 0.05, 0.12, 0.05);
-        level.gameEvent(player, GameEvent.EAT, pos);
+                at.x, at.y, at.z, 6, 0.12, 0.05, 0.12, 0.05);
+        level.gameEvent(player, GameEvent.EAT, BlockPos.containing(at.x, at.y, at.z));
     }
 
     static void give(Player player, ItemStack stack, Level level, BlockPos pos) {

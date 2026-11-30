@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "dirty=false": {
+      "model": "projectcookbook:block/plate_trencher"
+    },
+    "dirty=true": {
       "model": "projectcookbook:block/plate_trencher"
     }
   }

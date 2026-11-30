@@ -237,6 +237,13 @@ public class PCBasicRecipeProvider extends RecipeProvider {
         // Netherite: upgrade a gold plate at the smithing table
         netheriteSmithing(gold, RecipeCategory.MISC, netherite);
 
+        shapeless(RecipeCategory.TOOLS, PCBlocks.SILVERWARE.get(), 1)
+                .requires(Items.IRON_NUGGET)
+                .requires(Items.IRON_NUGGET)
+                .requires(Items.STICK)
+                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .save(output, PCReferences.MODID + ".silverware");
+
         shapeless(RecipeCategory.MISC, PCBlocks.SERVING_DISH_ITEM.get(), 1)
                 .requires(Items.TERRACOTTA)
                 .requires(Items.CLAY_BALL)

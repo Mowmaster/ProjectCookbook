@@ -73,6 +73,7 @@ public class ProjectCookbook {
             event.accept(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
             PCBlocks.PLATE_ITEMS.values().forEach(item -> event.accept(item.get()));
             event.accept(PCBlocks.SERVING_DISH_ITEM.get());
+            event.accept(PCBlocks.SILVERWARE.get());
             event.accept(PCBlocks.UNFIRED_CLAY_PLATE.get());
             event.accept(PCBlocks.UNFIRED_PORCELAIN_PLATE.get());
         }

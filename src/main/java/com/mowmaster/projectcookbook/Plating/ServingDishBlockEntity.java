@@ -1,7 +1,10 @@
 package com.mowmaster.projectcookbook.Plating;
 
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
+import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -73,13 +76,31 @@ public class ServingDishBlockEntity extends BlockEntity {
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
 
-    /** Breaking the serving dish gives back a dish nobody has started on; a started dish is lost. */
+    public @Nullable ServingDishContents toContents() {
+        return dish != null && portionsLeft > 0 ? new ServingDishContents(dish, portionsLeft) : null;
+    }
+
+    // Serving dish item <-> placed serving dish: the dish and portions left go with it
     @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        super.preRemoveSideEffects(pos, state);
-        if (level != null && isUntouched()) {
-            Block.popResource(level, pos, removeDish());
-        }
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        super.applyImplicitComponents(components);
+        ServingDishContents contents = components.get(PCDataComponents.SERVING_DISH_CONTENTS.get());
+        dish = contents != null ? contents.dish() : null;
+        portionsLeft = contents != null ? contents.portionsLeft() : 0;
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        ServingDishContents contents = toContents();
+        if (contents != null) components.set(PCDataComponents.SERVING_DISH_CONTENTS.get(), contents);
+    }
+
+    @Override
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        output.discard("dish");
+        output.discard("portions_left");
     }
 
     @Override

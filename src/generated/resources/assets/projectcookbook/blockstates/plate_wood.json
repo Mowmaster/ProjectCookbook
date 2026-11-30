@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "dirty=false": {
       "model": "projectcookbook:block/plate_wood"
+    },
+    "dirty=true": {
+      "model": "projectcookbook:block/plate_wood_dirty"
     }
   }
 }
