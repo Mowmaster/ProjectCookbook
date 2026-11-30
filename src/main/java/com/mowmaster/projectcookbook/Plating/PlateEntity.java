@@ -5,6 +5,7 @@ import com.mowmaster.projectcookbook.Food.Freshness;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -13,18 +14,21 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.BlockAttachedEntity;
-import net.minecraft.world.entity.decoration.Cushion;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -38,7 +42,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class PlateEntity extends BlockAttachedEntity {
     private static final EntityDataAccessor<ItemStack> DATA_PLATE = SynchedEntityData.defineId(PlateEntity.class, EntityDataSerializers.ITEM_STACK);
-
+    /** How far below the plate its support can be. */
+    private static final double SUPPORT_REACH = 0.2;
     public PlateEntity(EntityType<? extends PlateEntity> type, Level level) {
         super(type, level);
     }
@@ -93,9 +98,38 @@ public class PlateEntity extends BlockAttachedEntity {
         setBoundingBox(makeBoundingBox());
     }
 
+    /**
+     * Stays put as long as anything is under it: a block's top (any shape, even one with no collision like a pressure
+     * plate) within a short distance below. Changes to that block (pressed, toggled) don't knock it off; only removing
+     * the support does.
+     */
     @Override
     public boolean survives() {
-        return Cushion.wouldSurviveAt(level(), getBoundingBox());
+        AABB box = getBoundingBox();
+        AABB below = new AABB(box.minX, box.minY - SUPPORT_REACH, box.minZ, box.maxX, box.minY + 0.01, box.maxZ);
+        for (BlockPos pos : BlockPos.betweenClosed(Mth.floor(below.minX), Mth.floor(below.minY), Mth.floor(below.minZ),
+                Mth.floor(below.maxX), Mth.floor(below.maxY), Mth.floor(below.maxZ))) {
+            VoxelShape shape = level().getBlockState(pos).getShape(level(), pos);
+            if (!shape.isEmpty() && shape.bounds().move(pos.getX(), pos.getY(), pos.getZ()).intersects(below)) return true;
+        }
+        return false;
+    }
+
+    /** Doesn't press pressure plates or trip tripwires (a plate on a pressure plate table would keep it pressed). */
+    @Override
+    public boolean isIgnoringBlockTriggers() {
+        return true;
+    }
+
+    /** Hits don't break a plate; sneak and right-click empty-handed to pick it up. */
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
+    public boolean hurtClient(DamageSource source) {
+        return false;
     }
 
     @Override
