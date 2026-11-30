@@ -4,7 +4,7 @@
       "result": {
         "id": "minecraft:cooked_beef"
       },
-      "seconds": 20
+      "seconds": 35
     },
     "minecraft:chicken": {
       "result": {
@@ -16,7 +16,7 @@
       "result": {
         "id": "minecraft:cooked_cod"
       },
-      "seconds": 15
+      "seconds": 12
     },
     "minecraft:egg": {
       "result": {
@@ -28,25 +28,25 @@
       "result": {
         "id": "minecraft:cooked_mutton"
       },
-      "seconds": 20
+      "seconds": 30
     },
     "minecraft:porkchop": {
       "result": {
         "id": "minecraft:cooked_porkchop"
       },
-      "seconds": 20
+      "seconds": 30
     },
     "minecraft:potato": {
       "result": {
         "id": "minecraft:baked_potato"
       },
-      "seconds": 20
+      "seconds": 25
     },
     "minecraft:rabbit": {
       "result": {
         "id": "minecraft:cooked_rabbit"
       },
-      "seconds": 20
+      "seconds": 25
     },
     "minecraft:salmon": {
       "result": {

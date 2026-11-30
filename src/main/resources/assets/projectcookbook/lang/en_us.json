@@ -102,5 +102,7 @@
   "stove.projectcookbook.servings": " %s servings",
   "stove.projectcookbook.empty_first": "Empty it before taking it off",
   "stove.projectcookbook.need_container": "Serve it with a %s",
-  "cutting_board.projectcookbook.chops": "Chops: %s/%s"
+  "cutting_board.projectcookbook.chops": "Chops: %s/%s",
+  "stove.projectcookbook.no_liquid": "No water",
+  "liquid.minecraft.water": "Water"
 }

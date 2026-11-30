@@ -1,0 +1,11 @@
+{
+  "values": {
+    "minecraft:water_bucket": {
+      "levels": 3,
+      "liquid": "minecraft:water",
+      "remainder": {
+        "id": "minecraft:bucket"
+      }
+    }
+  }
+}

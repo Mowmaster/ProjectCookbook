@@ -2,6 +2,7 @@ package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
 import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
+import com.mowmaster.projectcookbook.Cooking.PotLiquidSource;
 import com.mowmaster.projectcookbook.Cooking.PotRecipe;
 import com.mowmaster.projectcookbook.Cooking.StoveFuel;
 import com.mowmaster.projectcookbook.Food.ServingTemperature;
@@ -65,6 +66,12 @@ public class PCDataMaps {
             .synced(PotRecipe.CODEC, false)
             .build();
 
+    /** Items that pour a liquid into a cooking pot. */
+    public static final DataMapType<Item, PotLiquidSource> POT_LIQUIDS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "pot_liquids"), Registries.ITEM, PotLiquidSource.CODEC)
+            .synced(PotLiquidSource.CODEC, false)
+            .build();
+
     /** How long each fuel keeps a stove lit. */
     public static final DataMapType<Item, StoveFuel> STOVE_FUELS = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "stove_fuels"), Registries.ITEM, StoveFuel.CODEC)
@@ -85,5 +92,6 @@ public class PCDataMaps {
         event.register(CHOPPING);
         event.register(POT_RECIPES);
         event.register(STOVE_FUELS);
+        event.register(POT_LIQUIDS);
     }
 }

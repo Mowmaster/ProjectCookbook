@@ -97,6 +97,8 @@ public class StoveRenderer implements BlockEntityRenderer<StoveBlockEntity, Stov
 
         // Model handle points east (+X); yaw east 270, north 180, west 90, south 0 -> turn 0, 90, 180, 270
         state.rotation = Math.floorMod((int) (270 - stove.handle().toYRot()), 360);
+        // The pot has a handle on each side: turn it a quarter so they're left and right of whoever set it down
+        if (state.type == CookwareType.POT) state.rotation = (state.rotation + 90) % 360;
         itemModelResolver.updateForTopItem(state.cookware, stove.cookwareItem().create(), ItemDisplayContext.NONE, stove.getLevel(), null, seed);
 
         if (state.type == CookwareType.PAN) {

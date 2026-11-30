@@ -14,6 +14,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -96,6 +97,29 @@ public class StoveBlock extends BaseEntityBlock {
                 stove.addToPan(stack);
                 stack.consume(1, player);
                 level.playSound(null, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 0.3F, 1.8F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Pour water (or another liquid) into the pot
+        if (stove.canPourIn(stack)) {
+            if (!level.isClientSide()) {
+                ItemStack leftover = stove.pourIn(stack);
+                stack.consume(1, player);
+                give(player, leftover, level, pos);
+                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Scoop water back out (empty bucket or glass bottle)
+        if (stove.cookware() == CookwareType.POT && (stack.is(Items.BUCKET) || stack.is(Items.GLASS_BOTTLE)) && !stove.isPotReady()) {
+            if (!level.isClientSide()) {
+                ItemStack filled = stove.scoopOut(stack);
+                if (filled.isEmpty()) return InteractionResult.FAIL;
+                stack.consume(1, player);
+                give(player, filled, level, pos);
+                level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.8F, 1.0F);
             }
             return InteractionResult.SUCCESS;
         }

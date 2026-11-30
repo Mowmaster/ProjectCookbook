@@ -18,7 +18,12 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
@@ -37,6 +42,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * A stove: burns fuel, and cooks whatever is in the pan or pot on it while lit.
@@ -56,6 +62,8 @@ public class StoveBlockEntity extends BlockEntity {
     private final List<CookingSlot> pan = new ArrayList<>();
 
     private final List<ItemStackTemplate> potIngredients = new ArrayList<>();
+    private @Nullable Identifier potLiquid;
+    private int potLiquidLevels;
     private @Nullable ItemStackTemplate potResult;
     private int potProgress;
     private int potCookTicks;
@@ -106,6 +114,15 @@ public class StoveBlockEntity extends BlockEntity {
         return potServings;
     }
 
+    public @Nullable Identifier potLiquid() {
+        return potLiquid;
+    }
+
+    public int potLiquidLevels() {
+        return potLiquidLevels;
+    }
+
+    /** Nothing in the pan or pot except maybe liquid (taking the pot off pours that out). */
     public boolean isCookwareEmpty() {
         return pan.isEmpty() && potIngredients.isEmpty() && potServings == 0;
     }
@@ -180,6 +197,8 @@ public class StoveBlockEntity extends BlockEntity {
     private void clearContents() {
         pan.clear();
         potIngredients.clear();
+        potLiquid = null;
+        potLiquidLevels = 0;
         potResult = null;
         potProgress = 0;
         potCookTicks = 0;
@@ -232,19 +251,74 @@ public class StoveBlockEntity extends BlockEntity {
 
     // ---- Pot ----
 
-    /** The dish these ingredients make, if any: key is the dish item. */
-    public static Map.@Nullable Entry<ResourceKey<Item>, PotRecipe> findPotRecipe(List<ItemStack> items) {
+    /** The dish these ingredients make in this liquid, if any: key is the dish item. */
+    public static Map.@Nullable Entry<ResourceKey<Item>, PotRecipe> findPotRecipe(List<ItemStack> items, @Nullable Identifier liquid, int levels) {
         for (Map.Entry<ResourceKey<Item>, PotRecipe> entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.POT_RECIPES).entrySet()) {
-            if (entry.getValue().matches(items)) return entry;
+            if (entry.getValue().matches(items) && entry.getValue().hasLiquid(liquid, levels)) return entry;
         }
         return null;
+    }
+
+    // ---- Pot liquid ----
+
+    /** What pouring this item into the pot gives: water bottles in code, everything else from projectcookbook:pot_liquids. */
+    public static @Nullable PotLiquidSource liquidSource(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
+        if (stack.is(Items.POTION) && potion != null && potion.is(Potions.WATER)) {
+            return new PotLiquidSource(PotRecipe.WATER, 1, Optional.of(new ItemStackTemplate(Items.GLASS_BOTTLE)));
+        }
+        return stack.typeHolder().getData(PCDataMaps.POT_LIQUIDS);
+    }
+
+    private boolean potAcceptsLiquid() {
+        return cookware == CookwareType.POT && potServings == 0 && (potResult == null || potProgress < potCookTicks);
+    }
+
+    public boolean canPourIn(ItemStack stack) {
+        PotLiquidSource source = liquidSource(stack);
+        return source != null && potAcceptsLiquid() && (potLiquid == null || potLiquid.equals(source.liquid()))
+                && potLiquidLevels + source.levels() <= PotRecipe.MAX_LIQUID;
+    }
+
+    /** Pours the item's liquid in; returns what's left in hand (empty bucket, glass bottle). */
+    public ItemStack pourIn(ItemStack stack) {
+        PotLiquidSource source = liquidSource(stack);
+        if (source == null) return ItemStack.EMPTY;
+        potLiquid = source.liquid();
+        potLiquidLevels += source.levels();
+        rematchPot();
+        changed();
+        return source.remainder().map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
+    }
+
+    /** Scoops water back out before cooking starts: an empty bucket takes 3 levels, a glass bottle 1. Returns the filled item or empty. */
+    public ItemStack scoopOut(ItemStack container) {
+        if (!potAcceptsLiquid() || !PotRecipe.WATER.equals(potLiquid) || (potResult != null && potProgress > 0)) return ItemStack.EMPTY;
+        ItemStack filled;
+        int levels;
+        if (container.is(Items.BUCKET)) {
+            filled = new ItemStack(Items.WATER_BUCKET);
+            levels = PotRecipe.MAX_LIQUID;
+        } else if (container.is(Items.GLASS_BOTTLE)) {
+            filled = PotionContents.createItemStack(Items.POTION, Potions.WATER);
+            levels = 1;
+        } else {
+            return ItemStack.EMPTY;
+        }
+        if (potLiquidLevels < levels) return ItemStack.EMPTY;
+        potLiquidLevels -= levels;
+        if (potLiquidLevels == 0) potLiquid = null;
+        rematchPot();
+        changed();
+        return filled;
     }
 
     /** Ingredients can go in until the dish is done cooking. */
     public boolean canAddToPot(ItemStack stack) {
         return cookware == CookwareType.POT && !stack.isEmpty() && potIngredients.size() < PotRecipe.MAX_INGREDIENTS
                 && potServings == 0 && (potResult == null || potProgress < potCookTicks)
-                && (stack.has(net.minecraft.core.component.DataComponents.FOOD) || isPotIngredient(stack));
+                && (stack.has(DataComponents.FOOD) || isPotIngredient(stack));
     }
 
     private static boolean isPotIngredient(ItemStack stack) {
@@ -273,7 +347,7 @@ public class StoveBlockEntity extends BlockEntity {
 
     private void rematchPot() {
         List<ItemStack> items = potIngredients.stream().map(ItemStackTemplate::create).toList();
-        Map.Entry<ResourceKey<Item>, PotRecipe> match = findPotRecipe(items);
+        Map.Entry<ResourceKey<Item>, PotRecipe> match = findPotRecipe(items, potLiquid, potLiquidLevels);
         if (match == null) {
             potResult = null;
             potCookTicks = 0;
@@ -303,7 +377,7 @@ public class StoveBlockEntity extends BlockEntity {
     /** The container a serving goes into (stew: bowl), or empty if it's taken by hand. */
     public ItemStack potContainer() {
         if (potResult == null) return ItemStack.EMPTY;
-        var remainder = potResult.create().get(net.minecraft.core.component.DataComponents.USE_REMAINDER);
+        var remainder = potResult.create().get(DataComponents.USE_REMAINDER);
         return remainder != null ? remainder.convertInto().create() : ItemStack.EMPTY;
     }
 
@@ -430,6 +504,7 @@ public class StoveBlockEntity extends BlockEntity {
                 line.append(progressBar(slot.ratio(), slot.doneness()));
             }
         } else if (cookware == CookwareType.POT) {
+            line.append(liquidStatus()).append("  ");
             if (potResult == null) {
                 line.append(Component.translatable("stove." + PCReferences.MODID + ".pot_ingredients", potIngredients.size(), PotRecipe.MAX_INGREDIENTS).withStyle(ChatFormatting.GRAY));
             } else {
@@ -441,6 +516,17 @@ public class StoveBlockEntity extends BlockEntity {
             line.append(Component.translatable("stove." + PCReferences.MODID + ".no_cookware").withStyle(ChatFormatting.GRAY));
         }
         return line;
+    }
+
+    /** "Water ▮▮▯" or "No liquid". */
+    private Component liquidStatus() {
+        if (potLiquid == null || potLiquidLevels <= 0) {
+            return Component.translatable("stove." + PCReferences.MODID + ".no_liquid").withStyle(ChatFormatting.GRAY);
+        }
+        return Component.empty()
+                .append(Component.translatable(potLiquid.toLanguageKey("liquid")).withStyle(ChatFormatting.AQUA))
+                .append(Component.literal(" " + "▮".repeat(potLiquidLevels)).withStyle(ChatFormatting.AQUA))
+                .append(Component.literal("▯".repeat(PotRecipe.MAX_LIQUID - potLiquidLevels)).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     private static Component progressBar(float ratio, @Nullable Doneness doneness) {
@@ -462,6 +548,8 @@ public class StoveBlockEntity extends BlockEntity {
         pan.addAll(input.read("pan", CookingSlot.CODEC.listOf()).orElse(List.of()));
         potIngredients.clear();
         potIngredients.addAll(input.read("pot", ItemStackTemplate.CODEC.listOf()).orElse(List.of()));
+        potLiquid = input.read("pot_liquid", Identifier.CODEC).orElse(null);
+        potLiquidLevels = input.getIntOr("pot_liquid_levels", 0);
         potResult = input.read("pot_result", ItemStackTemplate.CODEC).orElse(null);
         potProgress = input.getIntOr("pot_progress", 0);
         potCookTicks = input.getIntOr("pot_cook_ticks", 0);
@@ -477,6 +565,8 @@ public class StoveBlockEntity extends BlockEntity {
         output.store("handle", Direction.CODEC, handle);
         output.store("pan", CookingSlot.CODEC.listOf(), List.copyOf(pan));
         output.store("pot", ItemStackTemplate.CODEC.listOf(), List.copyOf(potIngredients));
+        output.storeNullable("pot_liquid", Identifier.CODEC, potLiquid);
+        output.putInt("pot_liquid_levels", potLiquidLevels);
         output.storeNullable("pot_result", ItemStackTemplate.CODEC, potResult);
         output.putInt("pot_progress", potProgress);
         output.putInt("pot_cook_ticks", potCookTicks);

@@ -2,6 +2,7 @@ package com.mowmaster.projectcookbook.PCDataGeneration;
 
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
 import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
+import com.mowmaster.projectcookbook.Cooking.PotLiquidSource;
 import com.mowmaster.projectcookbook.Cooking.PotRecipe;
 import com.mowmaster.projectcookbook.Cooking.StoveFuel;
 import com.mowmaster.projectcookbook.Food.ServingTemperature;
@@ -10,6 +11,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import java.util.List;
+import java.util.Optional;
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.Nutrition.FoodGroup;
 import com.mowmaster.projectcookbook.Nutrition.FoodGroups;
@@ -142,14 +144,15 @@ public class PCDataMapProvider extends DataMapProvider {
     private void kitchen() {
         // Frying pan: raw item -> cooked, and seconds to cook
         var frying = builder(PCDataMaps.FRYING);
-        fry(frying, Items.BEEF, Items.COOKED_BEEF, 20);
-        fry(frying, Items.PORKCHOP, Items.COOKED_PORKCHOP, 20);
+        // Thick red meat takes longest, poultry less, fish is quick
+        fry(frying, Items.BEEF, Items.COOKED_BEEF, 35);
+        fry(frying, Items.PORKCHOP, Items.COOKED_PORKCHOP, 30);
+        fry(frying, Items.MUTTON, Items.COOKED_MUTTON, 30);
         fry(frying, Items.CHICKEN, Items.COOKED_CHICKEN, 25);
-        fry(frying, Items.MUTTON, Items.COOKED_MUTTON, 20);
-        fry(frying, Items.RABBIT, Items.COOKED_RABBIT, 20);
-        fry(frying, Items.COD, Items.COOKED_COD, 15);
+        fry(frying, Items.RABBIT, Items.COOKED_RABBIT, 25);
+        fry(frying, Items.POTATO, Items.BAKED_POTATO, 25);
         fry(frying, Items.SALMON, Items.COOKED_SALMON, 15);
-        fry(frying, Items.POTATO, Items.BAKED_POTATO, 20);
+        fry(frying, Items.COD, Items.COOKED_COD, 12);
         fry(frying, Items.EGG, PCCooking.FRIED_EGG.get(), 10);
 
         // Cutting board: item -> pieces, and chops
@@ -167,6 +170,10 @@ public class PCDataMapProvider extends DataMapProvider {
                 Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT)), 30, 3), false);
         pot.add(Items.RABBIT_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.COOKED_RABBIT), Ingredient.of(Items.CARROT),
                 Ingredient.of(Items.BAKED_POTATO), Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 40, 2), false);
+
+        // Pot liquids (water bottles are handled in code)
+        var liquids = builder(PCDataMaps.POT_LIQUIDS);
+        liquids.add(Items.WATER_BUCKET.builtInRegistryHolder(), new PotLiquidSource(PotRecipe.WATER, PotRecipe.MAX_LIQUID, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
 
         // Stove fuel, in seconds
         var fuels = builder(PCDataMaps.STOVE_FUELS);
