@@ -7,6 +7,7 @@ import com.mowmaster.projectcookbook.Registry.PCBlocks;
 import com.mowmaster.projectcookbook.Registry.PCMobEffects;
 import com.mowmaster.projectcookbook.Registry.PCConsumeEffects;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
+import com.mowmaster.projectcookbook.Registry.PCEntities;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
 import com.mowmaster.projectcookbook.Registry.PCRecipeSerializers;
 import org.slf4j.Logger;
@@ -42,6 +43,7 @@ public class ProjectCookbook {
         PCAttachments.register(modEventBus);
         PCBlocks.register(modEventBus);
         PCBlockEntities.register(modEventBus);
+        PCEntities.register(modEventBus);
         PCMobEffects.register(modEventBus);
 
 

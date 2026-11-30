@@ -157,8 +157,8 @@ public final class PlateEating {
         return Math.clamp(groups.size() - 1, 0, MAX_VARIETY_BONUS);
     }
 
-    /** Eats an empty trencher (server). Returns false if the player is too full. */
-    public static boolean eatTrencher(ServerLevel level, BlockPos pos, ServerPlayer player, ItemStack trencherItem) {
+    /** Eats an empty trencher (server); the caller removes it. Returns false if the player is too full. */
+    public static boolean eatTrencher(ServerLevel level, Vec3 at, ServerPlayer player, ItemStack trencherItem) {
         FoodProperties props = trencherItem.get(DataComponents.FOOD);
         if (props == null || !player.canEat(false)) {
             tooFull(player);
@@ -166,8 +166,7 @@ public final class PlateEating {
         }
         player.getFoodData().eat(props);
         NutritionEvents.recordMeal(player, trencherItem, props.nutrition());
-        biteEffects(level, Vec3.atCenterOf(pos), player, trencherItem);
-        level.removeBlock(pos, false);
+        biteEffects(level, at, player, trencherItem);
         return true;
     }
 

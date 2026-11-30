@@ -20,12 +20,12 @@ public class PlateEvents {
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         ItemStack stack = event.getItemStack();
-        if (!PlateBlock.isPlateItem(stack) || !PlateBlock.isDirty(stack)) return;
+        if (!PlateItem.isPlate(stack) || !PlateItem.isDirty(stack)) return;
         BlockState state = event.getLevel().getBlockState(event.getPos());
         if (!state.is(Blocks.WATER_CAULDRON)) return;
 
         if (event.getLevel() instanceof ServerLevel level) {
-            PlateBlock.setDirty(stack, false);
+            PlateItem.setDirty(stack, false);
             LayeredCauldronBlock.lowerFillLevel(state, level, event.getPos());
             level.playSound(null, event.getPos(), SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.6F, 1.2F);
             level.sendParticles(ParticleTypes.SPLASH, event.getPos().getX() + 0.5, event.getPos().getY() + 0.9, event.getPos().getZ() + 0.5, 10, 0.2, 0.05, 0.2, 0.05);

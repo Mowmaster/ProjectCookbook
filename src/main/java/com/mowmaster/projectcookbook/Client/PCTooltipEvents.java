@@ -8,7 +8,7 @@ import com.mowmaster.projectcookbook.Nutrition.FoodGroups;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.DishData;
 import com.mowmaster.projectcookbook.Plating.Garnish;
-import com.mowmaster.projectcookbook.Plating.PlateBlock;
+import com.mowmaster.projectcookbook.Plating.PlateItem;
 import com.mowmaster.projectcookbook.Plating.PlateContents;
 import com.mowmaster.projectcookbook.Plating.Serving;
 import com.mowmaster.projectcookbook.Plating.ServingDishContents;
@@ -19,7 +19,6 @@ import com.mowmaster.projectcookbook.Registry.PCDataMaps;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
@@ -94,7 +93,7 @@ public class PCTooltipEvents {
             }
             plated.garnish().ifPresent(g -> lines.add(Component.translatable(PREFIX + "plate_garnish", g.create().getHoverName()).withStyle(ChatFormatting.GRAY)));
         }
-        if (PlateBlock.isDirty(stack)) {
+        if (PlateItem.isDirty(stack)) {
             lines.add(Component.translatable(PREFIX + "dirty_plate").withStyle(ChatFormatting.DARK_GRAY));
         }
 
@@ -105,7 +104,7 @@ public class PCTooltipEvents {
         }
 
         // Plates: presentation
-        if (stack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof PlateBlock plate) {
+        if (stack.getItem() instanceof PlateItem plate) {
             lines.add(Component.translatable(PREFIX + "presentation", plate.tier().presentation()).withStyle(ChatFormatting.GRAY));
             if (plate.tier().isEdible()) lines.add(Component.translatable(PREFIX + "edible_plate").withStyle(ChatFormatting.DARK_GRAY));
         }

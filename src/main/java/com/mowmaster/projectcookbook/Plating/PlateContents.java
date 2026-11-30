@@ -16,7 +16,7 @@ import java.util.Optional;
 /**
  * A meal on a plate: up to MAX_SERVINGS foods, eaten in the order they were added, and an optional garnish.
  * Finished servings stay in the list (not drawn) so the whole meal is known when it's done.
- * Stored on placed plates (PlateBlockEntity) and as a component on plate items, so a meal can be carried.
+ * Stored on set-down plates (PlateEntity) and as a component on plate items, so a meal can be carried.
  */
 public record PlateContents(List<Serving> servings, Optional<ItemStackTemplate> garnish) {
     public static final int MAX_SERVINGS = 4;

@@ -76,7 +76,7 @@ public class ServingDishBlock extends BaseEntityBlock {
         }
 
         // Serve a portion onto a plate (a clean one, or one still being filled)
-        if (dish.dish() != null && PlateBlock.isPlateItem(stack) && !PlateBlock.isDirty(stack)
+        if (dish.dish() != null && PlateItem.isPlate(stack) && !PlateItem.isDirty(stack)
                 && PlateContents.canAdd(stack.get(PCDataComponents.PLATE_CONTENTS.get()))) {
             if (!level.isClientSide()) {
                 ItemStack plate = stack.getCount() > 1 ? stack.split(1) : stack;

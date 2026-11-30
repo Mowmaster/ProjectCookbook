@@ -9,6 +9,7 @@ import com.mowmaster.projectcookbook.Quality.QualityTier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.util.Unit;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -31,6 +32,10 @@ public class PCDataComponents {
     /** The dish on a carried serving dish. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ServingDishContents>> SERVING_DISH_CONTENTS = COMPONENTS.registerComponentType("serving_dish_contents",
             builder -> builder.persistent(ServingDishContents.CODEC).networkSynchronized(ServingDishContents.STREAM_CODEC));
+
+    /** A messy plate, left after a meal; washed off in a water cauldron. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> DIRTY = COMPONENTS.registerComponentType("dirty",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

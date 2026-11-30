@@ -1,6 +1,5 @@
 package com.mowmaster.projectcookbook.Plating;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -15,7 +14,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.ItemUseAnimation;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -24,44 +22,29 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Silverware: eat from a plate with the eating animation. Right-click a placed plate with it (or with it in the off
- * hand and an empty main hand), or right-click with it while holding a served plate in the other hand. Each use is
+ * Silverware: eat from a plate with the eating animation. Right-click a set-down plate with it (or with it in the off
+ * hand), or right-click with it while holding a served plate in the other hand (PlateEntity / PlateItem start it). Each use is
  * one bite, taken when the animation finishes. Eating without silverware is an instant bite with no animation.
  */
 public class SilverwareItem extends Item {
     public static final int EAT_TICKS = 24;
     private static final double REACH = 6.0;
 
-    /** The placed plate each player is eating from; no entry means the plate in their other hand. */
-    private static final Map<Player, BlockPos> TARGETS = new WeakHashMap<>();
+    /** The set-down plate each player is eating from; no entry means the plate in their other hand. */
+    private static final Map<Player, PlateEntity> TARGETS = new WeakHashMap<>();
 
     public SilverwareItem(Properties properties) {
         super(properties);
     }
 
-    public static void startEating(Player player, InteractionHand hand, @Nullable BlockPos plate) {
-        if (plate != null) TARGETS.put(player, plate.immutable());
+    public static void startEating(Player player, InteractionHand hand, @Nullable PlateEntity plate) {
+        if (plate != null) TARGETS.put(player, plate);
         else TARGETS.remove(player);
         player.startUsingItem(hand);
     }
 
     private static InteractionHand otherHand(InteractionHand hand) {
         return hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-    }
-
-    @Override
-    public InteractionResult useOn(UseOnContext context) {
-        Player player = context.getPlayer();
-        if (player == null || !(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof PlateBlockEntity plate)
-                || plate.getBlockState().getValue(PlateBlock.DIRTY)) {
-            return InteractionResult.PASS;
-        }
-        if (!PlateEating.canEat(player, plate.contents())) {
-            if (plate.contents() != null && !context.getLevel().isClientSide()) PlateEating.tooFull(player);
-            return InteractionResult.PASS;
-        }
-        startEating(player, context.getHand(), context.getClickedPos());
-        return InteractionResult.CONSUME;
     }
 
     @Override
@@ -90,15 +73,14 @@ public class SilverwareItem extends Item {
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof Player player)) return;
-        BlockPos target = TARGETS.get(player);
+        PlateEntity target = TARGETS.get(player);
         ItemStack food = ItemStack.EMPTY;
         if (target != null) {
-            if (!(level.getBlockEntity(target) instanceof PlateBlockEntity plate) || plate.contents() == null
-                    || player.distanceToSqr(Vec3.atCenterOf(target)) > REACH * REACH) {
+            if (!target.isAlive() || target.contents() == null || player.distanceToSqr(target) > REACH * REACH) {
                 player.stopUsingItem();
                 return;
             }
-            Serving current = plate.contents().current();
+            Serving current = target.contents().current();
             if (current != null) food = current.foodStack();
         } else {
             ItemStack plate = player.getItemInHand(otherHand(player.getUsedItemHand()));
@@ -121,9 +103,9 @@ public class SilverwareItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (level instanceof ServerLevel serverLevel && entity instanceof ServerPlayer player) {
-            BlockPos target = TARGETS.remove(player);
+            PlateEntity target = TARGETS.remove(player);
             if (target != null) {
-                PlateBlock.biteAt(serverLevel, target, player);
+                if (target.isAlive()) target.bite(serverLevel, player);
             } else {
                 InteractionHand plateHand = otherHand(player.getUsedItemHand());
                 player.setItemInHand(plateHand, PlateItem.biteStack(serverLevel, player, player.getItemInHand(plateHand)));
