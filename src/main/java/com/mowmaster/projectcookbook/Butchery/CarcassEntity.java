@@ -31,6 +31,8 @@ import org.jspecify.annotations.Nullable;
 public class CarcassEntity extends Entity {
     private static final EntityDataAccessor<ItemStack> DATA_CARCASS = SynchedEntityData.defineId(CarcassEntity.class, EntityDataSerializers.ITEM_STACK);
     private static final int LIFETIME = 20 * 60 * 10;
+    /** Ticks before walking into it picks it up, so it doesn't vanish the moment the mob dies. */
+    private static final int PICKUP_DELAY = 20;
 
     private int age;
 
@@ -63,7 +65,8 @@ public class CarcassEntity extends Entity {
         EntityType<?> type = mob != null ? mob.entityType() : null;
         if (type == null) return super.getDimensions(pose);
         EntityDimensions alive = type.getDimensions();
-        return EntityDimensions.scalable(Math.max(alive.width(), alive.height()), Math.min(alive.width(), alive.height()));
+        // A little bigger than the body, so clicking anywhere on it picks it up
+        return EntityDimensions.scalable(Math.max(alive.width(), alive.height()) + 0.2F, Math.max(Math.min(alive.width(), alive.height()), 0.5F));
     }
 
     @Override
@@ -99,13 +102,25 @@ public class CarcassEntity extends Entity {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-        if (!level().isClientSide()) {
-            ItemStack carcass = getCarcass().copy();
-            if (!player.getInventory().add(carcass)) Block.popResource(level(), blockPosition(), carcass);
-            level().playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6F, 0.8F);
-            discard();
-        }
+        if (!level().isClientSide()) pickUp(player, true);
         return InteractionResult.SUCCESS;
+    }
+
+    /** Walking into it picks it up too, like a dropped item (if there's room). */
+    @Override
+    public void playerTouch(Player player) {
+        if (!level().isClientSide() && age >= PICKUP_DELAY && !player.isSpectator()) pickUp(player, false);
+    }
+
+    private void pickUp(Player player, boolean dropIfFull) {
+        if (isRemoved()) return;
+        ItemStack carcass = getCarcass().copy();
+        if (!player.getInventory().add(carcass)) {
+            if (!dropIfFull) return;
+            Block.popResource(level(), blockPosition(), carcass);
+        }
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6F, 0.8F);
+        discard();
     }
 
     @Override

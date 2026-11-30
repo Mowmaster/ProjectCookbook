@@ -160,5 +160,6 @@
   "cut.projectcookbook.saddle": "Saddle",
   "cut.projectcookbook.legs": "Legs",
   "carcass.projectcookbook.cuts": "Cuts: %s/%s",
-  "carcass.projectcookbook.nothing_left": "Nothing more to cut there"
+  "carcass.projectcookbook.nothing_left": "Nothing more to cut there",
+  "carcass.projectcookbook.empty": "This carcass didn't come from a mob"
 }

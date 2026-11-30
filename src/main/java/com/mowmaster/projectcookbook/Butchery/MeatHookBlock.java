@@ -5,6 +5,8 @@ import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import com.mowmaster.projectcookbook.PCReferences;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -75,7 +77,12 @@ public class MeatHookBlock extends Block {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(PCButchery.CARCASS.get())) return InteractionResult.TRY_WITH_EMPTY_HAND;
         CarcassMob mob = stack.get(PCDataComponents.CARCASS.get());
-        if (mob == null || mob.butchering() == null || hasCarcass(level, pos)) return InteractionResult.FAIL;
+        if (mob == null || mob.butchering() == null) {
+            // A carcass item that never came from a mob (creative, /give) has nothing to hang
+            if (level.isClientSide()) player.sendOverlayMessage(Component.translatable("carcass." + PCReferences.MODID + ".empty"));
+            return InteractionResult.FAIL;
+        }
+        if (hasCarcass(level, pos)) return InteractionResult.FAIL;
         if (!level.isClientSide()) {
             level.addFreshEntity(new HangingCarcassEntity(PCEntities.HANGING_CARCASS.get(), level, pos, stack));
             stack.consume(1, player);
