@@ -75,12 +75,14 @@ public class CarcassEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        // Only the server moves it (26.3 doesn't let clients simulate other entities); clients get its position.
+        if (level().isClientSide()) return;
         // Falls and slides to a stop, like a dropped item
         applyGravity();
         move(MoverType.SELF, getDeltaMovement());
         setDeltaMovement(getDeltaMovement().multiply(0.6, 0.98, 0.6));
         if (onGround()) setDeltaMovement(getDeltaMovement().multiply(0.5, 0.0, 0.5));
-        if (!level().isClientSide() && ++age >= LIFETIME) discard();
+        if (++age >= LIFETIME) discard();
     }
 
     @Override

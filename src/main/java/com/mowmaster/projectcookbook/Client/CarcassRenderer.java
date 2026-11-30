@@ -32,6 +32,8 @@ import java.util.WeakHashMap;
 public class CarcassRenderer<T extends Entity> extends EntityRenderer<T, CarcassRenderer.State> {
     /** The rebuilt mob for each carcass, kept while it looks the same. */
     private static final Map<Entity, Copy> COPIES = new WeakHashMap<>();
+    /** Ids for the copies (never added to the world), counting down from far below real entity ids. */
+    private static int nextCopyId = -1_000_000;
 
     private record Copy(CarcassMob mob, boolean skinned, Entity entity) {}
 
@@ -61,6 +63,8 @@ public class CarcassRenderer<T extends Entity> extends EntityRenderer<T, Carcass
         if (level == null || type == null) return null;
         Entity entity = EntityType.create(type, TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), mob.data()), level, EntitySpawnReason.LOAD).orElse(null);
         if (entity == null) return null;
+        // Renderers ask for the entity id (item models, animations); copies aren't in the world, so give them one
+        entity.setId(nextCopyId--);
         if (skinned && entity instanceof Sheep sheep) sheep.setSheared(true);
         COPIES.put(carcass, new Copy(mob, skinned, entity));
         return entity;
@@ -86,6 +90,8 @@ public class CarcassRenderer<T extends Entity> extends EntityRenderer<T, Carcass
         if (mob == null) return;
         Entity copy = copyOf(entity, mob, skinned);
         if (copy == null) return;
+        // At the carcass, so anything the mob's renderer looks up (light, biome) is right
+        copy.setPos(entity.getX(), entity.getY(), entity.getZ());
 
         state.yRotation = entity.getYRot();
         state.mobHeight = copy.getBbHeight();
