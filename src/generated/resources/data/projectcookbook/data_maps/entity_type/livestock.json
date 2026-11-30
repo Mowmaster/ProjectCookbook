@@ -1,0 +1,21 @@
+{
+  "values": {
+    "minecraft:chicken": {
+      "crowd_limit": 12,
+      "crowd_radius": 6
+    },
+    "minecraft:cow": {},
+    "minecraft:goat": {
+      "crowd_limit": 6
+    },
+    "minecraft:mooshroom": {},
+    "minecraft:pig": {},
+    "minecraft:rabbit": {
+      "crowd_limit": 12,
+      "crowd_radius": 6
+    },
+    "minecraft:sheep": {
+      "crowd_limit": 10
+    }
+  }
+}

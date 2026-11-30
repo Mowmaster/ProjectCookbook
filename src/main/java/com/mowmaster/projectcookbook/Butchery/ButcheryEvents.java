@@ -1,6 +1,8 @@
 package com.mowmaster.projectcookbook.Butchery;
 
+import com.mowmaster.projectcookbook.Husbandry.HusbandryEvents;
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
@@ -30,6 +32,8 @@ public class ButcheryEvents {
         event.getDrops().removeIf(drop -> data.replaces(drop.getItem()));
         ItemStack carcassItem = new ItemStack(PCButchery.CARCASS.get());
         carcassItem.set(PCDataComponents.CARCASS.get(), CarcassMob.of(mob));
+        // A well-cared-for animal gives a better carcass (Husbandry)
+        QualityHelper.withLevel(carcassItem, HusbandryEvents.productQuality(mob));
 
         CarcassEntity carcass = new CarcassEntity(PCEntities.CARCASS.get(), mob.level());
         carcass.setCarcass(carcassItem);

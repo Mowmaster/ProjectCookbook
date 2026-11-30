@@ -168,5 +168,11 @@
   "itemGroup.projectcookbook.seasonings": "Cookbook: Spices & Seasonings",
   "itemGroup.projectcookbook.butchery": "Cookbook: Butchery",
   "itemGroup.projectcookbook.kitchen": "Cookbook: Cooking Blocks",
-  "itemGroup.projectcookbook.dining": "Cookbook: Dining"
+  "itemGroup.projectcookbook.dining": "Cookbook: Dining",
+  "husbandry.projectcookbook.care": "Care %s%%",
+  "husbandry.projectcookbook.fed": "✔ Fed",
+  "husbandry.projectcookbook.hungry": "✘ Not fed today",
+  "husbandry.projectcookbook.brushed": "✔ Brushed",
+  "husbandry.projectcookbook.not_brushed": "Not brushed",
+  "husbandry.projectcookbook.crowded": "⚠ Crowded"
 }

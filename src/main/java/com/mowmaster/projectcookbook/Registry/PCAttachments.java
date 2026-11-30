@@ -1,5 +1,6 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.Nutrition.NutritionData;
 import com.mowmaster.projectcookbook.PCReferences;
 import net.neoforged.bus.api.IEventBus;
@@ -17,6 +18,13 @@ public class PCAttachments {
                     .serialize(NutritionData.CODEC)
                     .copyOnDeath()
                     .sync(NutritionData.STREAM_CODEC)
+                    .build());
+
+    /** A farm animal's care (Husbandry): saved, synced to players who can see it. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<AnimalCare>> ANIMAL_CARE = ATTACHMENTS.register("animal_care",
+            () -> AttachmentType.builder(() -> new AnimalCare())
+                    .serialize(AnimalCare.CODEC)
+                    .sync(AnimalCare.STREAM_CODEC)
                     .build());
 
     public static void register(IEventBus eventBus) {

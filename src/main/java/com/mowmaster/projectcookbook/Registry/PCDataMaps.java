@@ -2,6 +2,7 @@ package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
+import com.mowmaster.projectcookbook.Husbandry.LivestockData;
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
 import net.minecraft.world.entity.EntityType;
 import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
@@ -80,6 +81,12 @@ public class PCDataMaps {
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "carcasses"), Registries.ENTITY_TYPE, CarcassData.CODEC)
             .build();
 
+    /** Keyed by entity type: farm animals whose care is tracked (Husbandry), and their crowding limits. */
+    public static final DataMapType<EntityType<?>, LivestockData> LIVESTOCK = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "livestock"), Registries.ENTITY_TYPE, LivestockData.CODEC)
+            .synced(LivestockData.CODEC, false)
+            .build();
+
     /** Curing rack recipes, keyed by the raw item. */
     public static final DataMapType<Item, CuringRecipe> CURING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "curing"), Registries.ITEM, CuringRecipe.CODEC)
@@ -109,5 +116,6 @@ public class PCDataMaps {
         event.register(POT_LIQUIDS);
         event.register(CARCASSES);
         event.register(CURING);
+        event.register(LIVESTOCK);
     }
 }

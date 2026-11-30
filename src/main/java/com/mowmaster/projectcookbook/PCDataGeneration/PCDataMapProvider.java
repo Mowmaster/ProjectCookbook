@@ -3,6 +3,7 @@ package com.mowmaster.projectcookbook.PCDataGeneration;
 import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
 import com.mowmaster.projectcookbook.Butchery.CutRegion;
+import com.mowmaster.projectcookbook.Husbandry.LivestockData;
 import com.mowmaster.projectcookbook.PCReferences;
 import net.minecraft.resources.Identifier;
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
@@ -54,6 +55,7 @@ public class PCDataMapProvider extends DataMapProvider {
         servingTemperatures();
         kitchen();
         butchery();
+        husbandry();
     }
 
     private void qualityTools() {
@@ -264,6 +266,17 @@ public class PCDataMapProvider extends DataMapProvider {
         curing.add(Items.PORKCHOP.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.SALT_PORK.get()), 300), false);
         curing.add(Items.COD.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
         curing.add(Items.SALMON.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
+    }
+
+    private void husbandry() {
+        var livestock = builder(PCDataMaps.LIVESTOCK);
+        livestock.add(EntityTypes.COW.builtInRegistryHolder(), new LivestockData(8, 8), false);
+        livestock.add(EntityTypes.MOOSHROOM.builtInRegistryHolder(), new LivestockData(8, 8), false);
+        livestock.add(EntityTypes.PIG.builtInRegistryHolder(), new LivestockData(8, 8), false);
+        livestock.add(EntityTypes.SHEEP.builtInRegistryHolder(), new LivestockData(10, 8), false);
+        livestock.add(EntityTypes.GOAT.builtInRegistryHolder(), new LivestockData(6, 8), false);
+        livestock.add(EntityTypes.CHICKEN.builtInRegistryHolder(), new LivestockData(12, 6), false);
+        livestock.add(EntityTypes.RABBIT.builtInRegistryHolder(), new LivestockData(12, 6), false);
     }
 
     private static final Identifier BLOOD = Identifier.fromNamespaceAndPath(PCReferences.MODID, "blood");
