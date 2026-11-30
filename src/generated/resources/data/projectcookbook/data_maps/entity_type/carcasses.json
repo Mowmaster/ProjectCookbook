@@ -1,0 +1,127 @@
+{
+  "values": {
+    "minecraft:chicken": {
+      "bleed_seconds": 30,
+      "butcher_strokes": 2,
+      "cuts": [
+        {
+          "count": 2,
+          "id": "minecraft:chicken"
+        }
+      ],
+      "replaces": [
+        "minecraft:cooked_chicken"
+      ],
+      "skin_strokes": 2,
+      "skins": [
+        {
+          "count": 3,
+          "id": "minecraft:feather"
+        }
+      ]
+    },
+    "minecraft:cow": {
+      "butcher_strokes": 5,
+      "cuts": [
+        {
+          "count": 5,
+          "id": "minecraft:beef"
+        },
+        {
+          "id": "minecraft:bone"
+        }
+      ],
+      "replaces": [
+        "minecraft:cooked_beef"
+      ],
+      "skin_strokes": 4,
+      "skins": [
+        {
+          "count": 2,
+          "id": "minecraft:leather"
+        }
+      ]
+    },
+    "minecraft:mooshroom": {
+      "butcher_strokes": 5,
+      "cuts": [
+        {
+          "count": 5,
+          "id": "minecraft:beef"
+        },
+        {
+          "id": "minecraft:bone"
+        }
+      ],
+      "replaces": [
+        "minecraft:cooked_beef"
+      ],
+      "skin_strokes": 4,
+      "skins": [
+        {
+          "count": 2,
+          "id": "minecraft:leather"
+        }
+      ]
+    },
+    "minecraft:pig": {
+      "butcher_strokes": 5,
+      "cuts": [
+        {
+          "count": 4,
+          "id": "minecraft:porkchop"
+        },
+        {
+          "count": 2,
+          "id": "projectcookbook:raw_bacon"
+        },
+        {
+          "id": "minecraft:bone"
+        }
+      ],
+      "replaces": [
+        "minecraft:cooked_porkchop"
+      ],
+      "skin_strokes": 2
+    },
+    "minecraft:rabbit": {
+      "bleed_seconds": 30,
+      "butcher_strokes": 2,
+      "cuts": [
+        {
+          "count": 2,
+          "id": "minecraft:rabbit"
+        }
+      ],
+      "replaces": [
+        "minecraft:cooked_rabbit"
+      ],
+      "skin_strokes": 2,
+      "skins": [
+        {
+          "id": "minecraft:rabbit_hide"
+        }
+      ]
+    },
+    "minecraft:sheep": {
+      "bleed_seconds": 45,
+      "cuts": [
+        {
+          "count": 3,
+          "id": "minecraft:mutton"
+        },
+        {
+          "id": "minecraft:bone"
+        }
+      ],
+      "replaces": [
+        "minecraft:cooked_mutton"
+      ],
+      "skins": [
+        {
+          "id": "minecraft:leather"
+        }
+      ]
+    }
+  }
+}

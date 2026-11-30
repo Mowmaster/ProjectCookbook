@@ -1,6 +1,10 @@
 package com.mowmaster.projectcookbook.PCDataGeneration;
 
+import com.mowmaster.projectcookbook.Butchery.CarcassData;
+import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
+import com.mowmaster.projectcookbook.Registry.PCButchery;
+import net.minecraft.world.entity.EntityTypes;
 import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
 import com.mowmaster.projectcookbook.Cooking.PotLiquidSource;
 import com.mowmaster.projectcookbook.Cooking.PotRecipe;
@@ -46,6 +50,7 @@ public class PCDataMapProvider extends DataMapProvider {
         garnishes();
         servingTemperatures();
         kitchen();
+        butchery();
     }
 
     private void qualityTools() {
@@ -58,6 +63,8 @@ public class PCDataMapProvider extends DataMapProvider {
         tools.add(FirstDraftItemRegistry.STONE_MORTAR_AND_PESTLE, new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);
         // Kitchen knife (cutting board): up to Fine 3 stars
         tools.add(PCCooking.KITCHEN_KNIFE, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);
+        // Butcher's knife (meat hook): up to Fine 3 stars
+        tools.add(PCButchery.BUTCHER_KNIFE, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);
     }
 
     private void foodGroups() {
@@ -70,6 +77,9 @@ public class PCDataMapProvider extends DataMapProvider {
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, FoodGroups.of(GRAIN), false);
         groups.add(PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER), FoodGroups.of(GRAIN), false);
         groups.add(PCCooking.FRIED_EGG, FoodGroups.of(PROTEIN), false);
+        for (var meat : List.of(PCButchery.RAW_BACON, PCButchery.COOKED_BACON, PCButchery.JERKY, PCButchery.SALT_PORK, PCButchery.DRIED_FISH)) {
+            groups.add(meat, FoodGroups.of(PROTEIN), false);
+        }
 
         // Conventional tags, so other mods' foods get groups too
         groups.add(Tags.Items.FOODS_BREAD, FoodGroups.of(GRAIN), false);
@@ -127,6 +137,7 @@ public class PCDataMapProvider extends DataMapProvider {
         }
         temps.add(Items.BAKED_POTATO.builtInRegistryHolder(), ServingTemperature.hot(120), false);
         temps.add(PCCooking.FRIED_EGG, ServingTemperature.hot(120), false);
+        temps.add(PCButchery.COOKED_BACON, ServingTemperature.hot(120), false);
         temps.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), ServingTemperature.hot(180), false);
         temps.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), ServingTemperature.hot(180), false);
         temps.add(Items.RABBIT_STEW.builtInRegistryHolder(), ServingTemperature.hot(180), false);
@@ -154,6 +165,7 @@ public class PCDataMapProvider extends DataMapProvider {
         fry(frying, Items.SALMON, Items.COOKED_SALMON, 15);
         fry(frying, Items.COD, Items.COOKED_COD, 12);
         fry(frying, Items.EGG, PCCooking.FRIED_EGG.get(), 10);
+        fry(frying, PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(), 15);
 
         // Cutting board: item -> pieces, and chops
         var chopping = builder(PCDataMaps.CHOPPING);
@@ -186,6 +198,36 @@ public class PCDataMapProvider extends DataMapProvider {
         fuels.add(ItemTags.LOGS_THAT_BURN, new StoveFuel(15), false);
         fuels.add(ItemTags.PLANKS, new StoveFuel(15), false);
         fuels.add(PCCooking.BURNT_FOOD, new StoveFuel(10), false);
+    }
+
+    private void butchery() {
+        // Carcasses: skins, cuts (more than a plain kill), the drops they replace, bleed seconds, skin strokes, butcher strokes
+        var carcasses = builder(PCDataMaps.CARCASSES);
+        CarcassData cow = new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 2)),
+                List.of(new ItemStackTemplate(Items.BEEF, 5), new ItemStackTemplate(Items.BONE, 1)),
+                List.of(Items.COOKED_BEEF.builtInRegistryHolder()), 60, 4, 5);
+        carcasses.add(EntityTypes.COW.builtInRegistryHolder(), cow, false);
+        carcasses.add(EntityTypes.MOOSHROOM.builtInRegistryHolder(), cow, false);
+        carcasses.add(EntityTypes.PIG.builtInRegistryHolder(), new CarcassData(List.of(),
+                List.of(new ItemStackTemplate(Items.PORKCHOP, 4), new ItemStackTemplate(PCButchery.RAW_BACON.get(), 2), new ItemStackTemplate(Items.BONE, 1)),
+                List.of(Items.COOKED_PORKCHOP.builtInRegistryHolder()), 60, 2, 5), false);
+        carcasses.add(EntityTypes.SHEEP.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 1)),
+                List.of(new ItemStackTemplate(Items.MUTTON, 3), new ItemStackTemplate(Items.BONE, 1)),
+                List.of(Items.COOKED_MUTTON.builtInRegistryHolder()), 45, 3, 4), false);
+        carcasses.add(EntityTypes.CHICKEN.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.FEATHER, 3)),
+                List.of(new ItemStackTemplate(Items.CHICKEN, 2)),
+                List.of(Items.COOKED_CHICKEN.builtInRegistryHolder()), 30, 2, 2), false);
+        carcasses.add(EntityTypes.RABBIT.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.RABBIT_HIDE, 1)),
+                List.of(new ItemStackTemplate(Items.RABBIT, 2)),
+                List.of(Items.COOKED_RABBIT.builtInRegistryHolder()), 30, 2, 2), false);
+
+        // Curing rack: raw -> cured, seconds
+        var curing = builder(PCDataMaps.CURING);
+        curing.add(Items.BEEF.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.JERKY.get()), 240), false);
+        curing.add(Items.MUTTON.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.JERKY.get()), 240), false);
+        curing.add(Items.PORKCHOP.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.SALT_PORK.get()), 300), false);
+        curing.add(Items.COD.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
+        curing.add(Items.SALMON.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
     }
 
     private static void fry(Builder<FryingRecipe, Item> builder, Item raw, Item cooked, int seconds) {

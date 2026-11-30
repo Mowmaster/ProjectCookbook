@@ -6,6 +6,7 @@ import com.mowmaster.projectcookbook.Plating.PlateItem;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Plating.PlateTier;
 import com.mowmaster.projectcookbook.Registry.PCBlocks;
+import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -58,6 +59,15 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(PCCooking.KITCHEN_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(PCCooking.FRIED_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.BURNT_FOOD.get(), ModelTemplates.FLAT_ITEM);
+
+        // Butchery
+        facingModelBlock(blockModels, PCButchery.MEAT_HOOK.get(), "meat_hook");
+        facingModelBlock(blockModels, PCButchery.CURING_RACK.get(), "curing_rack");
+        itemModels.generateFlatItem(PCButchery.BUTCHER_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        for (Item item : new Item[] {PCButchery.CARCASS.get(), PCButchery.SKINNED_CARCASS.get(), PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(),
+                PCButchery.JERKY.get(), PCButchery.SALT_PORK.get(), PCButchery.DRIED_FISH.get()}) {
+            itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+        }
         customModelBlock(blockModels, PCBlocks.SERVING_DISH.get(), "serving_dish");
         itemModels.generateFlatItem(PCBlocks.UNFIRED_CLAY_PLATE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCBlocks.UNFIRED_PORCELAIN_PLATE.get(), ModelTemplates.FLAT_ITEM);
@@ -74,6 +84,14 @@ public class PCBasicModelProvider extends ModelProvider {
         Identifier dirty = tier.isEdible() ? clean : Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/plate_" + tier.getName() + "_dirty");
         itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.DIRTY.get()),
                 ItemModelUtils.plainModel(dirty), ItemModelUtils.plainModel(clean)));
+    }
+
+    /** A hand-made block model (block/<name>.json) turned by the block's horizontal facing; the item uses the same model. */
+    private static void facingModelBlock(BlockModelGenerators blockModels, Block block, String modelName) {
+        Identifier model = Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/" + modelName);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(model))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(block, model);
     }
 
     /** Blockstate and item model pointing at a hand-made block model (block/<name>.json). */

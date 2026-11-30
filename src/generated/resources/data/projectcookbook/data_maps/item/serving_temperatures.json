@@ -76,6 +76,10 @@
       "seconds": 120,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_bacon": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
     "projectcookbook:fried_egg": {
       "seconds": 120,
       "temperature": "hot"

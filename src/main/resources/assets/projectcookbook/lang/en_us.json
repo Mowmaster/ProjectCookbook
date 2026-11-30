@@ -104,5 +104,22 @@
   "stove.projectcookbook.need_container": "Serve it with a %s",
   "cutting_board.projectcookbook.chops": "Chops: %s/%s",
   "stove.projectcookbook.no_liquid": "No water",
-  "liquid.minecraft.water": "Water"
+  "liquid.minecraft.water": "Water",
+  "item.projectcookbook.butcher_knife": "Butcher's Knife",
+  "item.projectcookbook.carcass": "Carcass",
+  "item.projectcookbook.skinned_carcass": "Skinned Carcass",
+  "block.projectcookbook.meat_hook": "Meat Hook",
+  "block.projectcookbook.curing_rack": "Curing Rack",
+  "item.projectcookbook.raw_bacon": "Raw Bacon",
+  "item.projectcookbook.cooked_bacon": "Cooked Bacon",
+  "item.projectcookbook.jerky": "Jerky",
+  "item.projectcookbook.salt_pork": "Salt Pork",
+  "item.projectcookbook.dried_fish": "Dried Fish",
+  "meat_hook.projectcookbook.bleeding": "Bleeding %s",
+  "meat_hook.projectcookbook.bled": "✔ Bled",
+  "meat_hook.projectcookbook.skin": "Skin: %s/%s",
+  "meat_hook.projectcookbook.butcher": "Butcher: %s/%s",
+  "curing_rack.projectcookbook.salt": "Salt %s/%s",
+  "curing_rack.projectcookbook.cured": "✔ Cured",
+  "curing_rack.projectcookbook.needs_salt": "Salt the rack first"
 }

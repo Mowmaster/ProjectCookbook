@@ -1,6 +1,9 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Butchery.CarcassData;
+import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
+import net.minecraft.world.entity.EntityType;
 import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
 import com.mowmaster.projectcookbook.Cooking.PotLiquidSource;
 import com.mowmaster.projectcookbook.Cooking.PotRecipe;
@@ -72,6 +75,17 @@ public class PCDataMaps {
             .synced(PotLiquidSource.CODEC, false)
             .build();
 
+    /** Keyed by entity type: animals that leave a carcass when killed with a butcher's knife, and what it gives. */
+    public static final DataMapType<EntityType<?>, CarcassData> CARCASSES = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "carcasses"), Registries.ENTITY_TYPE, CarcassData.CODEC)
+            .build();
+
+    /** Curing rack recipes, keyed by the raw item. */
+    public static final DataMapType<Item, CuringRecipe> CURING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "curing"), Registries.ITEM, CuringRecipe.CODEC)
+            .synced(CuringRecipe.CODEC, false)
+            .build();
+
     /** How long each fuel keeps a stove lit. */
     public static final DataMapType<Item, StoveFuel> STOVE_FUELS = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "stove_fuels"), Registries.ITEM, StoveFuel.CODEC)
@@ -93,5 +107,7 @@ public class PCDataMaps {
         event.register(POT_RECIPES);
         event.register(STOVE_FUELS);
         event.register(POT_LIQUIDS);
+        event.register(CARCASSES);
+        event.register(CURING);
     }
 }

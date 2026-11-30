@@ -9,6 +9,7 @@ import com.mowmaster.projectcookbook.Quality.QualityTier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -36,6 +37,10 @@ public class PCDataComponents {
     /** A messy plate, left after a meal; washed off in a water cauldron. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> DIRTY = COMPONENTS.registerComponentType("dirty",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
+    /** Which animal a carcass is (entity type id). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> CARCASS = COMPONENTS.registerComponentType("carcass",
+            builder -> builder.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

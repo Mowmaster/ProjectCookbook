@@ -19,6 +19,8 @@ import com.mowmaster.projectcookbook.Registry.PCDataMaps;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
@@ -95,6 +97,13 @@ public class PCTooltipEvents {
         }
         if (PlateItem.isDirty(stack)) {
             lines.add(Component.translatable(PREFIX + "dirty_plate").withStyle(ChatFormatting.DARK_GRAY));
+        }
+
+        // A carcass: which animal
+        Identifier carcassAnimal = stack.get(PCDataComponents.CARCASS.get());
+        if (carcassAnimal != null) {
+            BuiltInRegistries.ENTITY_TYPE.getOptional(carcassAnimal).ifPresent(type ->
+                    lines.add(type.getDescription().copy().withStyle(ChatFormatting.GRAY)));
         }
 
         // A carried serving dish

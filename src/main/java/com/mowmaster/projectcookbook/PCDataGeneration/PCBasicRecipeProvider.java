@@ -4,6 +4,7 @@ import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.PlateTier;
 import com.mowmaster.projectcookbook.Registry.PCBlocks;
+import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
 import com.mowmaster.projectcookbook.Recipes.QualityCampfireRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmeltingRecipe;
@@ -246,6 +247,7 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .save(output, PCReferences.MODID + ".silverware");
 
         kitchen();
+        butchery();
 
         shapeless(RecipeCategory.MISC, PCBlocks.SERVING_DISH_ITEM.get(), 1)
                 .requires(Items.TERRACOTTA)
@@ -284,6 +286,28 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.STICK)
                 .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                 .save(output, PCReferences.MODID + ".kitchen_knife");
+    }
+
+    private void butchery() {
+        shapeless(RecipeCategory.COMBAT, PCButchery.BUTCHER_KNIFE.get(), 1)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.LEATHER)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .save(output, PCReferences.MODID + ".butcher_knife");
+        shapeless(RecipeCategory.MISC, PCButchery.MEAT_HOOK_ITEM.get(), 1)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_CHAIN)
+                .unlockedBy(getHasName(Items.IRON_CHAIN), has(Items.IRON_CHAIN))
+                .save(output, PCReferences.MODID + ".meat_hook");
+        shapeless(RecipeCategory.MISC, PCButchery.CURING_RACK_ITEM.get(), 1)
+                .requires(Items.STICK)
+                .requires(Items.STICK)
+                .requires(Items.STICK)
+                .requires(Items.STRING)
+                .requires(Items.STRING)
+                .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+                .save(output, PCReferences.MODID + ".curing_rack");
     }
 
     private void metalPlate(Item plate, Item ingot) {

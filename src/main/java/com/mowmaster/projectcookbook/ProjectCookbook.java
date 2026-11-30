@@ -4,6 +4,7 @@ import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.Registry.PCAttachments;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
 import com.mowmaster.projectcookbook.Registry.PCBlocks;
+import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
 import com.mowmaster.projectcookbook.Registry.PCMobEffects;
 import com.mowmaster.projectcookbook.Registry.PCConsumeEffects;
@@ -46,6 +47,7 @@ public class ProjectCookbook {
         PCBlockEntities.register(modEventBus);
         PCEntities.register(modEventBus);
         PCCooking.register(modEventBus);
+        PCButchery.register(modEventBus);
         PCMobEffects.register(modEventBus);
 
 
@@ -86,6 +88,14 @@ public class ProjectCookbook {
             event.accept(PCCooking.KITCHEN_KNIFE.get());
             event.accept(PCCooking.FRIED_EGG.get());
             event.accept(PCCooking.BURNT_FOOD.get());
+            event.accept(PCButchery.BUTCHER_KNIFE.get());
+            event.accept(PCButchery.MEAT_HOOK_ITEM.get());
+            event.accept(PCButchery.CURING_RACK_ITEM.get());
+            event.accept(PCButchery.RAW_BACON.get());
+            event.accept(PCButchery.COOKED_BACON.get());
+            event.accept(PCButchery.JERKY.get());
+            event.accept(PCButchery.SALT_PORK.get());
+            event.accept(PCButchery.DRIED_FISH.get());
             event.accept(PCBlocks.UNFIRED_CLAY_PLATE.get());
             event.accept(PCBlocks.UNFIRED_PORCELAIN_PLATE.get());
         }

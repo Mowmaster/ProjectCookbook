@@ -72,8 +72,14 @@
     "projectcookbook:bread_sourdough": {
       "grain": 1.0
     },
+    "projectcookbook:cooked_bacon": {
+      "protein": 1.0
+    },
     "projectcookbook:dough_sourdough": {
       "grain": 1.0
+    },
+    "projectcookbook:dried_fish": {
+      "protein": 1.0
     },
     "projectcookbook:flour_wheat_whole": {
       "grain": 1.0
@@ -81,8 +87,17 @@
     "projectcookbook:fried_egg": {
       "protein": 1.0
     },
+    "projectcookbook:jerky": {
+      "protein": 1.0
+    },
     "projectcookbook:plate_trencher": {
       "grain": 1.0
+    },
+    "projectcookbook:raw_bacon": {
+      "protein": 1.0
+    },
+    "projectcookbook:salt_pork": {
+      "protein": 1.0
     },
     "projectcookbook:sourdough_starter": {
       "grain": 1.0

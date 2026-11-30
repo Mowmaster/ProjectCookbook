@@ -53,6 +53,12 @@
         "id": "minecraft:cooked_salmon"
       },
       "seconds": 15
+    },
+    "projectcookbook:raw_bacon": {
+      "result": {
+        "id": "projectcookbook:cooked_bacon"
+      },
+      "seconds": 15
     }
   }
 }
