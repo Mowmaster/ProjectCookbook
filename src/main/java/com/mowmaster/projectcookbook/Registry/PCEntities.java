@@ -1,6 +1,8 @@
 package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Butchery.CarcassEntity;
+import com.mowmaster.projectcookbook.Butchery.HangingCarcassEntity;
 import com.mowmaster.projectcookbook.Plating.PlateEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -14,6 +16,14 @@ public class PCEntities {
     /** Plates set down in the world. Like item frames, they only send updates when something changes. */
     public static final DeferredHolder<EntityType<?>, EntityType<PlateEntity>> PLATE = ENTITIES.registerEntityType("plate", PlateEntity::new, MobCategory.MISC,
             builder -> builder.sized(0.75F, 0.125F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noLootTable().noSummon());
+
+    /** A butchered mob's body on the ground; picked up as a carcass. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CarcassEntity>> CARCASS = ENTITIES.registerEntityType("carcass", CarcassEntity::new, MobCategory.MISC,
+            builder -> builder.sized(1.0F, 0.6F).clientTrackingRange(10).noLootTable().noSummon());
+
+    /** A carcass on a meat hook. */
+    public static final DeferredHolder<EntityType<?>, EntityType<HangingCarcassEntity>> HANGING_CARCASS = ENTITIES.registerEntityType("hanging_carcass", HangingCarcassEntity::new, MobCategory.MISC,
+            builder -> builder.sized(0.8F, 1.0F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noLootTable().noSummon());
 
     public static void register(IEventBus eventBus) {
         ENTITIES.register(eventBus);

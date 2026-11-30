@@ -1,6 +1,7 @@
 package com.mowmaster.projectcookbook.Registry;
 
 import com.mojang.serialization.Codec;
+import com.mowmaster.projectcookbook.Butchery.CarcassMob;
 import com.mowmaster.projectcookbook.Food.FreshState;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.PlateContents;
@@ -38,9 +39,9 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> DIRTY = COMPONENTS.registerComponentType("dirty",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 
-    /** Which animal a carcass is (entity type id). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> CARCASS = COMPONENTS.registerComponentType("carcass",
-            builder -> builder.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
+    /** Which mob a carcass is, and how it looked. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CarcassMob>> CARCASS = COMPONENTS.registerComponentType("carcass",
+            builder -> builder.persistent(CarcassMob.CODEC).networkSynchronized(CarcassMob.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

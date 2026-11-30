@@ -16,7 +16,8 @@ public class PCClientRenderers {
         event.registerBlockEntityRenderer(PCBlockEntities.SERVING_DISH.get(), ServingDishRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.STOVE.get(), StoveRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.CUTTING_BOARD.get(), CuttingBoardRenderer::new);
-        event.registerBlockEntityRenderer(PCBlockEntities.MEAT_HOOK.get(), MeatHookRenderer::new);
+        event.registerEntityRenderer(PCEntities.CARCASS.get(), CarcassRenderer::new);
+        event.registerEntityRenderer(PCEntities.HANGING_CARCASS.get(), CarcassRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.CURING_RACK.get(), CuringRackRenderer::new);
     }
 }

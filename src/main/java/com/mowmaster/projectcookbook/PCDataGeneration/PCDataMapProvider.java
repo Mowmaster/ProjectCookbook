@@ -2,6 +2,9 @@ package com.mowmaster.projectcookbook.PCDataGeneration;
 
 import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
+import com.mowmaster.projectcookbook.Butchery.CutRegion;
+import com.mowmaster.projectcookbook.PCReferences;
+import net.minecraft.resources.Identifier;
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
 import net.minecraft.world.entity.EntityTypes;
@@ -77,7 +80,10 @@ public class PCDataMapProvider extends DataMapProvider {
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, FoodGroups.of(GRAIN), false);
         groups.add(PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER), FoodGroups.of(GRAIN), false);
         groups.add(PCCooking.FRIED_EGG, FoodGroups.of(PROTEIN), false);
-        for (var meat : List.of(PCButchery.RAW_BACON, PCButchery.COOKED_BACON, PCButchery.JERKY, PCButchery.SALT_PORK, PCButchery.DRIED_FISH)) {
+        for (var meat : List.of(PCButchery.RAW_BACON, PCButchery.COOKED_BACON, PCButchery.JERKY, PCButchery.SALT_PORK, PCButchery.DRIED_FISH,
+                PCButchery.BRISKET, PCButchery.COOKED_BRISKET, PCButchery.RIBEYE, PCButchery.COOKED_RIBEYE, PCButchery.SIRLOIN, PCButchery.COOKED_SIRLOIN,
+                PCButchery.PORK_LOIN, PCButchery.COOKED_PORK_LOIN, PCButchery.RAW_HAM, PCButchery.COOKED_HAM, PCButchery.LAMB_RACK, PCButchery.COOKED_LAMB_RACK,
+                PCButchery.LEG_OF_LAMB, PCButchery.ROAST_LEG_OF_LAMB, PCButchery.CHICKEN_BREAST, PCButchery.COOKED_CHICKEN_BREAST, PCButchery.DRUMSTICK, PCButchery.COOKED_DRUMSTICK)) {
             groups.add(meat, FoodGroups.of(PROTEIN), false);
         }
 
@@ -138,6 +144,10 @@ public class PCDataMapProvider extends DataMapProvider {
         temps.add(Items.BAKED_POTATO.builtInRegistryHolder(), ServingTemperature.hot(120), false);
         temps.add(PCCooking.FRIED_EGG, ServingTemperature.hot(120), false);
         temps.add(PCButchery.COOKED_BACON, ServingTemperature.hot(120), false);
+        for (var cooked : List.of(PCButchery.COOKED_BRISKET, PCButchery.COOKED_RIBEYE, PCButchery.COOKED_SIRLOIN, PCButchery.COOKED_PORK_LOIN, PCButchery.COOKED_HAM,
+                PCButchery.COOKED_LAMB_RACK, PCButchery.ROAST_LEG_OF_LAMB, PCButchery.COOKED_CHICKEN_BREAST, PCButchery.COOKED_DRUMSTICK)) {
+            temps.add(cooked, ServingTemperature.hot(150), false);
+        }
         temps.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), ServingTemperature.hot(180), false);
         temps.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), ServingTemperature.hot(180), false);
         temps.add(Items.RABBIT_STEW.builtInRegistryHolder(), ServingTemperature.hot(180), false);
@@ -166,6 +176,15 @@ public class PCDataMapProvider extends DataMapProvider {
         fry(frying, Items.COD, Items.COOKED_COD, 12);
         fry(frying, Items.EGG, PCCooking.FRIED_EGG.get(), 10);
         fry(frying, PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(), 15);
+        fry(frying, PCButchery.BRISKET.get(), PCButchery.COOKED_BRISKET.get(), 40);
+        fry(frying, PCButchery.RIBEYE.get(), PCButchery.COOKED_RIBEYE.get(), 35);
+        fry(frying, PCButchery.SIRLOIN.get(), PCButchery.COOKED_SIRLOIN.get(), 32);
+        fry(frying, PCButchery.PORK_LOIN.get(), PCButchery.COOKED_PORK_LOIN.get(), 30);
+        fry(frying, PCButchery.RAW_HAM.get(), PCButchery.COOKED_HAM.get(), 40);
+        fry(frying, PCButchery.LAMB_RACK.get(), PCButchery.COOKED_LAMB_RACK.get(), 30);
+        fry(frying, PCButchery.LEG_OF_LAMB.get(), PCButchery.ROAST_LEG_OF_LAMB.get(), 40);
+        fry(frying, PCButchery.CHICKEN_BREAST.get(), PCButchery.COOKED_CHICKEN_BREAST.get(), 22);
+        fry(frying, PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get(), 20);
 
         // Cutting board: item -> pieces, and chops
         var chopping = builder(PCDataMaps.CHOPPING);
@@ -201,25 +220,42 @@ public class PCDataMapProvider extends DataMapProvider {
     }
 
     private void butchery() {
-        // Carcasses: skins, cuts (more than a plain kill), the drops they replace, bleed seconds, skin strokes, butcher strokes
+        // Carcasses. Regions run from the head end (0, bottom when hanging) to the hind end (1, top); each can be cut
+        // max_cuts times, but a carcass gives only total_cuts in all, so players choose.
         var carcasses = builder(PCDataMaps.CARCASSES);
-        CarcassData cow = new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 2)),
-                List.of(new ItemStackTemplate(Items.BEEF, 5), new ItemStackTemplate(Items.BONE, 1)),
-                List.of(Items.COOKED_BEEF.builtInRegistryHolder()), 60, 4, 5);
+        CarcassData cow = new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 2)), List.of(
+                new CutRegion("chuck", 0.0F, 0.2F, new ItemStackTemplate(Items.BEEF, 2), 2),
+                new CutRegion("brisket", 0.2F, 0.4F, new ItemStackTemplate(PCButchery.BRISKET.get()), 1),
+                new CutRegion("ribeye", 0.4F, 0.6F, new ItemStackTemplate(PCButchery.RIBEYE.get()), 2),
+                new CutRegion("sirloin", 0.6F, 0.8F, new ItemStackTemplate(PCButchery.SIRLOIN.get()), 2),
+                new CutRegion("round", 0.8F, 1.0F, new ItemStackTemplate(Items.BEEF, 2), 2)),
+                6, List.of(new ItemStackTemplate(Items.BONE, 2)), List.of(Items.COOKED_BEEF.builtInRegistryHolder()), 60, 4, 3, 1.4F);
         carcasses.add(EntityTypes.COW.builtInRegistryHolder(), cow, false);
         carcasses.add(EntityTypes.MOOSHROOM.builtInRegistryHolder(), cow, false);
-        carcasses.add(EntityTypes.PIG.builtInRegistryHolder(), new CarcassData(List.of(),
-                List.of(new ItemStackTemplate(Items.PORKCHOP, 4), new ItemStackTemplate(PCButchery.RAW_BACON.get(), 2), new ItemStackTemplate(Items.BONE, 1)),
-                List.of(Items.COOKED_PORKCHOP.builtInRegistryHolder()), 60, 2, 5), false);
-        carcasses.add(EntityTypes.SHEEP.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 1)),
-                List.of(new ItemStackTemplate(Items.MUTTON, 3), new ItemStackTemplate(Items.BONE, 1)),
-                List.of(Items.COOKED_MUTTON.builtInRegistryHolder()), 45, 3, 4), false);
-        carcasses.add(EntityTypes.CHICKEN.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.FEATHER, 3)),
-                List.of(new ItemStackTemplate(Items.CHICKEN, 2)),
-                List.of(Items.COOKED_CHICKEN.builtInRegistryHolder()), 30, 2, 2), false);
-        carcasses.add(EntityTypes.RABBIT.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.RABBIT_HIDE, 1)),
-                List.of(new ItemStackTemplate(Items.RABBIT, 2)),
-                List.of(Items.COOKED_RABBIT.builtInRegistryHolder()), 30, 2, 2), false);
+        carcasses.add(EntityTypes.PIG.builtInRegistryHolder(), new CarcassData(List.of(), List.of(
+                new CutRegion("shoulder", 0.0F, 0.3F, new ItemStackTemplate(Items.PORKCHOP, 2), 2),
+                new CutRegion("belly", 0.3F, 0.55F, new ItemStackTemplate(PCButchery.RAW_BACON.get(), 2), 2),
+                new CutRegion("loin", 0.55F, 0.75F, new ItemStackTemplate(PCButchery.PORK_LOIN.get()), 2),
+                new CutRegion("ham", 0.75F, 1.0F, new ItemStackTemplate(PCButchery.RAW_HAM.get()), 1)),
+                5, List.of(new ItemStackTemplate(Items.BONE, 1)), List.of(Items.COOKED_PORKCHOP.builtInRegistryHolder()), 60, 2, 3, 1.0F), false);
+        carcasses.add(EntityTypes.SHEEP.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 1)), List.of(
+                new CutRegion("shoulder", 0.0F, 0.35F, new ItemStackTemplate(Items.MUTTON, 1), 2),
+                new CutRegion("rack", 0.35F, 0.65F, new ItemStackTemplate(PCButchery.LAMB_RACK.get()), 1),
+                new CutRegion("leg", 0.65F, 1.0F, new ItemStackTemplate(PCButchery.LEG_OF_LAMB.get()), 2)),
+                4, List.of(new ItemStackTemplate(Items.BONE, 1)), List.of(Items.COOKED_MUTTON.builtInRegistryHolder()), 45, 3, 2, 1.2F), false);
+        carcasses.add(EntityTypes.CHICKEN.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.FEATHER, 3)), List.of(
+                new CutRegion("breast", 0.0F, 0.5F, new ItemStackTemplate(PCButchery.CHICKEN_BREAST.get()), 1),
+                new CutRegion("drumstick", 0.5F, 1.0F, new ItemStackTemplate(PCButchery.DRUMSTICK.get()), 2)),
+                3, List.of(), List.of(Items.COOKED_CHICKEN.builtInRegistryHolder()), 30, 2, 1, 0.7F), false);
+        carcasses.add(EntityTypes.RABBIT.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.RABBIT_HIDE, 1)), List.of(
+                new CutRegion("saddle", 0.0F, 0.5F, new ItemStackTemplate(Items.RABBIT, 1), 1),
+                new CutRegion("legs", 0.5F, 1.0F, new ItemStackTemplate(Items.RABBIT, 1), 1)),
+                2, List.of(), List.of(Items.COOKED_RABBIT.builtInRegistryHolder()), 30, 2, 1, 0.5F), false);
+
+        // Blood: a cooking pot liquid
+        var liquids = builder(PCDataMaps.POT_LIQUIDS);
+        liquids.add(PCButchery.BLOOD_BUCKET, new PotLiquidSource(BLOOD, PotRecipe.MAX_LIQUID, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
+        liquids.add(PCButchery.BLOOD_BOTTLE, new PotLiquidSource(BLOOD, 1, Optional.of(new ItemStackTemplate(Items.GLASS_BOTTLE))), false);
 
         // Curing rack: raw -> cured, seconds
         var curing = builder(PCDataMaps.CURING);
@@ -229,6 +265,8 @@ public class PCDataMapProvider extends DataMapProvider {
         curing.add(Items.COD.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
         curing.add(Items.SALMON.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
     }
+
+    private static final Identifier BLOOD = Identifier.fromNamespaceAndPath(PCReferences.MODID, "blood");
 
     private static void fry(Builder<FryingRecipe, Item> builder, Item raw, Item cooked, int seconds) {
         builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(cooked), seconds), false);

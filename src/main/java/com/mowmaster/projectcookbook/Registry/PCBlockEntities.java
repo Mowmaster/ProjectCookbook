@@ -1,7 +1,6 @@
 package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.Butchery.CuringRackBlockEntity;
-import com.mowmaster.projectcookbook.Butchery.MeatHookBlockEntity;
 import com.mowmaster.projectcookbook.Cooking.CuttingBoardBlockEntity;
 import com.mowmaster.projectcookbook.Cooking.StoveBlockEntity;
 import com.mowmaster.projectcookbook.PCReferences;
@@ -25,9 +24,6 @@ public class PCBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CuttingBoardBlockEntity>> CUTTING_BOARD = BLOCK_ENTITIES.register("cutting_board",
             () -> new BlockEntityType<>(CuttingBoardBlockEntity::new, Set.of(PCCooking.CUTTING_BOARD.get())));
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MeatHookBlockEntity>> MEAT_HOOK = BLOCK_ENTITIES.register("meat_hook",
-            () -> new BlockEntityType<>(MeatHookBlockEntity::new, Set.of(PCButchery.MEAT_HOOK.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CuringRackBlockEntity>> CURING_RACK = BLOCK_ENTITIES.register("curing_rack",
             () -> new BlockEntityType<>(CuringRackBlockEntity::new, Set.of(PCButchery.CURING_RACK.get())));

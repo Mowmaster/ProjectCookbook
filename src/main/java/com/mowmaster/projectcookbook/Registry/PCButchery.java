@@ -1,5 +1,6 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Butchery.BloodBasinBlock;
 import com.mowmaster.projectcookbook.Butchery.CuringRackBlock;
 import com.mowmaster.projectcookbook.Butchery.MeatHookBlock;
 import com.mowmaster.projectcookbook.Food.QualityScaledEffects;
@@ -25,14 +26,20 @@ public class PCButchery {
     /** A weapon (iron sword damage, a little faster) and a quality tool; animals it kills drop carcasses (Butchery/ButcheryEvents). */
     public static final DeferredItem<Item> BUTCHER_KNIFE = ITEMS.registerSimpleItem("butcher_knife", properties -> properties.sword(ToolMaterial.IRON, 2.5F, -2.2F));
 
-    /** A carcass; which animal is in projectcookbook:carcass. */
+    /** A carcass picked up; which mob (and how it looked) is in projectcookbook:carcass. */
     public static final DeferredItem<Item> CARCASS = ITEMS.registerSimpleItem("carcass", properties -> properties.stacksTo(1));
-    /** Only drawn on the meat hook once a carcass is skinned. */
-    public static final DeferredItem<Item> SKINNED_CARCASS = ITEMS.registerSimpleItem("skinned_carcass", properties -> properties.stacksTo(1));
 
     public static final DeferredBlock<MeatHookBlock> MEAT_HOOK = BLOCKS.registerBlock("meat_hook", MeatHookBlock::new,
             properties -> properties.mapColor(MapColor.METAL).strength(2.0F).sound(SoundType.CHAIN).noOcclusion());
     public static final DeferredItem<BlockItem> MEAT_HOOK_ITEM = ITEMS.registerSimpleBlockItem("meat_hook", MEAT_HOOK);
+
+    /** Collects blood from a carcass bleeding above it. */
+    public static final DeferredBlock<BloodBasinBlock> BLOOD_BASIN = BLOCKS.registerBlock("blood_basin", BloodBasinBlock::new,
+            properties -> properties.mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredItem<BlockItem> BLOOD_BASIN_ITEM = ITEMS.registerSimpleBlockItem("blood_basin", BLOOD_BASIN);
+    /** Blood, a cooking pot liquid (projectcookbook:blood). */
+    public static final DeferredItem<Item> BLOOD_BUCKET = ITEMS.registerSimpleItem("blood_bucket", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BLOOD_BOTTLE = ITEMS.registerSimpleItem("blood_bottle", properties -> properties.stacksTo(16));
 
     public static final DeferredBlock<CuringRackBlock> CURING_RACK = BLOCKS.registerBlock("curing_rack", CuringRackBlock::new,
             properties -> properties.mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion());
@@ -53,6 +60,34 @@ public class PCButchery {
             properties -> properties.food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7F).build(), qualityFood()));
     public static final DeferredItem<Item> DRIED_FISH = ITEMS.registerSimpleItem("dried_fish",
             properties -> properties.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build(), qualityFood()));
+
+    // Cuts from the meat hook: raw, and what they fry into
+    public static final DeferredItem<Item> BRISKET = rawCut("brisket", 3);
+    public static final DeferredItem<Item> COOKED_BRISKET = cookedCut("cooked_brisket", 7);
+    public static final DeferredItem<Item> RIBEYE = rawCut("ribeye", 3);
+    public static final DeferredItem<Item> COOKED_RIBEYE = cookedCut("cooked_ribeye", 9);
+    public static final DeferredItem<Item> SIRLOIN = rawCut("sirloin", 3);
+    public static final DeferredItem<Item> COOKED_SIRLOIN = cookedCut("cooked_sirloin", 8);
+    public static final DeferredItem<Item> PORK_LOIN = rawCut("pork_loin", 3);
+    public static final DeferredItem<Item> COOKED_PORK_LOIN = cookedCut("cooked_pork_loin", 8);
+    public static final DeferredItem<Item> RAW_HAM = rawCut("raw_ham", 3);
+    public static final DeferredItem<Item> COOKED_HAM = cookedCut("cooked_ham", 8);
+    public static final DeferredItem<Item> LAMB_RACK = rawCut("lamb_rack", 2);
+    public static final DeferredItem<Item> COOKED_LAMB_RACK = cookedCut("cooked_lamb_rack", 7);
+    public static final DeferredItem<Item> LEG_OF_LAMB = rawCut("leg_of_lamb", 3);
+    public static final DeferredItem<Item> ROAST_LEG_OF_LAMB = cookedCut("roast_leg_of_lamb", 8);
+    public static final DeferredItem<Item> CHICKEN_BREAST = rawCut("chicken_breast", 2);
+    public static final DeferredItem<Item> COOKED_CHICKEN_BREAST = cookedCut("cooked_chicken_breast", 6);
+    public static final DeferredItem<Item> DRUMSTICK = rawCut("drumstick", 1);
+    public static final DeferredItem<Item> COOKED_DRUMSTICK = cookedCut("cooked_drumstick", 4);
+
+    private static DeferredItem<Item> rawCut(String name, int nutrition) {
+        return ITEMS.registerSimpleItem(name, properties -> properties.food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(0.3F).build(), qualityFood()));
+    }
+
+    private static DeferredItem<Item> cookedCut(String name, int nutrition) {
+        return ITEMS.registerSimpleItem(name, properties -> properties.food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(0.8F).build(), qualityFood()));
+    }
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);

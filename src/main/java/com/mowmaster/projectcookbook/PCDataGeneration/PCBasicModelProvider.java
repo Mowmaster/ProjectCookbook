@@ -6,7 +6,9 @@ import com.mowmaster.projectcookbook.Plating.PlateItem;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Plating.PlateTier;
 import com.mowmaster.projectcookbook.Registry.PCBlocks;
+import com.mowmaster.projectcookbook.Butchery.BloodBasinBlock;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -64,10 +66,21 @@ public class PCBasicModelProvider extends ModelProvider {
         facingModelBlock(blockModels, PCButchery.MEAT_HOOK.get(), "meat_hook");
         facingModelBlock(blockModels, PCButchery.CURING_RACK.get(), "curing_rack");
         itemModels.generateFlatItem(PCButchery.BUTCHER_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        for (Item item : new Item[] {PCButchery.CARCASS.get(), PCButchery.SKINNED_CARCASS.get(), PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(),
-                PCButchery.JERKY.get(), PCButchery.SALT_PORK.get(), PCButchery.DRIED_FISH.get()}) {
+        for (Item item : new Item[] {PCButchery.CARCASS.get(), PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(),
+                PCButchery.JERKY.get(), PCButchery.SALT_PORK.get(), PCButchery.DRIED_FISH.get(), PCButchery.BLOOD_BUCKET.get(), PCButchery.BLOOD_BOTTLE.get(),
+                PCButchery.BRISKET.get(), PCButchery.COOKED_BRISKET.get(), PCButchery.RIBEYE.get(), PCButchery.COOKED_RIBEYE.get(),
+                PCButchery.SIRLOIN.get(), PCButchery.COOKED_SIRLOIN.get(), PCButchery.PORK_LOIN.get(), PCButchery.COOKED_PORK_LOIN.get(),
+                PCButchery.RAW_HAM.get(), PCButchery.COOKED_HAM.get(), PCButchery.LAMB_RACK.get(), PCButchery.COOKED_LAMB_RACK.get(),
+                PCButchery.LEG_OF_LAMB.get(), PCButchery.ROAST_LEG_OF_LAMB.get(), PCButchery.CHICKEN_BREAST.get(), PCButchery.COOKED_CHICKEN_BREAST.get(),
+                PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get()}) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
+
+        // Blood basin: a model per blood level (block/blood_basin_<level>.json)
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(PCButchery.BLOOD_BASIN.get())
+                .with(PropertyDispatch.initial(BloodBasinBlock.LEVEL).generate(level ->
+                        BlockModelGenerators.plainVariant(Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/blood_basin_" + level)))));
+        blockModels.registerSimpleItemModel(PCButchery.BLOOD_BASIN.get(), Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/blood_basin_0"));
         customModelBlock(blockModels, PCBlocks.SERVING_DISH.get(), "serving_dish");
         itemModels.generateFlatItem(PCBlocks.UNFIRED_CLAY_PLATE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCBlocks.UNFIRED_PORCELAIN_PLATE.get(), ModelTemplates.FLAT_ITEM);

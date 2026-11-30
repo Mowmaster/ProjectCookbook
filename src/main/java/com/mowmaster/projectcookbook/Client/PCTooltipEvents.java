@@ -1,5 +1,6 @@
 package com.mowmaster.projectcookbook.Client;
 
+import com.mowmaster.projectcookbook.Butchery.CarcassMob;
 import com.mowmaster.projectcookbook.Food.FreshState;
 import com.mowmaster.projectcookbook.Food.Freshness;
 import com.mowmaster.projectcookbook.Food.Temperature;
@@ -100,10 +101,9 @@ public class PCTooltipEvents {
         }
 
         // A carcass: which animal
-        Identifier carcassAnimal = stack.get(PCDataComponents.CARCASS.get());
-        if (carcassAnimal != null) {
-            BuiltInRegistries.ENTITY_TYPE.getOptional(carcassAnimal).ifPresent(type ->
-                    lines.add(type.getDescription().copy().withStyle(ChatFormatting.GRAY)));
+        CarcassMob carcassMob = stack.get(PCDataComponents.CARCASS.get());
+        if (carcassMob != null && carcassMob.entityType() != null) {
+            lines.add(carcassMob.entityType().getDescription().copy().withStyle(ChatFormatting.GRAY));
         }
 
         // A carried serving dish

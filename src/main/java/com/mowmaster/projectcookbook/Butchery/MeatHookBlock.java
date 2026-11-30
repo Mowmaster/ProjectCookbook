@@ -1,13 +1,10 @@
 package com.mowmaster.projectcookbook.Butchery;
 
-import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
+import com.mowmaster.projectcookbook.Registry.PCDataComponents;
+import com.mowmaster.projectcookbook.Registry.PCEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -20,28 +17,23 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A meat hook, hung from the underside of a block. Right-click with a carcass to hang it; it bleeds for a while
- * (dripping). Then right-click with a butcher's knife: a few strokes skin it (hide, feathers), a few more butcher it
- * (the cuts). Sneak empty-handed to take an untouched carcass back down.
+ * A meat hook, hung from the underside of a block. Right-click it with a carcass to hang it: the carcass becomes a
+ * HangingCarcassEntity below the hook, which is what players then work on with the butcher's knife.
  */
-public class MeatHookBlock extends BaseEntityBlock {
+public class MeatHookBlock extends Block {
     private static final VoxelShape SHAPE = box(6, 9, 6, 10, 16, 10);
-    private static final int BLOOD = 0x7A0A0A;
 
     public MeatHookBlock(Properties properties) {
         super(properties);
@@ -75,63 +67,20 @@ public class MeatHookBlock extends BaseEntityBlock {
         return SHAPE;
     }
 
-    @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new MeatHookBlockEntity(pos, state);
-    }
-
-    @Override
-    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return createTickerHelper(type, PCBlockEntities.MEAT_HOOK.get(), MeatHookBlockEntity::tick);
+    public static boolean hasCarcass(Level level, BlockPos hook) {
+        return !level.getEntitiesOfClass(HangingCarcassEntity.class, new AABB(hook).inflate(0.1, 4.0, 0.1), carcass -> carcass.getPos().equals(hook)).isEmpty();
     }
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof MeatHookBlockEntity hook)) return InteractionResult.TRY_WITH_EMPTY_HAND;
-
-        // Hang a carcass
-        if (stack.is(PCButchery.CARCASS.get()) && hook.carcass() == null) {
-            if (MeatHookBlockEntity.data(stack) == null) return InteractionResult.FAIL;
-            if (!level.isClientSide()) {
-                hook.hang(stack);
-                stack.consume(1, player);
-                level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
-            }
-            return InteractionResult.SUCCESS;
-        }
-
-        // Skin or butcher it
-        if (stack.is(PCButchery.BUTCHER_KNIFE.get()) && hook.carcass() != null) {
-            if (level instanceof ServerLevel serverLevel) {
-                boolean wasSkinned = hook.isSkinned();
-                ItemStack carcass = hook.carcass().create();
-                for (ItemStack drop : hook.stroke(stack)) Block.popResource(level, pos.below(), drop);
-                serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, hook.carcass() != null ? hook.carcass() : net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(carcass, 1)),
-                        pos.getX() + 0.5, pos.getY() - 0.3, pos.getZ() + 0.5, 6, 0.15, 0.3, 0.15, 0.05);
-                serverLevel.playSound(null, pos, wasSkinned ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.6F, 1.1F);
-                stack.hurtAndBreak(1, player, hand);
-            }
-            return InteractionResult.SUCCESS;
-        }
-        return InteractionResult.TRY_WITH_EMPTY_HAND;
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.isSecondaryUseActive() || !(level.getBlockEntity(pos) instanceof MeatHookBlockEntity hook) || hook.carcass() == null) return InteractionResult.PASS;
-        if (hook.isSkinned() || hook.strokes() > 0) return InteractionResult.FAIL;
+        if (!stack.is(PCButchery.CARCASS.get())) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        CarcassMob mob = stack.get(PCDataComponents.CARCASS.get());
+        if (mob == null || mob.butchering() == null || hasCarcass(level, pos)) return InteractionResult.FAIL;
         if (!level.isClientSide()) {
-            ItemStack carcass = hook.takeDown();
-            if (!player.getInventory().add(carcass)) Block.popResource(level, pos.below(), carcass);
+            level.addFreshEntity(new HangingCarcassEntity(PCEntities.HANGING_CARCASS.get(), level, pos, stack));
+            stack.consume(1, player);
+            level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
         }
         return InteractionResult.SUCCESS;
-    }
-
-    /** Blood drips from a carcass that's still bleeding. */
-    @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextFloat() < 0.5F && level.getBlockEntity(pos) instanceof MeatHookBlockEntity hook && hook.isBleeding()) {
-            level.addParticle(new DustParticleOptions(BLOOD, 0.8F), pos.getX() + 0.4 + random.nextDouble() * 0.2, pos.getY() - 0.7, pos.getZ() + 0.4 + random.nextDouble() * 0.2, 0, -0.1, 0);
-        }
     }
 }

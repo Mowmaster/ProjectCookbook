@@ -308,6 +308,12 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.STRING)
                 .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
                 .save(output, PCReferences.MODID + ".curing_rack");
+        shapeless(RecipeCategory.MISC, PCButchery.BLOOD_BASIN_ITEM.get(), 1)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .save(output, PCReferences.MODID + ".blood_basin");
     }
 
     private void metalPlate(Item plate, Item ingot) {
