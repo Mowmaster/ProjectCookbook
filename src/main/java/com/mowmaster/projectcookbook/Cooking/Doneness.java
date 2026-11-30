@@ -52,9 +52,9 @@ public enum Doneness {
     private static final int EMPTY_COLOR = 0x555555;
 
     /**
-     * A row of nodes for cooking progress (progress / cook time): yellow nodes fill while cooking, all green when
-     * perfect, then green turns dark orange node by node while overcooking, then dark orange turns black while
-     * burning, until it catches fire.
+     * A row of nodes for cooking progress (progress / cook time), each stage counting down to the next:
+     * yellow nodes fill while cooking; once perfect they're green and turn dark orange node by node as it nears
+     * overcooking; once overcooked they turn black node by node as it nears burning; burnt is all black.
      */
     public static Component progressNodes(float ratio) {
         int[] colors = new int[NODES];
@@ -62,13 +62,16 @@ public enum Doneness {
             int filled = Math.round(ratio * NODES);
             for (int i = 0; i < NODES; i++) colors[i] = i < filled ? COOKING_COLOR : EMPTY_COLOR;
         } else if (ratio < PERFECT_UNTIL) {
-            java.util.Arrays.fill(colors, PERFECT_COLOR);
-        } else if (ratio < OVERCOOKED_UNTIL) {
-            int turned = Math.round((ratio - PERFECT_UNTIL) / (OVERCOOKED_UNTIL - PERFECT_UNTIL) * NODES);
+            // Perfect: counting down to overcooked
+            int turned = (int) ((ratio - 1.0F) / (PERFECT_UNTIL - 1.0F) * NODES);
             for (int i = 0; i < NODES; i++) colors[i] = i < turned ? OVERCOOKED_COLOR : PERFECT_COLOR;
-        } else {
-            int turned = Math.round(Math.min((ratio - OVERCOOKED_UNTIL) / (FIRE_AT - OVERCOOKED_UNTIL), 1.0F) * NODES);
+        } else if (ratio < OVERCOOKED_UNTIL) {
+            // Overcooked: counting down to burnt
+            int turned = (int) ((ratio - PERFECT_UNTIL) / (OVERCOOKED_UNTIL - PERFECT_UNTIL) * NODES);
             for (int i = 0; i < NODES; i++) colors[i] = i < turned ? BURNT_COLOR : OVERCOOKED_COLOR;
+        } else {
+            // Burnt: no countdown to the fire
+            java.util.Arrays.fill(colors, BURNT_COLOR);
         }
         MutableComponent nodes = Component.empty();
         for (int color : colors) nodes.append(Component.literal("■").withStyle(Style.EMPTY.withColor(color)));

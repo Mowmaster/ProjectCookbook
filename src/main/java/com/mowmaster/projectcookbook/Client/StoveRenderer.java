@@ -92,7 +92,7 @@ public class StoveRenderer implements BlockEntityRenderer<StoveBlockEntity, Stov
         float ratio = stove.displayRatio();
         if (ratio >= 0 && cameraPosition.distanceToSqr(Vec3.atCenterOf(stove.getBlockPos())) < PROGRESS_DISTANCE * PROGRESS_DISTANCE) {
             state.progress = Doneness.progressNodes(ratio);
-            state.progressHeight = stove.cookware() == CookwareType.POT ? 1.75F : 1.5F;
+            state.progressHeight = stove.cookware() == CookwareType.POT ? 1.5F : 1.25F;
         }
 
         // Model handle points east (+X); yaw east 270, north 180, west 90, south 0 -> turn 0, 90, 180, 270
