@@ -159,9 +159,9 @@ public class CarcassRenderer<T extends Entity> extends EntityRenderer<T, Carcass
             aimed = data.regionAt(carcass.alongBody(hit.getLocation().y));
         }
         Map<String, Integer> taken = carcass.cutsTaken();
-        boolean anyLeft = carcass.totalCutsTaken() < data.totalCuts();
+        boolean anyLeft = carcass.totalCutsTaken() < carcass.totalCuts();
         for (CutRegion region : data.regions()) {
-            int left = region.maxCuts() - taken.getOrDefault(region.name(), 0);
+            int left = carcass.maxCuts(region) - taken.getOrDefault(region.name(), 0);
             if (left <= 0 || !anyLeft) continue; // used up: no highlight
             double height = body.getYsize();
             AABB part = new AABB(body.minX, body.minY + region.from() * height, body.minZ, body.maxX, body.minY + region.to() * height, body.maxZ).deflate(0.01);

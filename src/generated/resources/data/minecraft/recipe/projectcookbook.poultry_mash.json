@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:wheat_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:poultry_mash"
+  }
+}

@@ -1,5 +1,6 @@
 package com.mowmaster.projectcookbook.Butchery;
 
+import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
@@ -139,6 +140,20 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
         StringBuilder text = new StringBuilder();
         cuts.forEach((name, count) -> text.append(text.isEmpty() ? "" : ",").append(name).append(':').append(count));
         getEntityData().set(DATA_CUTS, text.toString());
+    }
+
+    /** How fat the animal was (0 when lean): each level is one more cut in all; from 2, every part gives one more. */
+    public int fatness() {
+        return getCarcass().getOrDefault(PCDataComponents.FATNESS.get(), 0);
+    }
+
+    public int totalCuts() {
+        CarcassData data = data();
+        return data == null ? 0 : data.totalCuts() + fatness();
+    }
+
+    public int maxCuts(CutRegion region) {
+        return region.maxCuts() + (fatness() >= 2 ? 1 : 0);
     }
 
     public int totalCutsTaken() {
@@ -294,7 +309,7 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
     private void cut(ServerLevel level, Player player, CarcassData data, float along, ItemStack knife) {
         CutRegion region = data.regionAt(along);
         Map<String, Integer> cuts = cutsTaken();
-        if (region == null || cuts.getOrDefault(region.name(), 0) >= region.maxCuts()) {
+        if (region == null || cuts.getOrDefault(region.name(), 0) >= maxCuts(region)) {
             player.sendOverlayMessage(Component.translatable("carcass." + PCReferences.MODID + ".nothing_left"));
             return;
         }
@@ -310,7 +325,7 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 0.6F, 1.0F);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, region.cut()), getX(), getBoundingBox().minY + along * length(), getZ(), 6, 0.15, 0.1, 0.15, 0.05);
 
-        if (totalCutsTaken() >= data.totalCuts()) {
+        if (totalCutsTaken() >= totalCuts()) {
             for (ItemStackTemplate leftover : data.leftovers()) drop(level, leftover.create());
             discard();
         }
@@ -328,6 +343,7 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
         CarcassMob mob = mob();
         EntityType<?> type = mob != null ? mob.entityType() : null;
         if (type != null) line.append(type.getDescription()).append("  ");
+        if (fatness() > 0) line.append(Component.translatable("carcass." + PCReferences.MODID + ".fatness", fatnessDots(fatness())).withStyle(ChatFormatting.GOLD)).append("  ");
         if (data == null) return line;
         if (!isSkinned()) {
             if (isFullyBled()) {
@@ -339,13 +355,18 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
             line.append("  ").append(Component.translatable("meat_hook." + PCReferences.MODID + ".skin", strokes(), data.skinStrokes()).withStyle(ChatFormatting.GRAY));
             return line;
         }
-        line.append(Component.translatable("carcass." + PCReferences.MODID + ".cuts", totalCutsTaken(), data.totalCuts()).withStyle(ChatFormatting.GRAY));
+        line.append(Component.translatable("carcass." + PCReferences.MODID + ".cuts", totalCutsTaken(), totalCuts()).withStyle(ChatFormatting.GRAY));
         if (aimed != null) {
-            int left = aimed.maxCuts() - cutsTaken().getOrDefault(aimed.name(), 0);
+            int left = maxCuts(aimed) - cutsTaken().getOrDefault(aimed.name(), 0);
             line.append("  ").append(aimed.displayName().copy().withStyle(left > 0 ? ChatFormatting.WHITE : ChatFormatting.DARK_GRAY))
                     .append(Component.literal(" (" + left + ")").withStyle(left > 0 ? ChatFormatting.GRAY : ChatFormatting.DARK_GRAY));
         }
         return line;
+    }
+
+    /** Filled and empty dots for a fatness level, like ●●○. */
+    public static String fatnessDots(int fatness) {
+        return "●".repeat(fatness) + "○".repeat(Math.max(0, AnimalCare.MAX_FATNESS - fatness));
     }
 
     // ---- Saving ----

@@ -3,7 +3,9 @@ package com.mowmaster.projectcookbook.PCDataGeneration;
 import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
 import com.mowmaster.projectcookbook.Butchery.CutRegion;
+import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
 import com.mowmaster.projectcookbook.Husbandry.LivestockData;
+import com.mowmaster.projectcookbook.Registry.PCHusbandry;
 import com.mowmaster.projectcookbook.PCReferences;
 import net.minecraft.resources.Identifier;
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
@@ -277,6 +279,11 @@ public class PCDataMapProvider extends DataMapProvider {
         livestock.add(EntityTypes.GOAT.builtInRegistryHolder(), new LivestockData(6, 8), false);
         livestock.add(EntityTypes.CHICKEN.builtInRegistryHolder(), new LivestockData(12, 6), false);
         livestock.add(EntityTypes.RABBIT.builtInRegistryHolder(), new LivestockData(12, 6), false);
+
+        var fattening = builder(PCDataMaps.FATTENING_FEEDS);
+        fattening.add(PCHusbandry.FATTENING_GRAIN_MIX, new FatteningFeed(List.of(EntityTypes.COW, EntityTypes.MOOSHROOM, EntityTypes.SHEEP, EntityTypes.GOAT)), false);
+        fattening.add(PCHusbandry.HOG_SLOP, new FatteningFeed(List.of(EntityTypes.PIG)), false);
+        fattening.add(PCHusbandry.POULTRY_MASH, new FatteningFeed(List.of(EntityTypes.CHICKEN, EntityTypes.RABBIT)), false);
     }
 
     private static final Identifier BLOOD = Identifier.fromNamespaceAndPath(PCReferences.MODID, "blood");

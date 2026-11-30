@@ -1,0 +1,23 @@
+{
+  "values": {
+    "projectcookbook:fattening_grain_mix": {
+      "animals": [
+        "minecraft:cow",
+        "minecraft:mooshroom",
+        "minecraft:sheep",
+        "minecraft:goat"
+      ]
+    },
+    "projectcookbook:hog_slop": {
+      "animals": [
+        "minecraft:pig"
+      ]
+    },
+    "projectcookbook:poultry_mash": {
+      "animals": [
+        "minecraft:chicken",
+        "minecraft:rabbit"
+      ]
+    }
+  }
+}

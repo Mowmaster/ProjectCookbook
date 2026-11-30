@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:potato",
+    "minecraft:carrot",
+    "minecraft:beetroot",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:hog_slop"
+  }
+}

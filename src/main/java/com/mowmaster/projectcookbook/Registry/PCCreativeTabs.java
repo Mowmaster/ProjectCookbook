@@ -90,11 +90,23 @@ public class PCCreativeTabs {
             })
             .build());
 
+    /** Husbandry: fattening feeds (and later more for raising animals). */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> HUSBANDRY = TABS.register("husbandry", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".husbandry"))
+            .icon(() -> new ItemStack(PCHusbandry.FATTENING_GRAIN_MIX.get()))
+            .withTabsBefore(BUTCHERY.getKey())
+            .displayItems((parameters, output) -> {
+                output.accept(PCHusbandry.FATTENING_GRAIN_MIX.get());
+                output.accept(PCHusbandry.HOG_SLOP.get());
+                output.accept(PCHusbandry.POULTRY_MASH.get());
+            })
+            .build());
+
     /** Cooking blocks and kitchen tools: stove, cookware, cutting board, knives, mortars. */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> KITCHEN = TABS.register("kitchen", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".kitchen"))
             .icon(() -> new ItemStack(PCCooking.STOVE_ITEM.get()))
-            .withTabsBefore(BUTCHERY.getKey())
+            .withTabsBefore(HUSBANDRY.getKey())
             .displayItems((parameters, output) -> {
                 output.accept(PCCooking.STOVE_ITEM.get());
                 output.accept(PCCooking.FRYING_PAN.get());

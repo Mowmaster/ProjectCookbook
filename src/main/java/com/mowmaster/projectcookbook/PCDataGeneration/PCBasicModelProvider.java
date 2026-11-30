@@ -10,6 +10,7 @@ import com.mowmaster.projectcookbook.Butchery.BloodBasinBlock;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
+import com.mowmaster.projectcookbook.Registry.PCHusbandry;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -76,6 +77,11 @@ public class PCBasicModelProvider extends ModelProvider {
                 PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get()}) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
+
+        // Husbandry
+        itemModels.generateFlatItem(PCHusbandry.FATTENING_GRAIN_MIX.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCHusbandry.HOG_SLOP.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCHusbandry.POULTRY_MASH.get(), ModelTemplates.FLAT_ITEM);
 
         // Blood basin: a model per blood level (block/blood_basin_<level>.json)
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(PCButchery.BLOOD_BASIN.get())

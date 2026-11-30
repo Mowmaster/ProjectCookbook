@@ -6,6 +6,7 @@ import com.mowmaster.projectcookbook.Plating.PlateTier;
 import com.mowmaster.projectcookbook.Registry.PCBlocks;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
+import com.mowmaster.projectcookbook.Registry.PCHusbandry;
 import com.mowmaster.projectcookbook.Recipes.QualityCampfireRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmeltingRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmokingRecipe;
@@ -247,6 +248,7 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .save(output, PCReferences.MODID + ".silverware");
 
         kitchen();
+        husbandry();
         butchery();
 
         shapeless(RecipeCategory.MISC, PCBlocks.SERVING_DISH_ITEM.get(), 1)
@@ -286,6 +288,30 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.STICK)
                 .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                 .save(output, PCReferences.MODID + ".kitchen_knife");
+    }
+
+    private void husbandry() {
+        shapeless(RecipeCategory.FOOD, PCHusbandry.FATTENING_GRAIN_MIX.get(), 4)
+                .requires(Items.WHEAT)
+                .requires(Items.WHEAT)
+                .requires(Items.BEETROOT)
+                .requires(Items.SUGAR)
+                .unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
+                .save(output, PCReferences.MODID + ".fattening_grain_mix");
+        shapeless(RecipeCategory.FOOD, PCHusbandry.HOG_SLOP.get(), 4)
+                .requires(Items.POTATO)
+                .requires(Items.CARROT)
+                .requires(Items.BEETROOT)
+                .requires(Items.WHEAT)
+                .unlockedBy(getHasName(Items.POTATO), has(Items.POTATO))
+                .save(output, PCReferences.MODID + ".hog_slop");
+        shapeless(RecipeCategory.FOOD, PCHusbandry.POULTRY_MASH.get(), 4)
+                .requires(Items.WHEAT_SEEDS)
+                .requires(Items.WHEAT_SEEDS)
+                .requires(Items.MELON_SEEDS)
+                .requires(Items.BONE_MEAL)
+                .unlockedBy(getHasName(Items.WHEAT_SEEDS), has(Items.WHEAT_SEEDS))
+                .save(output, PCReferences.MODID + ".poultry_mash");
     }
 
     private void butchery() {

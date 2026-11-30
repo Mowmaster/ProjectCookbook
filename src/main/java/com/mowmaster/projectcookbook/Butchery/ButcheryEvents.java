@@ -1,8 +1,10 @@
 package com.mowmaster.projectcookbook.Butchery;
 
+import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.Husbandry.HusbandryEvents;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
+import com.mowmaster.projectcookbook.Registry.PCAttachments;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
@@ -17,6 +19,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 /**
  * Adult mobs in projectcookbook:carcasses killed by a player holding a butcher's knife leave their body behind
  * (a CarcassEntity, drawn as the mob) instead of their meat and hide; other drops, like a sheep's wool, stay.
+ * The carcass's quality comes from the animal's care (Husbandry), a star better for a clean one-hit kill and a star
+ * worse for a drawn-out one (3 hits or more); a fattened animal's carcass gives more cuts (projectcookbook:fatness).
  */
 @EventBusSubscriber(modid = PCReferences.MODID)
 public class ButcheryEvents {
@@ -33,7 +37,13 @@ public class ButcheryEvents {
         ItemStack carcassItem = new ItemStack(PCButchery.CARCASS.get());
         carcassItem.set(PCDataComponents.CARCASS.get(), CarcassMob.of(mob));
         // A well-cared-for animal gives a better carcass (Husbandry)
-        QualityHelper.withLevel(carcassItem, HusbandryEvents.productQuality(mob));
+        int hits = HusbandryEvents.hitsToKill(mob);
+        int killBonus = hits <= 1 ? 1 : hits >= 3 ? -1 : 0;
+        QualityHelper.withLevel(carcassItem, HusbandryEvents.productQuality(mob) + killBonus);
+        if (HusbandryEvents.livestock(mob) != null) {
+            int fatness = mob.getData(PCAttachments.ANIMAL_CARE).fatness();
+            if (fatness > 0) carcassItem.set(PCDataComponents.FATNESS.get(), Math.min(fatness, AnimalCare.MAX_FATNESS));
+        }
 
         CarcassEntity carcass = new CarcassEntity(PCEntities.CARCASS.get(), mob.level());
         carcass.setCarcass(carcassItem);

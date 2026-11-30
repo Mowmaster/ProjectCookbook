@@ -2,6 +2,7 @@ package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
+import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
 import com.mowmaster.projectcookbook.Husbandry.LivestockData;
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
 import net.minecraft.world.entity.EntityType;
@@ -87,6 +88,12 @@ public class PCDataMaps {
             .synced(LivestockData.CODEC, false)
             .build();
 
+    /** Feeds that fatten animals up for more cuts of meat, and which animals they're for. */
+    public static final DataMapType<Item, FatteningFeed> FATTENING_FEEDS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "fattening_feeds"), Registries.ITEM, FatteningFeed.CODEC)
+            .synced(FatteningFeed.CODEC, false)
+            .build();
+
     /** Curing rack recipes, keyed by the raw item. */
     public static final DataMapType<Item, CuringRecipe> CURING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "curing"), Registries.ITEM, CuringRecipe.CODEC)
@@ -117,5 +124,6 @@ public class PCDataMaps {
         event.register(CARCASSES);
         event.register(CURING);
         event.register(LIVESTOCK);
+        event.register(FATTENING_FEEDS);
     }
 }

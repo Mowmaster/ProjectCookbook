@@ -3,23 +3,37 @@ package com.mowmaster.projectcookbook.Husbandry;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import com.mowmaster.projectcookbook.Registry.PCAttachments;
+import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.cow.Cow;
+import net.minecraft.world.entity.animal.cow.MushroomCow;
+import net.minecraft.world.entity.animal.fox.Fox;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -31,26 +45,72 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
 
 /**
- * Husbandry: tracks farm animals' care (feeding, brushing, crowding, checked daily) and gives their products a quality
- * from it: milk from cows and goats, eggs, and (ButcheryEvents) carcasses. Also honey, whose quality comes from the
- * variety of flowers around the hive.
+ * Husbandry: tracks farm animals' care (AnimalCare: feeding, brushing, stress, pasture, fattening, genetics, checked
+ * daily) and gives their products a quality from it: milk from cows and goats, eggs, and (ButcheryEvents) carcasses.
+ * Also honey, whose quality comes from the variety of flowers around the hive.
  */
 @EventBusSubscriber(modid = PCReferences.MODID)
 public class HusbandryEvents {
     private static final long TICKS_PER_DAY = 24000L;
     private static final int CHECK_INTERVAL = 100;
     private static final int FLOWER_RADIUS = 5;
+    /** Monsters and predators this close stress an animal; within CLOSE_THREAT they do even out of sight. */
+    private static final double THREAT_RADIUS = 12.0;
+    private static final double CLOSE_THREAT = 5.0;
+    private static final int EXPOSED_STRESS = 1;
+    private static final int STORM_STRESS = 2;
+    private static final int THREAT_STRESS = 2;
+    private static final int HURT_STRESS = 5;
+    /** Hits more than this far apart (ticks) aren't the same fight. */
+    private static final int HIT_MEMORY = 600;
+
+    // Genetics at birth
+    private static final int CLOSE_INBRED = -20;
+    private static final int DISTANT_INBRED = -8;
+    private static final int UNRELATED = 2;
+    private static final int CROSSBRED = 8;
+    private static final int GENE_DRIFT = 3;
+
+    /** Hits a mob has taken in its current fight, and when the last one was (server only; not saved). */
+    private static final Map<LivingEntity, int[]> HITS = new WeakHashMap<>();
 
     public static @Nullable LivestockData livestock(Entity entity) {
         return entity.getType().builtInRegistryHolder().getData(PCDataMaps.LIVESTOCK);
+    }
+
+    /**
+     * An animal's breed, for crossbreeding and traits: its vanilla variant (cows, pigs, chickens: temperate, warm or
+     * cold; rabbits; mooshrooms) or a sheep's colour. Null for animals without one.
+     */
+    public static @Nullable String variant(Entity animal) {
+        Holder<?> holder = animal.get(DataComponents.COW_VARIANT);
+        if (holder == null) holder = animal.get(DataComponents.PIG_VARIANT);
+        if (holder == null) holder = animal.get(DataComponents.CHICKEN_VARIANT);
+        if (holder != null) return holder.getRegisteredName();
+        Rabbit.Variant rabbit = animal.get(DataComponents.RABBIT_VARIANT);
+        if (rabbit != null) return rabbit.getSerializedName();
+        MushroomCow.Variant mooshroom = animal.get(DataComponents.MOOSHROOM_VARIANT);
+        if (mooshroom != null) return mooshroom.getSerializedName();
+        DyeColor sheep = animal.get(DataComponents.SHEEP_COLOR);
+        if (sheep != null) return sheep.getName();
+        return null;
+    }
+
+    public static AnimalTrait trait(Entity animal) {
+        return AnimalTrait.of(variant(animal));
     }
 
     /** The quality an animal's products have now (0 for animals whose care isn't tracked). */
@@ -69,23 +129,78 @@ public class HusbandryEvents {
         LivestockData data = livestock(animal);
         if (data == null) return;
 
+        Level level = animal.level();
         AnimalCare care = animal.getData(PCAttachments.ANIMAL_CARE);
-        long day = animal.level().getOverworldClockTime() / TICKS_PER_DAY;
-        boolean crowded = animal.level().getEntitiesOfClass(Animal.class, animal.getBoundingBox().inflate(data.crowdRadius()),
+        AnimalTrait trait = trait(animal);
+        long day = level.getOverworldClockTime() / TICKS_PER_DAY;
+        boolean changed = care.rollGenetics(animal.getRandom());
+        int stressBefore = stressLevel(care.stress());
+
+        // What's bothering it right now
+        int now = 0;
+        boolean crowded = level.getEntitiesOfClass(Animal.class, animal.getBoundingBox().inflate(data.crowdRadius()),
                 other -> other.getType() == animal.getType()).size() > data.crowdLimit();
-        boolean changed = false;
-        if (crowded != care.crowded()) {
-            care.setCrowded(crowded);
-            changed = true;
+        if (crowded) now |= AnimalCare.NOW_CROWDED;
+        // Out in the rain, snow or a storm with no roof over it
+        if (level.precipitationAt(animal.blockPosition()) != Biome.Precipitation.NONE) {
+            now |= AnimalCare.NOW_EXPOSED;
+            if (trait != AnimalTrait.HARDY) care.addStress(level.isThundering() ? STORM_STRESS : EXPOSED_STRESS);
         }
+        // Monsters or predators close by, or in sight
+        boolean threat = !level.getEntities(animal, animal.getBoundingBox().inflate(THREAT_RADIUS),
+                other -> isThreat(other) && (other.distanceToSqr(animal) < CLOSE_THREAT * CLOSE_THREAT || animal.hasLineOfSight(other))).isEmpty();
+        if (threat) {
+            now |= AnimalCare.NOW_THREATENED;
+            care.addStress(trait == AnimalTrait.CALM ? THREAT_STRESS / 2 : THREAT_STRESS);
+        }
+        // Players see how stressed it is: tell them when that changes
+        if (stressLevel(care.stress()) != stressBefore) changed = true;
+        if (care.setNow(now)) changed = true;
+        // How far it's wandered today
+        if (care.wander(animal.blockPosition())) changed = true;
+
         if (care.day() < 0) {
             care.setDay(day);
             changed = true;
         } else if (day > care.day()) {
-            care.endDay(day);
+            care.endDay(day, trait, animal.blockPosition());
             changed = true;
         }
         if (changed) animal.syncData(PCAttachments.ANIMAL_CARE);
+    }
+
+    private static int stressLevel(int stress) {
+        return stress >= AnimalCare.STRESS_HIGH ? 2 : stress >= AnimalCare.STRESS_UNEASY ? 1 : 0;
+    }
+
+    /** Monsters, and predators that hunt farm animals (wild wolves, foxes). */
+    private static boolean isThreat(Entity entity) {
+        if (!entity.isAlive()) return false;
+        if (entity instanceof Enemy) return true;
+        if (entity instanceof Wolf wolf) return !wolf.isTame();
+        return entity instanceof Fox;
+    }
+
+    // ---- Stress from being hurt, and how many hits it took to kill ----
+
+    @SubscribeEvent
+    public static void onLivingDamage(LivingDamageEvent.Post event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide()) return;
+        boolean tracked = livestock(entity) != null;
+        if (!tracked && entity.getType().builtInRegistryHolder().getData(PCDataMaps.CARCASSES) == null) return;
+        int tick = entity.tickCount;
+        int[] hits = HITS.computeIfAbsent(entity, e -> new int[] {0, tick});
+        if (tick - hits[1] > HIT_MEMORY) hits[0] = 0;
+        hits[0]++;
+        hits[1] = tick;
+        if (tracked) entity.getData(PCAttachments.ANIMAL_CARE).addStress(HURT_STRESS);
+    }
+
+    /** How many hits it took to kill a mob that just died (1 for an unknown or one-hit kill). */
+    public static int hitsToKill(LivingEntity mob) {
+        int[] hits = HITS.remove(mob);
+        return hits == null ? 1 : Math.max(1, hits[0]);
     }
 
     // ---- Feeding, brushing, milking ----
@@ -97,6 +212,34 @@ public class HusbandryEvents {
         ItemStack stack = event.getItemStack();
         Level level = event.getLevel();
         AnimalCare care = animal.getData(PCAttachments.ANIMAL_CARE);
+
+        // Fattening feed: once a day, grown and happy animals only
+        FatteningFeed fattening = stack.typeHolder().getData(PCDataMaps.FATTENING_FEEDS);
+        if (fattening != null && fattening.feeds(animal.getType())) {
+            event.setCanceled(true);
+            String problem = animal.isBaby() ? "too_young" : care.care() < AnimalCare.FATTEN_MIN_CARE ? "too_unhappy" : care.fattenedToday() ? "already_fattened" : null;
+            if (problem != null) {
+                if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("husbandry." + PCReferences.MODID + "." + problem, AnimalCare.FATTEN_MIN_CARE));
+                event.setCancellationResult(InteractionResult.FAIL);
+                return;
+            }
+            if (level instanceof ServerLevel serverLevel) {
+                boolean overfed = care.fatness() >= AnimalCare.MAX_FATNESS;
+                if (overfed) {
+                    care.overfeed();
+                    player.sendOverlayMessage(Component.translatable("husbandry." + PCReferences.MODID + ".overfed"));
+                } else {
+                    care.fatten();
+                }
+                animal.syncData(PCAttachments.ANIMAL_CARE);
+                stack.consume(1, player);
+                serverLevel.playSound(null, animal.getX(), animal.getY(), animal.getZ(), SoundEvents.GENERIC_EAT.value(), SoundSource.NEUTRAL, 1.0F, 0.8F);
+                serverLevel.sendParticles(overfed ? ParticleTypes.ANGRY_VILLAGER : ParticleTypes.HAPPY_VILLAGER, animal.getX(), animal.getY() + animal.getBbHeight(), animal.getZ(), 4, 0.3, 0.2, 0.3, 0.0);
+                animal.gameEvent(GameEvent.EAT);
+            }
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
 
         // Brushing: once a day
         if (stack.is(Items.BRUSH)) {
@@ -148,12 +291,58 @@ public class HusbandryEvents {
 
     // ---- Babies ----
 
-    /** A baby starts halfway between the default and its parents' average care. */
+    /**
+     * A baby starts halfway between the default and its parents' average care. Its genetics are its parents' average,
+     * give or take, lowered by inbreeding (parents that share a parent, or are parent and child; less for shared
+     * grandparents) and raised by crossbreeding two different breeds.
+     */
     @SubscribeEvent
     public static void onBabySpawn(BabyEntitySpawnEvent event) {
-        if (event.getChild() == null || livestock(event.getChild()) == null) return;
-        int parents = (event.getParentA().getData(PCAttachments.ANIMAL_CARE).care() + event.getParentB().getData(PCAttachments.ANIMAL_CARE).care()) / 2;
-        event.getChild().getData(PCAttachments.ANIMAL_CARE).setCare((AnimalCare.START + parents) / 2);
+        AgeableMob child = event.getChild();
+        if (child == null || livestock(child) == null) return;
+        Mob parentA = event.getParentA(), parentB = event.getParentB();
+        AnimalCare careA = parentA.getData(PCAttachments.ANIMAL_CARE), careB = parentB.getData(PCAttachments.ANIMAL_CARE);
+        AnimalCare baby = child.getData(PCAttachments.ANIMAL_CARE);
+        baby.setCare((AnimalCare.START + (careA.care() + careB.care()) / 2) / 2);
+
+        careA.rollGenetics(parentA.getRandom());
+        careB.rollGenetics(parentB.getRandom());
+        int genes = (careA.genetics() + careB.genetics()) / 2 + child.getRandom().nextInt(GENE_DRIFT * 2 + 1) - GENE_DRIFT;
+        boolean inbred = false, crossbred = false;
+        if (closelyRelated(parentA.getUUID(), careA, parentB.getUUID(), careB)) {
+            genes += CLOSE_INBRED;
+            inbred = true;
+        } else if (distantlyRelated(parentA.getUUID(), careA, parentB.getUUID(), careB)) {
+            genes += DISTANT_INBRED;
+            inbred = true;
+        } else {
+            String variantA = variant(parentA), variantB = variant(parentB);
+            crossbred = variantA != null && variantB != null && !variantA.equals(variantB);
+            genes += crossbred ? CROSSBRED : UNRELATED;
+        }
+        baby.setGenetics(genes);
+        baby.setLineage(AnimalCare.lineageOf(parentA.getUUID(), careA, parentB.getUUID(), careB));
+
+        if (child.level() instanceof ServerLevel serverLevel && (inbred || crossbred)) {
+            serverLevel.sendParticles(inbred ? ParticleTypes.SMOKE : ParticleTypes.HAPPY_VILLAGER, parentA.getX(), parentA.getY() + parentA.getBbHeight(), parentA.getZ(), 6, 0.4, 0.3, 0.4, 0.0);
+        }
+    }
+
+    private static boolean closelyRelated(UUID a, AnimalCare careA, UUID b, AnimalCare careB) {
+        if (careA.parents().contains(b) || careB.parents().contains(a)) return true;
+        for (UUID parent : careA.parents()) {
+            if (careB.parents().contains(parent)) return true;
+        }
+        return false;
+    }
+
+    private static boolean distantlyRelated(UUID a, AnimalCare careA, UUID b, AnimalCare careB) {
+        List<UUID> lineageA = careA.lineage(), lineageB = careB.lineage();
+        if (lineageA.contains(b) || lineageB.contains(a)) return true;
+        for (UUID ancestor : lineageA) {
+            if (lineageB.contains(ancestor)) return true;
+        }
+        return false;
     }
 
     // ---- Eggs ----
@@ -163,7 +352,7 @@ public class HusbandryEvents {
     public static void onEntityJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || event.loadedFromDisk() || !(event.getEntity() instanceof ItemEntity item)) return;
         ItemStack stack = item.getItem();
-        if (!stack.is(Tags.Items.EGGS) || stack.has(com.mowmaster.projectcookbook.Registry.PCDataComponents.QUALITY.get())) return;
+        if (!stack.is(Tags.Items.EGGS) || stack.has(PCDataComponents.QUALITY.get())) return;
         for (Animal hen : event.getLevel().getEntitiesOfClass(Animal.class, item.getBoundingBox().inflate(0.6), a -> livestock(a) != null && !a.isBaby())) {
             ItemStack stamped = stack.copy();
             QualityHelper.withLevel(stamped, productQuality(hen));

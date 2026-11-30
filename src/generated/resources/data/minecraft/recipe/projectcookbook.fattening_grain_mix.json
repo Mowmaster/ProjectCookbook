@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:beetroot",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:fattening_grain_mix"
+  }
+}

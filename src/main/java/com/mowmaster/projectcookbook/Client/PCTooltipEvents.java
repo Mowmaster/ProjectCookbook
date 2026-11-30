@@ -1,6 +1,8 @@
 package com.mowmaster.projectcookbook.Client;
 
 import com.mowmaster.projectcookbook.Butchery.CarcassMob;
+import com.mowmaster.projectcookbook.Butchery.HangingCarcassEntity;
+import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
 import com.mowmaster.projectcookbook.Food.FreshState;
 import com.mowmaster.projectcookbook.Food.Freshness;
 import com.mowmaster.projectcookbook.Food.Temperature;
@@ -60,6 +62,24 @@ public class PCTooltipEvents {
                 first = false;
             }
             lines.add(Component.translatable(PREFIX + "food_groups", list).withStyle(ChatFormatting.GRAY));
+        }
+
+        // A fattened animal's carcass
+        Integer fatness = stack.get(PCDataComponents.FATNESS.get());
+        if (fatness != null) {
+            lines.add(Component.translatable(PREFIX + "fatness", HangingCarcassEntity.fatnessDots(fatness)).withStyle(ChatFormatting.GOLD));
+        }
+
+        // Fattening feed: which animals it's for
+        FatteningFeed feed = stack.typeHolder().getData(PCDataMaps.FATTENING_FEEDS);
+        if (feed != null && !feed.animals().isEmpty()) {
+            MutableComponent animals = Component.empty();
+            for (int i = 0; i < feed.animals().size(); i++) {
+                if (i > 0) animals.append(", ");
+                animals.append(feed.animals().get(i).getDescription());
+            }
+            lines.add(Component.translatable(PREFIX + "fattening_feed", animals).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(PREFIX + "fattening_feed_how").withStyle(ChatFormatting.DARK_GRAY));
         }
 
         QualityTool tool = stack.typeHolder().getData(PCDataMaps.QUALITY_TOOLS);

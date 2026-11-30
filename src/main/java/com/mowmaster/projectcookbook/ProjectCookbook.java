@@ -7,6 +7,7 @@ import com.mowmaster.projectcookbook.Registry.PCBlocks;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
 import com.mowmaster.projectcookbook.Registry.PCCreativeTabs;
+import com.mowmaster.projectcookbook.Registry.PCHusbandry;
 import com.mowmaster.projectcookbook.Registry.PCMobEffects;
 import com.mowmaster.projectcookbook.Registry.PCConsumeEffects;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
@@ -49,6 +50,7 @@ public class ProjectCookbook {
         PCEntities.register(modEventBus);
         PCCooking.register(modEventBus);
         PCButchery.register(modEventBus);
+        PCHusbandry.register(modEventBus);
         PCCreativeTabs.register(modEventBus);
         PCMobEffects.register(modEventBus);
 
