@@ -34,6 +34,9 @@ import java.util.UUID;
  *     it. Good genes add quality, bad genes take it away.</li>
  * </ul>
  * Care (and genetics) set the quality of what the animal gives: carcass, milk, eggs.
+ *
+ * Only tagged animals (an Animal Tag on the ear, or born to two tagged parents) are looked after this way; animals
+ * in the wild, and farm animals a player leaves untagged, behave as in vanilla.
  */
 public class AnimalCare {
     public static final int MAX = 100;
@@ -93,7 +96,8 @@ public class AnimalCare {
             Codec.INT.optionalFieldOf("roam", 0).forGetter(c -> c.roam),
             Codec.INT.optionalFieldOf("genetics", GENES_UNSET).forGetter(c -> c.genetics),
             UUIDUtil.CODEC.listOf().optionalFieldOf("lineage", List.of()).forGetter(c -> c.lineage),
-            Codec.INT.optionalFieldOf("last_change", 0).forGetter(c -> c.lastChange)
+            Codec.INT.optionalFieldOf("last_change", 0).forGetter(c -> c.lastChange),
+            Codec.BOOL.optionalFieldOf("tagged", false).forGetter(c -> c.tagged)
     ).apply(instance, AnimalCare::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, AnimalCare> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
@@ -115,13 +119,14 @@ public class AnimalCare {
     private List<UUID> lineage;
     /** How much care changed at the last daily check, for players. */
     private int lastChange;
+    private boolean tagged;
 
     public AnimalCare() {
-        this(START, -1L, false, 0, false, 0, 0, 0, false, 0, Optional.empty(), 0, GENES_UNSET, List.of(), 0);
+        this(START, -1L, false, 0, false, 0, 0, 0, false, 0, Optional.empty(), 0, GENES_UNSET, List.of(), 0, false);
     }
 
     private AnimalCare(int care, long day, boolean fed, int feedLevel, boolean brushed, int now, int fatness, int streak, boolean fattened,
-                       int stress, Optional<BlockPos> anchor, int roam, int genetics, List<UUID> lineage, int lastChange) {
+                       int stress, Optional<BlockPos> anchor, int roam, int genetics, List<UUID> lineage, int lastChange, boolean tagged) {
         this.care = Mth.clamp(care, 0, MAX);
         this.day = day;
         this.fed = fed;
@@ -137,6 +142,7 @@ public class AnimalCare {
         this.genetics = genetics;
         this.lineage = List.copyOf(lineage);
         this.lastChange = lastChange;
+        this.tagged = tagged;
     }
 
     public int care() { return care; }
@@ -156,6 +162,12 @@ public class AnimalCare {
     public int genetics() { return genetics; }
     public List<UUID> lineage() { return lineage; }
     public int lastChange() { return lastChange; }
+    public boolean tagged() { return tagged; }
+
+    /** Tags it: from now on it's looked after (care, products' quality, fattening, genetics). */
+    public void tag() {
+        tagged = true;
+    }
 
     public List<UUID> parents() {
         return lineage.subList(0, Math.min(2, lineage.size()));

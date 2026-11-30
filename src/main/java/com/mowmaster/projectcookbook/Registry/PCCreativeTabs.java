@@ -90,12 +90,14 @@ public class PCCreativeTabs {
             })
             .build());
 
-    /** Husbandry: fattening feeds (and later more for raising animals). */
+    /** Husbandry: animal tags, the guide, fattening feeds. */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> HUSBANDRY = TABS.register("husbandry", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".husbandry"))
             .icon(() -> new ItemStack(PCHusbandry.FATTENING_GRAIN_MIX.get()))
             .withTabsBefore(BUTCHERY.getKey())
             .displayItems((parameters, output) -> {
+                output.accept(PCHusbandry.ANIMAL_TAG.get());
+                output.accept(PCHusbandry.GUIDE_TO_ANIMAL_HUSBANDRY.get());
                 output.accept(PCHusbandry.FATTENING_GRAIN_MIX.get());
                 output.accept(PCHusbandry.HOG_SLOP.get());
                 output.accept(PCHusbandry.POULTRY_MASH.get());

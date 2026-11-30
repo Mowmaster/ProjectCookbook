@@ -1,5 +1,7 @@
 package com.mowmaster.projectcookbook;
 
+import com.mowmaster.mowlib.reading.ReadingSight;
+import com.mowmaster.projectcookbook.Husbandry.GuideToAnimalHusbandryItem;
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.Registry.PCAttachments;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
@@ -63,6 +65,9 @@ public class ProjectCookbook {
     private void commonSetup(FMLCommonSetupEvent event) {
         // Some common setup code
         LOGGER.info("HELLO FROM COMMON SETUP");
+
+        // Holding the Guide to Animal Husbandry shows MowLib's reading HUD (the guide's paper lists the animal's care)
+        ReadingSight.addCondition(GuideToAnimalHusbandryItem::isHeld);
 
 
         LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());

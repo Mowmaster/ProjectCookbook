@@ -28,6 +28,8 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    // MowLib is published to the local Maven repository (publishToMavenLocal in the MowLib project)
+    mavenLocal()
 }
 
 base {
@@ -111,6 +113,14 @@ configurations {
 }
 
 dependencies {
+    // MowLib (shared library), bundled with Jar-in-Jar so players don't install it separately
+    jarJar(implementation(group: "com.mowmaster.mowlib", name: "mowlib-${minecraft_version}")) {
+        version {
+            strictly "[0.0.6,1.0.0)"
+            prefer "0.0.6"
+        }
+    }
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_nugget",
+    "minecraft:paper",
+    "minecraft:leather"
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:animal_tag"
+  }
+}

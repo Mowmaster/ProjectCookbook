@@ -79,6 +79,8 @@ public class PCBasicModelProvider extends ModelProvider {
         }
 
         // Husbandry
+        itemModels.generateFlatItem(PCHusbandry.ANIMAL_TAG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCHusbandry.GUIDE_TO_ANIMAL_HUSBANDRY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCHusbandry.FATTENING_GRAIN_MIX.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCHusbandry.HOG_SLOP.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCHusbandry.POULTRY_MASH.get(), ModelTemplates.FLAT_ITEM);

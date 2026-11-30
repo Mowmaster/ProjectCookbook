@@ -291,6 +291,17 @@ public class PCBasicRecipeProvider extends RecipeProvider {
     }
 
     private void husbandry() {
+        shapeless(RecipeCategory.MISC, PCHusbandry.ANIMAL_TAG.get(), 4)
+                .requires(Items.IRON_NUGGET)
+                .requires(Items.PAPER)
+                .requires(Items.LEATHER)
+                .unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
+                .save(output, PCReferences.MODID + ".animal_tag");
+        shapeless(RecipeCategory.MISC, PCHusbandry.GUIDE_TO_ANIMAL_HUSBANDRY.get(), 1)
+                .requires(Items.BOOK)
+                .requires(Items.WHEAT)
+                .unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
+                .save(output, PCReferences.MODID + ".guide_to_animal_husbandry");
         shapeless(RecipeCategory.FOOD, PCHusbandry.FATTENING_GRAIN_MIX.get(), 4)
                 .requires(Items.WHEAT)
                 .requires(Items.WHEAT)

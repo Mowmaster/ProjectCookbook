@@ -5,6 +5,7 @@ import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import com.mowmaster.projectcookbook.Registry.PCAttachments;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import com.mowmaster.projectcookbook.Registry.PCDataMaps;
+import com.mowmaster.projectcookbook.Registry.PCHusbandry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -61,6 +62,9 @@ import java.util.WeakHashMap;
  * Husbandry: tracks farm animals' care (AnimalCare: feeding, brushing, stress, pasture, fattening, genetics, checked
  * daily) and gives their products a quality from it: milk from cows and goats, eggs, and (ButcheryEvents) carcasses.
  * Also honey, whose quality comes from the variety of flowers around the hive.
+ *
+ * Only tagged animals (an Animal Tag used on them, or born to two tagged parents) are looked after; the rest are
+ * left as vanilla has them.
  */
 @EventBusSubscriber(modid = PCReferences.MODID)
 public class HusbandryEvents {
@@ -113,10 +117,17 @@ public class HusbandryEvents {
         return AnimalTrait.of(variant(animal));
     }
 
-    /** The quality an animal's products have now (0 for animals whose care isn't tracked). */
+    /** A tagged farm animal's care, or null (not livestock, or not tagged). Doesn't add care to animals without it. */
+    public static @Nullable AnimalCare care(Entity animal) {
+        if (livestock(animal) == null) return null;
+        AnimalCare care = animal.getExistingDataOrNull(PCAttachments.ANIMAL_CARE);
+        return care != null && care.tagged() ? care : null;
+    }
+
+    /** The quality a tagged animal's products have now (0 for animals whose care isn't tracked). */
     public static int productQuality(Entity animal) {
-        if (livestock(animal) == null) return 0;
-        return animal.getData(PCAttachments.ANIMAL_CARE).qualityLevel();
+        AnimalCare care = care(animal);
+        return care == null ? 0 : care.qualityLevel();
     }
 
     // ---- The daily check ----
@@ -127,10 +138,10 @@ public class HusbandryEvents {
         // Spread the checks out over the interval rather than all on one tick
         if ((animal.tickCount + animal.getId()) % CHECK_INTERVAL != 0) return;
         LivestockData data = livestock(animal);
-        if (data == null) return;
+        AnimalCare care = care(animal);
+        if (data == null || care == null) return;
 
         Level level = animal.level();
-        AnimalCare care = animal.getData(PCAttachments.ANIMAL_CARE);
         AnimalTrait trait = trait(animal);
         long day = level.getOverworldClockTime() / TICKS_PER_DAY;
         boolean changed = care.rollGenetics(animal.getRandom());
@@ -187,23 +198,23 @@ public class HusbandryEvents {
     public static void onLivingDamage(LivingDamageEvent.Post event) {
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide()) return;
-        boolean tracked = livestock(entity) != null;
-        if (!tracked && entity.getType().builtInRegistryHolder().getData(PCDataMaps.CARCASSES) == null) return;
+        AnimalCare care = care(entity);
+        if (care == null) return;
         int tick = entity.tickCount;
         int[] hits = HITS.computeIfAbsent(entity, e -> new int[] {0, tick});
         if (tick - hits[1] > HIT_MEMORY) hits[0] = 0;
         hits[0]++;
         hits[1] = tick;
-        if (tracked) entity.getData(PCAttachments.ANIMAL_CARE).addStress(HURT_STRESS);
+        care.addStress(HURT_STRESS);
     }
 
-    /** How many hits it took to kill a mob that just died (1 for an unknown or one-hit kill). */
+    /** How many hits it took to kill a tagged animal that just died (1 for a one-hit kill or an untracked mob). */
     public static int hitsToKill(LivingEntity mob) {
         int[] hits = HITS.remove(mob);
         return hits == null ? 1 : Math.max(1, hits[0]);
     }
 
-    // ---- Feeding, brushing, milking ----
+    // ---- Tagging, feeding, brushing, milking ----
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
@@ -211,15 +222,49 @@ public class HusbandryEvents {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         Level level = event.getLevel();
-        AnimalCare care = animal.getData(PCAttachments.ANIMAL_CARE);
+        String key = "husbandry." + PCReferences.MODID + ".";
+
+        // Tagging: from now on it's looked after
+        if (stack.is(PCHusbandry.ANIMAL_TAG.get())) {
+            event.setCanceled(true);
+            AnimalCare existing = care(animal);
+            if (existing != null) {
+                if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(key + "already_tagged"));
+                event.setCancellationResult(InteractionResult.FAIL);
+                return;
+            }
+            if (level instanceof ServerLevel serverLevel) {
+                AnimalCare care = animal.getData(PCAttachments.ANIMAL_CARE);
+                care.tag();
+                care.rollGenetics(animal.getRandom());
+                animal.syncData(PCAttachments.ANIMAL_CARE);
+                stack.consume(1, player);
+                serverLevel.playSound(null, animal.getX(), animal.getY(), animal.getZ(), SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.NEUTRAL, 1.0F, 1.2F);
+                serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, animal.getX(), animal.getY() + animal.getBbHeight(), animal.getZ(), 4, 0.3, 0.2, 0.3, 0.0);
+                player.sendOverlayMessage(Component.translatable(key + "tagged", animal.getName()));
+            }
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
+
+        FatteningFeed fattening = stack.typeHolder().getData(PCDataMaps.FATTENING_FEEDS);
+        AnimalCare care = care(animal);
+        if (care == null) {
+            // Untagged: vanilla, apart from fattening feed, which only works on tagged animals
+            if (fattening != null && fattening.feeds(animal.getType())) {
+                if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(key + "not_tagged"));
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.FAIL);
+            }
+            return;
+        }
 
         // Fattening feed: once a day, grown and happy animals only
-        FatteningFeed fattening = stack.typeHolder().getData(PCDataMaps.FATTENING_FEEDS);
         if (fattening != null && fattening.feeds(animal.getType())) {
             event.setCanceled(true);
             String problem = animal.isBaby() ? "too_young" : care.care() < AnimalCare.FATTEN_MIN_CARE ? "too_unhappy" : care.fattenedToday() ? "already_fattened" : null;
             if (problem != null) {
-                if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("husbandry." + PCReferences.MODID + "." + problem, AnimalCare.FATTEN_MIN_CARE));
+                if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(key + problem, AnimalCare.FATTEN_MIN_CARE));
                 event.setCancellationResult(InteractionResult.FAIL);
                 return;
             }
@@ -227,7 +272,7 @@ public class HusbandryEvents {
                 boolean overfed = care.fatness() >= AnimalCare.MAX_FATNESS;
                 if (overfed) {
                     care.overfeed();
-                    player.sendOverlayMessage(Component.translatable("husbandry." + PCReferences.MODID + ".overfed"));
+                    player.sendOverlayMessage(Component.translatable(key + "overfed"));
                 } else {
                     care.fatten();
                 }
@@ -292,7 +337,7 @@ public class HusbandryEvents {
     // ---- Babies ----
 
     /**
-     * A baby starts halfway between the default and its parents' average care. Its genetics are its parents' average,
+     * Two tagged parents have a tagged baby (untagged or mixed pairs have an ordinary one). It starts halfway between the default and its parents' average care. Its genetics are its parents' average,
      * give or take, lowered by inbreeding (parents that share a parent, or are parent and child; less for shared
      * grandparents) and raised by crossbreeding two different breeds.
      */
@@ -301,8 +346,11 @@ public class HusbandryEvents {
         AgeableMob child = event.getChild();
         if (child == null || livestock(child) == null) return;
         Mob parentA = event.getParentA(), parentB = event.getParentB();
-        AnimalCare careA = parentA.getData(PCAttachments.ANIMAL_CARE), careB = parentB.getData(PCAttachments.ANIMAL_CARE);
+        // Only a tagged pair has a tagged baby
+        AnimalCare careA = care(parentA), careB = care(parentB);
+        if (careA == null || careB == null) return;
         AnimalCare baby = child.getData(PCAttachments.ANIMAL_CARE);
+        baby.tag();
         baby.setCare((AnimalCare.START + (careA.care() + careB.care()) / 2) / 2);
 
         careA.rollGenetics(parentA.getRandom());
@@ -347,13 +395,13 @@ public class HusbandryEvents {
 
     // ---- Eggs ----
 
-    /** A freshly laid egg takes the quality of the chicken that laid it (the chicken standing where it appears). */
+    /** A freshly laid egg takes the quality of the tagged chicken that laid it (the chicken standing where it appears). */
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || event.loadedFromDisk() || !(event.getEntity() instanceof ItemEntity item)) return;
         ItemStack stack = item.getItem();
         if (!stack.is(Tags.Items.EGGS) || stack.has(PCDataComponents.QUALITY.get())) return;
-        for (Animal hen : event.getLevel().getEntitiesOfClass(Animal.class, item.getBoundingBox().inflate(0.6), a -> livestock(a) != null && !a.isBaby())) {
+        for (Animal hen : event.getLevel().getEntitiesOfClass(Animal.class, item.getBoundingBox().inflate(0.6), a -> care(a) != null && !a.isBaby())) {
             ItemStack stamped = stack.copy();
             QualityHelper.withLevel(stamped, productQuality(hen));
             item.setItem(stamped);
