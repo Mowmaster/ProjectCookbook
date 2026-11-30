@@ -1,0 +1,128 @@
+package com.mowmaster.projectcookbook.Registry;
+
+import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
+import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Plating.PlateTier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * One creative tab per major feature, in this order. A new feature gets its own tab here (title in the lang file
+ * as itemGroup.projectcookbook.<name>); new items go in the tab of the feature they belong to.
+ */
+public class PCCreativeTabs {
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, PCReferences.MODID);
+
+    /** Cooked and finished foods, ready to eat. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOODS = TABS.register("foods", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".foods"))
+            .icon(() -> new ItemStack(PCButchery.COOKED_RIBEYE.get()))
+            .displayItems((parameters, output) -> {
+                output.accept(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
+                output.accept(PCCooking.FRIED_EGG.get());
+                output.accept(PCButchery.COOKED_BACON.get());
+                output.accept(PCButchery.COOKED_RIBEYE.get());
+                output.accept(PCButchery.COOKED_SIRLOIN.get());
+                output.accept(PCButchery.COOKED_BRISKET.get());
+                output.accept(PCButchery.COOKED_PORK_LOIN.get());
+                output.accept(PCButchery.COOKED_HAM.get());
+                output.accept(PCButchery.COOKED_LAMB_RACK.get());
+                output.accept(PCButchery.ROAST_LEG_OF_LAMB.get());
+                output.accept(PCButchery.COOKED_CHICKEN_BREAST.get());
+                output.accept(PCButchery.COOKED_DRUMSTICK.get());
+                output.accept(PCButchery.JERKY.get());
+                output.accept(PCButchery.SALT_PORK.get());
+                output.accept(PCButchery.DRIED_FISH.get());
+            })
+            .build());
+
+    /** Raw ingredients and in-between steps: flour, dough, raw cuts, liquids. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> INGREDIENTS = TABS.register("ingredients", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".ingredients"))
+            .icon(() -> new ItemStack(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get()))
+            .withTabsBefore(FOODS.getKey())
+            .displayItems((parameters, output) -> {
+                output.accept(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get());
+                output.accept(FirstDraftItemRegistry.FIRSTDRAFT_YEAST_PRIMITIVE.get());
+                output.accept(FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE.get());
+                output.accept(FirstDraftItemRegistry.FIRSTDRAFT_WATER.get());
+                output.accept(PCButchery.RAW_BACON.get());
+                output.accept(PCButchery.RIBEYE.get());
+                output.accept(PCButchery.SIRLOIN.get());
+                output.accept(PCButchery.BRISKET.get());
+                output.accept(PCButchery.PORK_LOIN.get());
+                output.accept(PCButchery.RAW_HAM.get());
+                output.accept(PCButchery.LAMB_RACK.get());
+                output.accept(PCButchery.LEG_OF_LAMB.get());
+                output.accept(PCButchery.CHICKEN_BREAST.get());
+                output.accept(PCButchery.DRUMSTICK.get());
+                output.accept(PCButchery.BLOOD_BOTTLE.get());
+                output.accept(PCButchery.BLOOD_BUCKET.get());
+            })
+            .build());
+
+    /** Spices and seasonings. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SEASONINGS = TABS.register("seasonings", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".seasonings"))
+            .icon(() -> new ItemStack(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get()))
+            .withTabsBefore(INGREDIENTS.getKey())
+            .displayItems((parameters, output) -> {
+                output.accept(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get());
+            })
+            .build());
+
+    /** Butchery: the knife, the guide, the hook, rack and basin. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BUTCHERY = TABS.register("butchery", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".butchery"))
+            .icon(() -> new ItemStack(PCButchery.BUTCHER_KNIFE.get()))
+            .withTabsBefore(SEASONINGS.getKey())
+            .displayItems((parameters, output) -> {
+                output.accept(PCButchery.BUTCHER_KNIFE.get());
+                output.accept(PCButchery.GUIDE_TO_BUTCHERING.get());
+                output.accept(PCButchery.MEAT_HOOK_ITEM.get());
+                output.accept(PCButchery.BLOOD_BASIN_ITEM.get());
+                output.accept(PCButchery.CURING_RACK_ITEM.get());
+            })
+            .build());
+
+    /** Cooking blocks and kitchen tools: stove, cookware, cutting board, knives, mortars. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> KITCHEN = TABS.register("kitchen", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".kitchen"))
+            .icon(() -> new ItemStack(PCCooking.STOVE_ITEM.get()))
+            .withTabsBefore(BUTCHERY.getKey())
+            .displayItems((parameters, output) -> {
+                output.accept(PCCooking.STOVE_ITEM.get());
+                output.accept(PCCooking.FRYING_PAN.get());
+                output.accept(PCCooking.COOKING_POT.get());
+                output.accept(PCCooking.CUTTING_BOARD_ITEM.get());
+                output.accept(PCCooking.KITCHEN_KNIFE.get());
+                output.accept(FirstDraftItemRegistry.FIRSTDRAFT_MORTAR_AND_PESTLE.get());
+                output.accept(FirstDraftItemRegistry.STONE_MORTAR_AND_PESTLE.get());
+                output.accept(FirstDraftItemRegistry.FIRSTDRAFT_TOOL_YEAST_PRIMITIVE.get());
+                output.accept(PCCooking.BURNT_FOOD.get());
+            })
+            .build());
+
+    /** Dining: plates, the serving dish, silverware. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DINING = TABS.register("dining", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".dining"))
+            .icon(() -> new ItemStack(PCBlocks.PLATE_ITEMS.get(PlateTier.PORCELAIN).get()))
+            .withTabsBefore(KITCHEN.getKey())
+            .displayItems((parameters, output) -> {
+                for (PlateTier tier : PlateTier.values()) output.accept(PCBlocks.PLATE_ITEMS.get(tier).get());
+                output.accept(PCBlocks.UNFIRED_CLAY_PLATE.get());
+                output.accept(PCBlocks.UNFIRED_PORCELAIN_PLATE.get());
+                output.accept(PCBlocks.SERVING_DISH_ITEM.get());
+                output.accept(PCBlocks.SILVERWARE.get());
+            })
+            .build());
+
+    public static void register(IEventBus eventBus) {
+        TABS.register(eventBus);
+    }
+}

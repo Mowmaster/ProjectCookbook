@@ -1,5 +1,4 @@
 {
-  "itemGroup.projectcookbook": "Primitive Foods",
   "item.projectcookbook.mortar_and_pestle": "Basic Mortar and Pestle",
   "item.projectcookbook.flour_wheat_whole": "Course Whole Wheat Flour",
   "item.projectcookbook.bottle_sourdough_starter": "Bottle Of Sourdough Starter",
@@ -163,5 +162,11 @@
   "carcass.projectcookbook.nothing_left": "Nothing more to cut there",
   "carcass.projectcookbook.empty": "This carcass didn't come from a mob",
   "item.projectcookbook.guide_to_butchering": "Guide to Butchering",
-  "guide.projectcookbook.skin_first": "Skin it first"
+  "guide.projectcookbook.skin_first": "Skin it first",
+  "itemGroup.projectcookbook.foods": "Cookbook: Foods",
+  "itemGroup.projectcookbook.ingredients": "Cookbook: Ingredients",
+  "itemGroup.projectcookbook.seasonings": "Cookbook: Spices & Seasonings",
+  "itemGroup.projectcookbook.butchery": "Cookbook: Butchery",
+  "itemGroup.projectcookbook.kitchen": "Cookbook: Cooking Blocks",
+  "itemGroup.projectcookbook.dining": "Cookbook: Dining"
 }
