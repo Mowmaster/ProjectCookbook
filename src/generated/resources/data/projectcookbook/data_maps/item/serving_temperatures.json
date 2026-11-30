@@ -80,8 +80,44 @@
       "seconds": 120,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_brisket": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_chicken_breast": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_drumstick": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_ham": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_lamb_rack": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_pork_loin": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_ribeye": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_sirloin": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
     "projectcookbook:fried_egg": {
       "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:roast_leg_of_lamb": {
+      "seconds": 150,
       "temperature": "hot"
     }
   }

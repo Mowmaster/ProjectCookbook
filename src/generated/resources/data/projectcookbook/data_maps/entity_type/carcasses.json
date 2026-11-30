@@ -2,11 +2,24 @@
   "values": {
     "minecraft:chicken": {
       "bleed_seconds": 30,
-      "butcher_strokes": 2,
-      "cuts": [
+      "length": 0.7,
+      "regions": [
         {
-          "count": 2,
-          "id": "minecraft:chicken"
+          "cut": {
+            "id": "projectcookbook:chicken_breast"
+          },
+          "from": 0.0,
+          "name": "breast",
+          "to": 0.5
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:drumstick"
+          },
+          "from": 0.5,
+          "max_cuts": 2,
+          "name": "drumstick",
+          "to": 1.0
         }
       ],
       "replaces": [
@@ -18,17 +31,64 @@
           "count": 3,
           "id": "minecraft:feather"
         }
-      ]
+      ],
+      "total_cuts": 3
     },
     "minecraft:cow": {
-      "butcher_strokes": 5,
-      "cuts": [
+      "blood_levels": 3,
+      "leftovers": [
         {
-          "count": 5,
-          "id": "minecraft:beef"
+          "count": 2,
+          "id": "minecraft:bone"
+        }
+      ],
+      "length": 1.4,
+      "regions": [
+        {
+          "cut": {
+            "count": 2,
+            "id": "minecraft:beef"
+          },
+          "from": 0.0,
+          "max_cuts": 2,
+          "name": "chuck",
+          "to": 0.2
         },
         {
-          "id": "minecraft:bone"
+          "cut": {
+            "id": "projectcookbook:brisket"
+          },
+          "from": 0.2,
+          "name": "brisket",
+          "to": 0.4
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:ribeye"
+          },
+          "from": 0.4,
+          "max_cuts": 2,
+          "name": "ribeye",
+          "to": 0.6
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:sirloin"
+          },
+          "from": 0.6,
+          "max_cuts": 2,
+          "name": "sirloin",
+          "to": 0.8
+        },
+        {
+          "cut": {
+            "count": 2,
+            "id": "minecraft:beef"
+          },
+          "from": 0.8,
+          "max_cuts": 2,
+          "name": "round",
+          "to": 1.0
         }
       ],
       "replaces": [
@@ -40,17 +100,64 @@
           "count": 2,
           "id": "minecraft:leather"
         }
-      ]
+      ],
+      "total_cuts": 6
     },
     "minecraft:mooshroom": {
-      "butcher_strokes": 5,
-      "cuts": [
+      "blood_levels": 3,
+      "leftovers": [
         {
-          "count": 5,
-          "id": "minecraft:beef"
+          "count": 2,
+          "id": "minecraft:bone"
+        }
+      ],
+      "length": 1.4,
+      "regions": [
+        {
+          "cut": {
+            "count": 2,
+            "id": "minecraft:beef"
+          },
+          "from": 0.0,
+          "max_cuts": 2,
+          "name": "chuck",
+          "to": 0.2
         },
         {
-          "id": "minecraft:bone"
+          "cut": {
+            "id": "projectcookbook:brisket"
+          },
+          "from": 0.2,
+          "name": "brisket",
+          "to": 0.4
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:ribeye"
+          },
+          "from": 0.4,
+          "max_cuts": 2,
+          "name": "ribeye",
+          "to": 0.6
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:sirloin"
+          },
+          "from": 0.6,
+          "max_cuts": 2,
+          "name": "sirloin",
+          "to": 0.8
+        },
+        {
+          "cut": {
+            "count": 2,
+            "id": "minecraft:beef"
+          },
+          "from": 0.8,
+          "max_cuts": 2,
+          "name": "round",
+          "to": 1.0
         }
       ],
       "replaces": [
@@ -62,35 +169,80 @@
           "count": 2,
           "id": "minecraft:leather"
         }
-      ]
+      ],
+      "total_cuts": 6
     },
     "minecraft:pig": {
-      "butcher_strokes": 5,
-      "cuts": [
-        {
-          "count": 4,
-          "id": "minecraft:porkchop"
-        },
-        {
-          "count": 2,
-          "id": "projectcookbook:raw_bacon"
-        },
+      "blood_levels": 3,
+      "leftovers": [
         {
           "id": "minecraft:bone"
+        }
+      ],
+      "regions": [
+        {
+          "cut": {
+            "count": 2,
+            "id": "minecraft:porkchop"
+          },
+          "from": 0.0,
+          "max_cuts": 2,
+          "name": "shoulder",
+          "to": 0.3
+        },
+        {
+          "cut": {
+            "count": 2,
+            "id": "projectcookbook:raw_bacon"
+          },
+          "from": 0.3,
+          "max_cuts": 2,
+          "name": "belly",
+          "to": 0.55
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:pork_loin"
+          },
+          "from": 0.55,
+          "max_cuts": 2,
+          "name": "loin",
+          "to": 0.75
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:raw_ham"
+          },
+          "from": 0.75,
+          "name": "ham",
+          "to": 1.0
         }
       ],
       "replaces": [
         "minecraft:cooked_porkchop"
       ],
-      "skin_strokes": 2
+      "skin_strokes": 2,
+      "total_cuts": 5
     },
     "minecraft:rabbit": {
       "bleed_seconds": 30,
-      "butcher_strokes": 2,
-      "cuts": [
+      "length": 0.5,
+      "regions": [
         {
-          "count": 2,
-          "id": "minecraft:rabbit"
+          "cut": {
+            "id": "minecraft:rabbit"
+          },
+          "from": 0.0,
+          "name": "saddle",
+          "to": 0.5
+        },
+        {
+          "cut": {
+            "id": "minecraft:rabbit"
+          },
+          "from": 0.5,
+          "name": "legs",
+          "to": 1.0
         }
       ],
       "replaces": [
@@ -101,17 +253,44 @@
         {
           "id": "minecraft:rabbit_hide"
         }
-      ]
+      ],
+      "total_cuts": 2
     },
     "minecraft:sheep": {
       "bleed_seconds": 45,
-      "cuts": [
-        {
-          "count": 3,
-          "id": "minecraft:mutton"
-        },
+      "blood_levels": 2,
+      "leftovers": [
         {
           "id": "minecraft:bone"
+        }
+      ],
+      "length": 1.2,
+      "regions": [
+        {
+          "cut": {
+            "id": "minecraft:mutton"
+          },
+          "from": 0.0,
+          "max_cuts": 2,
+          "name": "shoulder",
+          "to": 0.35
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:lamb_rack"
+          },
+          "from": 0.35,
+          "name": "rack",
+          "to": 0.65
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:leg_of_lamb"
+          },
+          "from": 0.65,
+          "max_cuts": 2,
+          "name": "leg",
+          "to": 1.0
         }
       ],
       "replaces": [
@@ -121,7 +300,8 @@
         {
           "id": "minecraft:leather"
         }
-      ]
+      ],
+      "total_cuts": 4
     }
   }
 }

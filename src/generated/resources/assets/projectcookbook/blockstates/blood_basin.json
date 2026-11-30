@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "projectcookbook:block/blood_basin_0"
+    },
+    "level=1": {
+      "model": "projectcookbook:block/blood_basin_1"
+    },
+    "level=2": {
+      "model": "projectcookbook:block/blood_basin_2"
+    },
+    "level=3": {
+      "model": "projectcookbook:block/blood_basin_3"
+    }
+  }
+}

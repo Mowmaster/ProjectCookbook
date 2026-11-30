@@ -6,6 +6,19 @@
       "remainder": {
         "id": "minecraft:bucket"
       }
+    },
+    "projectcookbook:blood_bottle": {
+      "liquid": "projectcookbook:blood",
+      "remainder": {
+        "id": "minecraft:glass_bottle"
+      }
+    },
+    "projectcookbook:blood_bucket": {
+      "levels": 3,
+      "liquid": "projectcookbook:blood",
+      "remainder": {
+        "id": "minecraft:bucket"
+      }
     }
   }
 }

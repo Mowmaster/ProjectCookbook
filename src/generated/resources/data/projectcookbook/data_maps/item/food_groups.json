@@ -72,13 +72,46 @@
     "projectcookbook:bread_sourdough": {
       "grain": 1.0
     },
+    "projectcookbook:brisket": {
+      "protein": 1.0
+    },
+    "projectcookbook:chicken_breast": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_bacon": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_brisket": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_chicken_breast": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_drumstick": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_ham": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_lamb_rack": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_pork_loin": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_ribeye": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_sirloin": {
       "protein": 1.0
     },
     "projectcookbook:dough_sourdough": {
       "grain": 1.0
     },
     "projectcookbook:dried_fish": {
+      "protein": 1.0
+    },
+    "projectcookbook:drumstick": {
       "protein": 1.0
     },
     "projectcookbook:flour_wheat_whole": {
@@ -90,13 +123,34 @@
     "projectcookbook:jerky": {
       "protein": 1.0
     },
+    "projectcookbook:lamb_rack": {
+      "protein": 1.0
+    },
+    "projectcookbook:leg_of_lamb": {
+      "protein": 1.0
+    },
     "projectcookbook:plate_trencher": {
       "grain": 1.0
+    },
+    "projectcookbook:pork_loin": {
+      "protein": 1.0
     },
     "projectcookbook:raw_bacon": {
       "protein": 1.0
     },
+    "projectcookbook:raw_ham": {
+      "protein": 1.0
+    },
+    "projectcookbook:ribeye": {
+      "protein": 1.0
+    },
+    "projectcookbook:roast_leg_of_lamb": {
+      "protein": 1.0
+    },
     "projectcookbook:salt_pork": {
+      "protein": 1.0
+    },
+    "projectcookbook:sirloin": {
       "protein": 1.0
     },
     "projectcookbook:sourdough_starter": {

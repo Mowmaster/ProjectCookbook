@@ -54,11 +54,65 @@
       },
       "seconds": 15
     },
+    "projectcookbook:brisket": {
+      "result": {
+        "id": "projectcookbook:cooked_brisket"
+      },
+      "seconds": 40
+    },
+    "projectcookbook:chicken_breast": {
+      "result": {
+        "id": "projectcookbook:cooked_chicken_breast"
+      },
+      "seconds": 22
+    },
+    "projectcookbook:drumstick": {
+      "result": {
+        "id": "projectcookbook:cooked_drumstick"
+      },
+      "seconds": 20
+    },
+    "projectcookbook:lamb_rack": {
+      "result": {
+        "id": "projectcookbook:cooked_lamb_rack"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:leg_of_lamb": {
+      "result": {
+        "id": "projectcookbook:roast_leg_of_lamb"
+      },
+      "seconds": 40
+    },
+    "projectcookbook:pork_loin": {
+      "result": {
+        "id": "projectcookbook:cooked_pork_loin"
+      },
+      "seconds": 30
+    },
     "projectcookbook:raw_bacon": {
       "result": {
         "id": "projectcookbook:cooked_bacon"
       },
       "seconds": 15
+    },
+    "projectcookbook:raw_ham": {
+      "result": {
+        "id": "projectcookbook:cooked_ham"
+      },
+      "seconds": 40
+    },
+    "projectcookbook:ribeye": {
+      "result": {
+        "id": "projectcookbook:cooked_ribeye"
+      },
+      "seconds": 35
+    },
+    "projectcookbook:sirloin": {
+      "result": {
+        "id": "projectcookbook:cooked_sirloin"
+      },
+      "seconds": 32
     }
   }
 }
