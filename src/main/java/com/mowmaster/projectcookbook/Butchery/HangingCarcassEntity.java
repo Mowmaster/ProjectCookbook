@@ -158,6 +158,16 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
 
     // ---- Hanging ----
 
+    /**
+     * BlockAttachedEntity.setPos only records which block it's attached to; like a vanilla cushion, also move the
+     * entity there, or it stays at the world origin (and clients draw it there).
+     */
+    @Override
+    public void setPos(double x, double y, double z) {
+        setPosRaw(x, y, z);
+        super.setPos(x, y, z);
+    }
+
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
         super.onSyncedDataUpdated(accessor);
