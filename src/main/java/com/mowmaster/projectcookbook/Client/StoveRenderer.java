@@ -30,6 +30,8 @@ public class StoveRenderer implements BlockEntityRenderer<StoveBlockEntity, Stov
     private static final int MAX_FOOD = 6;
     private static final float[][] PAN_SPOTS = {{-0.12F, -0.12F}, {0.12F, -0.12F}, {-0.12F, 0.12F}, {0.12F, 0.12F}};
     private static final float[][] POT_SPOTS = {{0.0F, 0.0F}, {-0.1F, -0.08F}, {0.1F, -0.08F}, {-0.1F, 0.08F}, {0.1F, 0.08F}, {0.0F, 0.1F}};
+    /** Within this many blocks, the progress bar floats over the cookware. */
+    private static final double PROGRESS_DISTANCE = 10.0;
     /** How bright overcooked food is drawn (it looks browner/darker). */
     private static final float OVERCOOKED_BRIGHTNESS = 0.55F;
 
@@ -45,6 +47,9 @@ public class StoveRenderer implements BlockEntityRenderer<StoveBlockEntity, Stov
         public final boolean[] darkened = new boolean[MAX_FOOD];
         public @Nullable CookwareType type;
         public int foodCount;
+        /** The progress nodes floating over the cookware, or null when there's nothing cooking or the camera is far away. */
+        public net.minecraft.network.chat.@Nullable Component progress;
+        public float progressHeight;
         /** Turn around the vertical axis so the model's handle (+X) points the stored way. */
         public float rotation;
 
@@ -81,7 +86,14 @@ public class StoveRenderer implements BlockEntityRenderer<StoveBlockEntity, Stov
         state.cookware.clear();
         for (ItemStackRenderState food : state.food) food.clear();
         state.foodCount = 0;
+        state.progress = null;
         if (stove.cookwareItem() == null) return;
+
+        float ratio = stove.displayRatio();
+        if (ratio >= 0 && cameraPosition.distanceToSqr(Vec3.atCenterOf(stove.getBlockPos())) < PROGRESS_DISTANCE * PROGRESS_DISTANCE) {
+            state.progress = Doneness.progressNodes(ratio);
+            state.progressHeight = stove.cookware() == CookwareType.POT ? 1.75F : 1.5F;
+        }
 
         // Model handle points east (+X); yaw east 270, north 180, west 90, south 0 -> turn 0, 90, 180, 270
         state.rotation = Math.floorMod((int) (270 - stove.handle().toYRot()), 360);
@@ -113,6 +125,10 @@ public class StoveRenderer implements BlockEntityRenderer<StoveBlockEntity, Stov
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         if (state.cookware.isEmpty()) return;
+        // A name-tag style label facing the camera, hidden behind walls
+        if (state.progress != null) {
+            collector.submitNameTag(poseStack, new Vec3(0.5, state.progressHeight, 0.5), 0, state.progress, false, LightCoordsUtil.FULL_BRIGHT, camera);
+        }
         poseStack.pushPose();
         poseStack.translate(0.5F, 1.0F, 0.5F);
         poseStack.rotateDegrees(Axis.YP, state.rotation);

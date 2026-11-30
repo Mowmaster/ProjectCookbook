@@ -3,6 +3,8 @@ package com.mowmaster.projectcookbook.Cooking;
 import com.mowmaster.projectcookbook.PCReferences;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 
 /**
  * How far along food on the stove is, from cooking progress against the recipe's cook time:
@@ -38,6 +40,39 @@ public enum Doneness {
 
     public static boolean onFire(int progress, int cookTicks) {
         return cookTicks > 0 && progress >= cookTicks * FIRE_AT;
+    }
+
+    // ---- Progress nodes ----
+
+    public static final int NODES = 6;
+    private static final int COOKING_COLOR = 0xFFD84A;
+    private static final int PERFECT_COLOR = 0x55E055;
+    private static final int OVERCOOKED_COLOR = 0xC85A00;
+    private static final int BURNT_COLOR = 0x1A1A1A;
+    private static final int EMPTY_COLOR = 0x555555;
+
+    /**
+     * A row of nodes for cooking progress (progress / cook time): yellow nodes fill while cooking, all green when
+     * perfect, then green turns dark orange node by node while overcooking, then dark orange turns black while
+     * burning, until it catches fire.
+     */
+    public static Component progressNodes(float ratio) {
+        int[] colors = new int[NODES];
+        if (ratio < 1.0F) {
+            int filled = Math.round(ratio * NODES);
+            for (int i = 0; i < NODES; i++) colors[i] = i < filled ? COOKING_COLOR : EMPTY_COLOR;
+        } else if (ratio < PERFECT_UNTIL) {
+            java.util.Arrays.fill(colors, PERFECT_COLOR);
+        } else if (ratio < OVERCOOKED_UNTIL) {
+            int turned = Math.round((ratio - PERFECT_UNTIL) / (OVERCOOKED_UNTIL - PERFECT_UNTIL) * NODES);
+            for (int i = 0; i < NODES; i++) colors[i] = i < turned ? OVERCOOKED_COLOR : PERFECT_COLOR;
+        } else {
+            int turned = Math.round(Math.min((ratio - OVERCOOKED_UNTIL) / (FIRE_AT - OVERCOOKED_UNTIL), 1.0F) * NODES);
+            for (int i = 0; i < NODES; i++) colors[i] = i < turned ? BURNT_COLOR : OVERCOOKED_COLOR;
+        }
+        MutableComponent nodes = Component.empty();
+        for (int color : colors) nodes.append(Component.literal("■").withStyle(Style.EMPTY.withColor(color)));
+        return nodes;
     }
 
     public int qualityChange() {

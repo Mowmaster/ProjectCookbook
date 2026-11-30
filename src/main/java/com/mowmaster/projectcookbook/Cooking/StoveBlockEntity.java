@@ -110,6 +110,21 @@ public class StoveBlockEntity extends BlockEntity {
         return pan.isEmpty() && potIngredients.isEmpty() && potServings == 0;
     }
 
+    /** Cooking progress of the pot (progress / cook time), or -1 with no dish matched. */
+    public float potRatio() {
+        return potResult == null || potCookTicks <= 0 ? -1 : (float) potProgress / potCookTicks;
+    }
+
+    /** The progress bar shown over the stove: the pot, or the pan item furthest along (the next one done, or burning). -1 for none. */
+    public float displayRatio() {
+        if (cookware == CookwareType.PAN) {
+            float best = -1;
+            for (CookingSlot slot : pan) best = Math.max(best, slot.ratio());
+            return best;
+        }
+        return cookware == CookwareType.POT ? potRatio() : -1;
+    }
+
     public @Nullable Doneness potDoneness() {
         return potResult == null ? null : Doneness.of(potProgress, potCookTicks);
     }
@@ -429,11 +444,7 @@ public class StoveBlockEntity extends BlockEntity {
     }
 
     private static Component progressBar(float ratio, @Nullable Doneness doneness) {
-        int filled = Math.round(Math.min(ratio, 1.0F) * 6);
-        ChatFormatting color = doneness == null || doneness == Doneness.COOKING ? ChatFormatting.YELLOW
-                : doneness == Doneness.PERFECT ? ChatFormatting.GREEN : doneness == Doneness.OVERCOOKED ? ChatFormatting.GOLD : ChatFormatting.DARK_RED;
-        MutableComponent bar = Component.literal("■".repeat(filled)).withStyle(color)
-                .append(Component.literal("□".repeat(6 - filled)).withStyle(ChatFormatting.DARK_GRAY));
+        MutableComponent bar = Component.empty().append(Doneness.progressNodes(ratio));
         if (doneness != null && doneness != Doneness.COOKING) bar.append(" ").append(doneness.displayName());
         return bar;
     }
