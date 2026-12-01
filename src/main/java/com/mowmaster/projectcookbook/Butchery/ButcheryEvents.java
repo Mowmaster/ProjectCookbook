@@ -27,7 +27,7 @@ public class ButcheryEvents {
     public static void onLivingDrops(LivingDropsEvent event) {
         LivingEntity mob = event.getEntity();
         if (mob.level().isClientSide() || mob.isBaby()) return;
-        if (!(event.getSource().getEntity() instanceof Player player) || !player.getMainHandItem().is(PCButchery.BUTCHER_KNIFE.get())) return;
+        if (!(event.getSource().getEntity() instanceof Player player) || !ItemButchersKnife.isKnife(player.getMainHandItem())) return;
 
         CarcassData data = mob.getType().builtInRegistryHolder().getData(PCDataMaps.CARCASSES);
         if (data == null) return;

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "projectcookbook:butcher_knife_iron",
+  "result": {
+    "id": "projectcookbook:butcher_knife_netherite"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

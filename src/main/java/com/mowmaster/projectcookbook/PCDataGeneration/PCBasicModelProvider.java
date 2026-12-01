@@ -66,7 +66,10 @@ public class PCBasicModelProvider extends ModelProvider {
         // Butchery
         facingModelBlock(blockModels, PCButchery.MEAT_HOOK.get(), "meat_hook");
         facingModelBlock(blockModels, PCButchery.CURING_RACK.get(), "curing_rack");
-        itemModels.generateFlatItem(PCButchery.BUTCHER_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        // Butcher's knives: hand-made 3D models (item/butcher_knife_<tier>.json)
+        for (var knife : PCButchery.butcherKnives()) {
+            itemModels.itemModelOutput.accept(knife.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + knife.getId().getPath())));
+        }
         itemModels.generateFlatItem(PCButchery.GUIDE_TO_BUTCHERING.get(), ModelTemplates.FLAT_ITEM);
         for (Item item : new Item[] {PCButchery.CARCASS.get(), PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(),
                 PCButchery.JERKY.get(), PCButchery.SALT_PORK.get(), PCButchery.DRIED_FISH.get(), PCButchery.BLOOD_BUCKET.get(), PCButchery.BLOOD_BOTTLE.get(),

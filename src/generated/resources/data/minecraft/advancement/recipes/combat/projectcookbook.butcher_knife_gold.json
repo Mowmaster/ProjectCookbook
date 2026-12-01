@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_iron_ingot": {
+    "has_gold_ingot": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:iron_ingot"
+            "items": "#minecraft:gold_tool_materials"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "minecraft:projectcookbook.butcher_knife"
+        "recipes": "minecraft:projectcookbook.butcher_knife_gold"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_iron_ingot"
+      "has_gold_ingot"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:projectcookbook.butcher_knife"
+      "minecraft:projectcookbook.butcher_knife_gold"
     ]
   }
 }

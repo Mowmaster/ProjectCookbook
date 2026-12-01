@@ -21,6 +21,9 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -325,13 +328,26 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .save(output, PCReferences.MODID + ".poultry_mash");
     }
 
+    private void butcherKnife(Item knife, TagKey<Item> material, Item unlockedBy) {
+        shapeless(RecipeCategory.COMBAT, knife, 1)
+                .requires(material)
+                .requires(material)
+                .requires(Items.STICK)
+                .unlockedBy(getHasName(unlockedBy), has(material))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(knife).getPath());
+    }
+
     private void butchery() {
-        shapeless(RecipeCategory.COMBAT, PCButchery.BUTCHER_KNIFE.get(), 1)
-                .requires(Items.IRON_INGOT)
-                .requires(Items.IRON_INGOT)
-                .requires(Items.LEATHER)
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-                .save(output, PCReferences.MODID + ".butcher_knife");
+        // Butcher's knives: two of the tier's tool material and a stick; netherite is an upgrade of the iron knife
+        butcherKnife(PCButchery.BUTCHER_KNIFE_WOOD.get(), ItemTags.WOODEN_TOOL_MATERIALS, Items.OAK_PLANKS);
+        butcherKnife(PCButchery.BUTCHER_KNIFE_STONE.get(), ItemTags.STONE_TOOL_MATERIALS, Items.COBBLESTONE);
+        butcherKnife(PCButchery.BUTCHER_KNIFE_COPPER.get(), ItemTags.COPPER_TOOL_MATERIALS, Items.COPPER_INGOT);
+        butcherKnife(PCButchery.BUTCHER_KNIFE_IRON.get(), ItemTags.IRON_TOOL_MATERIALS, Items.IRON_INGOT);
+        butcherKnife(PCButchery.BUTCHER_KNIFE_GOLD.get(), ItemTags.GOLD_TOOL_MATERIALS, Items.GOLD_INGOT);
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(PCButchery.BUTCHER_KNIFE_IRON.get()),
+                        tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.COMBAT, PCButchery.BUTCHER_KNIFE_NETHERITE.get())
+                .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                .save(output, PCReferences.MODID + ".butcher_knife_netherite_smithing");
         shapeless(RecipeCategory.MISC, PCButchery.GUIDE_TO_BUTCHERING.get(), 1)
                 .requires(Items.BOOK)
                 .requires(Items.BONE)

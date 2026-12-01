@@ -4,7 +4,12 @@
   },
   "items": [
     "projectcookbook:guide_to_animal_husbandry",
-    "projectcookbook:butcher_knife"
+    "projectcookbook:butcher_knife_wood",
+    "projectcookbook:butcher_knife_stone",
+    "projectcookbook:butcher_knife_copper",
+    "projectcookbook:butcher_knife_iron",
+    "projectcookbook:butcher_knife_gold",
+    "projectcookbook:butcher_knife_netherite"
   ],
   "order": 7,
   "plate": {
@@ -62,7 +67,7 @@
       ],
       "button": "left",
       "ticks": 40,
-      "item": "projectcookbook:butcher_knife"
+      "item": "projectcookbook:butcher_knife_iron"
     },
     {
       "type": "idle",
@@ -121,7 +126,7 @@
       "text": {
         "translate": "guide.projectcookbook.husbandry.butchering.3"
       },
-      "ticks": 100,
+      "ticks": 110,
       "point": [
         2.5,
         1.3,
@@ -130,7 +135,7 @@
     },
     {
       "type": "idle",
-      "ticks": 100
+      "ticks": 110
     }
   ]
 }

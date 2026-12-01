@@ -3,7 +3,6 @@ package com.mowmaster.projectcookbook.Butchery;
 import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
-import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -281,7 +280,7 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
             return InteractionResult.SUCCESS;
         }
 
-        if (!stack.is(PCButchery.BUTCHER_KNIFE.get())) return InteractionResult.PASS;
+        if (!ItemButchersKnife.isKnife(stack)) return InteractionResult.PASS;
         if (level() instanceof ServerLevel serverLevel) {
             // location is relative to the entity's position (at the hook)
             float along = alongBody(getY() + location.y);

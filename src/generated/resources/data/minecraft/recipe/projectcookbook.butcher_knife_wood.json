@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "#minecraft:wooden_tool_materials",
+    "#minecraft:wooden_tool_materials",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "projectcookbook:butcher_knife_wood"
+  }
+}

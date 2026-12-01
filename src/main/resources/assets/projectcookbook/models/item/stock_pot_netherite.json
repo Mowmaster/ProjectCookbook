@@ -1,0 +1,146 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"1": "projectcookbook:item/butchery/netherite_handle",
+		"2": "projectcookbook:item/butchery/wood_handle",
+		"particle": "projectcookbook:item/butchery/netherite_handle"
+	},
+	"elements": [
+		{
+			"from": [3, 0, 3],
+			"to": [13, 12, 4],
+			"faces": {
+				"north": {"uv": [3, 4, 13, 16], "texture": "#1"},
+				"east": {"uv": [12, 11, 13, 16], "texture": "#1"},
+				"south": {"uv": [3, 4, 13, 16], "texture": "#1"},
+				"west": {"uv": [3, 11, 4, 16], "texture": "#1"},
+				"up": {"uv": [3, 3, 13, 4], "texture": "#1"},
+				"down": {"uv": [3, 12, 13, 13], "texture": "#1"}
+			}
+		},
+		{
+			"from": [3, 0, 12],
+			"to": [13, 12, 13],
+			"faces": {
+				"north": {"uv": [3, 4, 13, 16], "texture": "#1"},
+				"east": {"uv": [3, 11, 4, 16], "texture": "#1"},
+				"south": {"uv": [3, 4, 13, 16], "texture": "#1"},
+				"west": {"uv": [12, 11, 13, 16], "texture": "#1"},
+				"up": {"uv": [3, 12, 13, 13], "texture": "#1"},
+				"down": {"uv": [3, 3, 13, 4], "texture": "#1"}
+			}
+		},
+		{
+			"from": [3, 0, 4],
+			"to": [4, 12, 12],
+			"faces": {
+				"north": {"uv": [12, 11, 13, 16], "texture": "#1"},
+				"east": {"uv": [4, 4, 12, 16], "texture": "#1"},
+				"south": {"uv": [3, 11, 4, 16], "texture": "#1"},
+				"west": {"uv": [4, 4, 12, 16], "texture": "#1"},
+				"up": {"uv": [3, 4, 4, 12], "texture": "#1"},
+				"down": {"uv": [3, 4, 4, 12], "texture": "#1"}
+			}
+		},
+		{
+			"from": [12, 0, 4],
+			"to": [13, 12, 12],
+			"faces": {
+				"north": {"uv": [3, 11, 4, 16], "texture": "#1"},
+				"east": {"uv": [4, 4, 12, 16], "texture": "#1"},
+				"south": {"uv": [12, 11, 13, 16], "texture": "#1"},
+				"west": {"uv": [4, 4, 12, 16], "texture": "#1"},
+				"up": {"uv": [12, 4, 13, 12], "texture": "#1"},
+				"down": {"uv": [12, 4, 13, 12], "texture": "#1"}
+			}
+		},
+		{
+			"name": "bottom",
+			"from": [4, 0, 4],
+			"to": [12, 1, 12],
+			"faces": {
+				"north": {"uv": [4, 15, 12, 16], "texture": "#1"},
+				"east": {"uv": [4, 15, 12, 16], "texture": "#1"},
+				"south": {"uv": [4, 15, 12, 16], "texture": "#1"},
+				"west": {"uv": [4, 15, 12, 16], "texture": "#1"},
+				"up": {"uv": [4, 4, 12, 12], "texture": "#1"},
+				"down": {"uv": [4, 4, 12, 12], "texture": "#1"}
+			}
+		},
+		{
+			"from": [13, 10.5, 7],
+			"to": [15, 11.5, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 7, 0]},
+			"faces": {
+				"north": {"uv": [1, 11.5, 3, 12.5], "texture": "#2"},
+				"east": {"uv": [7, 11.5, 9, 12.5], "texture": "#2"},
+				"south": {"uv": [13, 11.5, 15, 12.5], "texture": "#2"},
+				"west": {"uv": [7, 11.5, 9, 12.5], "texture": "#2"},
+				"up": {"uv": [13, 7, 15, 9], "texture": "#2"},
+				"down": {"uv": [13, 7, 15, 9], "texture": "#2"}
+			}
+		},
+		{
+			"from": [1, 10.5, 7],
+			"to": [3, 11.5, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 7, 0]},
+			"faces": {
+				"north": {"uv": [13, 11.5, 15, 12.5], "texture": "#2"},
+				"east": {"uv": [7, 11.5, 9, 12.5], "texture": "#2"},
+				"south": {"uv": [1, 11.5, 3, 12.5], "texture": "#2"},
+				"west": {"uv": [7, 11.5, 9, 12.5], "texture": "#2"},
+				"up": {"uv": [1, 7, 3, 9], "texture": "#2"},
+				"down": {"uv": [1, 7, 3, 9], "texture": "#2"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 45, 0],
+			"translation": [0, 3, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -135, 0],
+			"translation": [0, 3, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"ground": {
+			"translation": [0, 3, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [30, -135, 0],
+			"translation": [0, 3, 0],
+			"scale": [0.8, 0.8, 0.8]
+		},
+		"fixed": {
+			"rotation": [90, 0, 0],
+			"scale": [0.7, 0.7, 0.7]
+		}
+	},
+	"groups": [
+		{
+			"name": "pot",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4]
+		},
+		{
+			"name": "handles",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [5, 6]
+		}
+	]
+}

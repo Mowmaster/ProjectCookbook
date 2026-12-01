@@ -1,0 +1,129 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"2": "projectcookbook:item/butchery/wood_handle",
+		"3": "projectcookbook:item/butchery/netherite_handle",
+		"dark": "projectcookbook:item/cookware_dark",
+		"particle": "projectcookbook:item/butchery/netherite_handle"
+	},
+	"elements": [
+		{
+			"from": [2, 0, 2],
+			"to": [14, 1.5, 3],
+			"faces": {
+				"north": {"uv": [2, 14.5, 14, 16], "texture": "#3"},
+				"east": {"uv": [13, 14.5, 14, 16], "texture": "#3"},
+				"south": {"uv": [2, 14.5, 14, 16], "texture": "#3"},
+				"west": {"uv": [2, 14.5, 3, 16], "texture": "#3"},
+				"up": {"uv": [2, 2, 14, 3], "texture": "#3"},
+				"down": {"uv": [2, 13, 14, 14], "texture": "#3"}
+			}
+		},
+		{
+			"from": [2, 0, 13],
+			"to": [14, 1.5, 14],
+			"faces": {
+				"north": {"uv": [2, 14.5, 14, 16], "texture": "#3"},
+				"east": {"uv": [2, 14.5, 3, 16], "texture": "#3"},
+				"south": {"uv": [2, 14.5, 14, 16], "texture": "#3"},
+				"west": {"uv": [13, 14.5, 14, 16], "texture": "#3"},
+				"up": {"uv": [2, 13, 14, 14], "texture": "#3"},
+				"down": {"uv": [2, 2, 14, 3], "texture": "#3"}
+			}
+		},
+		{
+			"from": [13, 0, 3],
+			"to": [14, 1.5, 13],
+			"faces": {
+				"north": {"uv": [2, 14.5, 3, 16], "texture": "#3"},
+				"east": {"uv": [3, 14.5, 13, 16], "texture": "#3"},
+				"south": {"uv": [13, 14.5, 14, 16], "texture": "#3"},
+				"west": {"uv": [3, 14.5, 13, 16], "texture": "#3"},
+				"up": {"uv": [13, 3, 14, 13], "texture": "#3"},
+				"down": {"uv": [13, 3, 14, 13], "texture": "#3"}
+			}
+		},
+		{
+			"from": [2, 0, 3],
+			"to": [3, 1.5, 13],
+			"faces": {
+				"north": {"uv": [13, 14.5, 14, 16], "texture": "#3"},
+				"east": {"uv": [3, 14.5, 13, 16], "texture": "#3"},
+				"south": {"uv": [2, 14.5, 3, 16], "texture": "#3"},
+				"west": {"uv": [3, 14.5, 13, 16], "texture": "#3"},
+				"up": {"uv": [2, 3, 3, 13], "texture": "#3"},
+				"down": {"uv": [2, 3, 3, 13], "texture": "#3"}
+			}
+		},
+		{
+			"name": "bottom",
+			"from": [3, 0, 3],
+			"to": [13, 1, 13],
+			"faces": {
+				"north": {"uv": [3, 15, 13, 16], "texture": "#3"},
+				"east": {"uv": [3, 15, 13, 16], "texture": "#3"},
+				"south": {"uv": [3, 15, 13, 16], "texture": "#3"},
+				"west": {"uv": [3, 15, 13, 16], "texture": "#3"},
+				"up": {"uv": [3, 3, 13, 13], "texture": "#dark"},
+				"down": {"uv": [3, 3, 13, 13], "texture": "#3"}
+			}
+		},
+		{
+			"name": "handle",
+			"from": [14, 0.5, 7],
+			"to": [20, 1.5, 9],
+			"faces": {
+				"north": {"uv": [0, 14.5, 6, 15.5], "texture": "#2"},
+				"east": {"uv": [7, 14.5, 9, 15.5], "texture": "#2"},
+				"south": {"uv": [10, 14.5, 16, 15.5], "texture": "#2"},
+				"west": {"uv": [7, 14.5, 9, 15.5], "texture": "#2"},
+				"up": {"uv": [10, 7, 16, 9], "texture": "#2"},
+				"down": {"uv": [10, 7, 16, 9], "texture": "#2"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 45, 0],
+			"translation": [0, 3, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -135, 0],
+			"translation": [0, 3, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"ground": {
+			"translation": [0, 3, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [30, -135, 0],
+			"translation": [0, 3, 0],
+			"scale": [0.8, 0.8, 0.8]
+		},
+		"fixed": {
+			"rotation": [90, 0, 0],
+			"scale": [0.7, 0.7, 0.7]
+		}
+	},
+	"groups": [
+		{
+			"name": "sides",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		},
+		4,
+		5
+	]
+}

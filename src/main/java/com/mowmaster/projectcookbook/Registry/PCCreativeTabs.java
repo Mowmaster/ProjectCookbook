@@ -45,7 +45,7 @@ public class PCCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> INGREDIENTS = TABS.register("ingredients", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".ingredients"))
             .icon(() -> new ItemStack(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get()))
-            .withTabsBefore(FOODS.getKey())
+            .withTabsBefore(FOODS.key())
             .displayItems((parameters, output) -> {
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_YEAST_PRIMITIVE.get());
@@ -70,7 +70,7 @@ public class PCCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SEASONINGS = TABS.register("seasonings", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".seasonings"))
             .icon(() -> new ItemStack(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get()))
-            .withTabsBefore(INGREDIENTS.getKey())
+            .withTabsBefore(INGREDIENTS.key())
             .displayItems((parameters, output) -> {
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get());
             })
@@ -79,10 +79,10 @@ public class PCCreativeTabs {
     /** Butchery: the knife, the guide, the hook, rack and basin. */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BUTCHERY = TABS.register("butchery", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".butchery"))
-            .icon(() -> new ItemStack(PCButchery.BUTCHER_KNIFE.get()))
-            .withTabsBefore(SEASONINGS.getKey())
+            .icon(() -> new ItemStack(PCButchery.BUTCHER_KNIFE_IRON.get()))
+            .withTabsBefore(SEASONINGS.key())
             .displayItems((parameters, output) -> {
-                output.accept(PCButchery.BUTCHER_KNIFE.get());
+                for (var knife : PCButchery.butcherKnives()) output.accept(knife.get());
                 output.accept(PCButchery.GUIDE_TO_BUTCHERING.get());
                 output.accept(PCButchery.MEAT_HOOK_ITEM.get());
                 output.accept(PCButchery.BLOOD_BASIN_ITEM.get());
@@ -94,7 +94,7 @@ public class PCCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> HUSBANDRY = TABS.register("husbandry", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".husbandry"))
             .icon(() -> new ItemStack(PCHusbandry.FATTENING_GRAIN_MIX.get()))
-            .withTabsBefore(BUTCHERY.getKey())
+            .withTabsBefore(BUTCHERY.key())
             .displayItems((parameters, output) -> {
                 output.accept(PCHusbandry.ANIMAL_TAG.get());
                 output.accept(PCHusbandry.GUIDE_TO_ANIMAL_HUSBANDRY.get());
@@ -108,7 +108,7 @@ public class PCCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> KITCHEN = TABS.register("kitchen", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".kitchen"))
             .icon(() -> new ItemStack(PCCooking.STOVE_ITEM.get()))
-            .withTabsBefore(HUSBANDRY.getKey())
+            .withTabsBefore(HUSBANDRY.key())
             .displayItems((parameters, output) -> {
                 output.accept(PCCooking.STOVE_ITEM.get());
                 output.accept(PCCooking.FRYING_PAN.get());
@@ -126,7 +126,7 @@ public class PCCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DINING = TABS.register("dining", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".dining"))
             .icon(() -> new ItemStack(PCBlocks.PLATE_ITEMS.get(PlateTier.PORCELAIN).get()))
-            .withTabsBefore(KITCHEN.getKey())
+            .withTabsBefore(KITCHEN.key())
             .displayItems((parameters, output) -> {
                 for (PlateTier tier : PlateTier.values()) output.accept(PCBlocks.PLATE_ITEMS.get(tier).get());
                 output.accept(PCBlocks.UNFIRED_CLAY_PLATE.get());

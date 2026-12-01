@@ -19,18 +19,28 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
+
 /** Butchery: the butcher's knife, carcasses, the meat hook and curing rack, and the cuts and cured foods they make. */
 public class PCButchery {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(PCReferences.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PCReferences.MODID);
 
-    /** A weapon (iron sword damage, a little faster) and a quality tool; animals it kills drop carcasses (Butchery/ButcheryEvents). */
-    public static final DeferredItem<Item> BUTCHER_KNIFE_WOOD = ITEMS.registerItem("butcher_knife_wood", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 0.5F, -2.2F)));
-    public static final DeferredItem<Item> BUTCHER_KNIFE_STONE = ITEMS.registerItem("butcher_knife_stone", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 1.0F, -2.2F)));
-    public static final DeferredItem<Item> BUTCHER_KNIFE_COPPER = ITEMS.registerItem("butcher_knife_copper", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 2.0F, -2.2F)));
-    public static final DeferredItem<Item> BUTCHER_KNIFE_IRON = ITEMS.registerItem("butcher_knife_iron", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 3.0F, -2.2F)));
-    public static final DeferredItem<Item> BUTCHER_KNIFE_GOLD = ITEMS.registerItem("butcher_knife_gold", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 4.0F, -1.0F)));
-    public static final DeferredItem<Item> BUTCHER_KNIFE_NETHERITE = ITEMS.registerItem("butcher_knife_netherite", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 5.0F, -2.2F)));
+    // Butcher's knives: weapons and quality tools (projectcookbook:quality_tools); animals they kill leave carcasses
+    // (Butchery/ButcheryEvents), and they skin and cut carcasses on the meat hook. Each tier uses its vanilla tool
+    // material (durability, enchanting, repairs); the damage numbers are set so the knives deal 1.5 (wood) up to 6
+    // (netherite), on top of each material's own bonus.
+    public static final DeferredItem<ItemButchersKnife> BUTCHER_KNIFE_WOOD = ITEMS.registerItem("butcher_knife_wood", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 3.0F, -2.2F)));
+    public static final DeferredItem<ItemButchersKnife> BUTCHER_KNIFE_STONE = ITEMS.registerItem("butcher_knife_stone", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.STONE, 3.0F, -2.2F)));
+    public static final DeferredItem<ItemButchersKnife> BUTCHER_KNIFE_COPPER = ITEMS.registerItem("butcher_knife_copper", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.COPPER, 3.5F, -2.2F)));
+    public static final DeferredItem<ItemButchersKnife> BUTCHER_KNIFE_IRON = ITEMS.registerItem("butcher_knife_iron", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.IRON, 3.0F, -2.2F)));
+    public static final DeferredItem<ItemButchersKnife> BUTCHER_KNIFE_GOLD = ITEMS.registerItem("butcher_knife_gold", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.GOLD, 6.0F, -1.0F)));
+    public static final DeferredItem<ItemButchersKnife> BUTCHER_KNIFE_NETHERITE = ITEMS.registerItem("butcher_knife_netherite", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.NETHERITE, 3.0F, -2.2F).fireResistant()));
+
+    /** Every butcher's knife, worst to best. */
+    public static List<DeferredItem<ItemButchersKnife>> butcherKnives() {
+        return List.of(BUTCHER_KNIFE_WOOD, BUTCHER_KNIFE_STONE, BUTCHER_KNIFE_COPPER, BUTCHER_KNIFE_IRON, BUTCHER_KNIFE_GOLD, BUTCHER_KNIFE_NETHERITE);
+    }
 
     /** Held in the off hand, shows where to cut on hanging carcasses (Client/CarcassRenderer). */
     public static final DeferredItem<Item> GUIDE_TO_BUTCHERING = ITEMS.registerSimpleItem("guide_to_butchering", properties -> properties.stacksTo(1));

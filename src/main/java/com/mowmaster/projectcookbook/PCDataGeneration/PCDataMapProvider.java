@@ -70,8 +70,13 @@ public class PCDataMapProvider extends DataMapProvider {
         tools.add(FirstDraftItemRegistry.STONE_MORTAR_AND_PESTLE, new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);
         // Kitchen knife (cutting board): up to Fine 3 stars
         tools.add(PCCooking.KITCHEN_KNIFE, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);
-        // Butcher's knife (meat hook): up to Fine 3 stars
-        tools.add(PCButchery.BUTCHER_KNIFE, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);
+        // Butcher's knives (meat hook): each tier raises the cap; gold and netherite also add two grades per cut
+        tools.add(PCButchery.BUTCHER_KNIFE_WOOD, new QualityTool(QualityTier.POOR.lastLevel(), 1), false);           // Poor 3 stars
+        tools.add(PCButchery.BUTCHER_KNIFE_STONE, new QualityTool(QualityTier.COMMON.firstLevel() + 1, 1), false);   // Common 2 stars
+        tools.add(PCButchery.BUTCHER_KNIFE_COPPER, new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);       // Common 3 stars
+        tools.add(PCButchery.BUTCHER_KNIFE_IRON, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);           // Fine 3 stars
+        tools.add(PCButchery.BUTCHER_KNIFE_GOLD, new QualityTool(QualityTier.EXQUISITE.firstLevel() + 1, 2), false); // Exquisite 2 stars
+        tools.add(PCButchery.BUTCHER_KNIFE_NETHERITE, new QualityTool(QualityTier.MASTERWORK.lastLevel(), 2), false); // Masterwork 3 stars
     }
 
     private void foodGroups() {

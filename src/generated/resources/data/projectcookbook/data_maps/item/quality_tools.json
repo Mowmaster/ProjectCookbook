@@ -4,9 +4,28 @@
       "bonus": 1,
       "max_level": 2
     },
-    "projectcookbook:butcher_knife": {
+    "projectcookbook:butcher_knife_copper": {
+      "bonus": 1,
+      "max_level": 5
+    },
+    "projectcookbook:butcher_knife_gold": {
+      "bonus": 2,
+      "max_level": 10
+    },
+    "projectcookbook:butcher_knife_iron": {
       "bonus": 1,
       "max_level": 8
+    },
+    "projectcookbook:butcher_knife_netherite": {
+      "bonus": 2
+    },
+    "projectcookbook:butcher_knife_stone": {
+      "bonus": 1,
+      "max_level": 4
+    },
+    "projectcookbook:butcher_knife_wood": {
+      "bonus": 1,
+      "max_level": 2
     },
     "projectcookbook:kitchen_knife": {
       "bonus": 1,
