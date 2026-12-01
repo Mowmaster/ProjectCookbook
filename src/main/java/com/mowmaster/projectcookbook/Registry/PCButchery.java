@@ -2,6 +2,7 @@ package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.Butchery.BloodBasinBlock;
 import com.mowmaster.projectcookbook.Butchery.CuringRackBlock;
+import com.mowmaster.projectcookbook.Butchery.ItemButchersKnife;
 import com.mowmaster.projectcookbook.Butchery.MeatHookBlock;
 import com.mowmaster.projectcookbook.Food.QualityScaledEffects;
 import com.mowmaster.projectcookbook.PCReferences;
@@ -24,7 +25,12 @@ public class PCButchery {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PCReferences.MODID);
 
     /** A weapon (iron sword damage, a little faster) and a quality tool; animals it kills drop carcasses (Butchery/ButcheryEvents). */
-    public static final DeferredItem<Item> BUTCHER_KNIFE = ITEMS.registerSimpleItem("butcher_knife", properties -> properties.sword(ToolMaterial.IRON, 2.5F, -2.2F));
+    public static final DeferredItem<Item> BUTCHER_KNIFE_WOOD = ITEMS.registerItem("butcher_knife_wood", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 0.5F, -2.2F)));
+    public static final DeferredItem<Item> BUTCHER_KNIFE_STONE = ITEMS.registerItem("butcher_knife_stone", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 1.0F, -2.2F)));
+    public static final DeferredItem<Item> BUTCHER_KNIFE_COPPER = ITEMS.registerItem("butcher_knife_copper", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 2.0F, -2.2F)));
+    public static final DeferredItem<Item> BUTCHER_KNIFE_IRON = ITEMS.registerItem("butcher_knife_iron", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 3.0F, -2.2F)));
+    public static final DeferredItem<Item> BUTCHER_KNIFE_GOLD = ITEMS.registerItem("butcher_knife_gold", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 4.0F, -1.0F)));
+    public static final DeferredItem<Item> BUTCHER_KNIFE_NETHERITE = ITEMS.registerItem("butcher_knife_netherite", properties -> new ItemButchersKnife(properties.sword(ToolMaterial.WOOD, 5.0F, -2.2F)));
 
     /** Held in the off hand, shows where to cut on hanging carcasses (Client/CarcassRenderer). */
     public static final DeferredItem<Item> GUIDE_TO_BUTCHERING = ITEMS.registerSimpleItem("guide_to_butchering", properties -> properties.stacksTo(1));
