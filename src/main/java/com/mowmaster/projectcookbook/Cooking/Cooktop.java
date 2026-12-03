@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -41,6 +42,10 @@ import java.util.Optional;
  * fades. Off the heat it cools over the material's retention time. Food cooks at the burner's speed times the
  * cookware's heat: barely (1/10) just above half warm, not at all below. Off the burner (picked up, or the stove out)
  * it still cooks a little from the heat left in the cookware.
+ *
+ * Frying pans also stick without oil, can make food greasy with it, and iron and netherite pans take seasoning
+ * (CookwareMaterial explains each material). A batch runs from the first food into an empty pan until it's empty
+ * again; oil is used up a batch at a time, and seasoning changes at the end of a batch.
  *
  * The whole thing is saved as one value (CODEC), so it can go into the cookware item when it's picked up hot
  * (projectcookbook:cooktop) and come back out when it's set down again.
@@ -70,8 +75,15 @@ public class Cooktop {
             Codec.INT.optionalFieldOf("pot_batch", 1).forGetter(c -> c.potBatch),
             Codec.FLOAT.optionalFieldOf("heat", 0.0F).forGetter(c -> c.heat),
             Codec.INT.optionalFieldOf("heated_ticks", 0).forGetter(c -> c.heatedTicks),
-            Codec.LONG.optionalFieldOf("picked_up_at", -1L).forGetter(c -> c.pickedUpAt)
+            Codec.LONG.optionalFieldOf("picked_up_at", -1L).forGetter(c -> c.pickedUpAt),
+            Codec.INT.optionalFieldOf("oiled", 0).forGetter(c -> c.oiled),
+            Codec.BOOL.optionalFieldOf("batch_oiled", false).forGetter(c -> c.batchOiled)
     ).apply(instance, Cooktop::new));
+
+    /** Chance stuck food doesn't come out on a try (it comes loose for the next one). */
+    private static final float STUCK_HOLD = 0.5F;
+    /** How much faster stuck food overcooks and burns. */
+    private static final float STUCK_BURN = 1.5F;
 
     private @Nullable ItemStackTemplate cookwareItem;
     /** Which way the pan or pot's handle points. */
@@ -91,14 +103,18 @@ public class Cooktop {
     private int heatedTicks;
     /** Game time it was picked up (in the item), or -1. */
     private long pickedUpAt;
+    /** Batches of oil left in the pan. */
+    private int oiled;
+    /** Whether the batch cooking now went in on oil. */
+    private boolean batchOiled;
 
     public Cooktop() {
-        this(Optional.empty(), Direction.EAST, List.of(), List.of(), Optional.empty(), 0, Optional.empty(), 0.0F, 0, 0, 1, 0.0F, 0, -1L);
+        this(Optional.empty(), Direction.EAST, List.of(), List.of(), Optional.empty(), 0, Optional.empty(), 0.0F, 0, 0, 1, 0.0F, 0, -1L, 0, false);
     }
 
     private Cooktop(Optional<ItemStackTemplate> cookwareItem, Direction handle, List<CookingSlot> pan, List<ItemStackTemplate> potIngredients,
                     Optional<Identifier> potLiquid, int potLiquidLevels, Optional<ItemStackTemplate> potResult, float potProgress,
-                    int potCookTicks, int potServings, int potBatch, float heat, int heatedTicks, long pickedUpAt) {
+                    int potCookTicks, int potServings, int potBatch, float heat, int heatedTicks, long pickedUpAt, int oiled, boolean batchOiled) {
         this.cookwareItem = cookwareItem.orElse(null);
         this.handle = handle;
         this.pan.addAll(pan);
@@ -113,6 +129,8 @@ public class Cooktop {
         this.heat = heat;
         this.heatedTicks = heatedTicks;
         this.pickedUpAt = pickedUpAt;
+        this.oiled = oiled;
+        this.batchOiled = batchOiled;
     }
 
     /** Copies another cooktop's contents into this one (loading). */
@@ -133,6 +151,8 @@ public class Cooktop {
         heat = other.heat;
         heatedTicks = other.heatedTicks;
         pickedUpAt = other.pickedUpAt;
+        oiled = other.oiled;
+        batchOiled = other.batchOiled;
     }
 
     // ---- Reading ----
@@ -246,6 +266,8 @@ public class Cooktop {
             clearContents();
             heat = 0.0F;
             heatedTicks = 0;
+            oiled = 0;
+            batchOiled = false;
         }
         ItemStack plain = item.copyWithCount(1);
         plain.remove(PCDataComponents.COOKTOP.get());
@@ -258,7 +280,7 @@ public class Cooktop {
     public ItemStack takeCookware(Level level) {
         if (cookwareItem == null) return ItemStack.EMPTY;
         ItemStack item = cookwareItem.create();
-        if (!isEmpty() || potLiquidLevels > 0 || heat > 0.0F) {
+        if (!isEmpty() || potLiquidLevels > 0 || heat > 0.0F || oiled > 0) {
             pickedUpAt = level.getGameTime();
             Cooktop carried = new Cooktop();
             carried.copyFrom(this);
@@ -270,6 +292,8 @@ public class Cooktop {
         heat = 0.0F;
         heatedTicks = 0;
         pickedUpAt = -1L;
+        oiled = 0;
+        batchOiled = false;
         return item;
     }
 
@@ -352,22 +376,22 @@ public class Cooktop {
         boolean hold = !onHeat && material.holdsFoodOffHeat();
         for (int i = 0; i < pan.size(); i++) {
             CookingSlot slot = pan.get(i);
-            pan.set(i, slot.withProgress(advance(slot.progress(), slot.cookTicks(), speed, burner, material, hold)));
+            pan.set(i, slot.withProgress(advance(slot.progress(), slot.cookTicks(), speed, burner, material, hold, slot.stuck() ? STUCK_BURN : 1.0F)));
         }
         if (potResult != null) {
-            potProgress = advance(potProgress, potCookTicks, speed, burner, material, hold);
+            potProgress = advance(potProgress, potCookTicks, speed, burner, material, hold, 1.0F);
             // Done: the servings are ready
             if (potProgress >= potCookTicks && potServings == 0) potServings = recipeServings() * potBatch;
         }
     }
 
     /** Progress after a tick: faster or slower past done by material; netherite never burns, and holds off the heat. */
-    private static float advance(float progress, int cookTicks, float speed, Heat burner, CookwareMaterial material, boolean hold) {
+    private static float advance(float progress, int cookTicks, float speed, Heat burner, CookwareMaterial material, boolean hold, float stuck) {
         if (cookTicks <= 0) return progress;
         float ratio = progress / cookTicks;
         float multiplier = 1.0F;
-        if (ratio >= Doneness.OVERCOOKED_UNTIL) multiplier = material.burnSpeed();
-        else if (ratio >= 1.0F) multiplier = material.overcookSpeed(burner);
+        if (ratio >= Doneness.OVERCOOKED_UNTIL) multiplier = material.burnSpeed() * stuck;
+        else if (ratio >= 1.0F) multiplier = material.overcookSpeed(burner) * stuck;
         float next = progress + speed * multiplier;
         if (hold) next = Math.min(next, Math.max(progress, cookTicks));
         if (!material.canBurnFood()) next = Math.min(next, Math.max(progress, cookTicks * Doneness.OVERCOOKED_UNTIL - 0.01F));
@@ -400,26 +424,127 @@ public class Cooktop {
         return type() == CookwareType.PAN && pan.size() < CookwareType.PAN_SLOTS && fryingRecipe(stack) != null;
     }
 
-    public void addToPan(ItemStack stack) {
+    /**
+     * Adds food to the pan. The first food into an empty pan starts a batch, which uses up a batch of oil if there is
+     * any. Without oil the food may stick; with it, it may come out greasy.
+     */
+    public void addToPan(ItemStack stack, RandomSource random) {
         FryingRecipe recipe = fryingRecipe(stack);
         if (recipe == null) return;
-        pan.add(new CookingSlot(ItemStackTemplate.fromNonEmptyStack(stack, 1), 0, recipe.ticks(), recipe.result()));
+        CookwareMaterial material = material();
+        if (pan.isEmpty()) {
+            batchOiled = oiled > 0;
+            if (batchOiled) oiled--;
+        }
+        int seasoning = seasoning();
+        boolean stuck = !batchOiled && random.nextFloat() < material.stickChance(seasoning);
+        boolean greasy = batchOiled && random.nextFloat() < material.greasyChance(seasoning);
+        pan.add(new CookingSlot(ItemStackTemplate.fromNonEmptyStack(stack, 1), 0, recipe.ticks(), recipe.result(), stuck, greasy));
     }
 
-    /** Takes the furthest-along item out of the pan: raw if not done yet, cooked (with doneness) or burnt. */
+    /**
+     * Takes the furthest-along item out of the pan: raw if not done yet, cooked (with doneness) or burnt. Stuck food
+     * may not come out (returns empty; it's loose for the next try). The last item out ends the batch.
+     */
     public ItemStack takeFromPan(Level level) {
         if (pan.isEmpty()) return ItemStack.EMPTY;
         int best = 0;
         for (int i = 1; i < pan.size(); i++) {
             if (pan.get(i).ratio() > pan.get(best).ratio()) best = i;
         }
-        CookingSlot slot = pan.remove(best);
+        CookingSlot slot = pan.get(best);
+        if (slot.stuck() && level.getRandom().nextFloat() < STUCK_HOLD) {
+            pan.set(best, slot.unstuck().withProgress(slot.progress()));
+            stuckLoose = true;
+            return ItemStack.EMPTY;
+        }
+        pan.remove(best);
+        if (pan.isEmpty()) endBatch();
         ItemStack input = slot.input().create();
         return switch (slot.doneness()) {
             case COOKING -> input;
             case BURNT -> new ItemStack(PCCooking.BURNT_FOOD.get());
-            default -> cooked(slot.result().create(), QualityHelper.getLevel(input), slot.doneness(), level, warmth());
+            default -> {
+                // Stuck food is a star worse (torn), greasy food a star worse too
+                int level0 = QualityHelper.getLevel(input) - (slot.stuck() ? 1 : 0) - (slot.greasy() ? 1 : 0);
+                ItemStack result = cooked(slot.result().create(), Math.max(0, level0), slot.doneness(), level, warmth());
+                if (slot.greasy()) result.set(PCDataComponents.GREASY.get(), net.minecraft.util.Unit.INSTANCE);
+                yield result;
+            }
         };
+    }
+
+    /** Set when the last try at taking food out found it stuck (for the message), cleared when read. */
+    private boolean stuckLoose;
+
+    public boolean wasStuck() {
+        boolean was = stuckLoose;
+        stuckLoose = false;
+        return was;
+    }
+
+    /** The pan is empty: an iron or netherite pan seasons a level if the batch went in on oil, else loses one. */
+    private void endBatch() {
+        if (material().takesSeasoning()) setSeasoning(seasoning() + (batchOiled ? 1 : -1));
+        batchOiled = false;
+    }
+
+    // ---- Oil and seasoning (frying pans) ----
+
+    public int oiled() {
+        return oiled;
+    }
+
+    /** Whether oil can go in: a pan that uses it, not already oiled. */
+    public boolean canOil() {
+        return type() == CookwareType.PAN && material().oilBatches() > 0 && oiled < material().oilBatches();
+    }
+
+    public boolean needsOil() {
+        return type() == CookwareType.PAN && material().oilBatches() > 0 && oiled == 0;
+    }
+
+    public void oil() {
+        oiled = material().oilBatches();
+    }
+
+    /** The pan's seasoning, kept on the pan item. */
+    public int seasoning() {
+        return cookwareItem == null ? 0 : seasoningOf(cookwareItem.create());
+    }
+
+    public static int seasoningOf(ItemStack pan) {
+        return pan.getOrDefault(PCDataComponents.SEASONING.get(), 0);
+    }
+
+    /** Sets the seasoning on the pan item; well seasoned pans get the sparkle (enchantment glint). */
+    private void setSeasoning(int seasoning) {
+        if (cookwareItem == null) return;
+        int value = Math.clamp(seasoning, 0, CookwareMaterial.MAX_SEASONING);
+        ItemStack pan = cookwareItem.create();
+        if (value <= 0) pan.remove(PCDataComponents.SEASONING.get());
+        else pan.set(PCDataComponents.SEASONING.get(), value);
+        if (value >= CookwareMaterial.WELL_SEASONED) pan.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        else pan.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+        cookwareItem = ItemStackTemplate.fromNonEmptyStack(pan, 1);
+    }
+
+    /** "Oiled", "Needs oil", seasoning stars: for pans. */
+    public Component oilText() {
+        String key = "cookware." + PCReferences.MODID + ".";
+        MutableComponent text = Component.empty();
+        CookwareMaterial material = material();
+        if (material.oilBatches() == 0) text.append(Component.translatable(key + "non_stick").withStyle(ChatFormatting.YELLOW));
+        else if (oiled > 0 || batchOiled) text.append(Component.translatable(key + "oiled").withStyle(ChatFormatting.GOLD));
+        else text.append(Component.translatable(key + "needs_oil").withStyle(ChatFormatting.GRAY));
+        if (material.takesSeasoning()) text.append(" ").append(seasoningText(seasoning()));
+        return text;
+    }
+
+    public static Component seasoningText(int seasoning) {
+        return Component.translatable("cookware." + PCReferences.MODID + ".seasoning",
+                "★".repeat(seasoning) + "☆".repeat(CookwareMaterial.MAX_SEASONING - seasoning))
+                .withStyle(seasoning >= CookwareMaterial.WELL_SEASONED ? ChatFormatting.AQUA : ChatFormatting.GRAY);
     }
 
     // ---- Pot ----
@@ -594,6 +719,7 @@ public class Cooktop {
         if (type == null) return line.append(Component.translatable(key + "no_cookware").withStyle(ChatFormatting.GRAY));
         line.append(heatText()).append("  ");
         if (type == CookwareType.PAN) {
+            line.append(oilText()).append("  ");
             if (pan.isEmpty()) line.append(Component.translatable(key + "pan_empty").withStyle(ChatFormatting.GRAY));
             for (int i = 0; i < pan.size(); i++) {
                 CookingSlot slot = pan.get(i);

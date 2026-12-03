@@ -90,6 +90,9 @@ public class PCCooking {
     /** From red water and copper, or a glass bottle used on a charged creeper. */
     public static final DeferredItem<Item> BOTTLED_LIGHTNING = ITEMS.registerSimpleItem("bottled_lightning", properties -> properties.stacksTo(16));
 
+    /** Right-click a frying pan on a burner with it: oil for a batch or two of frying (and seasoning iron). */
+    public static final DeferredItem<Item> COOKING_OIL = ITEMS.registerSimpleItem("cooking_oil", properties -> properties.stacksTo(16));
+
     // ---- Cookware: frying pans, cooking pots and stock pots in five materials ----
 
     public static final Map<CookwareType, Map<CookwareMaterial, DeferredItem<CookwareItem>>> COOKWARE = new EnumMap<>(CookwareType.class);

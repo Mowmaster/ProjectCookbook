@@ -4,6 +4,7 @@ import com.mowmaster.projectcookbook.Butchery.CarcassMob;
 import com.mowmaster.projectcookbook.Cooking.Cooktop;
 import com.mowmaster.projectcookbook.Cooking.CookwareItem;
 import com.mowmaster.projectcookbook.Cooking.CookwareMaterial;
+import com.mowmaster.projectcookbook.Cooking.CookwareType;
 import com.mowmaster.projectcookbook.Butchery.HangingCarcassEntity;
 import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
 import com.mowmaster.projectcookbook.Food.FreshState;
@@ -131,6 +132,11 @@ public class PCTooltipEvents {
             lines.add(Component.translatable(PREFIX + "cookware_retention", material.retentionTicks(0) * cookware.type().retentionMultiplier() / 20).withStyle(ChatFormatting.GRAY));
             if (cookware.type().maxBatch() > 1) lines.add(Component.translatable(PREFIX + "stock_pot_batches", cookware.type().maxBatch()).withStyle(ChatFormatting.GRAY));
             if (!material.canBurnFood()) lines.add(Component.translatable(PREFIX + "cookware_never_burns").withStyle(ChatFormatting.DARK_PURPLE));
+            if (cookware.type() == CookwareType.PAN) {
+                if (material.oilBatches() == 0) lines.add(Component.translatable(PREFIX + "cookware_non_stick").withStyle(ChatFormatting.YELLOW));
+                else lines.add(Component.translatable(PREFIX + "cookware_oil_batches", material.oilBatches()).withStyle(ChatFormatting.GRAY));
+                if (material.takesSeasoning()) lines.add(Cooktop.seasoningText(Cooktop.seasoningOf(stack)));
+            }
             Cooktop carried = stack.get(PCDataComponents.COOKTOP.get());
             if (carried != null) {
                 Level world = event.getEntity() != null ? event.getEntity().level() : null;
@@ -141,6 +147,9 @@ public class PCTooltipEvents {
                 else if (!carried.potIngredients().isEmpty()) lines.add(Component.translatable(PREFIX + "cookware_ingredients", carried.potIngredients().size()).withStyle(ChatFormatting.GRAY));
             }
         }
+
+        // Cooked in too much oil
+        if (stack.has(PCDataComponents.GREASY.get())) lines.add(Component.translatable(PREFIX + "greasy").withStyle(ChatFormatting.GOLD));
 
         // A carcass: which animal
         CarcassMob carcassMob = stack.get(PCDataComponents.CARCASS.get());

@@ -61,6 +61,7 @@ public class PCBasicModelProvider extends ModelProvider {
             itemModels.itemModelOutput.accept(cookware.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + cookware.getId().getPath())));
         }
         itemModels.generateFlatItem(PCCooking.SYN_GAS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCCooking.COOKING_OIL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.RED_WATER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.BOTTLED_LIGHTNING.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.KITCHEN_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);

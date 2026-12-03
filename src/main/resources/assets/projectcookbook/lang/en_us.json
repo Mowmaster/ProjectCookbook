@@ -350,5 +350,16 @@
   "tooltip.projectcookbook.cookware_retention": "Holds heat for %ss",
   "tooltip.projectcookbook.stock_pot_batches": "Cooks up to %s batches at once",
   "tooltip.projectcookbook.cookware_never_burns": "Never burns food",
-  "tooltip.projectcookbook.cookware_ingredients": "  %s ingredients"
+  "tooltip.projectcookbook.cookware_ingredients": "  %s ingredients",
+  "item.projectcookbook.cooking_oil": "Cooking Oil",
+  "cookware.projectcookbook.non_stick": "Non-stick",
+  "cookware.projectcookbook.oiled": "Oiled",
+  "cookware.projectcookbook.needs_oil": "No oil",
+  "cookware.projectcookbook.seasoning": "Seasoning %s",
+  "stove.projectcookbook.non_stick": "This pan is non-stick: no oil needed",
+  "stove.projectcookbook.already_oiled": "The pan is already oiled",
+  "stove.projectcookbook.stuck": "It's stuck to the pan! Try again",
+  "tooltip.projectcookbook.cookware_non_stick": "Non-stick: never needs oil",
+  "tooltip.projectcookbook.cookware_oil_batches": "Oil lasts %s batch(es); without it, food may stick",
+  "tooltip.projectcookbook.greasy": "Greasy"
 }

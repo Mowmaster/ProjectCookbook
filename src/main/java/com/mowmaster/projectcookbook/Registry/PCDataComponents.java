@@ -53,6 +53,14 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Cooktop>> COOKTOP = COMPONENTS.registerComponentType("cooktop",
             builder -> builder.persistent(Cooktop.CODEC).networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(Cooktop.CODEC)));
 
+    /** How seasoned an iron or netherite pan is (1 to 5; missing means unseasoned). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SEASONING = COMPONENTS.registerComponentType("seasoning",
+            builder -> builder.persistent(Codec.intRange(1, 5)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Food cooked in too much oil (a star worse). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> GREASY = COMPONENTS.registerComponentType("greasy",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

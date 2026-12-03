@@ -111,6 +111,7 @@ public class PCCreativeTabs {
             .withTabsBefore(HUSBANDRY.key())
             .displayItems((parameters, output) -> {
                 for (var station : PCCooking.stationItems()) output.accept(station.get());
+                output.accept(PCCooking.COOKING_OIL.get());
                 output.accept(PCCooking.SYN_GAS.get());
                 output.accept(PCCooking.RED_WATER.get());
                 output.accept(PCCooking.BOTTLED_LIGHTNING.get());

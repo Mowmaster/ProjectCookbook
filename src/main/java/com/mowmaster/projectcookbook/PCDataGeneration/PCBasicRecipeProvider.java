@@ -271,6 +271,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
     }
 
     private void kitchen() {
+        shapeless(RecipeCategory.FOOD, PCCooking.COOKING_OIL.get(), 1)
+                .requires(Items.GLASS_BOTTLE)
+                .requires(Tags.Items.SEEDS).requires(Tags.Items.SEEDS).requires(Tags.Items.SEEDS)
+                .unlockedBy("has_seeds", has(Tags.Items.SEEDS))
+                .save(output, PCReferences.MODID + ".cooking_oil");
         stations();
         cookware();
         fuels();

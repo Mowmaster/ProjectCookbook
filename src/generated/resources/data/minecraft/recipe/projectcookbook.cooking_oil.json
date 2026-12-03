@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "#c:seeds",
+    "#c:seeds",
+    "#c:seeds"
+  ],
+  "result": {
+    "id": "projectcookbook:cooking_oil"
+  }
+}

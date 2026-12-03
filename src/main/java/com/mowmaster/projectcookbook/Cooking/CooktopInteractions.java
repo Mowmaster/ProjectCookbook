@@ -1,6 +1,7 @@
 package com.mowmaster.projectcookbook.Cooking;
 
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Registry.PCCooking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -49,10 +50,26 @@ public final class CooktopInteractions {
             return InteractionResult.SUCCESS;
         }
 
+        // Oil the pan (a gold pan doesn't need it)
+        if (stack.is(PCCooking.COOKING_OIL.get()) && cooktop.type() == CookwareType.PAN) {
+            if (!cooktop.canOil()) {
+                if (!level.isClientSide()) message(player, cooktop.material().oilBatches() == 0 ? "non_stick" : "already_oiled");
+                return InteractionResult.FAIL;
+            }
+            if (!level.isClientSide()) {
+                cooktop.oil();
+                stack.consume(1, player);
+                give(player, new ItemStack(Items.GLASS_BOTTLE), level, pos);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.HONEY_DRINK.value(), SoundSource.BLOCKS, 0.6F, 1.4F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         // Fry
         if (cooktop.canFry(stack)) {
             if (!level.isClientSide()) {
-                cooktop.addToPan(stack);
+                cooktop.addToPan(stack, level.getRandom());
                 stack.consume(1, player);
                 holder.changed();
                 level.playSound(null, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 0.3F, 1.8F);
@@ -127,9 +144,16 @@ public final class CooktopInteractions {
         if (cooktop.type() == CookwareType.PAN) {
             if (cooktop.pan().isEmpty()) return InteractionResult.PASS;
             if (!level.isClientSide()) {
-                give(player, cooktop.takeFromPan(level), level, pos);
+                ItemStack taken = cooktop.takeFromPan(level);
                 holder.changed();
-                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
+                if (taken.isEmpty() && cooktop.wasStuck()) {
+                    // Stuck to the pan: it comes loose, but not out
+                    message(player, "stuck");
+                    level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.6F, 1.0F);
+                } else {
+                    give(player, taken, level, pos);
+                    level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
+                }
             }
             return InteractionResult.SUCCESS;
         }
@@ -156,8 +180,11 @@ public final class CooktopInteractions {
         return InteractionResult.PASS;
     }
 
-    /** Steam, sparkles or smoke from the food depending on how it's doing; sizzling and bubbling. */
+    /** Steam, sparkles or smoke from the food depending on how it's doing; sizzling and bubbling. A well seasoned pan glints. */
     public static void animate(Cooktop cooktop, Level level, BlockPos pos, RandomSource random) {
+        if (cooktop.type() == CookwareType.PAN && cooktop.seasoning() >= CookwareMaterial.WELL_SEASONED && random.nextFloat() < 0.15F) {
+            level.addParticle(ParticleTypes.WAX_ON, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6, pos.getY() + 1.08, pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6, 0, 0.02, 0);
+        }
         Doneness doneness = cooktop.worstDoneness();
         if (doneness == null || cooktop.heatFactor() <= 0) return;
         double x = pos.getX() + 0.5, y = pos.getY() + 1.0, z = pos.getZ() + 0.5;
