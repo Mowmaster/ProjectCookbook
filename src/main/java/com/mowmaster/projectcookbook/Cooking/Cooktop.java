@@ -448,6 +448,7 @@ public class Cooktop {
         }
         pan.remove(best);
         if (pan.isEmpty()) endBatch();
+        lastTaken = slot.doneness();
         ItemStack input = slot.input().create();
         return switch (slot.doneness()) {
             case COOKING -> input;
@@ -460,6 +461,15 @@ public class Cooktop {
                 yield result;
             }
         };
+    }
+
+    /** How done the last food taken out was (for skill experience), cleared when read. */
+    private @Nullable Doneness lastTaken;
+
+    public @Nullable Doneness takeLastDoneness() {
+        Doneness taken = lastTaken;
+        lastTaken = null;
+        return taken;
     }
 
     /** Set when the last try at taking food out found it stuck (for the message), cleared when read. */
@@ -661,6 +671,7 @@ public class Cooktop {
     public ItemStack servePot(Level level) {
         if (!isPotReady() || potResult == null) return ItemStack.EMPTY;
         Doneness doneness = potDoneness();
+        lastTaken = doneness;
         ItemStack served;
         if (doneness == Doneness.BURNT) {
             served = new ItemStack(PCCooking.BURNT_FOOD.get());

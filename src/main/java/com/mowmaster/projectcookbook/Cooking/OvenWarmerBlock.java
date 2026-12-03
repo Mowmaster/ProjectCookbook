@@ -2,6 +2,8 @@ package com.mowmaster.projectcookbook.Cooking;
 
 import com.mowmaster.mowlib.tint.IColorableBlock;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
+import com.mowmaster.projectcookbook.Skills.Skill;
+import com.mowmaster.projectcookbook.Skills.Skills;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -136,6 +138,12 @@ public abstract class OvenWarmerBlock extends BaseEntityBlock {
             if (taken.isEmpty()) {
                 setDoor(level, pos, state, door, false);
             } else {
+                // Out of the oven: no better than the baker's skill allows, and experience for how well it was done
+                Doneness doneness = unit.oven().takeLastDoneness();
+                if (doneness != null) {
+                    Skills.award(player, Skill.BAKING, doneness.skillXp());
+                    Skills.cap(taken, player, Skill.BAKING);
+                }
                 CooktopInteractions.give(player, taken, level, pos);
                 unit.changed();
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);

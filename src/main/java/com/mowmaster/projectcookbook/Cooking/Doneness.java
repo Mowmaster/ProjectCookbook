@@ -78,6 +78,15 @@ public enum Doneness {
         return nodes;
     }
 
+    /** Cooking or baking experience for taking food out at this doneness (raw and burnt teach nothing). */
+    public int skillXp() {
+        return switch (this) {
+            case COOKING, BURNT -> 0;
+            case PERFECT -> 4;
+            case OVERCOOKED -> 2;
+        };
+    }
+
     public int qualityChange() {
         return qualityChange;
     }

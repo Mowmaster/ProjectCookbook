@@ -2,6 +2,8 @@ package com.mowmaster.projectcookbook.Cooking;
 
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
+import com.mowmaster.projectcookbook.Skills.Skill;
+import com.mowmaster.projectcookbook.Skills.Skills;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -105,7 +107,7 @@ public final class CooktopInteractions {
         // Serve stew into a bowl
         if (cooktop.isPotReady() && !cooktop.potContainer().isEmpty() && ItemStack.isSameItem(stack, cooktop.potContainer())) {
             if (!level.isClientSide()) {
-                ItemStack served = cooktop.servePot(level);
+                ItemStack served = cooked(cooktop, cooktop.servePot(level), player);
                 stack.consume(1, player);
                 give(player, served, level, pos);
                 holder.changed();
@@ -151,7 +153,7 @@ public final class CooktopInteractions {
                     message(player, "stuck");
                     level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.6F, 1.0F);
                 } else {
-                    give(player, taken, level, pos);
+                    give(player, cooked(cooktop, taken, player), level, pos);
                     level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
                 }
             }
@@ -165,7 +167,7 @@ public final class CooktopInteractions {
                 return InteractionResult.FAIL;
             }
             if (!level.isClientSide()) {
-                give(player, cooktop.servePot(level), level, pos);
+                give(player, cooked(cooktop, cooktop.servePot(level), player), level, pos);
                 holder.changed();
             }
             return InteractionResult.SUCCESS;
@@ -178,6 +180,13 @@ public final class CooktopInteractions {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
+    }
+
+    /** Food off a burner: no better than the cook's Cooking skill allows, and experience for how well it was done. */
+    private static ItemStack cooked(Cooktop cooktop, ItemStack food, Player player) {
+        Doneness doneness = cooktop.takeLastDoneness();
+        if (doneness != null) Skills.award(player, Skill.COOKING, doneness.skillXp());
+        return Skills.cap(food, player, Skill.COOKING);
     }
 
     /** Steam, sparkles or smoke from the food depending on how it's doing; sizzling and bubbling. A well seasoned pan glints. */

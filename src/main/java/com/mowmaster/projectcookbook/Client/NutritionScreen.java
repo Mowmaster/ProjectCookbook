@@ -55,7 +55,7 @@ public class NutritionScreen extends Screen {
     protected void init() {
         left = (width - WIDTH) / 2;
         top = (height - HEIGHT) / 2;
-        for (NutritionTabs.TabWidget tab : NutritionTabs.create(left, top, NutritionTabs.NUTRITION, NutritionTabs::openInventory, NutritionTabs::openNutrition)) {
+        for (NutritionTabs.TabWidget tab : NutritionTabs.create(left, top, NutritionTabs.NUTRITION)) {
             addRenderableWidget(tab);
         }
     }

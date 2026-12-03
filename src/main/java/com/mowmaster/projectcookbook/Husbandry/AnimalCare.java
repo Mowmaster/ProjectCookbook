@@ -81,23 +81,45 @@ public class AnimalCare {
     public static final int GENES_GREAT = 90;
     public static final int GENES_POOR = 30;
 
+    // Perfect days (everything done, nothing wrong) in a row earn a free pass; a pass turns a day that wasn't perfect
+    // into one (no penalties at all). Being hurt is the exception: a day it was hurt is at best HURT, pass or not.
+    public static final int DAYS_PER_PASS = 5;
+    public static final int MAX_PASSES = 3;
+    public static final int PASS_DAY = FED + BRUSHED + CALM_DAY;
+    public static final int HURT = -10;
+    /** Ticks a day a baby at full care grows twice as fast (2 minutes). */
+    public static final int GROWTH_BOOST_TICKS = 20 * 60 * 2;
+
+    /** What's happened today (saved as its own value; reset at the daily check). */
+    private record Today(boolean fed, int feedLevel, boolean brushed, boolean fattened, int stress, int roam, boolean hurt, int growthBoost, boolean passUsed) {
+        static final Codec<Today> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Codec.BOOL.optionalFieldOf("fed", false).forGetter(Today::fed),
+                Codec.INT.optionalFieldOf("feed_level", 0).forGetter(Today::feedLevel),
+                Codec.BOOL.optionalFieldOf("brushed", false).forGetter(Today::brushed),
+                Codec.BOOL.optionalFieldOf("fattened", false).forGetter(Today::fattened),
+                Codec.INT.optionalFieldOf("stress", 0).forGetter(Today::stress),
+                Codec.INT.optionalFieldOf("roam", 0).forGetter(Today::roam),
+                Codec.BOOL.optionalFieldOf("hurt", false).forGetter(Today::hurt),
+                Codec.INT.optionalFieldOf("growth_boost", 0).forGetter(Today::growthBoost),
+                Codec.BOOL.optionalFieldOf("pass_used", false).forGetter(Today::passUsed)
+        ).apply(instance, Today::new));
+        static final Today NONE = new Today(false, 0, false, false, 0, 0, false, 0, false);
+    }
+
     public static final MapCodec<AnimalCare> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.INT.optionalFieldOf("care", START).forGetter(c -> c.care),
             Codec.LONG.optionalFieldOf("day", -1L).forGetter(c -> c.day),
-            Codec.BOOL.optionalFieldOf("fed", false).forGetter(c -> c.fed),
-            Codec.INT.optionalFieldOf("feed_level", 0).forGetter(c -> c.feedLevel),
-            Codec.BOOL.optionalFieldOf("brushed", false).forGetter(c -> c.brushed),
             Codec.INT.optionalFieldOf("now", 0).forGetter(c -> c.now),
             Codec.INT.optionalFieldOf("fatness", 0).forGetter(c -> c.fatness),
             Codec.INT.optionalFieldOf("streak", 0).forGetter(c -> c.streak),
-            Codec.BOOL.optionalFieldOf("fattened", false).forGetter(c -> c.fattened),
-            Codec.INT.optionalFieldOf("stress", 0).forGetter(c -> c.stress),
             BlockPos.CODEC.optionalFieldOf("anchor").forGetter(c -> Optional.ofNullable(c.anchor)),
-            Codec.INT.optionalFieldOf("roam", 0).forGetter(c -> c.roam),
             Codec.INT.optionalFieldOf("genetics", GENES_UNSET).forGetter(c -> c.genetics),
             UUIDUtil.CODEC.listOf().optionalFieldOf("lineage", List.of()).forGetter(c -> c.lineage),
             Codec.INT.optionalFieldOf("last_change", 0).forGetter(c -> c.lastChange),
-            Codec.BOOL.optionalFieldOf("tagged", false).forGetter(c -> c.tagged)
+            Codec.BOOL.optionalFieldOf("tagged", false).forGetter(c -> c.tagged),
+            Codec.INT.optionalFieldOf("perfect_days", 0).forGetter(c -> c.perfectDays),
+            Codec.INT.optionalFieldOf("passes", 0).forGetter(c -> c.passes),
+            Today.CODEC.optionalFieldOf("today", Today.NONE).forGetter(AnimalCare::today)
     ).apply(instance, AnimalCare::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, AnimalCare> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
@@ -120,29 +142,65 @@ public class AnimalCare {
     /** How much care changed at the last daily check, for players. */
     private int lastChange;
     private boolean tagged;
+    /** Perfect days in a row. */
+    private int perfectDays;
+    /** Free passes saved up. */
+    private int passes;
+    private boolean hurt;
+    /** Ticks of a baby's double growth used today. */
+    private int growthBoost;
+    /** Whether yesterday was saved by a free pass (for players). */
+    private boolean passUsed;
 
     public AnimalCare() {
-        this(START, -1L, false, 0, false, 0, 0, 0, false, 0, Optional.empty(), 0, GENES_UNSET, List.of(), 0, false);
+        this(START, -1L, 0, 0, 0, Optional.empty(), GENES_UNSET, List.of(), 0, false, 0, 0, Today.NONE);
     }
 
-    private AnimalCare(int care, long day, boolean fed, int feedLevel, boolean brushed, int now, int fatness, int streak, boolean fattened,
-                       int stress, Optional<BlockPos> anchor, int roam, int genetics, List<UUID> lineage, int lastChange, boolean tagged) {
+    private AnimalCare(int care, long day, int now, int fatness, int streak, Optional<BlockPos> anchor, int genetics, List<UUID> lineage,
+                       int lastChange, boolean tagged, int perfectDays, int passes, Today today) {
         this.care = Mth.clamp(care, 0, MAX);
         this.day = day;
-        this.fed = fed;
-        this.feedLevel = feedLevel;
-        this.brushed = brushed;
         this.now = now;
         this.fatness = Mth.clamp(fatness, 0, MAX_FATNESS);
         this.streak = streak;
-        this.fattened = fattened;
-        this.stress = stress;
         this.anchor = anchor.orElse(null);
-        this.roam = roam;
         this.genetics = genetics;
         this.lineage = List.copyOf(lineage);
         this.lastChange = lastChange;
         this.tagged = tagged;
+        this.perfectDays = perfectDays;
+        this.passes = Mth.clamp(passes, 0, MAX_PASSES);
+        this.fed = today.fed();
+        this.feedLevel = today.feedLevel();
+        this.brushed = today.brushed();
+        this.fattened = today.fattened();
+        this.stress = today.stress();
+        this.roam = today.roam();
+        this.hurt = today.hurt();
+        this.growthBoost = today.growthBoost();
+        this.passUsed = today.passUsed();
+    }
+
+    private Today today() {
+        return new Today(fed, feedLevel, brushed, fattened, stress, roam, hurt, growthBoost, passUsed);
+    }
+
+    public int perfectDays() { return perfectDays; }
+    public int passes() { return passes; }
+    public boolean hurtToday() { return hurt; }
+    public boolean passUsed() { return passUsed; }
+    public int growthBoostLeft() { return Math.max(0, GROWTH_BOOST_TICKS - growthBoost); }
+
+    /** Hurt today: the day can be no better than HURT. */
+    public void hurt() {
+        hurt = true;
+    }
+
+    /** Uses some of today's double growth (babies at full care). Returns false once it's used up. */
+    public boolean useGrowthBoost(int ticks) {
+        if (care < MAX || growthBoost >= GROWTH_BOOST_TICKS) return false;
+        growthBoost += ticks;
+        return true;
     }
 
     public int care() { return care; }
@@ -273,13 +331,14 @@ public class AnimalCare {
         if (crowded()) change += CROWDED;
 
         // Fattening: days in a row, alongside normal feed
+        boolean unbalanced = fattened && !fed;
         if (fattened && fed) {
             if (fatness < MAX_FATNESS && ++streak >= fattenDays(trait)) {
                 fatness++;
                 streak = 0;
             }
         } else {
-            if (fattened) change += UNBALANCED;
+            if (unbalanced) change += UNBALANCED;
             streak = 0;
         }
 
@@ -289,9 +348,27 @@ public class AnimalCare {
         else if (stress == 0) change += CALM_DAY;
 
         // Pasture
+        boolean cramped = anchor != null && roam < CRAMPED_ROAM;
         if (anchor != null) {
-            if (roam < CRAMPED_ROAM) change += CRAMPED;
+            if (cramped) change += CRAMPED;
             else if (roam >= FREE_RANGE_ROAM) change += FREE_RANGE;
+        }
+
+        // A perfect day: everything done, nothing wrong. Five in a row earn a free pass, which saves a day that wasn't.
+        // Hurt is the exception: at best HURT, and no pass is used on it.
+        boolean perfect = fed && brushed && stress == 0 && !crowded() && !cramped && !unbalanced && !hurt;
+        passUsed = false;
+        if (hurt) {
+            change = Math.min(change, HURT);
+            perfectDays = 0;
+        } else if (perfect) {
+            if (++perfectDays % DAYS_PER_PASS == 0) passes = Math.min(MAX_PASSES, passes + 1);
+        } else if (passes > 0) {
+            passes--;
+            passUsed = true;
+            change = Math.max(change, PASS_DAY);
+        } else {
+            perfectDays = 0;
         }
 
         int before = care;
@@ -303,6 +380,8 @@ public class AnimalCare {
         fattened = false;
         stress = 0;
         roam = 0;
+        hurt = false;
+        growthBoost = 0;
         anchor = pos.immutable();
         day = newDay;
     }

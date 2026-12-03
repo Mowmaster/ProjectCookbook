@@ -4,6 +4,8 @@ import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
+import com.mowmaster.projectcookbook.Skills.Skill;
+import com.mowmaster.projectcookbook.Skills.Skills;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -284,14 +286,14 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
         if (level() instanceof ServerLevel serverLevel) {
             // location is relative to the entity's position (at the hook)
             float along = alongBody(getY() + location.y);
-            if (!isSkinned()) skinStroke(serverLevel, data);
+            if (!isSkinned()) skinStroke(serverLevel, player, data);
             else cut(serverLevel, player, data, along, stack);
             stack.hurtAndBreak(1, player, hand);
         }
         return InteractionResult.SUCCESS;
     }
 
-    private void skinStroke(ServerLevel level, CarcassData data) {
+    private void skinStroke(ServerLevel level, Player player, CarcassData data) {
         int strokes = strokes() + 1;
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.6F, 1.1F);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(getCarcass(), 1)), getX(), getY() + length() / 2, getZ(), 6, 0.2, 0.3, 0.2, 0.05);
@@ -299,6 +301,7 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
             for (ItemStackTemplate skin : data.skins()) drop(level, skin.create());
             bled = isFullyBled();
             getEntityData().set(DATA_SKINNED, true);
+            Skills.award(player, Skill.BUTCHERY, 3);
             strokes = 0;
         }
         getEntityData().set(DATA_STROKES, strokes);
@@ -319,8 +322,10 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
         // The carcass's quality, +1 if it bled fully, then improved by the knife (a quality tool)
         ItemStack carcass = getCarcass().copy();
         QualityHelper.withLevel(carcass, QualityHelper.getLevel(carcass) + (bled ? 1 : 0));
+        // ...and no better than the butcher's skill allows
         int quality = QualityHelper.computeCraftedLevel(List.of(carcass, knife));
-        drop(level, QualityHelper.withLevel(region.cut().create(), quality));
+        drop(level, Skills.cap(QualityHelper.withLevel(region.cut().create(), quality), player, Skill.BUTCHERY));
+        Skills.award(player, Skill.BUTCHERY, 4);
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 0.6F, 1.0F);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, region.cut()), getX(), getBoundingBox().minY + along * length(), getZ(), 6, 0.15, 0.1, 0.15, 0.05);
 

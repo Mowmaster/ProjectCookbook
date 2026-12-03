@@ -20,8 +20,8 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Two tabs above the survival inventory: Inventory and Nutrition. They're real widgets, added to InventoryScreen
- * when it opens and to NutritionScreen in its init, so clicks go through the screen's normal widget handling.
+ * Three tabs above the survival inventory: Inventory, Nutrition and Skills. They're real widgets, added to
+ * InventoryScreen when it opens and to NutritionScreen and SkillsScreen in their init, so clicks go through the screen's normal widget handling.
  * InventoryScreen's leftPos/topPos come from the access transformer; the recipe book moves the inventory sideways,
  * so the tabs are moved to match before every frame.
  */
@@ -29,6 +29,7 @@ import org.jspecify.annotations.Nullable;
 public final class NutritionTabs {
     public static final int INVENTORY = 0;
     public static final int NUTRITION = 1;
+    public static final int SKILLS = 2;
 
     static final int TAB_WIDTH = 28;
     /** Height above the panel; the selected tab reaches 2px further down to join the panel. */
@@ -52,19 +53,40 @@ public final class NutritionTabs {
     }
 
     private static ItemStack icon(int tab) {
-        return tab == INVENTORY ? new ItemStack(Items.CRAFTING_TABLE) : new ItemStack(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
+        return switch (tab) {
+            case INVENTORY -> new ItemStack(Items.CRAFTING_TABLE);
+            case NUTRITION -> new ItemStack(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
+            default -> new ItemStack(Items.WRITABLE_BOOK);
+        };
     }
 
     private static Component label(int tab) {
-        return Component.translatable("nutrition." + PCReferences.MODID + (tab == INVENTORY ? ".tab.inventory" : ".tab.nutrition"));
+        return Component.translatable("nutrition." + PCReferences.MODID + switch (tab) {
+            case INVENTORY -> ".tab.inventory";
+            case NUTRITION -> ".tab.nutrition";
+            default -> ".tab.skills";
+        });
     }
 
-    /** Both tabs for a panel at (panelLeft, panelTop); the selected one does nothing when clicked. */
-    static TabWidget[] create(int panelLeft, int panelTop, int selected, Runnable openInventory, Runnable openNutrition) {
-        return new TabWidget[] {
-                new TabWidget(tabX(panelLeft, INVENTORY), tabY(panelTop), INVENTORY, selected == INVENTORY, selected == INVENTORY ? null : openInventory),
-                new TabWidget(tabX(panelLeft, NUTRITION), tabY(panelTop), NUTRITION, selected == NUTRITION, selected == NUTRITION ? null : openNutrition)
+    private static Runnable opener(int tab) {
+        return switch (tab) {
+            case INVENTORY -> NutritionTabs::openInventory;
+            case NUTRITION -> NutritionTabs::openNutrition;
+            default -> NutritionTabs::openSkills;
         };
+    }
+
+    /** All the tabs for a panel at (panelLeft, panelTop); the selected one does nothing when clicked. */
+    static TabWidget[] create(int panelLeft, int panelTop, int selected) {
+        TabWidget[] tabs = new TabWidget[3];
+        for (int tab = 0; tab < tabs.length; tab++) {
+            tabs[tab] = new TabWidget(tabX(panelLeft, tab), tabY(panelTop), tab, selected == tab, selected == tab ? null : opener(tab));
+        }
+        return tabs;
+    }
+
+    static void openSkills() {
+        Minecraft.getInstance().gui.setScreen(new SkillsScreen());
     }
 
     static void openNutrition() {
@@ -81,7 +103,7 @@ public final class NutritionTabs {
     @SubscribeEvent
     public static void onScreenInit(ScreenEvent.Init.Post event) {
         if (event.getScreen() instanceof InventoryScreen inventory) {
-            for (TabWidget tab : create(inventory.leftPos, inventory.topPos, INVENTORY, NutritionTabs::openInventory, NutritionTabs::openNutrition)) {
+            for (TabWidget tab : create(inventory.leftPos, inventory.topPos, INVENTORY)) {
                 event.addListener(tab);
             }
         }

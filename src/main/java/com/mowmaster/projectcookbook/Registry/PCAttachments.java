@@ -1,5 +1,6 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Skills.SkillData;
 import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.Nutrition.NutritionData;
 import com.mowmaster.projectcookbook.PCReferences;
@@ -13,6 +14,14 @@ public class PCAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, PCReferences.MODID);
 
     /** Player nutrition: saved, kept through death, synced to the player. */
+    /** A player's experience in each skill (Skills). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<SkillData>> SKILLS = ATTACHMENTS.register("skills",
+            () -> AttachmentType.builder(() -> new SkillData())
+                    .serialize(SkillData.CODEC.fieldOf("xp"))
+                    .copyOnDeath()
+                    .sync(SkillData.STREAM_CODEC)
+                    .build());
+
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<NutritionData>> NUTRITION = ATTACHMENTS.register("nutrition",
             () -> AttachmentType.builder(() -> new NutritionData())
                     .serialize(NutritionData.CODEC)

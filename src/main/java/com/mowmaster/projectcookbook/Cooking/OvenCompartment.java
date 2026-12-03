@@ -58,6 +58,15 @@ public class OvenCompartment {
         for (int i = 0; i < slots.size(); i++) slots.set(i, slots.get(i).withProgress(slots.get(i).progress() + speed));
     }
 
+    private @Nullable Doneness lastTaken;
+
+    /** How done the last food taken out was (for skill experience), cleared when read. */
+    public @Nullable Doneness takeLastDoneness() {
+        Doneness taken = lastTaken;
+        lastTaken = null;
+        return taken;
+    }
+
     /** Takes the furthest-along item out: raw if not done, baked (with doneness, warm) or burnt. */
     public ItemStack takeOne(Level level) {
         if (slots.isEmpty()) return ItemStack.EMPTY;
@@ -66,6 +75,7 @@ public class OvenCompartment {
             if (slots.get(i).ratio() > slots.get(best).ratio()) best = i;
         }
         CookingSlot slot = slots.remove(best);
+        lastTaken = slot.doneness();
         ItemStack input = slot.input().create();
         return switch (slot.doneness()) {
             case COOKING -> input;

@@ -90,12 +90,22 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
                     .withStyle(care.lastChange() > 0 ? ChatFormatting.DARK_GREEN : ChatFormatting.RED));
         }
 
+        // Perfect days and free passes
+        lines.add(line("guide.perfect_days", care.perfectDays(), AnimalCare.DAYS_PER_PASS - care.perfectDays() % AnimalCare.DAYS_PER_PASS).withStyle(ChatFormatting.GRAY));
+        if (care.passes() > 0) lines.add(line("guide.passes", care.passes()).withStyle(ChatFormatting.DARK_AQUA));
+        if (care.passUsed()) lines.add(line("guide.pass_used").withStyle(ChatFormatting.DARK_AQUA));
+
         // Today
         lines.add(Component.empty());
         lines.add(line("guide.today").withStyle(ChatFormatting.UNDERLINE));
         lines.add(line(care.fedToday() ? "fed" : "hungry").withStyle(care.fedToday() ? ChatFormatting.DARK_GREEN : ChatFormatting.RED));
         lines.add(line(care.brushedToday() ? "brushed" : "not_brushed").withStyle(care.brushedToday() ? ChatFormatting.DARK_GREEN : ChatFormatting.GRAY));
         lines.add(stressLine(care));
+        if (care.hurtToday()) lines.add(line("guide.hurt", AnimalCare.HURT).withStyle(ChatFormatting.RED));
+        if (animal.isBaby() && care.care() >= AnimalCare.MAX && care.growthBoostLeft() > 0) {
+            int seconds = care.growthBoostLeft() / 20;
+            lines.add(line("guide.growing_fast", String.format("%d:%02d", seconds / 60, seconds % 60)).withStyle(ChatFormatting.DARK_GREEN));
+        }
         if (care.crowded()) lines.add(line("crowded").withStyle(ChatFormatting.GOLD));
         if (care.exposed() && trait != AnimalTrait.HARDY) lines.add(line("exposed").withStyle(ChatFormatting.GOLD));
         if (care.threatened()) lines.add(line("threatened").withStyle(ChatFormatting.GOLD));
