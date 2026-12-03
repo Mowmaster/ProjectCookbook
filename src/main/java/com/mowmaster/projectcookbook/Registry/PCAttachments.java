@@ -1,5 +1,6 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Farming.SoilMap;
 import com.mowmaster.projectcookbook.Skills.SkillData;
 import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.Nutrition.NutritionData;
@@ -14,6 +15,12 @@ public class PCAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, PCReferences.MODID);
 
     /** Player nutrition: saved, kept through death, synced to the player. */
+    /** Each chunk's farmland soil (Farming/Soil; server only, saved with the chunk). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<SoilMap>> SOIL = ATTACHMENTS.register("soil",
+            () -> AttachmentType.builder(() -> new SoilMap())
+                    .serialize(SoilMap.CODEC.fieldOf("soil"))
+                    .build());
+
     /** A player's experience in each skill (Skills). */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<SkillData>> SKILLS = ATTACHMENTS.register("skills",
             () -> AttachmentType.builder(() -> new SkillData())

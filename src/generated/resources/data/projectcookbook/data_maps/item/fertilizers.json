@@ -1,0 +1,19 @@
+{
+  "values": {
+    "minecraft:bone_meal": {
+      "p": 30,
+      "sneak": true
+    },
+    "projectcookbook:compost": {
+      "k": 15,
+      "n": 15,
+      "p": 15
+    },
+    "projectcookbook:fish_meal": {
+      "n": 30
+    },
+    "projectcookbook:potash": {
+      "k": 30
+    }
+  }
+}

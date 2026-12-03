@@ -104,11 +104,24 @@ public class PCCreativeTabs {
             })
             .build());
 
+    /** Farming: fertilizers and the guide. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARMING = TABS.register("farming", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".farming"))
+            .icon(() -> new ItemStack(PCFarming.COMPOST.get()))
+            .withTabsBefore(HUSBANDRY.key())
+            .displayItems((parameters, output) -> {
+                output.accept(PCFarming.GUIDE_TO_FARMING.get());
+                output.accept(PCFarming.COMPOST.get());
+                output.accept(PCFarming.FISH_MEAL.get());
+                output.accept(PCFarming.POTASH.get());
+            })
+            .build());
+
     /** Cooking blocks and kitchen tools: stoves, ovens, warmers, their fuels, cookware, cutting board, knives, mortars. */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> KITCHEN = TABS.register("kitchen", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".kitchen"))
             .icon(() -> new ItemStack(PCCooking.STOVE_COMMON_ITEM.get()))
-            .withTabsBefore(HUSBANDRY.key())
+            .withTabsBefore(FARMING.key())
             .displayItems((parameters, output) -> {
                 for (var station : PCCooking.stationItems()) output.accept(station.get());
                 output.accept(PCCooking.COOKING_OIL.get());

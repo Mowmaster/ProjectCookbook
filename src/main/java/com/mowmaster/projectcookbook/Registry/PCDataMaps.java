@@ -2,7 +2,10 @@ package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
+import com.mowmaster.projectcookbook.Farming.CropNeeds;
+import com.mowmaster.projectcookbook.Farming.Fertilizer;
 import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
+import net.minecraft.world.level.block.Block;
 import com.mowmaster.projectcookbook.Husbandry.LivestockData;
 import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
 import net.minecraft.world.entity.EntityType;
@@ -100,6 +103,17 @@ public class PCDataMaps {
             .synced(FatteningFeed.CODEC, false)
             .build();
 
+    /** Keyed by crop block: the nutrients a harvest takes from the soil (and which matter to its quality). */
+    public static final DataMapType<Block, CropNeeds> CROP_NUTRIENTS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "crop_nutrients"), Registries.BLOCK, CropNeeds.CODEC)
+            .build();
+
+    /** Items that fertilize farmland, and what they add. */
+    public static final DataMapType<Item, Fertilizer> FERTILIZERS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "fertilizers"), Registries.ITEM, Fertilizer.CODEC)
+            .synced(Fertilizer.CODEC, false)
+            .build();
+
     /** Curing rack recipes, keyed by the raw item. */
     public static final DataMapType<Item, CuringRecipe> CURING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "curing"), Registries.ITEM, CuringRecipe.CODEC)
@@ -131,6 +145,8 @@ public class PCDataMaps {
         event.register(CARCASSES);
         event.register(CURING);
         event.register(LIVESTOCK);
+        event.register(CROP_NUTRIENTS);
+        event.register(FERTILIZERS);
         event.register(FATTENING_FEEDS);
     }
 }

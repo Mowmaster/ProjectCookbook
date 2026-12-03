@@ -1,5 +1,32 @@
 {
   "values": {
+    "minecraft:copper_hoe": {
+      "bonus": 1,
+      "max_level": 5
+    },
+    "minecraft:diamond_hoe": {
+      "bonus": 1,
+      "max_level": 11
+    },
+    "minecraft:golden_hoe": {
+      "bonus": 1,
+      "max_level": 9
+    },
+    "minecraft:iron_hoe": {
+      "bonus": 1,
+      "max_level": 8
+    },
+    "minecraft:netherite_hoe": {
+      "bonus": 1
+    },
+    "minecraft:stone_hoe": {
+      "bonus": 1,
+      "max_level": 4
+    },
+    "minecraft:wooden_hoe": {
+      "bonus": 1,
+      "max_level": 2
+    },
     "projectcookbook:bottle_sourdough_starter": {
       "bonus": 1,
       "max_level": 2

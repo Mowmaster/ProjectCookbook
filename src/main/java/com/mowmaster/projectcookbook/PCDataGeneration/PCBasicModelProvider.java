@@ -15,6 +15,7 @@ import com.mowmaster.projectcookbook.Registry.PCButchery;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
 import com.mowmaster.projectcookbook.Registry.PCHusbandry;
+import com.mowmaster.projectcookbook.Registry.PCFarming;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -85,6 +86,12 @@ public class PCBasicModelProvider extends ModelProvider {
                 PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get()}) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
+
+        // Farming
+        itemModels.generateFlatItem(PCFarming.GUIDE_TO_FARMING.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCFarming.FISH_MEAL.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCFarming.POTASH.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCFarming.COMPOST.get(), ModelTemplates.FLAT_ITEM);
 
         // Husbandry
         // The guide-scene animal block is invisible; its blockstate points at an empty model

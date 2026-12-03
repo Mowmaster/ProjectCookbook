@@ -16,6 +16,7 @@ import com.mowmaster.projectcookbook.Registry.PCBlocks;
 import com.mowmaster.projectcookbook.Registry.PCButchery;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
 import com.mowmaster.projectcookbook.Registry.PCHusbandry;
+import com.mowmaster.projectcookbook.Registry.PCFarming;
 import com.mowmaster.projectcookbook.Recipes.QualityCampfireRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmeltingRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmokingRecipe;
@@ -261,6 +262,7 @@ public class PCBasicRecipeProvider extends RecipeProvider {
 
         kitchen();
         husbandry();
+        farming();
         butchery();
 
         shapeless(RecipeCategory.MISC, PCBlocks.SERVING_DISH_ITEM.get(), 1)
@@ -398,6 +400,31 @@ public class PCBasicRecipeProvider extends RecipeProvider {
 
     private void brewing(Identifier id, PotionIngredient input, PotionIngredient reagent, Item result) {
         output.accept(ResourceKey.create(Registries.RECIPE, id), new BrewingRecipe(input, reagent, new ItemStackTemplate(result)), null);
+    }
+
+    private void farming() {
+        shapeless(RecipeCategory.MISC, PCFarming.GUIDE_TO_FARMING.get(), 1)
+                .requires(Items.BOOK)
+                .requires(Tags.Items.SEEDS)
+                .unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
+                .save(output, PCReferences.MODID + ".guide_to_farming");
+        shapeless(RecipeCategory.MISC, PCFarming.FISH_MEAL.get(), 2)
+                .requires(ItemTags.FISHES)
+                .requires(Items.BONE_MEAL)
+                .unlockedBy("has_fish", has(ItemTags.FISHES))
+                .save(output, PCReferences.MODID + ".fish_meal");
+        shapeless(RecipeCategory.MISC, PCFarming.POTASH.get(), 2)
+                .requires(Items.CHARCOAL)
+                .requires(Items.CHARCOAL)
+                .unlockedBy(getHasName(Items.CHARCOAL), has(Items.CHARCOAL))
+                .save(output, PCReferences.MODID + ".potash");
+        shapeless(RecipeCategory.MISC, PCFarming.COMPOST.get(), 2)
+                .requires(Items.DIRT)
+                .requires(Items.ROTTEN_FLESH)
+                .requires(Items.ROTTEN_FLESH)
+                .requires(ItemTags.LEAVES)
+                .unlockedBy(getHasName(Items.ROTTEN_FLESH), has(Items.ROTTEN_FLESH))
+                .save(output, PCReferences.MODID + ".compost");
     }
 
     private void husbandry() {

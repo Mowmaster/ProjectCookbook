@@ -3,7 +3,11 @@ package com.mowmaster.projectcookbook.PCDataGeneration;
 import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
 import com.mowmaster.projectcookbook.Butchery.CutRegion;
+import com.mowmaster.projectcookbook.Farming.CropNeeds;
+import com.mowmaster.projectcookbook.Farming.Fertilizer;
 import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
+import com.mowmaster.projectcookbook.Registry.PCFarming;
+import net.minecraft.world.level.block.Blocks;
 import com.mowmaster.projectcookbook.Husbandry.LivestockData;
 import com.mowmaster.projectcookbook.Registry.PCHusbandry;
 import com.mowmaster.projectcookbook.PCReferences;
@@ -58,6 +62,7 @@ public class PCDataMapProvider extends DataMapProvider {
         kitchen();
         butchery();
         husbandry();
+        farming();
     }
 
     private void qualityTools() {
@@ -296,6 +301,33 @@ public class PCDataMapProvider extends DataMapProvider {
         curing.add(Items.PORKCHOP.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.SALT_PORK.get()), 300), false);
         curing.add(Items.COD.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
         curing.add(Items.SALMON.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
+    }
+
+    private void farming() {
+        // Hoes: the quality cap is kept in the soil they till (the best crop quality it allows)
+        var tools = builder(PCDataMaps.QUALITY_TOOLS);
+        tools.add(Items.WOODEN_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.POOR.lastLevel(), 1), false);            // Poor 3 stars
+        tools.add(Items.STONE_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.COMMON.firstLevel() + 1, 1), false);      // Common 2 stars
+        tools.add(Items.COPPER_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);          // Common 3 stars
+        tools.add(Items.IRON_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.FINE.lastLevel(), 1), false);              // Fine 3 stars
+        tools.add(Items.GOLDEN_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.EXQUISITE.firstLevel(), 1), false);      // Exquisite 1 star
+        tools.add(Items.DIAMOND_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.EXQUISITE.lastLevel(), 1), false);      // Exquisite 3 stars
+        tools.add(Items.NETHERITE_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.MASTERWORK.lastLevel(), 1), false);   // Masterwork 3 stars
+
+        // Crops: what a harvest takes from the soil (and which nutrients matter to its quality)
+        var crops = builder(PCDataMaps.CROP_NUTRIENTS);
+        crops.add(Blocks.WHEAT.builtInRegistryHolder(), new CropNeeds(12, 4, 4), false);
+        crops.add(Blocks.CARROTS.builtInRegistryHolder(), new CropNeeds(4, 4, 12), false);
+        crops.add(Blocks.POTATOES.builtInRegistryHolder(), new CropNeeds(4, 8, 10), false);
+        crops.add(Blocks.BEETROOTS.builtInRegistryHolder(), new CropNeeds(4, 12, 4), false);
+        crops.add(Blocks.TORCHFLOWER_CROP.builtInRegistryHolder(), new CropNeeds(6, 8, 6), false);
+
+        // Fertilizers: what one adds to farmland (bone meal only while sneaking; otherwise it grows the crop)
+        var fertilizers = builder(PCDataMaps.FERTILIZERS);
+        fertilizers.add(PCFarming.FISH_MEAL, new Fertilizer(30, 0, 0, false), false);
+        fertilizers.add(PCFarming.POTASH, new Fertilizer(0, 0, 30, false), false);
+        fertilizers.add(PCFarming.COMPOST, new Fertilizer(15, 15, 15, false), false);
+        fertilizers.add(Items.BONE_MEAL.builtInRegistryHolder(), new Fertilizer(0, 30, 0, true), false);
     }
 
     private void husbandry() {

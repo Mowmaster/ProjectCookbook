@@ -1,0 +1,29 @@
+{
+  "values": {
+    "minecraft:beetroots": {
+      "k": 4,
+      "n": 4,
+      "p": 12
+    },
+    "minecraft:carrots": {
+      "k": 12,
+      "n": 4,
+      "p": 4
+    },
+    "minecraft:potatoes": {
+      "k": 10,
+      "n": 4,
+      "p": 8
+    },
+    "minecraft:torchflower_crop": {
+      "k": 6,
+      "n": 6,
+      "p": 8
+    },
+    "minecraft:wheat": {
+      "k": 4,
+      "n": 12,
+      "p": 4
+    }
+  }
+}
