@@ -85,7 +85,7 @@ public class CuttingBoardBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity board) || board.item() == null) return InteractionResult.PASS;
-        if (!level.isClientSide()) StoveBlock.give(player, board.removeItem(), level, pos);
+        if (!level.isClientSide()) CooktopInteractions.give(player, board.removeItem(), level, pos);
         return InteractionResult.SUCCESS;
     }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:oven_warmer_fine",
+    "minecraft:diamond",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "projectcookbook:oven_warmer_exquisite"
+  }
+}

@@ -24,8 +24,14 @@
     "minecraft:stick": {
       "seconds": 5
     },
+    "projectcookbook:bottled_lightning": {
+      "seconds": 80
+    },
     "projectcookbook:burnt_food": {
       "seconds": 10
+    },
+    "projectcookbook:syn_gas": {
+      "seconds": 80
     }
   }
 }

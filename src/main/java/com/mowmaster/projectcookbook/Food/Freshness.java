@@ -72,6 +72,37 @@ public final class Freshness {
         return false;
     }
 
+    /** Warm food as warm as it gets (a warmer box): the food's full warm time from now. Returns false if it isn't a warm food. */
+    public static boolean warmToMax(ItemStack stack, Level level) {
+        ServingTemperature serving = servingTemperature(stack);
+        if (serving == null || serving.temperature() != Temperature.HOT) return false;
+        stack.set(PCDataComponents.FRESH.get(), new FreshState(Temperature.HOT, expiry(level, serving.seconds())));
+        return true;
+    }
+
+    /** Whether a warmer box takes this food (it's best served warm). */
+    public static boolean isWarmFood(ItemStack stack) {
+        ServingTemperature serving = servingTemperature(stack);
+        return serving != null && serving.temperature() == Temperature.HOT;
+    }
+
+    /**
+     * Food out of cookware that had started to cool: keeps only part of its warm time (fraction 0 to 1); none at all
+     * from cold cookware.
+     */
+    public static void scaleWarmth(ItemStack stack, Level level, float fraction) {
+        FreshState state = get(stack);
+        if (state == null || state.temperature() != Temperature.HOT || fraction >= 1.0F) return;
+        if (fraction <= 0.0F) {
+            stack.remove(PCDataComponents.FRESH.get());
+            return;
+        }
+        long now = level.getGameTime();
+        long left = Math.max(0, state.expiresAt() - now);
+        long end = now + (long) (left * fraction);
+        stack.set(PCDataComponents.FRESH.get(), new FreshState(Temperature.HOT, (end + ROUNDING - 1) / ROUNDING * ROUNDING));
+    }
+
     /** Chills a cold treat. Returns false if the item isn't one. */
     public static boolean chill(ItemStack stack, Level level) {
         ServingTemperature serving = servingTemperature(stack);

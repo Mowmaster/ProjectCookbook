@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Style;
 /**
  * How far along food on the stove is, from cooking progress against the recipe's cook time:
  * cooking until done, then a perfect window (+1 quality star), then overcooking (-1 star), then burnt.
- * Left burnt on a lit stove, it catches fire (see StoveBlockEntity).
+ * Left burnt on a lit burner, it catches fire (see Cooktop; poor stoves sooner, StoveTier).
  */
 public enum Doneness {
     COOKING(ChatFormatting.YELLOW, 0),
@@ -30,16 +30,16 @@ public enum Doneness {
         this.qualityChange = qualityChange;
     }
 
-    public static Doneness of(int progress, int cookTicks) {
-        float ratio = cookTicks <= 0 ? 0 : (float) progress / cookTicks;
+    public static Doneness of(float progress, int cookTicks) {
+        float ratio = cookTicks <= 0 ? 0 : progress / cookTicks;
         if (ratio < 1.0F) return COOKING;
         if (ratio < PERFECT_UNTIL) return PERFECT;
         if (ratio < OVERCOOKED_UNTIL) return OVERCOOKED;
         return BURNT;
     }
 
-    public static boolean onFire(int progress, int cookTicks) {
-        return cookTicks > 0 && progress >= cookTicks * FIRE_AT;
+    public static boolean onFire(float progress, int cookTicks, float fireAt) {
+        return cookTicks > 0 && progress >= cookTicks * fireAt;
     }
 
     // ---- Progress nodes ----

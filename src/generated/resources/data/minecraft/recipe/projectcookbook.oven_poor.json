@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:brick",
+    "minecraft:brick",
+    "minecraft:brick",
+    "minecraft:brick",
+    "minecraft:brick",
+    "minecraft:brick",
+    "#minecraft:stone_tool_materials",
+    "#minecraft:stone_tool_materials",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "projectcookbook:oven_poor"
+  }
+}

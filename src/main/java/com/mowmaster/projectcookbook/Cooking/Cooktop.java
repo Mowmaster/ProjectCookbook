@@ -1,0 +1,646 @@
+package com.mowmaster.projectcookbook.Cooking;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mowmaster.projectcookbook.Food.Freshness;
+import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Quality.QualityHelper;
+import com.mowmaster.projectcookbook.Registry.PCCooking;
+import com.mowmaster.projectcookbook.Registry.PCDataComponents;
+import com.mowmaster.projectcookbook.Registry.PCDataMaps;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * A burner and the pan or pot on it: stoves have one, and so do the oven/warmers beside them. Holds the cookware item
+ * and what's cooking in it, and the cookware's own heat.
+ *
+ * Cookware heat: 0 is cold, 1 is cooking heat. On a lit burner it heats up (CookwareMaterial: how fast); with nothing
+ * in it, it keeps heating, up to 5 times cooking heat, and food added then cooks fast at first while the extra heat
+ * fades. Off the heat it cools over the material's retention time. Food cooks at the burner's speed times the
+ * cookware's heat: barely (1/10) just above half warm, not at all below. Off the burner (picked up, or the stove out)
+ * it still cooks a little from the heat left in the cookware.
+ *
+ * The whole thing is saved as one value (CODEC), so it can go into the cookware item when it's picked up hot
+ * (projectcookbook:cooktop) and come back out when it's set down again.
+ */
+public class Cooktop {
+    public static final float MAX_OVERHEAT = 5.0F;
+    /** Below this much heat food stops cooking. */
+    public static final float COOKING_HEAT = 0.5F;
+    /** Below this much heat cooked food starts losing its warm time. */
+    public static final float WARM_HEAT = 0.3F;
+    /** Cooking speed off the burner, from the heat left in the cookware (times its heat factor). */
+    private static final float RESIDUAL_SPEED = 0.25F;
+    /** Carried cookware cools this many times slower (it's out of the draught of the kitchen... and it's a game). */
+    private static final int CARRIED_RETENTION = 2;
+
+    public static final Codec<Cooktop> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            ItemStackTemplate.CODEC.optionalFieldOf("cookware").forGetter(c -> Optional.ofNullable(c.cookwareItem)),
+            Direction.CODEC.optionalFieldOf("handle", Direction.EAST).forGetter(c -> c.handle),
+            CookingSlot.CODEC.listOf().optionalFieldOf("pan", List.of()).forGetter(c -> List.copyOf(c.pan)),
+            ItemStackTemplate.CODEC.listOf().optionalFieldOf("pot", List.of()).forGetter(c -> List.copyOf(c.potIngredients)),
+            Identifier.CODEC.optionalFieldOf("pot_liquid").forGetter(c -> Optional.ofNullable(c.potLiquid)),
+            Codec.INT.optionalFieldOf("pot_liquid_levels", 0).forGetter(c -> c.potLiquidLevels),
+            ItemStackTemplate.CODEC.optionalFieldOf("pot_result").forGetter(c -> Optional.ofNullable(c.potResult)),
+            Codec.FLOAT.optionalFieldOf("pot_progress", 0.0F).forGetter(c -> c.potProgress),
+            Codec.INT.optionalFieldOf("pot_cook_ticks", 0).forGetter(c -> c.potCookTicks),
+            Codec.INT.optionalFieldOf("pot_servings", 0).forGetter(c -> c.potServings),
+            Codec.INT.optionalFieldOf("pot_batch", 1).forGetter(c -> c.potBatch),
+            Codec.FLOAT.optionalFieldOf("heat", 0.0F).forGetter(c -> c.heat),
+            Codec.INT.optionalFieldOf("heated_ticks", 0).forGetter(c -> c.heatedTicks),
+            Codec.LONG.optionalFieldOf("picked_up_at", -1L).forGetter(c -> c.pickedUpAt)
+    ).apply(instance, Cooktop::new));
+
+    private @Nullable ItemStackTemplate cookwareItem;
+    /** Which way the pan or pot's handle points. */
+    private Direction handle;
+    private final List<CookingSlot> pan = new ArrayList<>();
+    private final List<ItemStackTemplate> potIngredients = new ArrayList<>();
+    private @Nullable Identifier potLiquid;
+    private int potLiquidLevels;
+    private @Nullable ItemStackTemplate potResult;
+    private float potProgress;
+    private int potCookTicks;
+    private int potServings;
+    /** Copies of the recipe in the pot (stock pots: up to 4). */
+    private int potBatch;
+    private float heat;
+    /** How long the cookware has been on the heat (iron holds heat longer after a long time). */
+    private int heatedTicks;
+    /** Game time it was picked up (in the item), or -1. */
+    private long pickedUpAt;
+
+    public Cooktop() {
+        this(Optional.empty(), Direction.EAST, List.of(), List.of(), Optional.empty(), 0, Optional.empty(), 0.0F, 0, 0, 1, 0.0F, 0, -1L);
+    }
+
+    private Cooktop(Optional<ItemStackTemplate> cookwareItem, Direction handle, List<CookingSlot> pan, List<ItemStackTemplate> potIngredients,
+                    Optional<Identifier> potLiquid, int potLiquidLevels, Optional<ItemStackTemplate> potResult, float potProgress,
+                    int potCookTicks, int potServings, int potBatch, float heat, int heatedTicks, long pickedUpAt) {
+        this.cookwareItem = cookwareItem.orElse(null);
+        this.handle = handle;
+        this.pan.addAll(pan);
+        this.potIngredients.addAll(potIngredients);
+        this.potLiquid = potLiquid.orElse(null);
+        this.potLiquidLevels = potLiquidLevels;
+        this.potResult = potResult.orElse(null);
+        this.potProgress = potProgress;
+        this.potCookTicks = potCookTicks;
+        this.potServings = potServings;
+        this.potBatch = Math.max(1, potBatch);
+        this.heat = heat;
+        this.heatedTicks = heatedTicks;
+        this.pickedUpAt = pickedUpAt;
+    }
+
+    /** Copies another cooktop's contents into this one (loading). */
+    public void copyFrom(Cooktop other) {
+        cookwareItem = other.cookwareItem;
+        handle = other.handle;
+        pan.clear();
+        pan.addAll(other.pan);
+        potIngredients.clear();
+        potIngredients.addAll(other.potIngredients);
+        potLiquid = other.potLiquid;
+        potLiquidLevels = other.potLiquidLevels;
+        potResult = other.potResult;
+        potProgress = other.potProgress;
+        potCookTicks = other.potCookTicks;
+        potServings = other.potServings;
+        potBatch = other.potBatch;
+        heat = other.heat;
+        heatedTicks = other.heatedTicks;
+        pickedUpAt = other.pickedUpAt;
+    }
+
+    // ---- Reading ----
+
+    public @Nullable ItemStackTemplate cookwareItem() {
+        return cookwareItem;
+    }
+
+    public boolean hasCookware() {
+        return cookwareItem != null;
+    }
+
+    public @Nullable CookwareType type() {
+        return cookwareItem != null && cookwareItem.item().value() instanceof CookwareItem cookware ? cookware.type() : null;
+    }
+
+    public CookwareMaterial material() {
+        return cookwareItem != null && cookwareItem.item().value() instanceof CookwareItem cookware ? cookware.material() : CookwareMaterial.IRON;
+    }
+
+    public boolean isPot() {
+        CookwareType type = type();
+        return type != null && type.isPot();
+    }
+
+    public Direction handle() {
+        return handle;
+    }
+
+    public List<CookingSlot> pan() {
+        return pan;
+    }
+
+    public List<ItemStackTemplate> potIngredients() {
+        return potIngredients;
+    }
+
+    public @Nullable ItemStackTemplate potResult() {
+        return potResult;
+    }
+
+    public int potServings() {
+        return potServings;
+    }
+
+    public @Nullable Identifier potLiquid() {
+        return potLiquid;
+    }
+
+    public int potLiquidLevels() {
+        return potLiquidLevels;
+    }
+
+    public float heat() {
+        return heat;
+    }
+
+    /** Nothing cooking (liquid aside). */
+    public boolean isEmpty() {
+        return pan.isEmpty() && potIngredients.isEmpty() && potServings == 0;
+    }
+
+    /** Cooking speed from the cookware's heat: none below half warm, 1/10 to full while warming up, more when overheated. */
+    public float heatFactor() {
+        if (heat < COOKING_HEAT) return 0.0F;
+        if (heat <= 1.0F) return 0.1F + 0.9F * (heat - COOKING_HEAT) / (1.0F - COOKING_HEAT);
+        return heat;
+    }
+
+    public float potRatio() {
+        return potResult == null || potCookTicks <= 0 ? -1 : potProgress / potCookTicks;
+    }
+
+    /** The progress bar shown over the burner: the pot, or the pan item furthest along. -1 for none. */
+    public float displayRatio() {
+        CookwareType type = type();
+        if (type == CookwareType.PAN) {
+            float best = -1;
+            for (CookingSlot slot : pan) best = Math.max(best, slot.ratio());
+            return best;
+        }
+        return type != null ? potRatio() : -1;
+    }
+
+    public @Nullable Doneness potDoneness() {
+        return potResult == null ? null : Doneness.of(potProgress, potCookTicks);
+    }
+
+    /** The furthest-along food, for particles and sounds. */
+    public @Nullable Doneness worstDoneness() {
+        Doneness worst = null;
+        for (CookingSlot slot : pan) worst = later(worst, slot.doneness());
+        return later(worst, potDoneness());
+    }
+
+    private static @Nullable Doneness later(@Nullable Doneness a, @Nullable Doneness b) {
+        if (a == null) return b;
+        if (b == null) return a;
+        return a.ordinal() >= b.ordinal() ? a : b;
+    }
+
+    // ---- Cookware on and off ----
+
+    /** Sets a pan or pot down: hot cookware picked up earlier brings its food back, cooled for the time it was carried. */
+    public void setCookware(ItemStack item, Direction handle, Level level) {
+        Cooktop carried = item.get(PCDataComponents.COOKTOP.get());
+        if (carried != null) {
+            copyFrom(carried);
+            catchUp(level);
+        } else {
+            clearContents();
+            heat = 0.0F;
+            heatedTicks = 0;
+        }
+        ItemStack plain = item.copyWithCount(1);
+        plain.remove(PCDataComponents.COOKTOP.get());
+        cookwareItem = ItemStackTemplate.fromNonEmptyStack(plain, 1);
+        this.handle = handle.getAxis().isHorizontal() ? handle : Direction.EAST;
+        pickedUpAt = -1L;
+    }
+
+    /** Picks the pan or pot up; if it's hot or has anything in it, that goes with it. */
+    public ItemStack takeCookware(Level level) {
+        if (cookwareItem == null) return ItemStack.EMPTY;
+        ItemStack item = cookwareItem.create();
+        if (!isEmpty() || potLiquidLevels > 0 || heat > 0.0F) {
+            pickedUpAt = level.getGameTime();
+            Cooktop carried = new Cooktop();
+            carried.copyFrom(this);
+            carried.cookwareItem = null;
+            item.set(PCDataComponents.COOKTOP.get(), carried);
+        }
+        cookwareItem = null;
+        clearContents();
+        heat = 0.0F;
+        heatedTicks = 0;
+        pickedUpAt = -1L;
+        return item;
+    }
+
+    /** Cooling (and a little cooking) for the time it was carried. */
+    private void catchUp(Level level) {
+        if (pickedUpAt < 0) return;
+        long elapsed = level.getGameTime() - pickedUpAt;
+        pickedUpAt = -1L;
+        CookwareType type = type();
+        int limit = material().retentionTicks(heatedTicks) * CARRIED_RETENTION * (type != null ? type.retentionMultiplier() : 1) + 20;
+        for (long i = 0; i < Math.min(elapsed, limit); i++) {
+            tick(Heat.COLD, false, CARRIED_RETENTION);
+        }
+    }
+
+    /** How warm a carried pan or pot is now (0 to 1+), for its tooltip. */
+    public float carriedHeat(long gameTime, CookwareType type, CookwareMaterial material) {
+        if (pickedUpAt < 0) return heat;
+        long elapsed = gameTime - pickedUpAt;
+        float perTick = Math.max(1.0F, heat) / (material.retentionTicks(heatedTicks) * CARRIED_RETENTION * type.retentionMultiplier());
+        return Math.max(0.0F, heat - elapsed * perTick);
+    }
+
+    public void clearContents() {
+        pan.clear();
+        potIngredients.clear();
+        potLiquid = null;
+        potLiquidLevels = 0;
+        potResult = null;
+        potProgress = 0;
+        potCookTicks = 0;
+        potServings = 0;
+        potBatch = 1;
+    }
+
+    /** The block holding it is gone: the cookware and raw ingredients drop (cooked food is lost). */
+    public void dropContents(Level level, BlockPos pos) {
+        for (CookingSlot slot : pan) {
+            if (slot.doneness() == Doneness.COOKING) Block.popResource(level, pos, slot.input().create());
+        }
+        if (potResult == null || potProgress < potCookTicks) {
+            for (ItemStackTemplate ingredient : potIngredients) Block.popResource(level, pos, ingredient.create());
+        }
+        if (cookwareItem != null) Block.popResource(level, pos, cookwareItem.create());
+        cookwareItem = null;
+        clearContents();
+    }
+
+    // ---- Cooking ----
+
+    /**
+     * One tick on a burner at this heat. Returns true if burnt food has caught fire (fireAt: how far past its cook
+     * time burnt food catches fire; 0 never). Off the burner, pass Heat.COLD.
+     */
+    public boolean tick(Heat burner, float fireAt) {
+        if (cookwareItem == null) return false;
+        tick(burner, burner.isOn(), 1);
+        if (fireAt <= 0 || !burner.isOn() || !material().canBurnFood()) return false;
+        for (CookingSlot slot : pan) {
+            if (Doneness.onFire(slot.progress(), slot.cookTicks(), fireAt)) return true;
+        }
+        return potResult != null && Doneness.onFire(potProgress, potCookTicks, fireAt);
+    }
+
+    private void tick(Heat burner, boolean onHeat, int retentionMultiplier) {
+        CookwareType type = type();
+        CookwareMaterial material = material();
+        int retention = Math.max(1, material.retentionTicks(heatedTicks) * retentionMultiplier * (type != null ? type.retentionMultiplier() : 1));
+        if (onHeat) {
+            heatedTicks++;
+            float target = isEmpty() ? MAX_OVERHEAT : 1.0F;
+            if (heat < target) heat = Math.min(target, heat + burner.cookSpeed() / material.heatUpTicks());
+            else if (heat > target) heat = Math.max(target, heat - (MAX_OVERHEAT - 1.0F) / retention);
+        } else {
+            heat = Math.max(0.0F, heat - Math.max(1.0F, heat) / retention);
+        }
+
+        float speed = (onHeat ? burner.cookSpeed() : RESIDUAL_SPEED) * heatFactor();
+        if (speed <= 0) return;
+        boolean hold = !onHeat && material.holdsFoodOffHeat();
+        for (int i = 0; i < pan.size(); i++) {
+            CookingSlot slot = pan.get(i);
+            pan.set(i, slot.withProgress(advance(slot.progress(), slot.cookTicks(), speed, burner, material, hold)));
+        }
+        if (potResult != null) {
+            potProgress = advance(potProgress, potCookTicks, speed, burner, material, hold);
+            // Done: the servings are ready
+            if (potProgress >= potCookTicks && potServings == 0) potServings = recipeServings() * potBatch;
+        }
+    }
+
+    /** Progress after a tick: faster or slower past done by material; netherite never burns, and holds off the heat. */
+    private static float advance(float progress, int cookTicks, float speed, Heat burner, CookwareMaterial material, boolean hold) {
+        if (cookTicks <= 0) return progress;
+        float ratio = progress / cookTicks;
+        float multiplier = 1.0F;
+        if (ratio >= Doneness.OVERCOOKED_UNTIL) multiplier = material.burnSpeed();
+        else if (ratio >= 1.0F) multiplier = material.overcookSpeed(burner);
+        float next = progress + speed * multiplier;
+        if (hold) next = Math.min(next, Math.max(progress, cookTicks));
+        if (!material.canBurnFood()) next = Math.min(next, Math.max(progress, cookTicks * Doneness.OVERCOOKED_UNTIL - 0.01F));
+        return next;
+    }
+
+    /**
+     * A cooked result: the ingredients' quality changed by doneness, warm from the moment it leaves the cookware, but
+     * with less warm time if the cookware had started to cool (none if it's cold).
+     */
+    public static ItemStack cooked(ItemStack result, int ingredientLevel, Doneness doneness, Level level, float warmth) {
+        QualityHelper.withLevel(result, Math.max(0, ingredientLevel + doneness.qualityChange()));
+        Freshness.markCooked(result);
+        Freshness.update(result, level);
+        Freshness.scaleWarmth(result, level, warmth);
+        return result;
+    }
+
+    private float warmth() {
+        return heat >= WARM_HEAT ? 1.0F : heat / WARM_HEAT;
+    }
+
+    // ---- Pan ----
+
+    public static @Nullable FryingRecipe fryingRecipe(ItemStack stack) {
+        return stack.isEmpty() ? null : stack.typeHolder().getData(PCDataMaps.FRYING);
+    }
+
+    public boolean canFry(ItemStack stack) {
+        return type() == CookwareType.PAN && pan.size() < CookwareType.PAN_SLOTS && fryingRecipe(stack) != null;
+    }
+
+    public void addToPan(ItemStack stack) {
+        FryingRecipe recipe = fryingRecipe(stack);
+        if (recipe == null) return;
+        pan.add(new CookingSlot(ItemStackTemplate.fromNonEmptyStack(stack, 1), 0, recipe.ticks(), recipe.result()));
+    }
+
+    /** Takes the furthest-along item out of the pan: raw if not done yet, cooked (with doneness) or burnt. */
+    public ItemStack takeFromPan(Level level) {
+        if (pan.isEmpty()) return ItemStack.EMPTY;
+        int best = 0;
+        for (int i = 1; i < pan.size(); i++) {
+            if (pan.get(i).ratio() > pan.get(best).ratio()) best = i;
+        }
+        CookingSlot slot = pan.remove(best);
+        ItemStack input = slot.input().create();
+        return switch (slot.doneness()) {
+            case COOKING -> input;
+            case BURNT -> new ItemStack(PCCooking.BURNT_FOOD.get());
+            default -> cooked(slot.result().create(), QualityHelper.getLevel(input), slot.doneness(), level, warmth());
+        };
+    }
+
+    // ---- Pot ----
+
+    /** What pouring this item in gives: water bottles in code, everything else from projectcookbook:pot_liquids. */
+    public static @Nullable PotLiquidSource liquidSource(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
+        if (stack.is(Items.POTION) && potion != null && potion.is(Potions.WATER)) {
+            return new PotLiquidSource(PotRecipe.WATER, 1, Optional.of(new ItemStackTemplate(Items.GLASS_BOTTLE)));
+        }
+        return stack.typeHolder().getData(PCDataMaps.POT_LIQUIDS);
+    }
+
+    private boolean potAcceptsLiquid() {
+        return isPot() && potServings == 0 && (potResult == null || potProgress < potCookTicks);
+    }
+
+    public boolean canPourIn(ItemStack stack) {
+        CookwareType type = type();
+        PotLiquidSource source = liquidSource(stack);
+        return source != null && type != null && potAcceptsLiquid() && (potLiquid == null || potLiquid.equals(source.liquid()))
+                && potLiquidLevels + source.levels() <= type.maxLiquid();
+    }
+
+    /** Pours the item's liquid in; returns what's left in hand (empty bucket, glass bottle). */
+    public ItemStack pourIn(ItemStack stack) {
+        PotLiquidSource source = liquidSource(stack);
+        if (source == null) return ItemStack.EMPTY;
+        potLiquid = source.liquid();
+        potLiquidLevels += source.levels();
+        rematchPot();
+        return source.remainder().map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
+    }
+
+    /** Scoops water back out before cooking starts: an empty bucket takes 3 levels, a glass bottle 1. */
+    public ItemStack scoopOut(ItemStack container) {
+        if (!potAcceptsLiquid() || !PotRecipe.WATER.equals(potLiquid) || (potResult != null && potProgress > 0)) return ItemStack.EMPTY;
+        ItemStack filled;
+        int levels;
+        if (container.is(Items.BUCKET)) {
+            filled = new ItemStack(Items.WATER_BUCKET);
+            levels = PotRecipe.MAX_LIQUID;
+        } else if (container.is(Items.GLASS_BOTTLE)) {
+            filled = PotionContents.createItemStack(Items.POTION, Potions.WATER);
+            levels = 1;
+        } else {
+            return ItemStack.EMPTY;
+        }
+        if (potLiquidLevels < levels) return ItemStack.EMPTY;
+        potLiquidLevels -= levels;
+        if (potLiquidLevels == 0) potLiquid = null;
+        rematchPot();
+        return filled;
+    }
+
+    /** Ingredients can go in until the dish is done cooking. */
+    public boolean canAddToPot(ItemStack stack) {
+        CookwareType type = type();
+        return type != null && type.isPot() && !stack.isEmpty() && potIngredients.size() < type.maxIngredients()
+                && potServings == 0 && (potResult == null || potProgress < potCookTicks)
+                && (stack.has(DataComponents.FOOD) || isPotIngredient(stack));
+    }
+
+    private static boolean isPotIngredient(ItemStack stack) {
+        for (PotRecipe recipe : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.POT_RECIPES).values()) {
+            for (var ingredient : recipe.ingredients()) {
+                if (ingredient.test(stack)) return true;
+            }
+        }
+        return false;
+    }
+
+    public void addToPot(ItemStack stack) {
+        potIngredients.add(ItemStackTemplate.fromNonEmptyStack(stack, 1));
+        rematchPot();
+    }
+
+    /** Takes the last ingredient back out, while the dish isn't done. */
+    public ItemStack takeLastIngredient() {
+        if (potIngredients.isEmpty() || potServings > 0 || (potResult != null && potProgress >= potCookTicks)) return ItemStack.EMPTY;
+        ItemStack stack = potIngredients.removeLast().create();
+        rematchPot();
+        return stack;
+    }
+
+    private void rematchPot() {
+        CookwareType type = type();
+        int maxBatch = type != null ? type.maxBatch() : 1;
+        List<ItemStack> items = potIngredients.stream().map(ItemStackTemplate::create).toList();
+        ItemStackTemplate result = null;
+        int batch = 0;
+        int cookTicks = 0;
+        for (Map.Entry<ResourceKey<Item>, PotRecipe> entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.POT_RECIPES).entrySet()) {
+            int copies = entry.getValue().batches(items, maxBatch);
+            if (copies > 0 && entry.getValue().hasLiquid(potLiquid, potLiquidLevels, copies)) {
+                result = new ItemStackTemplate(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
+                batch = copies;
+                cookTicks = entry.getValue().ticks();
+                break;
+            }
+        }
+        if (result == null) {
+            potResult = null;
+            potCookTicks = 0;
+            potProgress = 0;
+            potBatch = 1;
+            return;
+        }
+        if (potResult == null || !potResult.equals(result)) potProgress = 0;
+        potResult = result;
+        potCookTicks = cookTicks;
+        potBatch = batch;
+        potServings = 0;
+    }
+
+    private int recipeServings() {
+        if (potResult == null) return 0;
+        PotRecipe recipe = potResult.typeHolder().getData(PCDataMaps.POT_RECIPES);
+        return recipe != null ? recipe.servings() : 1;
+    }
+
+    public boolean isPotReady() {
+        Doneness doneness = potDoneness();
+        return doneness != null && doneness != Doneness.COOKING && potServings > 0;
+    }
+
+    /** The container a serving goes into (stew: bowl), or empty if it's taken by hand. */
+    public ItemStack potContainer() {
+        if (potResult == null) return ItemStack.EMPTY;
+        var remainder = potResult.create().get(DataComponents.USE_REMAINDER);
+        return remainder != null ? remainder.convertInto().create() : ItemStack.EMPTY;
+    }
+
+    /** Serves one portion of the finished dish (or the burnt mess, all at once). */
+    public ItemStack servePot(Level level) {
+        if (!isPotReady() || potResult == null) return ItemStack.EMPTY;
+        Doneness doneness = potDoneness();
+        ItemStack served;
+        if (doneness == Doneness.BURNT) {
+            served = new ItemStack(PCCooking.BURNT_FOOD.get());
+            potServings = 0;
+        } else {
+            int sum = 0;
+            for (ItemStackTemplate ingredient : potIngredients) sum += QualityHelper.getLevel(ingredient.create());
+            int average = potIngredients.isEmpty() ? 0 : Math.round((float) sum / potIngredients.size());
+            served = cooked(potResult.create(), average, doneness, level, warmth());
+            potServings--;
+        }
+        if (potServings <= 0) clearContents();
+        return served;
+    }
+
+    // ---- What players see ----
+
+    /** Changes when anything a player would notice changes, so clients are told. */
+    public int stage() {
+        CookwareType type = type();
+        int stage = type == null ? 0 : type.ordinal() + 1;
+        stage = stage * 31 + Math.min(10, (int) (heat * 2));
+        for (CookingSlot slot : pan) stage = stage * 31 + slot.doneness().ordinal() + 1;
+        Doneness pot = potDoneness();
+        stage = stage * 31 + potIngredients.size();
+        stage = stage * 31 + (pot == null ? 0 : pot.ordinal() + 1);
+        return stage * 31 + potServings;
+    }
+
+    public Component status() {
+        String key = "stove." + PCReferences.MODID + ".";
+        MutableComponent line = Component.empty();
+        CookwareType type = type();
+        if (type == null) return line.append(Component.translatable(key + "no_cookware").withStyle(ChatFormatting.GRAY));
+        line.append(heatText()).append("  ");
+        if (type == CookwareType.PAN) {
+            if (pan.isEmpty()) line.append(Component.translatable(key + "pan_empty").withStyle(ChatFormatting.GRAY));
+            for (int i = 0; i < pan.size(); i++) {
+                CookingSlot slot = pan.get(i);
+                if (i > 0) line.append(Component.literal("  "));
+                line.append(progressBar(slot.ratio(), slot.doneness()));
+            }
+        } else {
+            line.append(liquidStatus(type)).append("  ");
+            if (potResult == null) {
+                line.append(Component.translatable(key + "pot_ingredients", potIngredients.size(), type.maxIngredients()).withStyle(ChatFormatting.GRAY));
+            } else {
+                line.append(potResult.create().getHoverName());
+                if (potBatch > 1) line.append(Component.literal(" x" + potBatch).withStyle(ChatFormatting.GRAY));
+                line.append(" ").append(progressBar(potProgress / potCookTicks, potDoneness()));
+                if (potServings > 0) line.append(Component.translatable(key + "servings", potServings).withStyle(ChatFormatting.WHITE));
+            }
+        }
+        return line;
+    }
+
+    /** How hot the cookware is: "Cold", "Warming 40%", "Hot", "Searing x2.5". */
+    public Component heatText() {
+        return heatText(heat);
+    }
+
+    public static Component heatText(float heat) {
+        String key = "cookware." + PCReferences.MODID + ".";
+        if (heat <= 0.0F) return Component.translatable(key + "cold").withStyle(ChatFormatting.DARK_GRAY);
+        if (heat < 1.0F) return Component.translatable(key + "warming", Math.round(heat * 100)).withStyle(heat < COOKING_HEAT ? ChatFormatting.GRAY : ChatFormatting.YELLOW);
+        if (heat <= 1.05F) return Component.translatable(key + "hot").withStyle(ChatFormatting.GOLD);
+        return Component.translatable(key + "searing", String.format("%.1f", heat)).withStyle(ChatFormatting.RED);
+    }
+
+    /** "Water ▮▮▯" or "No liquid". */
+    private Component liquidStatus(CookwareType type) {
+        if (potLiquid == null || potLiquidLevels <= 0) {
+            return Component.translatable("stove." + PCReferences.MODID + ".no_liquid").withStyle(ChatFormatting.GRAY);
+        }
+        return Component.empty()
+                .append(Component.translatable(potLiquid.toLanguageKey("liquid")).withStyle(ChatFormatting.AQUA))
+                .append(Component.literal(" " + "▮".repeat(potLiquidLevels)).withStyle(ChatFormatting.AQUA))
+                .append(Component.literal("▯".repeat(Math.max(0, type.maxLiquid() - potLiquidLevels))).withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    public static Component progressBar(float ratio, @Nullable Doneness doneness) {
+        MutableComponent bar = Component.empty().append(Doneness.progressNodes(ratio));
+        if (doneness != null && doneness != Doneness.COOKING) bar.append(" ").append(doneness.displayName());
+        return bar;
+    }
+}

@@ -226,6 +226,29 @@ public class PCDataMapProvider extends DataMapProvider {
         fuels.add(ItemTags.LOGS_THAT_BURN, new StoveFuel(15), false);
         fuels.add(ItemTags.PLANKS, new StoveFuel(15), false);
         fuels.add(PCCooking.BURNT_FOOD, new StoveFuel(10), false);
+        // Bottled fuels for the fine (syn gas) and exquisite (bottled lightning) stoves: a bottle burns as long as coal
+        fuels.add(PCCooking.SYN_GAS, new StoveFuel(80), false);
+        fuels.add(PCCooking.BOTTLED_LIGHTNING, new StoveFuel(80), false);
+
+        // Oven: raw item -> baked, and seconds at Medium heat
+        var baking = builder(PCDataMaps.BAKING);
+        bake(baking, FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE.get(), FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get(), 60);
+        bake(baking, Items.POTATO, Items.BAKED_POTATO, 40);
+        bake(baking, Items.CHORUS_FRUIT, Items.POPPED_CHORUS_FRUIT, 30);
+        bake(baking, Items.BEEF, Items.COOKED_BEEF, 50);
+        bake(baking, Items.PORKCHOP, Items.COOKED_PORKCHOP, 45);
+        bake(baking, Items.MUTTON, Items.COOKED_MUTTON, 45);
+        bake(baking, Items.CHICKEN, Items.COOKED_CHICKEN, 40);
+        bake(baking, Items.RABBIT, Items.COOKED_RABBIT, 40);
+        bake(baking, Items.COD, Items.COOKED_COD, 20);
+        bake(baking, Items.SALMON, Items.COOKED_SALMON, 22);
+        bake(baking, PCButchery.BRISKET.get(), PCButchery.COOKED_BRISKET.get(), 60);
+        bake(baking, PCButchery.RAW_HAM.get(), PCButchery.COOKED_HAM.get(), 60);
+        bake(baking, PCButchery.PORK_LOIN.get(), PCButchery.COOKED_PORK_LOIN.get(), 50);
+        bake(baking, PCButchery.LAMB_RACK.get(), PCButchery.COOKED_LAMB_RACK.get(), 45);
+        bake(baking, PCButchery.LEG_OF_LAMB.get(), PCButchery.ROAST_LEG_OF_LAMB.get(), 60);
+        bake(baking, PCButchery.CHICKEN_BREAST.get(), PCButchery.COOKED_CHICKEN_BREAST.get(), 35);
+        bake(baking, PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get(), 35);
     }
 
     private void butchery() {
@@ -292,6 +315,10 @@ public class PCDataMapProvider extends DataMapProvider {
     }
 
     private static final Identifier BLOOD = Identifier.fromNamespaceAndPath(PCReferences.MODID, "blood");
+
+    private static void bake(Builder<FryingRecipe, Item> builder, Item raw, Item baked, int seconds) {
+        builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(baked), seconds), false);
+    }
 
     private static void fry(Builder<FryingRecipe, Item> builder, Item raw, Item cooked, int seconds) {
         builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(cooked), seconds), false);

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "dial=high,facing=east": {
+      "model": "projectcookbook:block/stove_exquisite_high",
+      "y": 90
+    },
+    "dial=high,facing=north": {
+      "model": "projectcookbook:block/stove_exquisite_high"
+    },
+    "dial=high,facing=south": {
+      "model": "projectcookbook:block/stove_exquisite_high",
+      "y": 180
+    },
+    "dial=high,facing=west": {
+      "model": "projectcookbook:block/stove_exquisite_high",
+      "y": 270
+    },
+    "dial=low,facing=east": {
+      "model": "projectcookbook:block/stove_exquisite_low",
+      "y": 90
+    },
+    "dial=low,facing=north": {
+      "model": "projectcookbook:block/stove_exquisite_low"
+    },
+    "dial=low,facing=south": {
+      "model": "projectcookbook:block/stove_exquisite_low",
+      "y": 180
+    },
+    "dial=low,facing=west": {
+      "model": "projectcookbook:block/stove_exquisite_low",
+      "y": 270
+    },
+    "dial=medium,facing=east": {
+      "model": "projectcookbook:block/stove_exquisite_medium",
+      "y": 90
+    },
+    "dial=medium,facing=north": {
+      "model": "projectcookbook:block/stove_exquisite_medium"
+    },
+    "dial=medium,facing=south": {
+      "model": "projectcookbook:block/stove_exquisite_medium",
+      "y": 180
+    },
+    "dial=medium,facing=west": {
+      "model": "projectcookbook:block/stove_exquisite_medium",
+      "y": 270
+    },
+    "dial=off,facing=east": {
+      "model": "projectcookbook:block/stove_exquisite",
+      "y": 90
+    },
+    "dial=off,facing=north": {
+      "model": "projectcookbook:block/stove_exquisite"
+    },
+    "dial=off,facing=south": {
+      "model": "projectcookbook:block/stove_exquisite",
+      "y": 180
+    },
+    "dial=off,facing=west": {
+      "model": "projectcookbook:block/stove_exquisite",
+      "y": 270
+    }
+  }
+}

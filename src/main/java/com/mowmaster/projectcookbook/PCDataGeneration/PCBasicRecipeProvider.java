@@ -1,5 +1,14 @@
 package com.mowmaster.projectcookbook.PCDataGeneration;
 
+import java.util.Map;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.component.predicates.PotionsPredicate;
+import net.minecraft.world.item.crafting.PotionIngredient;
+import net.minecraft.world.item.crafting.BrewingRecipe;
+import com.mowmaster.projectcookbook.Cooking.CookwareType;
+import com.mowmaster.projectcookbook.Cooking.CookwareMaterial;
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.PlateTier;
@@ -262,25 +271,9 @@ public class PCBasicRecipeProvider extends RecipeProvider {
     }
 
     private void kitchen() {
-        shapeless(RecipeCategory.MISC, PCCooking.STOVE_ITEM.get(), 1)
-                .requires(Items.FURNACE)
-                .requires(Items.IRON_INGOT)
-                .requires(Items.IRON_INGOT)
-                .unlockedBy(getHasName(Items.FURNACE), has(Items.FURNACE))
-                .save(output, PCReferences.MODID + ".stove");
-        shapeless(RecipeCategory.TOOLS, PCCooking.FRYING_PAN.get(), 1)
-                .requires(Items.IRON_INGOT)
-                .requires(Items.IRON_INGOT)
-                .requires(Items.STICK)
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-                .save(output, PCReferences.MODID + ".frying_pan");
-        shapeless(RecipeCategory.TOOLS, PCCooking.COOKING_POT.get(), 1)
-                .requires(Items.IRON_INGOT)
-                .requires(Items.IRON_INGOT)
-                .requires(Items.IRON_INGOT)
-                .requires(Items.BOWL)
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-                .save(output, PCReferences.MODID + ".cooking_pot");
+        stations();
+        cookware();
+        fuels();
         shapeless(RecipeCategory.MISC, PCCooking.CUTTING_BOARD_ITEM.get(), 1)
                 .requires(ItemTags.WOODEN_SLABS)
                 .requires(Items.STICK)
@@ -291,6 +284,115 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.STICK)
                 .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                 .save(output, PCReferences.MODID + ".kitchen_knife");
+    }
+
+    /** Stoves, ovens and oven/warmers: each tier builds on the one before. */
+    private void stations() {
+        shapeless(RecipeCategory.MISC, PCCooking.STOVE_POOR_ITEM.get(), 1)
+                .requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK)
+                .requires(ItemTags.STONE_TOOL_MATERIALS).requires(ItemTags.STONE_TOOL_MATERIALS)
+                .requires(Items.IRON_BARS)
+                .unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+                .save(output, PCReferences.MODID + ".stove_poor");
+        shapeless(RecipeCategory.MISC, PCCooking.OVEN_POOR_ITEM.get(), 1)
+                .requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK)
+                .requires(ItemTags.STONE_TOOL_MATERIALS).requires(ItemTags.STONE_TOOL_MATERIALS)
+                .requires(Items.IRON_INGOT)
+                .unlockedBy(getHasName(PCCooking.STOVE_POOR_ITEM.get()), has(PCCooking.STOVE_POOR_ITEM.get()))
+                .save(output, PCReferences.MODID + ".oven_poor");
+        shapeless(RecipeCategory.MISC, PCCooking.STOVE_COMMON_ITEM.get(), 1)
+                .requires(Items.IRON_INGOT).requires(Items.IRON_INGOT).requires(Items.IRON_INGOT).requires(Items.IRON_INGOT).requires(Items.IRON_INGOT).requires(Items.IRON_INGOT)
+                .requires(Items.IRON_BARS)
+                .requires(Items.FURNACE)
+                .unlockedBy(getHasName(Items.FURNACE), has(Items.FURNACE))
+                .save(output, PCReferences.MODID + ".stove_common");
+        shapeless(RecipeCategory.MISC, PCCooking.OVEN_WARMER_COMMON_ITEM.get(), 1)
+                .requires(Items.IRON_INGOT).requires(Items.IRON_INGOT).requires(Items.IRON_INGOT).requires(Items.IRON_INGOT).requires(Items.IRON_INGOT).requires(Items.IRON_INGOT)
+                .requires(Items.IRON_BARS)
+                .requires(Items.IRON_TRAPDOOR)
+                .unlockedBy(getHasName(PCCooking.STOVE_COMMON_ITEM.get()), has(PCCooking.STOVE_COMMON_ITEM.get()))
+                .save(output, PCReferences.MODID + ".oven_warmer_common");
+        shapeless(RecipeCategory.MISC, PCCooking.STOVE_FINE_ITEM.get(), 1)
+                .requires(PCCooking.STOVE_COMMON_ITEM.get())
+                .requires(Items.COPPER_INGOT).requires(Items.COPPER_INGOT)
+                .requires(Items.GOLD_INGOT).requires(Items.GOLD_INGOT)
+                .requires(Items.REDSTONE)
+                .unlockedBy(getHasName(PCCooking.STOVE_COMMON_ITEM.get()), has(PCCooking.STOVE_COMMON_ITEM.get()))
+                .save(output, PCReferences.MODID + ".stove_fine");
+        shapeless(RecipeCategory.MISC, PCCooking.OVEN_WARMER_FINE_ITEM.get(), 1)
+                .requires(PCCooking.OVEN_WARMER_COMMON_ITEM.get())
+                .requires(Items.COPPER_INGOT).requires(Items.COPPER_INGOT)
+                .requires(Items.GOLD_INGOT).requires(Items.GOLD_INGOT)
+                .unlockedBy(getHasName(PCCooking.STOVE_FINE_ITEM.get()), has(PCCooking.STOVE_FINE_ITEM.get()))
+                .save(output, PCReferences.MODID + ".oven_warmer_fine");
+        shapeless(RecipeCategory.MISC, PCCooking.STOVE_EXQUISITE_ITEM.get(), 1)
+                .requires(PCCooking.STOVE_FINE_ITEM.get())
+                .requires(Items.DIAMOND)
+                .requires(Items.LIGHTNING_ROD.weathering().unaffected())
+                .requires(Items.GOLD_INGOT).requires(Items.GOLD_INGOT)
+                .unlockedBy(getHasName(PCCooking.STOVE_FINE_ITEM.get()), has(PCCooking.STOVE_FINE_ITEM.get()))
+                .save(output, PCReferences.MODID + ".stove_exquisite");
+        shapeless(RecipeCategory.MISC, PCCooking.OVEN_WARMER_EXQUISITE_ITEM.get(), 1)
+                .requires(PCCooking.OVEN_WARMER_FINE_ITEM.get())
+                .requires(Items.DIAMOND)
+                .requires(Items.GOLD_INGOT).requires(Items.GOLD_INGOT)
+                .unlockedBy(getHasName(PCCooking.STOVE_EXQUISITE_ITEM.get()), has(PCCooking.STOVE_EXQUISITE_ITEM.get()))
+                .save(output, PCReferences.MODID + ".oven_warmer_exquisite");
+    }
+
+    /** Pans: 2 of the material and a stick. Pots: 3 and a bowl. Stock pots: a pot of the same material and 3 more. Netherite: smithing upgrades of iron. */
+    private void cookware() {
+        Map<CookwareMaterial, TagKey<Item>> materials = Map.of(
+                CookwareMaterial.STONE, ItemTags.STONE_TOOL_MATERIALS,
+                CookwareMaterial.COPPER, ItemTags.COPPER_TOOL_MATERIALS,
+                CookwareMaterial.IRON, ItemTags.IRON_TOOL_MATERIALS,
+                CookwareMaterial.GOLD, ItemTags.GOLD_TOOL_MATERIALS);
+        for (Map.Entry<CookwareMaterial, TagKey<Item>> entry : materials.entrySet()) {
+            CookwareMaterial material = entry.getKey();
+            TagKey<Item> tag = entry.getValue();
+            Item pan = PCCooking.cookware(CookwareType.PAN, material).get();
+            Item pot = PCCooking.cookware(CookwareType.POT, material).get();
+            Item stock = PCCooking.cookware(CookwareType.STOCK_POT, material).get();
+            shapeless(RecipeCategory.TOOLS, pan, 1)
+                    .requires(tag).requires(tag).requires(Items.STICK)
+                    .unlockedBy("has_material", has(tag))
+                    .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(pan).getPath());
+            shapeless(RecipeCategory.TOOLS, pot, 1)
+                    .requires(tag).requires(tag).requires(tag).requires(Items.BOWL)
+                    .unlockedBy("has_material", has(tag))
+                    .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(pot).getPath());
+            shapeless(RecipeCategory.TOOLS, stock, 1)
+                    .requires(pot).requires(tag).requires(tag).requires(tag)
+                    .unlockedBy(getHasName(pot), has(pot))
+                    .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(stock).getPath());
+        }
+        for (CookwareType type : CookwareType.values()) {
+            Item iron = PCCooking.cookware(type, CookwareMaterial.IRON).get();
+            Item netherite = PCCooking.cookware(type, CookwareMaterial.NETHERITE).get();
+            SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(iron),
+                            tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, netherite)
+                    .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                    .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(netherite).getPath() + "_smithing");
+        }
+    }
+
+    /**
+     * Brewing for the fine and exquisite stoves' fuels: syn gas (a block of coal into a water bottle), red water
+     * (redstone into a water bottle; replaces vanilla's mundane potion from a drinkable water bottle) and bottled
+     * lightning (copper into red water).
+     */
+    private void fuels() {
+        PotionIngredient water = PotionIngredient.of(Items.POTION, PotionsPredicate.ofPotion(Potions.WATER));
+        brewing(Identifier.fromNamespaceAndPath(PCReferences.MODID, "brewing/syn_gas"),
+                water, PotionIngredient.of(Items.COAL_BLOCK), PCCooking.SYN_GAS.get());
+        brewing(Identifier.withDefaultNamespace("brewing/potion_water_redstone"),
+                water, PotionIngredient.of(Items.REDSTONE), PCCooking.RED_WATER.get());
+        brewing(Identifier.fromNamespaceAndPath(PCReferences.MODID, "brewing/bottled_lightning"),
+                PotionIngredient.of(PCCooking.RED_WATER.get()), PotionIngredient.of(Items.COPPER_INGOT), PCCooking.BOTTLED_LIGHTNING.get());
+    }
+
+    private void brewing(Identifier id, PotionIngredient input, PotionIngredient reagent, Item result) {
+        output.accept(ResourceKey.create(Registries.RECIPE, id), new BrewingRecipe(input, reagent, new ItemStackTemplate(result)), null);
     }
 
     private void husbandry() {

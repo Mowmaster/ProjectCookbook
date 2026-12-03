@@ -1,6 +1,9 @@
 package com.mowmaster.projectcookbook.Client;
 
 import com.mowmaster.projectcookbook.Butchery.CarcassMob;
+import com.mowmaster.projectcookbook.Cooking.Cooktop;
+import com.mowmaster.projectcookbook.Cooking.CookwareItem;
+import com.mowmaster.projectcookbook.Cooking.CookwareMaterial;
 import com.mowmaster.projectcookbook.Butchery.HangingCarcassEntity;
 import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
 import com.mowmaster.projectcookbook.Food.FreshState;
@@ -118,6 +121,25 @@ public class PCTooltipEvents {
         }
         if (PlateItem.isDirty(stack)) {
             lines.add(Component.translatable(PREFIX + "dirty_plate").withStyle(ChatFormatting.DARK_GRAY));
+        }
+
+        // Cookware: what it's like, and what a hot one picked up off a burner has in it
+        CookwareItem cookware = CookwareItem.of(stack);
+        if (cookware != null) {
+            CookwareMaterial material = cookware.material();
+            lines.add(Component.translatable(PREFIX + "cookware_heat_up", material.heatUpTicks() / 20).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(PREFIX + "cookware_retention", material.retentionTicks(0) * cookware.type().retentionMultiplier() / 20).withStyle(ChatFormatting.GRAY));
+            if (cookware.type().maxBatch() > 1) lines.add(Component.translatable(PREFIX + "stock_pot_batches", cookware.type().maxBatch()).withStyle(ChatFormatting.GRAY));
+            if (!material.canBurnFood()) lines.add(Component.translatable(PREFIX + "cookware_never_burns").withStyle(ChatFormatting.DARK_PURPLE));
+            Cooktop carried = stack.get(PCDataComponents.COOKTOP.get());
+            if (carried != null) {
+                Level world = event.getEntity() != null ? event.getEntity().level() : null;
+                float heat = world != null ? carried.carriedHeat(world.getGameTime(), cookware.type(), material) : carried.heat();
+                lines.add(Cooktop.heatText(heat));
+                for (var slot : carried.pan()) lines.add(Component.literal("  ").append(slot.input().create().getHoverName()).append(" ").append(Cooktop.progressBar(slot.ratio(), slot.doneness())).withStyle(ChatFormatting.GRAY));
+                if (carried.potResult() != null) lines.add(Component.literal("  ").append(carried.potResult().create().getHoverName()).withStyle(ChatFormatting.GRAY));
+                else if (!carried.potIngredients().isEmpty()) lines.add(Component.translatable(PREFIX + "cookware_ingredients", carried.potIngredients().size()).withStyle(ChatFormatting.GRAY));
+            }
         }
 
         // A carcass: which animal

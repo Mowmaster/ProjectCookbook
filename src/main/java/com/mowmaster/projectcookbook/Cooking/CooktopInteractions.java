@@ -1,0 +1,178 @@
+package com.mowmaster.projectcookbook.Cooking;
+
+import com.mowmaster.projectcookbook.PCReferences;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+
+/**
+ * Right-clicks on a burner, shared by stoves and oven/warmers. With a pan or pot: set it down (hot cookware brings its
+ * food back). With food: fry it, or add it to the pot. Water and other liquids pour into the pot (a bucket or bottle
+ * scoops water back out); a bowl serves stew. Empty-handed takes food out of the pan, or a pot dish that needs no
+ * bowl, or the pot's last ingredient. Sneak empty-handed to pick the pan or pot up, food and all.
+ */
+public final class CooktopInteractions {
+    private CooktopInteractions() {}
+
+    public static void message(Player player, String key, Object... args) {
+        player.sendOverlayMessage(Component.translatable("stove." + PCReferences.MODID + "." + key, args));
+    }
+
+    public static void give(Player player, ItemStack stack, Level level, BlockPos pos) {
+        if (stack.isEmpty()) return;
+        if (!player.getInventory().add(stack)) Block.popResource(level, pos.above(), stack);
+    }
+
+    public static InteractionResult useItem(CooktopHolder holder, ItemStack stack, Level level, BlockPos pos, Player player) {
+        if (!holder.cooktopUsable()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        Cooktop cooktop = holder.cooktop();
+
+        // Set a pan or pot down
+        if (stack.getItem() instanceof CookwareItem) {
+            if (cooktop.hasCookware()) return InteractionResult.FAIL;
+            if (!level.isClientSide()) {
+                // The handle points toward whoever set it down
+                cooktop.setCookware(stack, player.getDirection().getOpposite(), level);
+                stack.consume(1, player);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Fry
+        if (cooktop.canFry(stack)) {
+            if (!level.isClientSide()) {
+                cooktop.addToPan(stack);
+                stack.consume(1, player);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 0.3F, 1.8F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Pour water (or another liquid) into the pot
+        if (cooktop.canPourIn(stack)) {
+            if (!level.isClientSide()) {
+                ItemStack leftover = cooktop.pourIn(stack);
+                stack.consume(1, player);
+                give(player, leftover, level, pos);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Scoop water back out (empty bucket or glass bottle)
+        if (cooktop.isPot() && (stack.is(Items.BUCKET) || stack.is(Items.GLASS_BOTTLE)) && !cooktop.isPotReady()) {
+            if (!level.isClientSide()) {
+                ItemStack filled = cooktop.scoopOut(stack);
+                if (filled.isEmpty()) return InteractionResult.FAIL;
+                stack.consume(1, player);
+                give(player, filled, level, pos);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.8F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Serve stew into a bowl
+        if (cooktop.isPotReady() && !cooktop.potContainer().isEmpty() && ItemStack.isSameItem(stack, cooktop.potContainer())) {
+            if (!level.isClientSide()) {
+                ItemStack served = cooktop.servePot(level);
+                stack.consume(1, player);
+                give(player, served, level, pos);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8F, 0.8F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Add to the pot
+        if (cooktop.canAddToPot(stack)) {
+            if (!level.isClientSide()) {
+                cooktop.addToPot(stack);
+                stack.consume(1, player);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.3F, 1.4F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    public static InteractionResult useEmpty(CooktopHolder holder, Level level, BlockPos pos, Player player) {
+        Cooktop cooktop = holder.cooktop();
+        if (!holder.cooktopUsable() || !cooktop.hasCookware()) return InteractionResult.PASS;
+
+        // Sneak: pick the pan or pot up, with whatever's in it
+        if (player.isSecondaryUseActive()) {
+            if (!level.isClientSide()) {
+                give(player, cooktop.takeCookware(level), level, pos);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.6F, 1.2F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        if (cooktop.type() == CookwareType.PAN) {
+            if (cooktop.pan().isEmpty()) return InteractionResult.PASS;
+            if (!level.isClientSide()) {
+                give(player, cooktop.takeFromPan(level), level, pos);
+                holder.changed();
+                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Pot: a dish without a container, or burnt mess, is taken by hand; before it's done, the last ingredient comes back out
+        if (cooktop.isPotReady()) {
+            if (!cooktop.potContainer().isEmpty() && cooktop.potDoneness() != Doneness.BURNT) {
+                if (!level.isClientSide()) message(player, "need_container", cooktop.potContainer().getHoverName());
+                return InteractionResult.FAIL;
+            }
+            if (!level.isClientSide()) {
+                give(player, cooktop.servePot(level), level, pos);
+                holder.changed();
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (!cooktop.potIngredients().isEmpty()) {
+            if (!level.isClientSide()) {
+                give(player, cooktop.takeLastIngredient(), level, pos);
+                holder.changed();
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
+    }
+
+    /** Steam, sparkles or smoke from the food depending on how it's doing; sizzling and bubbling. */
+    public static void animate(Cooktop cooktop, Level level, BlockPos pos, RandomSource random) {
+        Doneness doneness = cooktop.worstDoneness();
+        if (doneness == null || cooktop.heatFactor() <= 0) return;
+        double x = pos.getX() + 0.5, y = pos.getY() + 1.0, z = pos.getZ() + 0.5;
+        double top = y + 0.15;
+        switch (doneness) {
+            case COOKING -> {
+                level.addParticle(ParticleTypes.WHITE_SMOKE, x + (random.nextDouble() - 0.5) * 0.3, top, z + (random.nextDouble() - 0.5) * 0.3, 0, 0.03, 0);
+                if (random.nextFloat() < 0.15F) {
+                    level.playLocalSound(x, y, z, cooktop.isPot() ? SoundEvents.BUBBLE_COLUMN_BUBBLE_POP : SoundEvents.FURNACE_FIRE_CRACKLE,
+                            SoundSource.BLOCKS, 0.5F, 1.4F + random.nextFloat() * 0.3F, false);
+                }
+            }
+            case PERFECT -> level.addParticle(ParticleTypes.HAPPY_VILLAGER, x + (random.nextDouble() - 0.5) * 0.5, top + 0.1, z + (random.nextDouble() - 0.5) * 0.5, 0, 0, 0);
+            case OVERCOOKED -> level.addParticle(ParticleTypes.SMOKE, x + (random.nextDouble() - 0.5) * 0.3, top, z + (random.nextDouble() - 0.5) * 0.3, 0, 0.04, 0);
+            case BURNT -> level.addParticle(ParticleTypes.LARGE_SMOKE, x + (random.nextDouble() - 0.5) * 0.3, top, z + (random.nextDouble() - 0.5) * 0.3, 0, 0.05, 0);
+        }
+    }
+}

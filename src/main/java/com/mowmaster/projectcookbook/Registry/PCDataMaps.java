@@ -59,6 +59,12 @@ public class PCDataMaps {
             .synced(FryingRecipe.CODEC, false)
             .build();
 
+    /** Oven baking, keyed by the raw item (same shape as frying: result and seconds at Medium heat). */
+    public static final DataMapType<Item, FryingRecipe> BAKING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "baking"), Registries.ITEM, FryingRecipe.CODEC)
+            .synced(FryingRecipe.CODEC, false)
+            .build();
+
     /** Cutting board recipes, keyed by the item chopped. */
     public static final DataMapType<Item, ChoppingRecipe> CHOPPING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "chopping"), Registries.ITEM, ChoppingRecipe.CODEC)
@@ -117,6 +123,7 @@ public class PCDataMaps {
         event.register(GARNISHES);
         event.register(SERVING_TEMPERATURES);
         event.register(FRYING);
+        event.register(BAKING);
         event.register(CHOPPING);
         event.register(POT_RECIPES);
         event.register(STOVE_FUELS);

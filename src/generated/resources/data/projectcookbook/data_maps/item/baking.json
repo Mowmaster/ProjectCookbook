@@ -1,0 +1,106 @@
+{
+  "values": {
+    "minecraft:beef": {
+      "result": {
+        "id": "minecraft:cooked_beef"
+      },
+      "seconds": 50
+    },
+    "minecraft:chicken": {
+      "result": {
+        "id": "minecraft:cooked_chicken"
+      },
+      "seconds": 40
+    },
+    "minecraft:chorus_fruit": {
+      "result": {
+        "id": "minecraft:popped_chorus_fruit"
+      },
+      "seconds": 30
+    },
+    "minecraft:cod": {
+      "result": {
+        "id": "minecraft:cooked_cod"
+      },
+      "seconds": 20
+    },
+    "minecraft:mutton": {
+      "result": {
+        "id": "minecraft:cooked_mutton"
+      },
+      "seconds": 45
+    },
+    "minecraft:porkchop": {
+      "result": {
+        "id": "minecraft:cooked_porkchop"
+      },
+      "seconds": 45
+    },
+    "minecraft:potato": {
+      "result": {
+        "id": "minecraft:baked_potato"
+      },
+      "seconds": 40
+    },
+    "minecraft:rabbit": {
+      "result": {
+        "id": "minecraft:cooked_rabbit"
+      },
+      "seconds": 40
+    },
+    "minecraft:salmon": {
+      "result": {
+        "id": "minecraft:cooked_salmon"
+      },
+      "seconds": 22
+    },
+    "projectcookbook:brisket": {
+      "result": {
+        "id": "projectcookbook:cooked_brisket"
+      },
+      "seconds": 60
+    },
+    "projectcookbook:chicken_breast": {
+      "result": {
+        "id": "projectcookbook:cooked_chicken_breast"
+      },
+      "seconds": 35
+    },
+    "projectcookbook:dough_sourdough": {
+      "result": {
+        "id": "projectcookbook:bread_sourdough"
+      },
+      "seconds": 60
+    },
+    "projectcookbook:drumstick": {
+      "result": {
+        "id": "projectcookbook:cooked_drumstick"
+      },
+      "seconds": 35
+    },
+    "projectcookbook:lamb_rack": {
+      "result": {
+        "id": "projectcookbook:cooked_lamb_rack"
+      },
+      "seconds": 45
+    },
+    "projectcookbook:leg_of_lamb": {
+      "result": {
+        "id": "projectcookbook:roast_leg_of_lamb"
+      },
+      "seconds": 60
+    },
+    "projectcookbook:pork_loin": {
+      "result": {
+        "id": "projectcookbook:cooked_pork_loin"
+      },
+      "seconds": 50
+    },
+    "projectcookbook:raw_ham": {
+      "result": {
+        "id": "projectcookbook:cooked_ham"
+      },
+      "seconds": 60
+    }
+  }
+}

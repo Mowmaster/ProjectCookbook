@@ -2,13 +2,13 @@
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "projectcookbook:item/butchery/netherite_handle",
-		"1": "projectcookbook:item/butchery/stone_blade",
-		"2": "projectcookbook:item/butchery/wood_handle",
-		"3": "projectcookbook:item/butchery/iron_handle",
+		"0": "projectcookbook:block/stations/netherite_handle",
+		"1": "projectcookbook:block/stations/stone2",
+		"2": "projectcookbook:block/stations/wood",
+		"3": "projectcookbook:block/stations/iron",
 		"4": "projectcookbook:block/stations/charcoal_side",
 		"5": "projectcookbook:block/stations/charcoal_top",
-		"particle": "projectcookbook:item/butchery/netherite_handle"
+		"particle": "projectcookbook:block/stations/netherite_handle"
 	},
 	"elements": [
 		{

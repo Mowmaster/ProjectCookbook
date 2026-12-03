@@ -104,15 +104,17 @@ public class PCCreativeTabs {
             })
             .build());
 
-    /** Cooking blocks and kitchen tools: stove, cookware, cutting board, knives, mortars. */
+    /** Cooking blocks and kitchen tools: stoves, ovens, warmers, their fuels, cookware, cutting board, knives, mortars. */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> KITCHEN = TABS.register("kitchen", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".kitchen"))
-            .icon(() -> new ItemStack(PCCooking.STOVE_ITEM.get()))
+            .icon(() -> new ItemStack(PCCooking.STOVE_COMMON_ITEM.get()))
             .withTabsBefore(HUSBANDRY.key())
             .displayItems((parameters, output) -> {
-                output.accept(PCCooking.STOVE_ITEM.get());
-                output.accept(PCCooking.FRYING_PAN.get());
-                output.accept(PCCooking.COOKING_POT.get());
+                for (var station : PCCooking.stationItems()) output.accept(station.get());
+                output.accept(PCCooking.SYN_GAS.get());
+                output.accept(PCCooking.RED_WATER.get());
+                output.accept(PCCooking.BOTTLED_LIGHTNING.get());
+                for (var cookware : PCCooking.allCookware()) output.accept(cookware.get());
                 output.accept(PCCooking.CUTTING_BOARD_ITEM.get());
                 output.accept(PCCooking.KITCHEN_KNIFE.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_MORTAR_AND_PESTLE.get());

@@ -6,7 +6,8 @@
 	"textures": {
 		"2": "projectcookbook:item/butchery/wood_handle",
 		"3": "projectcookbook:item/butchery/stone_blade",
-		"dark": "projectcookbook:item/cookware_dark"
+		"dark": "projectcookbook:item/cookware_dark",
+		"particle": "projectcookbook:item/butchery/stone_blade"
 	},
 	"elements": [
 		{

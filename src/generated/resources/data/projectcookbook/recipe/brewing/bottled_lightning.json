@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "projectcookbook:red_water"
+  },
+  "output": {
+    "id": "projectcookbook:bottled_lightning"
+  },
+  "reagent": {
+    "item": "minecraft:copper_ingot"
+  }
+}

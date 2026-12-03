@@ -35,11 +35,41 @@ public record PotRecipe(List<Ingredient> ingredients, int seconds, int servings,
     }
 
     public boolean hasLiquid(@org.jspecify.annotations.Nullable Identifier potLiquid, int levels) {
-        return liquid.equals(potLiquid) && levels >= liquidLevels;
+        return hasLiquid(potLiquid, levels, 1);
+    }
+
+    /** Enough of the right liquid for this many batches. */
+    public boolean hasLiquid(@org.jspecify.annotations.Nullable Identifier potLiquid, int levels, int batch) {
+        return liquid.equals(potLiquid) && levels >= liquidLevels * batch;
     }
 
     public int ticks() {
         return seconds * 20;
+    }
+
+    /**
+     * How many copies of the recipe these items are (a stock pot cooks up to 4 at once), or 0 if they aren't whole
+     * copies of it.
+     */
+    public int batches(List<ItemStack> items, int maxBatch) {
+        if (ingredients.isEmpty() || items.size() % ingredients.size() != 0) return 0;
+        int batch = items.size() / ingredients.size();
+        if (batch < 1 || batch > maxBatch) return 0;
+        List<ItemStack> left = new ArrayList<>(items);
+        for (int copy = 0; copy < batch; copy++) {
+            for (Ingredient ingredient : ingredients) {
+                boolean found = false;
+                for (int i = 0; i < left.size(); i++) {
+                    if (ingredient.test(left.get(i))) {
+                        left.remove(i);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) return 0;
+            }
+        }
+        return batch;
     }
 
     /** Whether these items are exactly the recipe's ingredients, in any order. */

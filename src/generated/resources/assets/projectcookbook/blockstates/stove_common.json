@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "facing=east,fuel=0,open=false": {
+      "model": "projectcookbook:block/stove_common",
+      "y": 90
+    },
+    "facing=east,fuel=0,open=true": {
+      "model": "projectcookbook:block/stove_common_open",
+      "y": 90
+    },
+    "facing=east,fuel=1,open=false": {
+      "model": "projectcookbook:block/stove_fuel_one_common",
+      "y": 90
+    },
+    "facing=east,fuel=1,open=true": {
+      "model": "projectcookbook:block/stove_fuel_one_common_open",
+      "y": 90
+    },
+    "facing=east,fuel=2,open=false": {
+      "model": "projectcookbook:block/stove_fuel_two_common",
+      "y": 90
+    },
+    "facing=east,fuel=2,open=true": {
+      "model": "projectcookbook:block/stove_fuel_two_common_open",
+      "y": 90
+    },
+    "facing=east,fuel=3,open=false": {
+      "model": "projectcookbook:block/stove_fuel_three_common",
+      "y": 90
+    },
+    "facing=east,fuel=3,open=true": {
+      "model": "projectcookbook:block/stove_fuel_three_common_open",
+      "y": 90
+    },
+    "facing=east,fuel=4,open=false": {
+      "model": "projectcookbook:block/stove_fuel_four_common",
+      "y": 90
+    },
+    "facing=east,fuel=4,open=true": {
+      "model": "projectcookbook:block/stove_fuel_four_common_open",
+      "y": 90
+    },
+    "facing=north,fuel=0,open=false": {
+      "model": "projectcookbook:block/stove_common"
+    },
+    "facing=north,fuel=0,open=true": {
+      "model": "projectcookbook:block/stove_common_open"
+    },
+    "facing=north,fuel=1,open=false": {
+      "model": "projectcookbook:block/stove_fuel_one_common"
+    },
+    "facing=north,fuel=1,open=true": {
+      "model": "projectcookbook:block/stove_fuel_one_common_open"
+    },
+    "facing=north,fuel=2,open=false": {
+      "model": "projectcookbook:block/stove_fuel_two_common"
+    },
+    "facing=north,fuel=2,open=true": {
+      "model": "projectcookbook:block/stove_fuel_two_common_open"
+    },
+    "facing=north,fuel=3,open=false": {
+      "model": "projectcookbook:block/stove_fuel_three_common"
+    },
+    "facing=north,fuel=3,open=true": {
+      "model": "projectcookbook:block/stove_fuel_three_common_open"
+    },
+    "facing=north,fuel=4,open=false": {
+      "model": "projectcookbook:block/stove_fuel_four_common"
+    },
+    "facing=north,fuel=4,open=true": {
+      "model": "projectcookbook:block/stove_fuel_four_common_open"
+    },
+    "facing=south,fuel=0,open=false": {
+      "model": "projectcookbook:block/stove_common",
+      "y": 180
+    },
+    "facing=south,fuel=0,open=true": {
+      "model": "projectcookbook:block/stove_common_open",
+      "y": 180
+    },
+    "facing=south,fuel=1,open=false": {
+      "model": "projectcookbook:block/stove_fuel_one_common",
+      "y": 180
+    },
+    "facing=south,fuel=1,open=true": {
+      "model": "projectcookbook:block/stove_fuel_one_common_open",
+      "y": 180
+    },
+    "facing=south,fuel=2,open=false": {
+      "model": "projectcookbook:block/stove_fuel_two_common",
+      "y": 180
+    },
+    "facing=south,fuel=2,open=true": {
+      "model": "projectcookbook:block/stove_fuel_two_common_open",
+      "y": 180
+    },
+    "facing=south,fuel=3,open=false": {
+      "model": "projectcookbook:block/stove_fuel_three_common",
+      "y": 180
+    },
+    "facing=south,fuel=3,open=true": {
+      "model": "projectcookbook:block/stove_fuel_three_common_open",
+      "y": 180
+    },
+    "facing=south,fuel=4,open=false": {
+      "model": "projectcookbook:block/stove_fuel_four_common",
+      "y": 180
+    },
+    "facing=south,fuel=4,open=true": {
+      "model": "projectcookbook:block/stove_fuel_four_common_open",
+      "y": 180
+    },
+    "facing=west,fuel=0,open=false": {
+      "model": "projectcookbook:block/stove_common",
+      "y": 270
+    },
+    "facing=west,fuel=0,open=true": {
+      "model": "projectcookbook:block/stove_common_open",
+      "y": 270
+    },
+    "facing=west,fuel=1,open=false": {
+      "model": "projectcookbook:block/stove_fuel_one_common",
+      "y": 270
+    },
+    "facing=west,fuel=1,open=true": {
+      "model": "projectcookbook:block/stove_fuel_one_common_open",
+      "y": 270
+    },
+    "facing=west,fuel=2,open=false": {
+      "model": "projectcookbook:block/stove_fuel_two_common",
+      "y": 270
+    },
+    "facing=west,fuel=2,open=true": {
+      "model": "projectcookbook:block/stove_fuel_two_common_open",
+      "y": 270
+    },
+    "facing=west,fuel=3,open=false": {
+      "model": "projectcookbook:block/stove_fuel_three_common",
+      "y": 270
+    },
+    "facing=west,fuel=3,open=true": {
+      "model": "projectcookbook:block/stove_fuel_three_common_open",
+      "y": 270
+    },
+    "facing=west,fuel=4,open=false": {
+      "model": "projectcookbook:block/stove_fuel_four_common",
+      "y": 270
+    },
+    "facing=west,fuel=4,open=true": {
+      "model": "projectcookbook:block/stove_fuel_four_common_open",
+      "y": 270
+    }
+  }
+}

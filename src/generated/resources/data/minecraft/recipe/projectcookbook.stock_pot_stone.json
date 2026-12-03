@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "projectcookbook:cooking_pot_stone",
+    "#minecraft:stone_tool_materials",
+    "#minecraft:stone_tool_materials",
+    "#minecraft:stone_tool_materials"
+  ],
+  "result": {
+    "id": "projectcookbook:stock_pot_stone"
+  }
+}

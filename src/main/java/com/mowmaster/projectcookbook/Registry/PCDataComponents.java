@@ -2,6 +2,7 @@ package com.mowmaster.projectcookbook.Registry;
 
 import com.mojang.serialization.Codec;
 import com.mowmaster.projectcookbook.Butchery.CarcassMob;
+import com.mowmaster.projectcookbook.Cooking.Cooktop;
 import com.mowmaster.projectcookbook.Food.FreshState;
 import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.PCReferences;
@@ -47,6 +48,10 @@ public class PCDataComponents {
     /** How fat the animal was (1 to AnimalCare.MAX_FATNESS): more cuts from its carcass. Missing means lean. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FATNESS = COMPONENTS.registerComponentType("fatness",
             builder -> builder.persistent(Codec.intRange(1, AnimalCare.MAX_FATNESS)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** What's in a pan or pot picked up off a burner (and how hot it was), so it can be set down again. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Cooktop>> COOKTOP = COMPONENTS.registerComponentType("cooktop",
+            builder -> builder.persistent(Cooktop.CODEC).networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(Cooktop.CODEC)));
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

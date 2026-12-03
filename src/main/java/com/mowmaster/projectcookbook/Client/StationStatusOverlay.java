@@ -12,6 +12,7 @@ import net.minecraft.world.entity.animal.Animal;
 import com.mowmaster.projectcookbook.Butchery.CutRegion;
 import com.mowmaster.projectcookbook.Butchery.HangingCarcassEntity;
 import com.mowmaster.projectcookbook.Cooking.CuttingBoardBlockEntity;
+import com.mowmaster.projectcookbook.Cooking.OvenWarmerBlockEntity;
 import com.mowmaster.projectcookbook.Cooking.StoveBlockEntity;
 import com.mowmaster.projectcookbook.PCReferences;
 import net.minecraft.ChatFormatting;
@@ -52,6 +53,8 @@ public class StationStatusOverlay {
         Component status = null;
         if (blockEntity instanceof StoveBlockEntity stove) {
             status = stove.status();
+        } else if (blockEntity instanceof OvenWarmerBlockEntity unit) {
+            status = unit.status();
         } else if (blockEntity instanceof CuttingBoardBlockEntity board && board.item() != null && board.recipe() != null) {
             status = Component.empty().append(board.item().create().getHoverName()).append("  ")
                     .append(Component.translatable("cutting_board." + PCReferences.MODID + ".chops", board.chops(), board.recipe().chops()).withStyle(ChatFormatting.GRAY));

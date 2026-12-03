@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:stove_fine",
+    "minecraft:diamond",
+    "minecraft:lightning_rod",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "projectcookbook:stove_exquisite"
+  }
+}

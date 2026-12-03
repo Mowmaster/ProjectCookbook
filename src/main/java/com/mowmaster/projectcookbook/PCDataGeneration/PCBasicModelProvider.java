@@ -1,5 +1,9 @@
 package com.mowmaster.projectcookbook.PCDataGeneration;
 
+import com.mowmaster.projectcookbook.Cooking.DialStoveBlock;
+import com.mowmaster.projectcookbook.Cooking.DualOvenWarmerBlock;
+import com.mowmaster.projectcookbook.Cooking.StoveBlock;
+import com.mowmaster.projectcookbook.Cooking.StoveDial;
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.PlateItem;
@@ -49,16 +53,16 @@ public class PCBasicModelProvider extends ModelProvider {
         }
         itemModels.generateFlatItem(PCBlocks.SILVERWARE.get(), ModelTemplates.FLAT_ITEM);
 
-        // Kitchen: stove (lit/unlit), cutting board and cookware use hand-made models in src/main/resources
-        Identifier stove = Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/stove");
-        Identifier stoveLit = Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/stove_lit");
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(PCCooking.STOVE.get())
-                .with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.LIT, BlockModelGenerators.plainVariant(stoveLit), BlockModelGenerators.plainVariant(stove)))
-                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-        blockModels.registerSimpleItemModel(PCCooking.STOVE.get(), stove);
+        // Kitchen: stoves, ovens and warmers use hand-made models in src/main/resources (the open doors and dial
+        // positions are made from them); so do the cutting board and cookware
+        stations(blockModels);
         customModelBlock(blockModels, PCCooking.CUTTING_BOARD.get(), "cutting_board");
-        itemModels.itemModelOutput.accept(PCCooking.FRYING_PAN.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/frying_pan")));
-        itemModels.itemModelOutput.accept(PCCooking.COOKING_POT.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cooking_pot")));
+        for (var cookware : PCCooking.allCookware()) {
+            itemModels.itemModelOutput.accept(cookware.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + cookware.getId().getPath())));
+        }
+        itemModels.generateFlatItem(PCCooking.SYN_GAS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCCooking.RED_WATER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCCooking.BOTTLED_LIGHTNING.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.KITCHEN_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(PCCooking.FRIED_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.BURNT_FOOD.get(), ModelTemplates.FLAT_ITEM);
@@ -112,6 +116,63 @@ public class PCBasicModelProvider extends ModelProvider {
         Identifier dirty = tier.isEdible() ? clean : Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/plate_" + tier.getName() + "_dirty");
         itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.DIRTY.get()),
                 ItemModelUtils.plainModel(dirty), ItemModelUtils.plainModel(clean)));
+    }
+
+    private static Identifier block(String name) {
+        return Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/" + name);
+    }
+
+    private static final String[] FUEL_MODELS = {"", "_fuel_one", "_fuel_two", "_fuel_three", "_fuel_four"};
+
+    /** Model name for a stove showing this much fuel: stove_poor, stove_fuel_two_common... */
+    private static String fuelModel(String tier, int fuel) {
+        return fuel == 0 ? "stove_" + tier : "stove" + FUEL_MODELS[fuel] + "_" + tier;
+    }
+
+    private static void stations(BlockModelGenerators blockModels) {
+        // Brick stove: by fuel
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(PCCooking.STOVE_POOR.get())
+                .with(PropertyDispatch.initial(StoveBlock.FUEL).generate(fuel -> BlockModelGenerators.plainVariant(block(fuelModel("poor", fuel)))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(PCCooking.STOVE_POOR.get(), block("stove_poor"));
+        // Cast-iron stove: by fuel and firebox door
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(PCCooking.STOVE_COMMON.get())
+                .with(PropertyDispatch.initial(StoveBlock.FUEL, BlockStateProperties.OPEN).generate((fuel, open) ->
+                        BlockModelGenerators.plainVariant(block(fuelModel("common", fuel) + (open ? "_open" : "")))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(PCCooking.STOVE_COMMON.get(), block("stove_common"));
+        // Fine and exquisite stoves: by dial
+        dialStove(blockModels, PCCooking.STOVE_FINE.get(), "fine");
+        dialStove(blockModels, PCCooking.STOVE_EXQUISITE.get(), "exquisite");
+        // Brick oven and cast-iron oven/warmer: one door
+        oneDoor(blockModels, PCCooking.OVEN_POOR.get(), "oven_poor");
+        oneDoor(blockModels, PCCooking.OVEN_WARMER_COMMON.get(), "oven_warmer_common");
+        // Fine and exquisite oven/warmers: oven door and warmer door
+        twoDoors(blockModels, PCCooking.OVEN_WARMER_FINE.get(), "oven_warmer_fine");
+        twoDoors(blockModels, PCCooking.OVEN_WARMER_EXQUISITE.get(), "oven_warmer_exquisite");
+    }
+
+    private static void dialStove(BlockModelGenerators blockModels, Block stove, String tier) {
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(stove)
+                .with(PropertyDispatch.initial(DialStoveBlock.DIAL).generate(dial ->
+                        BlockModelGenerators.plainVariant(block("stove_" + tier + (dial == StoveDial.OFF ? "" : "_" + dial.getSerializedName())))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(stove, block("stove_" + tier));
+    }
+
+    private static void oneDoor(BlockModelGenerators blockModels, Block unit, String name) {
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(unit)
+                .with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.OPEN, BlockModelGenerators.plainVariant(block(name + "_open")), BlockModelGenerators.plainVariant(block(name))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(unit, block(name));
+    }
+
+    private static void twoDoors(BlockModelGenerators blockModels, Block unit, String name) {
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(unit)
+                .with(PropertyDispatch.initial(DualOvenWarmerBlock.OVEN_OPEN, DualOvenWarmerBlock.WARMER_OPEN).generate((oven, warmer) ->
+                        BlockModelGenerators.plainVariant(block(name + (oven && warmer ? "_both_open" : oven ? "_oven_open" : warmer ? "_warmer_open" : "")))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(unit, block(name));
     }
 
     /** A hand-made block model (block/<name>.json) turned by the block's horizontal facing; the item uses the same model. */

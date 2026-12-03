@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=east,fuel=0": {
+      "model": "projectcookbook:block/stove_poor",
+      "y": 90
+    },
+    "facing=east,fuel=1": {
+      "model": "projectcookbook:block/stove_fuel_one_poor",
+      "y": 90
+    },
+    "facing=east,fuel=2": {
+      "model": "projectcookbook:block/stove_fuel_two_poor",
+      "y": 90
+    },
+    "facing=east,fuel=3": {
+      "model": "projectcookbook:block/stove_fuel_three_poor",
+      "y": 90
+    },
+    "facing=east,fuel=4": {
+      "model": "projectcookbook:block/stove_fuel_four_poor",
+      "y": 90
+    },
+    "facing=north,fuel=0": {
+      "model": "projectcookbook:block/stove_poor"
+    },
+    "facing=north,fuel=1": {
+      "model": "projectcookbook:block/stove_fuel_one_poor"
+    },
+    "facing=north,fuel=2": {
+      "model": "projectcookbook:block/stove_fuel_two_poor"
+    },
+    "facing=north,fuel=3": {
+      "model": "projectcookbook:block/stove_fuel_three_poor"
+    },
+    "facing=north,fuel=4": {
+      "model": "projectcookbook:block/stove_fuel_four_poor"
+    },
+    "facing=south,fuel=0": {
+      "model": "projectcookbook:block/stove_poor",
+      "y": 180
+    },
+    "facing=south,fuel=1": {
+      "model": "projectcookbook:block/stove_fuel_one_poor",
+      "y": 180
+    },
+    "facing=south,fuel=2": {
+      "model": "projectcookbook:block/stove_fuel_two_poor",
+      "y": 180
+    },
+    "facing=south,fuel=3": {
+      "model": "projectcookbook:block/stove_fuel_three_poor",
+      "y": 180
+    },
+    "facing=south,fuel=4": {
+      "model": "projectcookbook:block/stove_fuel_four_poor",
+      "y": 180
+    },
+    "facing=west,fuel=0": {
+      "model": "projectcookbook:block/stove_poor",
+      "y": 270
+    },
+    "facing=west,fuel=1": {
+      "model": "projectcookbook:block/stove_fuel_one_poor",
+      "y": 270
+    },
+    "facing=west,fuel=2": {
+      "model": "projectcookbook:block/stove_fuel_two_poor",
+      "y": 270
+    },
+    "facing=west,fuel=3": {
+      "model": "projectcookbook:block/stove_fuel_three_poor",
+      "y": 270
+    },
+    "facing=west,fuel=4": {
+      "model": "projectcookbook:block/stove_fuel_four_poor",
+      "y": 270
+    }
+  }
+}

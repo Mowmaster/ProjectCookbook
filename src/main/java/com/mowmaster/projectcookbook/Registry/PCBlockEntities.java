@@ -2,6 +2,7 @@ package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.Butchery.CuringRackBlockEntity;
 import com.mowmaster.projectcookbook.Cooking.CuttingBoardBlockEntity;
+import com.mowmaster.projectcookbook.Cooking.OvenWarmerBlockEntity;
 import com.mowmaster.projectcookbook.Cooking.StoveBlockEntity;
 import com.mowmaster.projectcookbook.Husbandry.GuideAnimalBlockEntity;
 import com.mowmaster.projectcookbook.PCReferences;
@@ -21,7 +22,11 @@ public class PCBlockEntities {
             () -> new BlockEntityType<>(ServingDishBlockEntity::new, Set.of(PCBlocks.SERVING_DISH.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StoveBlockEntity>> STOVE = BLOCK_ENTITIES.register("stove",
-            () -> new BlockEntityType<>(StoveBlockEntity::new, Set.of(PCCooking.STOVE.get())));
+            () -> new BlockEntityType<>(StoveBlockEntity::new, Set.of(PCCooking.STOVE_POOR.get(), PCCooking.STOVE_COMMON.get(), PCCooking.STOVE_FINE.get(), PCCooking.STOVE_EXQUISITE.get())));
+
+    /** Ovens and range oven/warmers, any tier. */
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OvenWarmerBlockEntity>> OVEN_WARMER = BLOCK_ENTITIES.register("oven_warmer",
+            () -> new BlockEntityType<>(OvenWarmerBlockEntity::new, Set.of(PCCooking.OVEN_POOR.get(), PCCooking.OVEN_WARMER_COMMON.get(), PCCooking.OVEN_WARMER_FINE.get(), PCCooking.OVEN_WARMER_EXQUISITE.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CuttingBoardBlockEntity>> CUTTING_BOARD = BLOCK_ENTITIES.register("cutting_board",
             () -> new BlockEntityType<>(CuttingBoardBlockEntity::new, Set.of(PCCooking.CUTTING_BOARD.get())));
