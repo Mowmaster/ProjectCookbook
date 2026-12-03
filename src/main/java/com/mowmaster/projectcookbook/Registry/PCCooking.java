@@ -103,10 +103,18 @@ public class PCCooking {
             for (CookwareMaterial material : CookwareMaterial.values()) {
                 String name = cookwareName(type) + "_" + material.getSerializedName();
                 byMaterial.put(material, ITEMS.registerItem(name, properties -> new CookwareItem(type, material, properties),
-                        properties -> material == CookwareMaterial.NETHERITE ? properties.stacksTo(1).fireResistant() : properties.stacksTo(1)));
+                        properties -> cookwareProperties(properties, type, material)));
             }
             COOKWARE.put(type, byMaterial);
         }
+    }
+
+    /** Netherite doesn't burn; a gold frying pan is non-stick and always sparkles. */
+    private static Item.Properties cookwareProperties(Item.Properties properties, CookwareType type, CookwareMaterial material) {
+        properties.stacksTo(1);
+        if (material == CookwareMaterial.NETHERITE) properties.fireResistant();
+        if (material == CookwareMaterial.GOLD && type == CookwareType.PAN) properties.component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        return properties;
     }
 
     public static String cookwareName(CookwareType type) {

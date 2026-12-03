@@ -133,9 +133,8 @@ public class PCTooltipEvents {
             if (cookware.type().maxBatch() > 1) lines.add(Component.translatable(PREFIX + "stock_pot_batches", cookware.type().maxBatch()).withStyle(ChatFormatting.GRAY));
             if (!material.canBurnFood()) lines.add(Component.translatable(PREFIX + "cookware_never_burns").withStyle(ChatFormatting.DARK_PURPLE));
             if (cookware.type() == CookwareType.PAN) {
-                if (material.oilBatches() == 0) lines.add(Component.translatable(PREFIX + "cookware_non_stick").withStyle(ChatFormatting.YELLOW));
-                else lines.add(Component.translatable(PREFIX + "cookware_oil_batches", material.oilBatches()).withStyle(ChatFormatting.GRAY));
-                if (material.takesSeasoning()) lines.add(Cooktop.seasoningText(Cooktop.seasoningOf(stack)));
+                lines.add(Cooktop.seasoningText(material, Cooktop.seasoningOf(stack)));
+                lines.add(Component.translatable(PREFIX + (material.isNonStick() ? "cookware_non_stick" : "cookware_seasoning_how")).withStyle(ChatFormatting.DARK_GRAY));
             }
             Cooktop carried = stack.get(PCDataComponents.COOKTOP.get());
             if (carried != null) {

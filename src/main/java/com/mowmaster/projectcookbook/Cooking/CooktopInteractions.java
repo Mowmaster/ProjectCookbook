@@ -53,7 +53,7 @@ public final class CooktopInteractions {
         // Oil the pan (a gold pan doesn't need it)
         if (stack.is(PCCooking.COOKING_OIL.get()) && cooktop.type() == CookwareType.PAN) {
             if (!cooktop.canOil()) {
-                if (!level.isClientSide()) message(player, cooktop.material().oilBatches() == 0 ? "non_stick" : "already_oiled");
+                if (!level.isClientSide()) message(player, cooktop.material().isNonStick() ? "non_stick" : "fully_seasoned");
                 return InteractionResult.FAIL;
             }
             if (!level.isClientSide()) {
@@ -182,7 +182,7 @@ public final class CooktopInteractions {
 
     /** Steam, sparkles or smoke from the food depending on how it's doing; sizzling and bubbling. A well seasoned pan glints. */
     public static void animate(Cooktop cooktop, Level level, BlockPos pos, RandomSource random) {
-        if (cooktop.type() == CookwareType.PAN && cooktop.seasoning() >= CookwareMaterial.WELL_SEASONED && random.nextFloat() < 0.15F) {
+        if (cooktop.sparkles() && random.nextFloat() < 0.15F) {
             level.addParticle(ParticleTypes.WAX_ON, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6, pos.getY() + 1.08, pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6, 0, 0.02, 0);
         }
         Doneness doneness = cooktop.worstDoneness();
