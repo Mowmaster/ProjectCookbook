@@ -4,7 +4,8 @@ import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
 import com.mowmaster.projectcookbook.Butchery.CutRegion;
 import com.mowmaster.projectcookbook.Farming.CropNeeds;
-import com.mowmaster.projectcookbook.Farming.Fertilizer;
+import com.mowmaster.projectcookbook.Farming.CompostElement;
+import com.mowmaster.projectcookbook.Farming.Compostable;
 import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
 import com.mowmaster.projectcookbook.Registry.PCFarming;
 import net.minecraft.world.level.block.Blocks;
@@ -304,15 +305,14 @@ public class PCDataMapProvider extends DataMapProvider {
     }
 
     private void farming() {
-        // Hoes: the quality cap is kept in the soil they till (the best crop quality it allows)
+        // Cookbook hoes: the quality cap is kept in the advanced soil they till (the best crop quality it allows)
         var tools = builder(PCDataMaps.QUALITY_TOOLS);
-        tools.add(Items.WOODEN_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.POOR.lastLevel(), 1), false);            // Poor 3 stars
-        tools.add(Items.STONE_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.COMMON.firstLevel() + 1, 1), false);      // Common 2 stars
-        tools.add(Items.COPPER_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);          // Common 3 stars
-        tools.add(Items.IRON_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.FINE.lastLevel(), 1), false);              // Fine 3 stars
-        tools.add(Items.GOLDEN_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.EXQUISITE.firstLevel(), 1), false);      // Exquisite 1 star
-        tools.add(Items.DIAMOND_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.EXQUISITE.lastLevel(), 1), false);      // Exquisite 3 stars
-        tools.add(Items.NETHERITE_HOE.builtInRegistryHolder(), new QualityTool(QualityTier.MASTERWORK.lastLevel(), 1), false);   // Masterwork 3 stars
+        tools.add(PCFarming.HOE_WOOD, new QualityTool(QualityTier.POOR.lastLevel(), 1), false);            // Poor 3 stars
+        tools.add(PCFarming.HOE_STONE, new QualityTool(QualityTier.COMMON.firstLevel() + 1, 1), false);    // Common 2 stars
+        tools.add(PCFarming.HOE_COPPER, new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);        // Common 3 stars
+        tools.add(PCFarming.HOE_IRON, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);            // Fine 3 stars
+        tools.add(PCFarming.HOE_GOLD, new QualityTool(QualityTier.EXQUISITE.lastLevel(), 1), false);       // Exquisite 3 stars
+        tools.add(PCFarming.HOE_NETHERITE, new QualityTool(QualityTier.MASTERWORK.lastLevel(), 1), false); // Masterwork 3 stars
 
         // Crops: what a harvest takes from the soil (and which nutrients matter to its quality)
         var crops = builder(PCDataMaps.CROP_NUTRIENTS);
@@ -322,12 +322,31 @@ public class PCDataMapProvider extends DataMapProvider {
         crops.add(Blocks.BEETROOTS.builtInRegistryHolder(), new CropNeeds(4, 12, 4), false);
         crops.add(Blocks.TORCHFLOWER_CROP.builtInRegistryHolder(), new CropNeeds(6, 8, 6), false);
 
-        // Fertilizers: what one adds to farmland (bone meal only while sneaking; otherwise it grows the crop)
-        var fertilizers = builder(PCDataMaps.FERTILIZERS);
-        fertilizers.add(PCFarming.FISH_MEAL, new Fertilizer(30, 0, 0, false), false);
-        fertilizers.add(PCFarming.POTASH, new Fertilizer(0, 0, 30, false), false);
-        fertilizers.add(PCFarming.COMPOST, new Fertilizer(15, 15, 15, false), false);
-        fertilizers.add(Items.BONE_MEAL.builtInRegistryHolder(), new Fertilizer(0, 30, 0, true), false);
+        // Compost bin layers: nitrogen (wool, feathers, grass and leaves; meat, which composts four times slower),
+        // phosphorus (seeds, bones and bone meal, fish), potassium (fruit, flowers, straw, kelp, sticks)
+        var compost = builder(PCDataMaps.COMPOSTABLES);
+        Compostable nitrogen = new Compostable(CompostElement.NITROGEN, false);
+        Compostable meat = new Compostable(CompostElement.NITROGEN, true);
+        Compostable phosphorus = new Compostable(CompostElement.PHOSPHORUS, false);
+        Compostable potassium = new Compostable(CompostElement.POTASSIUM, false);
+        compost.add(ItemTags.WOOL, nitrogen, false);
+        compost.add(ItemTags.LEAVES, nitrogen, false);
+        for (Item item : List.of(Items.FEATHER, Items.SHORT_GRASS, Items.TALL_GRASS, Items.FERN, Items.LARGE_FERN, Items.LEAF_LITTER, Items.BUSH)) {
+            compost.add(item.builtInRegistryHolder(), nitrogen, false);
+        }
+        compost.add(Tags.Items.FOODS_RAW_MEAT, meat, false);
+        compost.add(Items.ROTTEN_FLESH.builtInRegistryHolder(), meat, false);
+        compost.add(Tags.Items.SEEDS, phosphorus, false);
+        compost.add(Tags.Items.BONES, phosphorus, false);
+        compost.add(Tags.Items.FOODS_RAW_FISH, phosphorus, false);
+        compost.add(Items.BONE_MEAL.builtInRegistryHolder(), phosphorus, false);
+        compost.add(Tags.Items.FOODS_FRUIT, potassium, false);
+        compost.add(Tags.Items.FLOWERS, potassium, false);
+        compost.add(Tags.Items.FLOWERS_SMALL, potassium, false);
+        compost.add(Tags.Items.FLOWERS_TALL, potassium, false);        compost.add(Tags.Items.CROPS_WHEAT, potassium, false);
+        for (Item item : List.of(Items.KELP, Items.DRIED_KELP, Items.STICK, Items.SUGAR_CANE)) {
+            compost.add(item.builtInRegistryHolder(), potassium, false);
+        }
     }
 
     private void husbandry() {

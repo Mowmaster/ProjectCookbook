@@ -8,17 +8,20 @@ import net.minecraft.util.Mth;
 import java.util.Optional;
 
 /**
- * One block of farmland's soil: nitrogen, phosphorus and potassium (0 to 100), the best crop quality its tilling
- * allows (the hoe's quality cap when it was tilled), the last crop harvested from it, and the day that was.
+ * One block of advanced farmland's soil (tilled with a Cookbook hoe): nitrogen, phosphorus and potassium (0 to 100),
+ * the best crop quality its tilling allows (the hoe's quality cap), the last crop harvested from it, how many times in
+ * a row that crop has been grown here, and the day of the last harvest.
  */
-public record SoilData(int nitrogen, int phosphorus, int potassium, int tilth, Optional<Identifier> lastCrop, long lastHarvest) {
+public record SoilData(int nitrogen, int phosphorus, int potassium, int tilth, Optional<Identifier> lastCrop, int repeats, long lastHarvest) {
     public static final int MAX = 100;
     /** Where untouched soil sits, and what fallow soil recovers to. */
     public static final int NATURAL = 40;
     /** Tilth of farmland tilled before this was tracked, or by anything but a hoe: Poor 3 stars. */
     public static final int DEFAULT_TILTH = 2;
 
-    public static final SoilData FRESH = new SoilData(NATURAL, NATURAL, NATURAL, DEFAULT_TILTH, Optional.empty(), -1L);
+    public static SoilData fresh(int tilth) {
+        return new SoilData(NATURAL, NATURAL, NATURAL, tilth, Optional.empty(), 0, -1L);
+    }
 
     public static final Codec<SoilData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.optionalFieldOf("n", NATURAL).forGetter(SoilData::nitrogen),
@@ -26,6 +29,7 @@ public record SoilData(int nitrogen, int phosphorus, int potassium, int tilth, O
             Codec.INT.optionalFieldOf("k", NATURAL).forGetter(SoilData::potassium),
             Codec.INT.optionalFieldOf("tilth", DEFAULT_TILTH).forGetter(SoilData::tilth),
             Identifier.CODEC.optionalFieldOf("last_crop").forGetter(SoilData::lastCrop),
+            Codec.INT.optionalFieldOf("repeats", 0).forGetter(SoilData::repeats),
             Codec.LONG.optionalFieldOf("last_harvest", -1L).forGetter(SoilData::lastHarvest)
     ).apply(instance, SoilData::new));
 
@@ -36,7 +40,7 @@ public record SoilData(int nitrogen, int phosphorus, int potassium, int tilth, O
     }
 
     public SoilData withNutrients(int n, int p, int k) {
-        return new SoilData(n, p, k, tilth, lastCrop, lastHarvest);
+        return new SoilData(n, p, k, tilth, lastCrop, repeats, lastHarvest);
     }
 
     public SoilData add(int n, int p, int k) {
@@ -44,11 +48,18 @@ public record SoilData(int nitrogen, int phosphorus, int potassium, int tilth, O
     }
 
     public SoilData withTilth(int tilth) {
-        return new SoilData(nitrogen, phosphorus, potassium, tilth, lastCrop, lastHarvest);
+        return new SoilData(nitrogen, phosphorus, potassium, tilth, lastCrop, repeats, lastHarvest);
     }
 
+    /** After a harvest: the crop is remembered, and counted if it's the same as last time. */
     public SoilData harvested(Identifier crop, long day) {
-        return new SoilData(nitrogen, phosphorus, potassium, tilth, Optional.of(crop), day);
+        int again = lastCrop.map(crop::equals).orElse(false) ? repeats + 1 : 0;
+        return new SoilData(nitrogen, phosphorus, potassium, tilth, Optional.of(crop), again, day);
+    }
+
+    /** Whether the soil is already full of every nutrient this would add (nothing to gain). */
+    public boolean isFullFor(int n, int p, int k) {
+        return (n <= 0 || nitrogen >= MAX) && (p <= 0 || phosphorus >= MAX) && (k <= 0 || potassium >= MAX);
     }
 
     /** Soil left fallow since its last harvest creeps back toward NATURAL (3 a day for each nutrient below it). */

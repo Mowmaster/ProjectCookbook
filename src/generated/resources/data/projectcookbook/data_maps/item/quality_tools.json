@@ -1,32 +1,5 @@
 {
   "values": {
-    "minecraft:copper_hoe": {
-      "bonus": 1,
-      "max_level": 5
-    },
-    "minecraft:diamond_hoe": {
-      "bonus": 1,
-      "max_level": 11
-    },
-    "minecraft:golden_hoe": {
-      "bonus": 1,
-      "max_level": 9
-    },
-    "minecraft:iron_hoe": {
-      "bonus": 1,
-      "max_level": 8
-    },
-    "minecraft:netherite_hoe": {
-      "bonus": 1
-    },
-    "minecraft:stone_hoe": {
-      "bonus": 1,
-      "max_level": 4
-    },
-    "minecraft:wooden_hoe": {
-      "bonus": 1,
-      "max_level": 2
-    },
     "projectcookbook:bottle_sourdough_starter": {
       "bonus": 1,
       "max_level": 2
@@ -51,6 +24,29 @@
       "max_level": 4
     },
     "projectcookbook:butcher_knife_wood": {
+      "bonus": 1,
+      "max_level": 2
+    },
+    "projectcookbook:hoe_copper": {
+      "bonus": 1,
+      "max_level": 5
+    },
+    "projectcookbook:hoe_gold": {
+      "bonus": 1,
+      "max_level": 11
+    },
+    "projectcookbook:hoe_iron": {
+      "bonus": 1,
+      "max_level": 8
+    },
+    "projectcookbook:hoe_netherite": {
+      "bonus": 1
+    },
+    "projectcookbook:hoe_stone": {
+      "bonus": 1,
+      "max_level": 4
+    },
+    "projectcookbook:hoe_wood": {
       "bonus": 1,
       "max_level": 2
     },

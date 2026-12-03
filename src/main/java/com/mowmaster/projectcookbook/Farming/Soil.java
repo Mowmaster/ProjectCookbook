@@ -26,15 +26,16 @@ import java.util.List;
 import java.util.function.UnaryOperator;
 
 /**
- * Soil and crop quality. A grown crop's harvest gets a quality from the soil it grew in:
+ * Advanced farming: soil and crop quality, on farmland tilled with a Cookbook hoe (vanilla farmland grows vanilla
+ * crops). A grown crop's harvest gets a quality from the soil it grew in:
  * <ul>
  * <li>Nutrients: the nutrients the crop needs (CropNeeds), as a share of full, give up to Fine 3 stars.</li>
  * <li>Wet farmland is fine; dry costs a star.</li>
- * <li>Rotation: a different crop than last time here is a star better; the same crop again is a star worse, and takes
- *     half as much again out of the soil.</li>
+ * <li>Rotation: a different crop than last time here is a star better.</li>
  * <li>Capped by the hoe the farmland was tilled with (its quality cap), and by the harvester's Farming skill.</li>
  * </ul>
- * Each harvest takes the crop's nutrients out of the soil; fallow soil creeps back toward NATURAL; fertilizers top it up.
+ * Each harvest takes the crop's nutrients out of the soil, half as much again for each time in a row the same crop is
+ * grown (up to 4: three times as much); fallow soil creeps back toward NATURAL; compost tops it up.
  */
 public final class Soil {
     private Soil() {}
@@ -42,6 +43,9 @@ public final class Soil {
     private static final long TICKS_PER_DAY = 24000L;
     /** Most quality nutrients alone give (Fine 3 stars). */
     private static final int MAX_NUTRIENT_QUALITY = QualityTier.FINE.lastLevel();
+    /** Extra use per repeat of the same crop, and the most repeats counted. */
+    private static final float REPEAT_USE = 0.5F;
+    private static final int MAX_REPEATS = 4;
 
     public static long today(Level level) {
         return level.getOverworldClockTime() / TICKS_PER_DAY;
@@ -58,16 +62,32 @@ public final class Soil {
         return isFarmland(level.getBlockState(below)) ? below : null;
     }
 
-    /** The soil at a farmland position, with its fallow recovery up to today. */
-    public static SoilData get(Level level, BlockPos farmland) {
-        LevelChunk chunk = level.getChunkAt(farmland);
-        return chunk.getData(PCAttachments.SOIL).get(farmland).recovered(today(level));
+    /** The advanced soil at a position, with its fallow recovery up to today; null for vanilla farmland. */
+    public static @Nullable SoilData get(Level level, BlockPos farmland) {
+        SoilData soil = level.getChunkAt(farmland).getData(PCAttachments.SOIL).get(farmland);
+        return soil == null ? null : soil.recovered(today(level));
     }
 
+    public static boolean isAdvanced(Level level, BlockPos farmland) {
+        return level.getChunkAt(farmland).getData(PCAttachments.SOIL).get(farmland) != null;
+    }
+
+    /** Changes advanced soil (does nothing for vanilla farmland). */
     public static void update(Level level, BlockPos farmland, UnaryOperator<SoilData> change) {
         LevelChunk chunk = level.getChunkAt(farmland);
         SoilMap map = chunk.getData(PCAttachments.SOIL);
-        map.put(farmland, change.apply(map.get(farmland).recovered(today(level))));
+        SoilData soil = map.get(farmland);
+        if (soil == null) return;
+        map.put(farmland, change.apply(soil.recovered(today(level))));
+        chunk.markUnsaved();
+    }
+
+    /** Makes a position advanced soil tilled with this quality cap (keeping its nutrients if it was before). */
+    public static void till(Level level, BlockPos farmland, int tilth) {
+        LevelChunk chunk = level.getChunkAt(farmland);
+        SoilMap map = chunk.getData(PCAttachments.SOIL);
+        SoilData soil = map.get(farmland);
+        map.put(farmland, soil == null ? SoilData.fresh(tilth) : soil.recovered(today(level)).withTilth(tilth));
         chunk.markUnsaved();
     }
 
@@ -83,34 +103,43 @@ public final class Soil {
     }
 
     public static boolean isWet(BlockState farmland) {
-        return farmland.getOptionalValue(FarmlandBlock.MOISTURE).orElse(0) >= FarmlandBlock.MAX_MOISTURE;
+        return farmland.getOptionalValue(FarmlandBlock.MOISTURE).map(moisture -> moisture >= FarmlandBlock.MAX_MOISTURE).orElse(true);
     }
 
-    /** -1 for the same crop as last time, +1 for a different one, 0 for fresh soil. */
-    public static int rotation(SoilData soil, Identifier crop) {
-        return soil.lastCrop().map(last -> last.equals(crop) ? -1 : 1).orElse(0);
+    /** A different crop than last time here (rotation). */
+    public static boolean isRotation(SoilData soil, Identifier crop) {
+        return soil.lastCrop().map(last -> !last.equals(crop)).orElse(false);
+    }
+
+    public static boolean isRepeat(SoilData soil, Identifier crop) {
+        return soil.lastCrop().map(crop::equals).orElse(false);
     }
 
     /** The quality a crop here would be harvested at by this player (or by no one: Poor 3 stars at best). */
     public static int harvestQuality(SoilData soil, Block crop, BlockState farmland, @Nullable Player player) {
-        Identifier id = BuiltInRegistries.BLOCK.getKey(crop);
         int level = Math.round(nutrientScore(soil, needs(crop)) / 100.0F * MAX_NUTRIENT_QUALITY);
         if (!isWet(farmland)) level--;
-        level += rotation(soil, id);
+        if (isRotation(soil, BuiltInRegistries.BLOCK.getKey(crop))) level++;
         level = Math.min(level, soil.tilth());
         level = Math.min(level, player != null ? Skills.qualityCap(player, Skill.FARMING) : SoilData.DEFAULT_TILTH);
         return Mth.clamp(level, QualityTier.MIN_LEVEL, QualityTier.MAX_LEVEL);
     }
 
-    /** The soil after a harvest: the crop's nutrients taken out (half as much again for the same crop twice). */
+    /** How hard this harvest is on the soil: 1, plus half for each time in a row the same crop was grown (up to 3). */
+    public static float useMultiplier(SoilData soil, Identifier crop) {
+        int repeats = isRepeat(soil, crop) ? Math.min(MAX_REPEATS, soil.repeats() + 1) : 0;
+        return 1.0F + REPEAT_USE * repeats;
+    }
+
+    /** The soil after a harvest: the crop's nutrients taken out. */
     public static SoilData afterHarvest(SoilData soil, Block crop, long day) {
         CropNeeds needs = needs(crop);
         Identifier id = BuiltInRegistries.BLOCK.getKey(crop);
-        float use = rotation(soil, id) < 0 ? 1.5F : 1.0F;
+        float use = useMultiplier(soil, id);
         return soil.add(-Math.round(needs.nitrogen() * use), -Math.round(needs.phosphorus() * use), -Math.round(needs.potassium() * use)).harvested(id, day);
     }
 
-    // ---- What readers see (MowLib's reading label, worked out on the server) ----
+    // ---- What players read (the reading HUD's paper, worked out on the server) ----
 
     private static MutableComponent line(String key, Object... args) {
         return Component.translatable("soil." + PCReferences.MODID + "." + key, args);
@@ -121,22 +150,37 @@ public final class Soil {
         return line(key, value).withStyle(color);
     }
 
+    /** The lines about the soil at a position, or an empty list if it isn't farmland. */
     public static List<Component> describe(Level level, BlockPos farmland, Player player) {
         List<Component> lines = new ArrayList<>();
-        SoilData soil = get(level, farmland);
         BlockState farmState = level.getBlockState(farmland);
-        lines.add(Component.empty().append(nutrient("nitrogen", soil.nitrogen())).append("  ")
-                .append(nutrient("phosphorus", soil.phosphorus())).append("  ").append(nutrient("potassium", soil.potassium())));
+        SoilData soil = get(level, farmland);
+        if (soil == null) {
+            if (isFarmland(farmState)) {
+                lines.add(line("vanilla").withStyle(ChatFormatting.BOLD));
+                lines.add(line("vanilla_how").withStyle(ChatFormatting.GRAY));
+            }
+            return lines;
+        }
+        lines.add(line("title").withStyle(ChatFormatting.BOLD));
+        lines.add(nutrient("nitrogen", soil.nitrogen()));
+        lines.add(nutrient("phosphorus", soil.phosphorus()));
+        lines.add(nutrient("potassium", soil.potassium()));
         lines.add(line(isWet(farmState) ? "wet" : "dry").withStyle(isWet(farmState) ? ChatFormatting.DARK_AQUA : ChatFormatting.GOLD));
         lines.add(line("tilth", QualityTier.describe(soil.tilth())).withStyle(ChatFormatting.GRAY));
         soil.lastCrop().ifPresent(last -> {
             Block block = BuiltInRegistries.BLOCK.getValue(last);
-            lines.add(line("last_crop", block.getName()).withStyle(ChatFormatting.GRAY));
+            lines.add(line(soil.repeats() > 0 ? "last_crop_repeats" : "last_crop", block.getName(), soil.repeats() + 1).withStyle(ChatFormatting.GRAY));
         });
         BlockState above = level.getBlockState(farmland.above());
-        if (!above.isAir() && !isFarmland(above) && above.getBlock().builtInRegistryHolder().getData(PCDataMaps.CROP_NUTRIENTS) != null) {
+        if (above.getBlock().builtInRegistryHolder().getData(PCDataMaps.CROP_NUTRIENTS) != null) {
             Block crop = above.getBlock();
-            if (rotation(soil, BuiltInRegistries.BLOCK.getKey(crop)) < 0) lines.add(line("same_crop").withStyle(ChatFormatting.RED));
+            Identifier id = BuiltInRegistries.BLOCK.getKey(crop);
+            lines.add(Component.empty());
+            lines.add(crop.getName().copy().withStyle(ChatFormatting.UNDERLINE));
+            if (isRotation(soil, id)) lines.add(line("rotation").withStyle(ChatFormatting.DARK_GREEN));
+            float use = useMultiplier(soil, id);
+            if (use > 1.0F) lines.add(line("same_crop", String.format("%.1f", use)).withStyle(ChatFormatting.GOLD));
             lines.add(line("expected", QualityTier.describe(harvestQuality(soil, crop, farmState, player))));
         }
         return lines;

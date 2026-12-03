@@ -16,9 +16,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Guide to Farming. Held (either hand), it shows MowLib's reading HUD: looking at farmland or a crop, the label lists
- * the soil (nutrients, moisture, tilling, last crop, the quality a grown crop there would have; Soil.describe, from the
- * server); the paper on the left explains how soil works.
+ * Guide to Farming. Held (either hand), it shows MowLib's reading HUD: the paper on the left shows the soil of the
+ * farmland or crop being looked at (nutrients, moisture, tilling, last crop, the quality a grown crop there would have;
+ * Soil.describe, from the server through SoilReadings), or how advanced farming works when looking at anything else.
  */
 public class GuideToFarmingItem extends Item implements IReadableItem {
     private static final String KEY = "soil." + PCReferences.MODID + ".guide.";
@@ -33,10 +33,12 @@ public class GuideToFarmingItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        List<Component> soil = SoilReadings.linesFor(SoilReadings.lookedAtFarmland(player));
+        if (!soil.isEmpty()) return ReadingPaper.of(soil);
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("item." + PCReferences.MODID + ".guide_to_farming").withStyle(ChatFormatting.BOLD));
         lines.add(Component.translatable(KEY + "look").withStyle(ChatFormatting.GRAY));
-        for (String topic : new String[] {"nutrients", "crops", "rotation", "water", "tilling", "fertilizer", "fallow", "skill"}) {
+        for (String topic : new String[] {"hoe", "nutrients", "crops", "rotation", "water", "compost", "spread", "fallow", "skill"}) {
             lines.add(Component.translatable(KEY + topic));
         }
         return ReadingPaper.of(lines);

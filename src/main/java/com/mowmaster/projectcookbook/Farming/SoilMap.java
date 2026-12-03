@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Every tracked block of soil in a chunk (a chunk attachment, PCAttachments.SOIL; server only, saved with the chunk).
- * Soil not in it is fresh (SoilData.FRESH).
+ * Every block of advanced soil in a chunk (a chunk attachment, PCAttachments.SOIL; server only, saved with the chunk):
+ * farmland tilled with a Cookbook hoe. Farmland not in it is vanilla farmland, which grows vanilla crops.
  */
 public class SoilMap {
     private record Entry(long pos, SoilData soil) {
@@ -38,8 +38,8 @@ public class SoilMap {
         return entries;
     }
 
-    public SoilData get(BlockPos pos) {
-        return soil.getOrDefault(pos.asLong(), SoilData.FRESH);
+    public @org.jspecify.annotations.Nullable SoilData get(BlockPos pos) {
+        return soil.get(pos.asLong());
     }
 
     public void put(BlockPos pos, SoilData data) {

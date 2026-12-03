@@ -104,16 +104,16 @@ public class PCCreativeTabs {
             })
             .build());
 
-    /** Farming: fertilizers and the guide. */
+    /** Farming: Cookbook hoes, the compost bin and compost, the guide. */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARMING = TABS.register("farming", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".farming"))
             .icon(() -> new ItemStack(PCFarming.COMPOST.get()))
             .withTabsBefore(HUSBANDRY.key())
             .displayItems((parameters, output) -> {
                 output.accept(PCFarming.GUIDE_TO_FARMING.get());
+                for (var hoe : PCFarming.hoes()) output.accept(hoe.get());
+                output.accept(PCFarming.COMPOST_BIN_ITEM.get());
                 output.accept(PCFarming.COMPOST.get());
-                output.accept(PCFarming.FISH_MEAL.get());
-                output.accept(PCFarming.POTASH.get());
             })
             .build());
 

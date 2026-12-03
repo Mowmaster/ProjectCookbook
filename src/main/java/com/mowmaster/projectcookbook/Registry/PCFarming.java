@@ -1,28 +1,59 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Farming.CompostBinBlock;
+import com.mowmaster.projectcookbook.Farming.CompostItem;
+import com.mowmaster.projectcookbook.Farming.CookbookHoeItem;
 import com.mowmaster.projectcookbook.Farming.GuideToFarmingItem;
 import com.mowmaster.projectcookbook.PCReferences;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Farming: fertilizers for the soil (projectcookbook:fertilizers says what each adds) and the guide. */
+import java.util.List;
+
+/**
+ * Advanced farming: Cookbook hoes (they make advanced farmland; their quality caps are in projectcookbook:quality_tools),
+ * the compost bin and its compost, and the guide.
+ */
 public class PCFarming {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(PCReferences.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PCReferences.MODID);
 
-    /** Nitrogen. */
-    public static final DeferredItem<Item> FISH_MEAL = ITEMS.registerSimpleItem("fish_meal");
-    /** Potassium. */
-    public static final DeferredItem<Item> POTASH = ITEMS.registerSimpleItem("potash");
-    /** A little of everything. */
-    public static final DeferredItem<Item> COMPOST = ITEMS.registerSimpleItem("compost");
+    // Hoes: no durability; composting area radius, and bonus nutrients per compost (netherite)
+    public static final DeferredItem<CookbookHoeItem> HOE_WOOD = hoe("hoe_wood", 0, 0);
+    public static final DeferredItem<CookbookHoeItem> HOE_STONE = hoe("hoe_stone", 1, 0);
+    public static final DeferredItem<CookbookHoeItem> HOE_COPPER = hoe("hoe_copper", 2, 0);
+    public static final DeferredItem<CookbookHoeItem> HOE_IRON = hoe("hoe_iron", 3, 0);
+    public static final DeferredItem<CookbookHoeItem> HOE_GOLD = hoe("hoe_gold", 4, 0);
+    public static final DeferredItem<CookbookHoeItem> HOE_NETHERITE = ITEMS.registerItem("hoe_netherite",
+            properties -> new CookbookHoeItem(4, 5, properties), properties -> properties.stacksTo(1).fireResistant());
 
-    /** Held: the soil of the farmland or crop being looked at, on the reading HUD. */
+    private static DeferredItem<CookbookHoeItem> hoe(String name, int radius, int bonus) {
+        return ITEMS.registerItem(name, properties -> new CookbookHoeItem(radius, bonus, properties), properties -> properties.stacksTo(1));
+    }
+
+    /** Every Cookbook hoe, worst to best. */
+    public static List<DeferredItem<CookbookHoeItem>> hoes() {
+        return List.of(HOE_WOOD, HOE_STONE, HOE_COPPER, HOE_IRON, HOE_GOLD, HOE_NETHERITE);
+    }
+
+    /** From a compost bin; what it adds is in projectcookbook:compost. */
+    public static final DeferredItem<CompostItem> COMPOST = ITEMS.registerItem("compost", CompostItem::new);
+
+    public static final DeferredBlock<CompostBinBlock> COMPOST_BIN = BLOCKS.registerBlock("composter_block", CompostBinBlock::new,
+            properties -> properties.mapColor(MapColor.WOOD).strength(0.6F).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> COMPOST_BIN_ITEM = ITEMS.registerSimpleBlockItem("composter_block", COMPOST_BIN);
+
+    /** Held: the soil of the farmland or crop being looked at, on the reading HUD (or how it all works). */
     public static final DeferredItem<GuideToFarmingItem> GUIDE_TO_FARMING = ITEMS.registerItem("guide_to_farming",
             GuideToFarmingItem::new, properties -> properties.stacksTo(1));
 
     public static void register(IEventBus eventBus) {
+        BLOCKS.register(eventBus);
         ITEMS.register(eventBus);
     }
 }

@@ -3,6 +3,7 @@ package com.mowmaster.projectcookbook.Registry;
 import com.mojang.serialization.Codec;
 import com.mowmaster.projectcookbook.Butchery.CarcassMob;
 import com.mowmaster.projectcookbook.Cooking.Cooktop;
+import com.mowmaster.projectcookbook.Farming.CompostContents;
 import com.mowmaster.projectcookbook.Food.FreshState;
 import com.mowmaster.projectcookbook.Husbandry.AnimalCare;
 import com.mowmaster.projectcookbook.PCReferences;
@@ -60,6 +61,10 @@ public class PCDataComponents {
     /** Food cooked in too much oil (a star worse). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> GREASY = COMPONENTS.registerComponentType("greasy",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
+    /** What a compost adds to the soil. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompostContents>> COMPOST = COMPONENTS.registerComponentType("compost",
+            builder -> builder.persistent(CompostContents.CODEC).networkSynchronized(CompostContents.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

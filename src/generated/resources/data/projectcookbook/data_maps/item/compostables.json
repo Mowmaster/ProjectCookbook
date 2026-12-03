@@ -1,0 +1,78 @@
+{
+  "values": {
+    "#c:bones": {
+      "element": "phosphorus"
+    },
+    "#c:crops/wheat": {
+      "element": "potassium"
+    },
+    "#c:flowers": {
+      "element": "potassium"
+    },
+    "#c:flowers/small": {
+      "element": "potassium"
+    },
+    "#c:flowers/tall": {
+      "element": "potassium"
+    },
+    "#c:foods/fruit": {
+      "element": "potassium"
+    },
+    "#c:foods/raw_fish": {
+      "element": "phosphorus"
+    },
+    "#c:foods/raw_meat": {
+      "element": "nitrogen",
+      "meat": true
+    },
+    "#c:seeds": {
+      "element": "phosphorus"
+    },
+    "#minecraft:leaves": {
+      "element": "nitrogen"
+    },
+    "#minecraft:wool": {
+      "element": "nitrogen"
+    },
+    "minecraft:bone_meal": {
+      "element": "phosphorus"
+    },
+    "minecraft:bush": {
+      "element": "nitrogen"
+    },
+    "minecraft:dried_kelp": {
+      "element": "potassium"
+    },
+    "minecraft:feather": {
+      "element": "nitrogen"
+    },
+    "minecraft:fern": {
+      "element": "nitrogen"
+    },
+    "minecraft:kelp": {
+      "element": "potassium"
+    },
+    "minecraft:large_fern": {
+      "element": "nitrogen"
+    },
+    "minecraft:leaf_litter": {
+      "element": "nitrogen"
+    },
+    "minecraft:rotten_flesh": {
+      "element": "nitrogen",
+      "meat": true
+    },
+    "minecraft:short_grass": {
+      "element": "nitrogen"
+    },
+    "minecraft:stick": {
+      "element": "potassium"
+    },
+    "minecraft:sugar_cane": {
+      "element": "potassium"
+    },
+    "minecraft:tall_grass": {
+      "element": "nitrogen"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:composter",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "projectcookbook:composter_block"
+  }
+}

@@ -1,11 +1,8 @@
 package com.mowmaster.projectcookbook;
 
-import com.mowmaster.mowlib.reading.ReadingRegistry;
 import com.mowmaster.mowlib.reading.ReadingSight;
-import com.mowmaster.projectcookbook.Farming.GuideToFarmingItem;
-import com.mowmaster.projectcookbook.Farming.Soil;
+import com.mowmaster.projectcookbook.Farming.SoilReadings;
 import com.mowmaster.projectcookbook.Registry.PCFarming;
-import net.minecraft.core.BlockPos;
 import com.mowmaster.projectcookbook.Husbandry.GuideToAnimalHusbandryItem;
 import com.mowmaster.projectcookbook.Items.FirstDraftItemRegistry;
 import com.mowmaster.projectcookbook.Registry.PCAttachments;
@@ -59,6 +56,7 @@ public class ProjectCookbook {
         PCButchery.register(modEventBus);
         PCHusbandry.register(modEventBus);
         PCFarming.register(modEventBus);
+        modEventBus.addListener(SoilReadings::register);
         PCCreativeTabs.register(modEventBus);
         PCMobEffects.register(modEventBus);
 
@@ -74,12 +72,8 @@ public class ProjectCookbook {
 
         // Holding the Guide to Animal Husbandry shows MowLib's reading HUD (the guide's paper lists the animal's care)
         ReadingSight.addCondition(GuideToAnimalHusbandryItem::isHeld);
-        // Holding the Guide to Farming does too, and looking at farmland or a crop then shows its soil on the label
-        ReadingSight.addCondition(GuideToFarmingItem::isHeld);
-        ReadingRegistry.addBlockLabelLines((level, pos, player, lines) -> {
-            BlockPos farmland = Soil.farmlandAt(level, pos);
-            if (farmland != null) lines.addAll(Soil.describe(level, farmland, player));
-        });
+        // So does holding the Guide to Farming or a Cookbook hoe (their paper shows the soil being looked at)
+        ReadingSight.addCondition(SoilReadings::readsSoil);
 
 
         LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());

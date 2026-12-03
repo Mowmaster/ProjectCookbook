@@ -4,6 +4,7 @@ import com.mowmaster.projectcookbook.Butchery.CuringRackBlockEntity;
 import com.mowmaster.projectcookbook.Cooking.CuttingBoardBlockEntity;
 import com.mowmaster.projectcookbook.Cooking.OvenWarmerBlockEntity;
 import com.mowmaster.projectcookbook.Cooking.StoveBlockEntity;
+import com.mowmaster.projectcookbook.Farming.CompostBinBlockEntity;
 import com.mowmaster.projectcookbook.Husbandry.GuideAnimalBlockEntity;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Plating.ServingDishBlockEntity;
@@ -37,6 +38,10 @@ public class PCBlockEntities {
     /** Only for guide scenes (Husbandry/GuideAnimalBlock). */
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GuideAnimalBlockEntity>> GUIDE_ANIMAL = BLOCK_ENTITIES.register("guide_animal",
             () -> new BlockEntityType<>(GuideAnimalBlockEntity::new, Set.of(PCHusbandry.GUIDE_ANIMAL.get())));
+
+    /** The compost bin. */
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompostBinBlockEntity>> COMPOST_BIN = BLOCK_ENTITIES.register("compost_bin",
+            () -> new BlockEntityType<>(CompostBinBlockEntity::new, Set.of(PCFarming.COMPOST_BIN.get())));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

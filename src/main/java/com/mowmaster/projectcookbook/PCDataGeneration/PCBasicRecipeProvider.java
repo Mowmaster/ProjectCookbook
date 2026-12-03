@@ -408,23 +408,37 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Tags.Items.SEEDS)
                 .unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
                 .save(output, PCReferences.MODID + ".guide_to_farming");
-        shapeless(RecipeCategory.MISC, PCFarming.FISH_MEAL.get(), 2)
-                .requires(ItemTags.FISHES)
-                .requires(Items.BONE_MEAL)
-                .unlockedBy("has_fish", has(ItemTags.FISHES))
-                .save(output, PCReferences.MODID + ".fish_meal");
-        shapeless(RecipeCategory.MISC, PCFarming.POTASH.get(), 2)
-                .requires(Items.CHARCOAL)
-                .requires(Items.CHARCOAL)
-                .unlockedBy(getHasName(Items.CHARCOAL), has(Items.CHARCOAL))
-                .save(output, PCReferences.MODID + ".potash");
-        shapeless(RecipeCategory.MISC, PCFarming.COMPOST.get(), 2)
-                .requires(Items.DIRT)
-                .requires(Items.ROTTEN_FLESH)
-                .requires(Items.ROTTEN_FLESH)
-                .requires(ItemTags.LEAVES)
-                .unlockedBy(getHasName(Items.ROTTEN_FLESH), has(Items.ROTTEN_FLESH))
-                .save(output, PCReferences.MODID + ".compost");
+        // Cookbook hoes: the vanilla wooden hoe, then each tier ringed with 8 of its material; netherite at a smithing table
+        shapeless(RecipeCategory.TOOLS, PCFarming.HOE_WOOD.get(), 1)
+                .requires(Items.WOODEN_HOE)
+                .unlockedBy(getHasName(Items.WOODEN_HOE), has(Items.WOODEN_HOE))
+                .save(output, PCReferences.MODID + ".hoe_wood");
+        ringedHoe(PCFarming.HOE_STONE.get(), PCFarming.HOE_WOOD.get(), Items.COBBLESTONE);
+        ringedHoe(PCFarming.HOE_COPPER.get(), PCFarming.HOE_STONE.get(), Items.COPPER_INGOT);
+        ringedHoe(PCFarming.HOE_IRON.get(), PCFarming.HOE_COPPER.get(), Items.IRON_INGOT);
+        ringedHoe(PCFarming.HOE_GOLD.get(), PCFarming.HOE_IRON.get(), Items.GOLD_INGOT);
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(PCFarming.HOE_GOLD.get()),
+                        tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, PCFarming.HOE_NETHERITE.get())
+                .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                .save(output, PCReferences.MODID + ".hoe_netherite_smithing");
+        // Compost bin: a composter and two sticks
+        shapeless(RecipeCategory.MISC, PCFarming.COMPOST_BIN_ITEM.get(), 1)
+                .requires(Items.COMPOSTER)
+                .requires(Items.STICK)
+                .requires(Items.STICK)
+                .unlockedBy(getHasName(Items.COMPOSTER), has(Items.COMPOSTER))
+                .save(output, PCReferences.MODID + ".composter_block");
+    }
+
+    private void ringedHoe(Item hoe, Item previous, Item material) {
+        shaped(RecipeCategory.TOOLS, hoe)
+                .define('M', material)
+                .define('H', previous)
+                .pattern("MMM")
+                .pattern("MHM")
+                .pattern("MMM")
+                .unlockedBy(getHasName(previous), has(previous))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(hoe).getPath());
     }
 
     private void husbandry() {

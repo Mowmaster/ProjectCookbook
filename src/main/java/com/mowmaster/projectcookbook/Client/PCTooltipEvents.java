@@ -147,6 +147,12 @@ public class PCTooltipEvents {
             }
         }
 
+        // Compost: what it adds to the soil
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Farming.CompostItem) {
+            lines.add(Component.translatable(PREFIX + "compost", com.mowmaster.projectcookbook.Farming.CompostItem.describe(
+                    com.mowmaster.projectcookbook.Farming.CompostItem.contents(stack))).withStyle(ChatFormatting.GRAY));
+        }
+
         // Cooked in too much oil
         if (stack.has(PCDataComponents.GREASY.get())) lines.add(Component.translatable(PREFIX + "greasy").withStyle(ChatFormatting.GOLD));
 

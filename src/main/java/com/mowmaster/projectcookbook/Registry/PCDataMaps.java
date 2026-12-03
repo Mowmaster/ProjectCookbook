@@ -3,7 +3,7 @@ package com.mowmaster.projectcookbook.Registry;
 import com.mowmaster.projectcookbook.Butchery.CarcassData;
 import com.mowmaster.projectcookbook.Butchery.CuringRecipe;
 import com.mowmaster.projectcookbook.Farming.CropNeeds;
-import com.mowmaster.projectcookbook.Farming.Fertilizer;
+import com.mowmaster.projectcookbook.Farming.Compostable;
 import com.mowmaster.projectcookbook.Husbandry.FatteningFeed;
 import net.minecraft.world.level.block.Block;
 import com.mowmaster.projectcookbook.Husbandry.LivestockData;
@@ -108,10 +108,10 @@ public class PCDataMaps {
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "crop_nutrients"), Registries.BLOCK, CropNeeds.CODEC)
             .build();
 
-    /** Items that fertilize farmland, and what they add. */
-    public static final DataMapType<Item, Fertilizer> FERTILIZERS = DataMapType
-            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "fertilizers"), Registries.ITEM, Fertilizer.CODEC)
-            .synced(Fertilizer.CODEC, false)
+    /** Items a compost bin takes, and what a layer of each gives. */
+    public static final DataMapType<Item, Compostable> COMPOSTABLES = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "compostables"), Registries.ITEM, Compostable.CODEC)
+            .synced(Compostable.CODEC, false)
             .build();
 
     /** Curing rack recipes, keyed by the raw item. */
@@ -146,7 +146,7 @@ public class PCDataMaps {
         event.register(CURING);
         event.register(LIVESTOCK);
         event.register(CROP_NUTRIENTS);
-        event.register(FERTILIZERS);
+        event.register(COMPOSTABLES);
         event.register(FATTENING_FEEDS);
     }
 }

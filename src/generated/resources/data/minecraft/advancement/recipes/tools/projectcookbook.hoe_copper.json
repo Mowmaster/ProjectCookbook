@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fish": {
+    "has_hoe_stone": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:fishes"
+            "items": "projectcookbook:hoe_stone"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "minecraft:projectcookbook.fish_meal"
+        "recipes": "minecraft:projectcookbook.hoe_copper"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fish"
+      "has_hoe_stone"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:projectcookbook.fish_meal"
+      "minecraft:projectcookbook.hoe_copper"
     ]
   }
 }

@@ -2,10 +2,10 @@
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "projectcookbook:item/butchery/wood_blade",
-		"1": "projectcookbook:item/butchery/wood_handle",
+		"0": "projectcookbook:block/stations/wood_blade",
+		"1": "projectcookbook:block/stations/wood",
 		"2": "projectcookbook:block/compost_mixed",
-		"particle": "projectcookbook:item/butchery/wood_blade"
+		"particle": "projectcookbook:block/stations/wood_blade"
 	},
 	"elements": [
 		{
@@ -497,6 +497,28 @@
 			}
 		}
 	],
+	"display": {
+		"thirdperson_righthand": {
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"thirdperson_lefthand": {
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_lefthand": {
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"ground": {
+			"translation": [0, 3, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [30, 135, 0],
+			"scale": [0.5, 0.5, 0.5]
+		}
+	},
 	"groups": [
 		{
 			"name": "composter",

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_rotten_flesh": {
+    "has_netherite_ingot": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:rotten_flesh"
+            "items": "minecraft:netherite_ingot"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "minecraft:projectcookbook.compost"
+        "recipes": "minecraft:projectcookbook.hoe_netherite_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_rotten_flesh"
+      "has_netherite_ingot"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:projectcookbook.compost"
+      "minecraft:projectcookbook.hoe_netherite_smithing"
     ]
   }
 }

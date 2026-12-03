@@ -89,8 +89,11 @@ public class PCBasicModelProvider extends ModelProvider {
 
         // Farming
         itemModels.generateFlatItem(PCFarming.GUIDE_TO_FARMING.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(PCFarming.FISH_MEAL.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(PCFarming.POTASH.get(), ModelTemplates.FLAT_ITEM);
+        for (var hoe : PCFarming.hoes()) {
+            itemModels.itemModelOutput.accept(hoe.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + hoe.getId().getPath())));
+        }
+        // The compost bin: the bin only (block/composter_bin); its layers are drawn by Client/CompostBinRenderer
+        customModelBlock(blockModels, PCFarming.COMPOST_BIN.get(), "composter_bin");
         itemModels.generateFlatItem(PCFarming.COMPOST.get(), ModelTemplates.FLAT_ITEM);
 
         // Husbandry

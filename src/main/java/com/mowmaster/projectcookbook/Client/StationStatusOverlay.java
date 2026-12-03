@@ -58,6 +58,8 @@ public class StationStatusOverlay {
         } else if (blockEntity instanceof CuttingBoardBlockEntity board && board.item() != null && board.recipe() != null) {
             status = Component.empty().append(board.item().create().getHoverName()).append("  ")
                     .append(Component.translatable("cutting_board." + PCReferences.MODID + ".chops", board.chops(), board.recipe().chops()).withStyle(ChatFormatting.GRAY));
+        } else if (blockEntity instanceof com.mowmaster.projectcookbook.Farming.CompostBinBlockEntity bin) {
+            status = bin.status();
         } else if (blockEntity instanceof CuringRackBlockEntity rack) {
             status = rack.status();
         }
