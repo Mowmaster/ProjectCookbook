@@ -62,6 +62,12 @@ public final class PlantedGenes {
         return entry != null && stillThere(level, pos, entry.crop()) ? entry.genes() : null;
     }
 
+    /** The genes stored for a position, whatever is there now (a sapling's, as it turns into a tree). */
+    public static @Nullable CropGenes stored(Level level, BlockPos pos) {
+        Entry entry = level.getChunkAt(pos).getData(PCAttachments.CROP_GENES).entries.get(pos.asLong());
+        return entry == null ? null : entry.genes();
+    }
+
     /** As get, and for glow berry vines, the genes of the vine they grew from (looking up the vine to where it was planted). */
     public static @Nullable CropGenes find(Level level, BlockPos pos) {
         GenePlant plant = GenePlant.of(level.getBlockState(pos));

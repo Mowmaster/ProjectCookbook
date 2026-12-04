@@ -68,7 +68,7 @@ public final class TreeEvents {
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof SaplingBlock)) return;
-        CropGenes genes = PlantedGenes.get(level, pos);
+        CropGenes genes = PlantedGenes.stored(level, pos);
         BlockPos soilPos = Soil.rootSoil(level, pos);
         SoilData soil = soilPos != null ? Soil.get(level, soilPos) : null;
         if (soil != null) {
@@ -119,11 +119,14 @@ public final class TreeEvents {
     /** A tree just grew from a sapling: remember it, and let its genes shape it. */
     private static void grown(ServerLevel level, Growing growing) {
         BlockPos base = Trees.base(level, growing.pos());
-        // Already seen (the growth event and the check for grown saplings can both find it)
-        if (TreeRecords.get(level, base) != null) return;
-        TreeRecords.put(level, base, new TreeRecords.Tree(growing.sapling(), java.util.Optional.ofNullable(growing.genes())));
+        CropGenes genes = growing.genes() != null ? growing.genes() : PlantedGenes.stored(level, growing.pos());
+        // Already seen (the growth event and the check for grown saplings can both find it): only genes it lacked are added
+        TreeRecords.Tree known = TreeRecords.get(level, base);
+        if (known != null && (known.genes().isPresent() || genes == null)) return;
+        TreeRecords.put(level, base, new TreeRecords.Tree(growing.sapling(), java.util.Optional.ofNullable(genes)));
         PlantedGenes.remove(level, growing.pos());
-        if (growing.genes() == null) return;
+        if (genes == null) return;
+        growing = new Growing(growing.dimension(), growing.pos(), growing.sapling(), genes, growing.time());
         RandomSource random = level.getRandom();
         int growth = growing.genes().count(Gene.G);
         int yield = growing.genes().count(Gene.Y);

@@ -26,9 +26,20 @@ import org.jspecify.annotations.Nullable;
  * log fells the whole tree, leaves and all (sneak to chop just the one log; TreeEvents). Right-click a log to strip it:
  * it gives wood chips of that wood, with the tree's quality.
  */
-public class CookbookAxeItem extends Item {
+public class CookbookAxeItem extends Item implements com.mowmaster.mowlib.reading.IReadableItem {
     public CookbookAxeItem(Properties properties) {
         super(properties);
+    }
+
+    /** Held: the tree (or soil) being looked at, on the reading HUD, as the Cookbook hoes show it. */
+    @Override
+    public com.mowmaster.mowlib.reading.@Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        return com.mowmaster.mowlib.reading.ReadingPaper.of(com.mowmaster.projectcookbook.Farming.SoilReadings.lookedAtLines(player));
+    }
+
+    @Override
+    public boolean readWhenHeld(ItemStack stack) {
+        return true;
     }
 
     /** The stripped form of a log or wood block (stripped_ + its name, if there is one), or null. */
