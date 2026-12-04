@@ -1,0 +1,152 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.arborist.new_trees.title"
+  },
+  "items": [
+    "projectcookbook:hickory_sapling",
+    "projectcookbook:maple_sapling",
+    "projectcookbook:mesquite_sapling",
+    "projectcookbook:apple_sapling",
+    "projectcookbook:alder_sapling",
+    "projectcookbook:pecan_sapling",
+    "projectcookbook:chestnut_sapling",
+    "projectcookbook:mulberry_sapling",
+    "projectcookbook:juniper_sapling"
+  ],
+  "order": 6,
+  "plate": {
+    "width": 9,
+    "depth": 3,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        1
+      ],
+      "state": "projectcookbook:hickory_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "state": "projectcookbook:maple_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        1
+      ],
+      "state": "projectcookbook:mesquite_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        1
+      ],
+      "state": "projectcookbook:apple_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        1
+      ],
+      "state": "projectcookbook:alder_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        1
+      ],
+      "state": "projectcookbook:pecan_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        1
+      ],
+      "state": "projectcookbook:chestnut_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "show",
+      "pos": [
+        7,
+        1,
+        1
+      ],
+      "state": "projectcookbook:mulberry_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "show",
+      "pos": [
+        8,
+        1,
+        1
+      ],
+      "state": "projectcookbook:juniper_sapling",
+      "ticks": 4
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.new_trees.1"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.new_trees.2"
+      },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.new_trees.3"
+      },
+      "ticks": 100
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    }
+  ]
+}

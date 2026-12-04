@@ -1,0 +1,131 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.arborist.wood_chips.title"
+  },
+  "items": [
+    "projectcookbook:wood_chips",
+    "projectcookbook:axe_wood",
+    "projectcookbook:axe_stone",
+    "projectcookbook:axe_copper",
+    "projectcookbook:axe_iron",
+    "projectcookbook:axe_gold",
+    "projectcookbook:axe_netherite"
+  ],
+  "order": 1,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:oak_log[axis=y]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:axe_copper"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:stripped_oak_log[axis=y]"
+    },
+    {
+      "type": "item",
+      "id": "chips",
+      "item": {
+        "id": "projectcookbook:wood_chips",
+        "components": {
+          "projectcookbook:wood": "minecraft:oak"
+        }
+      },
+      "at": [
+        2.5,
+        2.4,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false,
+      "from": [
+        2.5,
+        1.5,
+        2.9
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.wood_chips.1"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        2.4,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.wood_chips.2"
+      },
+      "ticks": 160
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.wood_chips.3"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "remove",
+      "id": "chips"
+    }
+  ]
+}

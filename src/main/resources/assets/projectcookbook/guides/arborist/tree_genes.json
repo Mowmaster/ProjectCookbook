@@ -1,0 +1,191 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.arborist.tree_genes.title"
+  },
+  "items": [
+    "projectcookbook:crop_sticks",
+    "projectcookbook:crop_breeder_sticks"
+  ],
+  "order": 3,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:dirt",
+    "alt": "minecraft:coarse_dirt"
+  },
+  "camera": {
+    "yaw": 45,
+    "pitch": 45,
+    "zoom": 1
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10,
+      "to": [
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        1
+      ],
+      "state": "projectcookbook:crop_sticks",
+      "ticks": 6,
+      "data": {
+        "crop": "minecraft:oak_sapling",
+        "age": 3,
+        "genes": "GGYHXX"
+      }
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        2,
+        2
+      ],
+      "state": "projectcookbook:crop_sticks",
+      "ticks": 6,
+      "data": {
+        "crop": "minecraft:oak_sapling",
+        "age": 3,
+        "genes": "GYYHWX"
+      }
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        2,
+        2
+      ],
+      "state": "projectcookbook:crop_sticks",
+      "ticks": 6,
+      "data": {
+        "crop": "minecraft:oak_sapling",
+        "age": 3,
+        "genes": "GGYYWX"
+      }
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        3
+      ],
+      "state": "projectcookbook:crop_sticks",
+      "ticks": 6,
+      "data": {
+        "crop": "minecraft:oak_sapling",
+        "age": 3,
+        "genes": "XGYHHW"
+      }
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:crop_breeder_sticks",
+      "ticks": 10,
+      "data": {
+        "crop": "minecraft:oak_sapling",
+        "age": 1,
+        "genes": "XWXWXX"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.tree_genes.1"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        2.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "data": {
+        "age": 3,
+        "genes": "GGYHWX"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.tree_genes.2"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        2.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.tree_genes.3"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.tree_genes.4"
+      },
+      "ticks": 80
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.arborist.axes.title"
+  },
+  "items": [
+    "projectcookbook:axe_wood",
+    "projectcookbook:axe_stone",
+    "projectcookbook:axe_copper",
+    "projectcookbook:axe_iron",
+    "projectcookbook:axe_gold",
+    "projectcookbook:axe_netherite"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 7,
+    "depth": 7,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.axes.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:wooden_axe"
+      ],
+      "result": "projectcookbook:axe_wood",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.axes.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "projectcookbook:axe_wood",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone"
+      ],
+      "result": "projectcookbook:axe_stone",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.axes.3"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "state": "minecraft:oak_log[axis=y]",
+      "ticks": 4,
+      "to": [
+        3,
+        5,
+        3
+      ]
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        4,
+        2
+      ],
+      "state": "minecraft:oak_leaves[persistent=true]",
+      "ticks": 4,
+      "to": [
+        4,
+        6,
+        4
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.5,
+        3.9
+      ],
+      "button": "left",
+      "ticks": 40,
+      "item": "projectcookbook:axe_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "hide",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "ticks": 10,
+      "to": [
+        4,
+        6,
+        4
+      ]
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.axes.4"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "state": "minecraft:oak_log[axis=y]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.5,
+        3.9
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:axe_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "state": "minecraft:stripped_oak_log[axis=y]"
+    },
+    {
+      "type": "item",
+      "id": "chips",
+      "item": "projectcookbook:wood_chips",
+      "at": [
+        3.5,
+        1.6,
+        4.4
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        3.5,
+        1.5,
+        3.9
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.axes.5"
+      },
+      "ticks": 100,
+      "point": [
+        3.5,
+        1.6,
+        4.4
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "remove",
+      "id": "chips"
+    }
+  ]
+}

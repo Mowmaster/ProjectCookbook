@@ -1,0 +1,216 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.arborist.chopping_block.title"
+  },
+  "items": [
+    "projectcookbook:chopping_block",
+    "projectcookbook:axe_wood",
+    "projectcookbook:axe_stone",
+    "projectcookbook:axe_copper",
+    "projectcookbook:axe_iron",
+    "projectcookbook:axe_gold",
+    "projectcookbook:axe_netherite"
+  ],
+  "order": 4,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.chopping_block.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "#minecraft:logs",
+        "#minecraft:logs",
+        "minecraft:flint"
+      ],
+      "result": "projectcookbook:chopping_block",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:chopping_block",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.7,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:oak_log",
+        "count": 16
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "logs": {
+          "id": "minecraft:oak_log",
+          "count": 16
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.chopping_block.2"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.7,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ],
+      "button": "left",
+      "ticks": 40,
+      "item": "projectcookbook:axe_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ],
+      "button": "left",
+      "ticks": 40,
+      "item": "projectcookbook:axe_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ],
+      "button": "left",
+      "ticks": 40,
+      "item": "projectcookbook:axe_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "logs": {
+          "id": "minecraft:oak_log",
+          "count": 15
+        }
+      }
+    },
+    {
+      "type": "item",
+      "id": "staves",
+      "item": {
+        "id": "projectcookbook:stave",
+        "components": {
+          "projectcookbook:wood": "minecraft:oak",
+          "minecraft:dyed_color": 9402184
+        },
+        "count": 8
+      },
+      "at": [
+        2.5,
+        2.6,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false,
+      "from": [
+        2.5,
+        1.9,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.arborist.chopping_block.3"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        2.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "remove",
+      "id": "staves"
+    }
+  ]
+}
