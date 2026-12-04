@@ -1,0 +1,170 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.nutrients.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_farming",
+    "projectcookbook:hoe_wood",
+    "projectcookbook:hoe_stone",
+    "projectcookbook:hoe_copper",
+    "projectcookbook:hoe_iron",
+    "projectcookbook:hoe_gold",
+    "projectcookbook:hoe_netherite"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:dirt",
+    "alt": "minecraft:coarse_dirt"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        1
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10,
+      "to": [
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        2,
+        1
+      ],
+      "state": "minecraft:wheat[age=7]",
+      "ticks": 10,
+      "to": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        2,
+        1
+      ],
+      "state": "minecraft:carrots[age=7]",
+      "ticks": 10,
+      "to": [
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.nutrients.1"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.nutrients.2"
+      },
+      "ticks": 140,
+      "point": [
+        0.5,
+        2.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "click",
+      "point": [
+        0.5,
+        2.5,
+        2.0
+      ],
+      "button": "left",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "hide",
+      "pos": [
+        0,
+        2,
+        1
+      ],
+      "ticks": 8,
+      "to": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.nutrients.3"
+      },
+      "ticks": 80,
+      "point": [
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.nutrients.4"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.nutrients.5"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    }
+  ]
+}

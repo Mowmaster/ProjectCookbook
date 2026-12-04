@@ -1,0 +1,93 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.melons.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_farming"
+  ],
+  "order": 13,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:dirt",
+    "alt": "minecraft:coarse_dirt"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        2,
+        2
+      ],
+      "state": "minecraft:attached_melon_stem[facing=east]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:dirt",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "minecraft:melon",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.melons.1"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.melons.2"
+      },
+      "ticks": 90,
+      "point": [
+        1.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

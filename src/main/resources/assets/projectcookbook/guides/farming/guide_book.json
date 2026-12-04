@@ -1,0 +1,144 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.guide_book.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_farming"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:dirt",
+    "alt": "minecraft:coarse_dirt"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.guide_book.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:book",
+        "#c:seeds"
+      ],
+      "result": "projectcookbook:guide_to_farming",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10,
+      "to": [
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "minecraft:wheat[age=5]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "item",
+      "id": "guide",
+      "item": "projectcookbook:guide_to_farming",
+      "at": [
+        4.2,
+        2.4,
+        4.2
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.guide_book.2"
+      },
+      "ticks": 90,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.guide_book.3"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        1.2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.guide_book.4"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.guide_book.5"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    }
+  ]
+}

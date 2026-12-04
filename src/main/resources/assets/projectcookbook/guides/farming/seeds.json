@@ -1,0 +1,120 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.seeds.title"
+  },
+  "items": [
+    "projectcookbook:carrot_seeds",
+    "projectcookbook:potato_seeds",
+    "projectcookbook:sweet_berry_seeds",
+    "projectcookbook:glow_berry_seeds"
+  ],
+  "order": 9,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:dirt",
+    "alt": "minecraft:coarse_dirt"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.seeds.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:carrot"
+      ],
+      "result": "projectcookbook:carrot_seeds",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.seeds.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:wheat"
+      ],
+      "result": "minecraft:wheat_seeds",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10,
+      "to": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:carrot_seeds"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "minecraft:carrots[age=0]",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.seeds.3"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        2.3,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    }
+  ]
+}

@@ -2,6 +2,7 @@ package com.mowmaster.projectcookbook.Client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mowmaster.projectcookbook.Farming.CropSticksBlockEntity;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.MovingBlockRenderState;
@@ -34,7 +35,9 @@ public class CropSticksRenderer implements BlockEntityRenderer<CropSticksBlockEn
         state.crop.blockState = sticks.cropState();
         state.crop.blockPos = sticks.getBlockPos();
         state.crop.randomSeedPos = sticks.getBlockPos();
-        if (sticks.getLevel() instanceof ClientLevel level) {
+        // A guide scene's sticks aren't in the client's level: light and tint them from it all the same
+        ClientLevel level = sticks.getLevel() instanceof ClientLevel own ? own : Minecraft.getInstance().level;
+        if (level != null) {
             state.crop.biome = level.getBiome(sticks.getBlockPos());
             state.crop.cardinalLighting = level.cardinalLighting();
             state.crop.lightEngine = level.getLightEngine();

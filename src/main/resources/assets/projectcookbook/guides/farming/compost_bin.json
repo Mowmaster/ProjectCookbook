@@ -1,0 +1,313 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.compost_bin.title"
+  },
+  "items": [
+    "projectcookbook:composter_block",
+    "projectcookbook:compost"
+  ],
+  "order": 3,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost_bin.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:composter",
+        "minecraft:stick",
+        "minecraft:stick"
+      ],
+      "result": "projectcookbook:composter_block",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:composter_block",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost_bin.2"
+      },
+      "ticks": 90,
+      "point": [
+        2.5,
+        1.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost_bin.3"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:white_wool"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "layers": [
+          {
+            "element": "nitrogen"
+          }
+        ],
+        "phase": "waiting"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:feather"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "layers": [
+          {
+            "element": "nitrogen"
+          },
+          {
+            "element": "nitrogen"
+          }
+        ],
+        "phase": "waiting"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "layers": [
+          {
+            "element": "nitrogen"
+          },
+          {
+            "element": "nitrogen"
+          },
+          {
+            "element": "phosphorus"
+          }
+        ],
+        "phase": "waiting"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.9,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:apple"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "layers": [
+          {
+            "element": "nitrogen"
+          },
+          {
+            "element": "nitrogen"
+          },
+          {
+            "element": "phosphorus"
+          },
+          {
+            "element": "potassium"
+          }
+        ],
+        "phase": "waiting"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost_bin.4"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        1.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "phase": "done",
+        "result": {
+          "n": 4,
+          "p": 2,
+          "k": 2
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost_bin.5"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost_bin.6"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost_bin.7"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

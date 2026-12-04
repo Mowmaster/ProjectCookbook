@@ -1,0 +1,200 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.hoes.title"
+  },
+  "items": [
+    "projectcookbook:hoe_wood",
+    "projectcookbook:hoe_stone",
+    "projectcookbook:hoe_copper",
+    "projectcookbook:hoe_iron",
+    "projectcookbook:hoe_gold",
+    "projectcookbook:hoe_netherite"
+  ],
+  "order": 1,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.hoes.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:wooden_hoe"
+      ],
+      "result": "projectcookbook:hoe_wood",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.hoes.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "projectcookbook:hoe_wood",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone"
+      ],
+      "result": "projectcookbook:hoe_stone",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:dirt",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:dirt",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:iron_hoe"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:farmland[moisture=7]"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.hoes.3"
+      },
+      "ticks": 90,
+      "point": [
+        1.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:hoe_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:farmland[moisture=7]"
+    },
+    {
+      "type": "highlight",
+      "from": [
+        3,
+        1,
+        2
+      ],
+      "to": [
+        4,
+        2,
+        3
+      ],
+      "color": "#55FF55",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.hoes.4"
+      },
+      "ticks": 140,
+      "point": [
+        3.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.hoes.5"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.water.title"
+  },
+  "items": [
+    "projectcookbook:guide_to_farming",
+    "projectcookbook:watering_can_wood",
+    "projectcookbook:watering_can_stone",
+    "projectcookbook:watering_can_copper",
+    "projectcookbook:watering_can_iron",
+    "projectcookbook:watering_can_gold",
+    "projectcookbook:watering_can_netherite"
+  ],
+  "order": 6,
+  "plate": {
+    "width": 9,
+    "depth": 9,
+    "block": "minecraft:dirt",
+    "alt": "minecraft:coarse_dirt"
+  },
+  "camera": {
+    "yaw": 45,
+    "pitch": 50,
+    "zoom": 1
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 10,
+      "to": [
+        8,
+        1,
+        4
+      ]
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10,
+      "to": [
+        8,
+        1,
+        3
+      ]
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        5
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10,
+      "to": [
+        8,
+        1,
+        8
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.water.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "highlight",
+      "from": [
+        0,
+        1,
+        5
+      ],
+      "to": [
+        9,
+        2,
+        6
+      ],
+      "color": "#3F76E4",
+      "ticks": 150
+    },
+    {
+      "type": "highlight",
+      "from": [
+        0,
+        1,
+        6
+      ],
+      "to": [
+        9,
+        2,
+        7
+      ],
+      "color": "#5A8FEA",
+      "ticks": 150
+    },
+    {
+      "type": "highlight",
+      "from": [
+        0,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        2,
+        8
+      ],
+      "color": "#86ABEF",
+      "ticks": 150
+    },
+    {
+      "type": "highlight",
+      "from": [
+        0,
+        1,
+        8
+      ],
+      "to": [
+        9,
+        2,
+        9
+      ],
+      "color": "#B8CCF5",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.water.2"
+      },
+      "ticks": 150,
+      "point": [
+        4.5,
+        2,
+        6.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.water.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.water.4"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    }
+  ]
+}

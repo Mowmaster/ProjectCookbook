@@ -1,0 +1,196 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.watering_can.title"
+  },
+  "items": [
+    "projectcookbook:watering_can_wood",
+    "projectcookbook:watering_can_stone",
+    "projectcookbook:watering_can_copper",
+    "projectcookbook:watering_can_iron",
+    "projectcookbook:watering_can_gold",
+    "projectcookbook:watering_can_netherite"
+  ],
+  "order": 7,
+  "plate": {
+    "width": 7,
+    "depth": 7,
+    "block": "minecraft:dirt",
+    "alt": "minecraft:coarse_dirt"
+  },
+  "camera": {
+    "yaw": 45,
+    "pitch": 45,
+    "zoom": 1
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.watering_can.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "#minecraft:planks",
+        [],
+        [],
+        "#minecraft:planks",
+        "minecraft:bucket",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "#minecraft:planks"
+      ],
+      "result": "projectcookbook:watering_can_wood",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 10,
+      "to": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10,
+      "to": [
+        6,
+        1,
+        6
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        0.5,
+        1.9,
+        0.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:watering_can_stone"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.watering_can.2"
+      },
+      "ticks": 140,
+      "point": [
+        0.5,
+        1.9,
+        0.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "click",
+      "point": [
+        4.5,
+        2,
+        4.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:watering_can_stone"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "highlight",
+      "from": [
+        3,
+        1,
+        3
+      ],
+      "to": [
+        6,
+        2,
+        6
+      ],
+      "color": "#3F76E4",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.watering_can.3"
+      },
+      "ticks": 120,
+      "point": [
+        4.5,
+        2,
+        4.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        5
+      ],
+      "state": "projectcookbook:watering_can_iron[facing=south,level=4]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.watering_can.4"
+      },
+      "ticks": 120,
+      "point": [
+        1.5,
+        1.6,
+        5.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    }
+  ]
+}

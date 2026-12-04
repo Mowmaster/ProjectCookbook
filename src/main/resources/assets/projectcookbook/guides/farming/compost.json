@@ -1,0 +1,192 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.farming.compost.title"
+  },
+  "items": [
+    "projectcookbook:compost",
+    "projectcookbook:compost_bag",
+    "projectcookbook:hoe_wood",
+    "projectcookbook:hoe_stone",
+    "projectcookbook:hoe_copper",
+    "projectcookbook:hoe_iron",
+    "projectcookbook:hoe_gold",
+    "projectcookbook:hoe_netherite"
+  ],
+  "order": 4,
+  "plate": {
+    "width": 7,
+    "depth": 7,
+    "block": "minecraft:dirt",
+    "alt": "minecraft:coarse_dirt"
+  },
+  "camera": {
+    "yaw": 45,
+    "pitch": 45,
+    "zoom": 1
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10,
+      "to": [
+        5,
+        1,
+        5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        2,
+        3.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:compost"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost.1"
+      },
+      "ticks": 90,
+      "point": [
+        3.5,
+        2,
+        3.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "item",
+      "id": "offhand",
+      "item": "projectcookbook:compost",
+      "at": [
+        6.5,
+        2.6,
+        6.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false
+    },
+    {
+      "type": "item",
+      "id": "hoe",
+      "item": "projectcookbook:hoe_stone",
+      "at": [
+        6.0,
+        2.6,
+        6.8
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost.2"
+      },
+      "ticks": 100,
+      "point": [
+        6.3,
+        2.6,
+        6.6
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        2,
+        3.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:hoe_stone"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "highlight",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        5,
+        2,
+        5
+      ],
+      "color": "#8B5A2B",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost.3"
+      },
+      "ticks": 140,
+      "point": [
+        3.5,
+        2,
+        3.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.farming.compost.4"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "remove",
+      "id": "offhand"
+    },
+    {
+      "type": "remove",
+      "id": "hoe"
+    }
+  ]
+}
