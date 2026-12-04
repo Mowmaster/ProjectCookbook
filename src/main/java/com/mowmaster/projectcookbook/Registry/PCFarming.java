@@ -4,6 +4,8 @@ import com.mowmaster.projectcookbook.Farming.CompostBinBlock;
 import com.mowmaster.projectcookbook.Farming.CompostItem;
 import com.mowmaster.projectcookbook.Farming.CookbookHoeItem;
 import com.mowmaster.projectcookbook.Farming.GuideToFarmingItem;
+import com.mowmaster.projectcookbook.Farming.PlantSeedItem;
+import net.minecraft.world.level.block.Blocks;
 import com.mowmaster.projectcookbook.PCReferences;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
@@ -39,6 +41,16 @@ public class PCFarming {
     /** Every Cookbook hoe, worst to best. */
     public static List<DeferredItem<CookbookHoeItem>> hoes() {
         return List.of(HOE_WOOD, HOE_STONE, HOE_COPPER, HOE_IRON, HOE_GOLD, HOE_NETHERITE);
+    }
+
+    // Seeds for crops that are normally planted as their fruit (crafted from the crop)
+    public static final DeferredItem<PlantSeedItem> CARROT_SEEDS = ITEMS.registerItem("carrot_seeds", properties -> new PlantSeedItem(() -> Blocks.CARROTS, false, properties));
+    public static final DeferredItem<PlantSeedItem> POTATO_SEEDS = ITEMS.registerItem("potato_seeds", properties -> new PlantSeedItem(() -> Blocks.POTATOES, false, properties));
+    public static final DeferredItem<PlantSeedItem> SWEET_BERRY_SEEDS = ITEMS.registerItem("sweet_berry_seeds", properties -> new PlantSeedItem(() -> Blocks.SWEET_BERRY_BUSH, false, properties));
+    public static final DeferredItem<PlantSeedItem> GLOW_BERRY_SEEDS = ITEMS.registerItem("glow_berry_seeds", properties -> new PlantSeedItem(() -> Blocks.CAVE_VINES, true, properties));
+
+    public static List<DeferredItem<PlantSeedItem>> seeds() {
+        return List.of(CARROT_SEEDS, POTATO_SEEDS, SWEET_BERRY_SEEDS, GLOW_BERRY_SEEDS);
     }
 
     /** From a compost bin; what it adds is in projectcookbook:compost. */

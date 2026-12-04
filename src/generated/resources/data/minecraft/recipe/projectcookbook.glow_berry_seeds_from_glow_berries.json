@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glow_berries"
+  ],
+  "result": {
+    "id": "projectcookbook:glow_berry_seeds"
+  }
+}

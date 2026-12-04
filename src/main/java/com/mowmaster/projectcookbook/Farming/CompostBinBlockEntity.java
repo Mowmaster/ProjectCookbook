@@ -29,9 +29,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A compost bin: up to 8 layers, one per compostable item (projectcookbook:compostables). The first layer in an empty
- * bin starts a minute's wait; then it composts for 5 minutes (four times as long with meat in it). Each layer added
- * while it waits or composts adds 30 seconds. Done, it sparkles; a shovel takes compost out a layer at a time (empty
+ * A compost bin: up to 8 layers, one per compostable item (projectcookbook:compostables). It starts composting a minute
+ * after the last layer goes in (each new layer while it waits starts the minute again); then it composts for 5 minutes
+ * (four times as long with meat in it), and each layer added while it composts adds 30 seconds. Done, it sparkles; a shovel takes compost out a layer at a time (empty
  * hand, all of it). Adding a layer to a done bin that isn't empty composts again for just 30 seconds, so a bin kept
  * part full turns compost round quicker.
  */
@@ -108,7 +108,8 @@ public class CompostBinBlockEntity extends BlockEntity {
                 phase = Phase.WAITING;
                 ticks = WAIT_TICKS;
             }
-            case WAITING, COMPOSTING -> ticks += layerTicks;
+            case WAITING -> ticks = WAIT_TICKS;
+            case COMPOSTING -> ticks += layerTicks;
             case DONE -> {
                 phase = Phase.COMPOSTING;
                 ticks = layerTicks;
@@ -135,7 +136,12 @@ public class CompostBinBlockEntity extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, CompostBinBlockEntity bin) {
-        if (level.isClientSide() || bin.phase == Phase.EMPTY || bin.phase == Phase.DONE) return;
+        if (bin.phase == Phase.EMPTY || bin.phase == Phase.DONE) return;
+        // Clients count down too, so the time shown moves; the server decides when it moves on
+        if (level.isClientSide()) {
+            if (bin.ticks > 0) bin.ticks--;
+            return;
+        }
         if (--bin.ticks > 0) {
             if (bin.ticks % 200 == 0) bin.setChanged();
             return;
@@ -162,10 +168,41 @@ public class CompostBinBlockEntity extends BlockEntity {
         if (level != null) for (ItemStack compost : takeCompost(true)) Block.popResource(level, pos, compost);
     }
 
+    /** The bin, for the reading HUD's paper (Guide to Farming, Cookbook hoes). */
+    public List<Component> statusLines() {
+        String key = "compost_bin." + PCReferences.MODID + ".";
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable("block." + PCReferences.MODID + ".composter_block").withStyle(ChatFormatting.BOLD));
+        lines.add(Component.translatable(key + "layers", layers.size(), MAX_LAYERS));
+        int n = 0, p = 0, k = 0;
+        boolean meat = false;
+        for (Layer layer : layers) {
+            switch (layer.element()) {
+                case NITROGEN -> n++;
+                case PHOSPHORUS -> p++;
+                case POTASSIUM -> k++;
+            }
+            meat |= layer.meat();
+        }
+        if (!layers.isEmpty()) lines.add(Component.translatable(key + "mix", n, p, k).withStyle(ChatFormatting.GRAY));
+        if (meat) lines.add(Component.translatable(key + "meat").withStyle(ChatFormatting.GOLD));
+        long seconds = (Math.max(0, ticks) + 19) / 20;
+        String time = String.format("%d:%02d", seconds / 60, seconds % 60);
+        switch (phase) {
+            case EMPTY -> lines.add(Component.translatable(key + "empty").withStyle(ChatFormatting.GRAY));
+            case WAITING -> lines.add(Component.translatable(key + "waiting", time).withStyle(ChatFormatting.YELLOW));
+            case COMPOSTING -> lines.add(Component.translatable(key + "composting", time).withStyle(ChatFormatting.GOLD));
+            case DONE -> lines.add(Component.translatable(key + "done").withStyle(ChatFormatting.DARK_GREEN));
+        }
+        if (phase == Phase.DONE && result != null) lines.add(Component.translatable(key + "makes", CompostItem.describe(result)));
+        else if (!layers.isEmpty()) lines.add(Component.translatable(key + "will_make", CompostItem.describe(CompostContents.fromLayers(layers.stream().map(Layer::element).toList()))).withStyle(ChatFormatting.GRAY));
+        return lines;
+    }
+
     public Component status() {
         String key = "compost_bin." + PCReferences.MODID + ".";
         MutableComponent line = Component.translatable(key + "layers", layers.size(), MAX_LAYERS).withStyle(ChatFormatting.WHITE).append("  ");
-        long seconds = Math.max(0, ticks) / 20;
+        long seconds = (Math.max(0, ticks) + 19) / 20;
         String time = String.format("%d:%02d", seconds / 60, seconds % 60);
         switch (phase) {
             case EMPTY -> line.append(Component.translatable(key + "empty").withStyle(ChatFormatting.GRAY));

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:beetroot"
+  ],
+  "result": {
+    "id": "minecraft:beetroot_seeds"
+  }
+}

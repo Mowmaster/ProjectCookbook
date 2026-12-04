@@ -42,6 +42,11 @@ public class SoilMap {
         return soil.get(pos.asLong());
     }
 
+    /** Every tracked position and its soil (for the once-a-minute pass). */
+    public void forEach(java.util.function.BiConsumer<BlockPos, SoilData> action) {
+        soil.forEach((pos, data) -> action.accept(BlockPos.of(pos), data));
+    }
+
     public void put(BlockPos pos, SoilData data) {
         soil.put(pos.asLong(), data);
     }

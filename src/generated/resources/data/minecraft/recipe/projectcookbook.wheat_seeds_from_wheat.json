@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "minecraft:wheat_seeds"
+  }
+}

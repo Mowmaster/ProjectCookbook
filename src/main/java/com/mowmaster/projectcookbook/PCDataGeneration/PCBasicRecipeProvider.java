@@ -421,6 +421,13 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                         tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, PCFarming.HOE_NETHERITE.get())
                 .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(output, PCReferences.MODID + ".hoe_netherite_smithing");
+        // Seeds from crops: any crop makes a seed of itself (no traits)
+        seedFrom(PCFarming.CARROT_SEEDS.get(), Items.CARROT);
+        seedFrom(PCFarming.POTATO_SEEDS.get(), Items.POTATO);
+        seedFrom(PCFarming.SWEET_BERRY_SEEDS.get(), Items.SWEET_BERRIES);
+        seedFrom(PCFarming.GLOW_BERRY_SEEDS.get(), Items.GLOW_BERRIES);
+        seedFrom(Items.WHEAT_SEEDS, Items.WHEAT);
+        seedFrom(Items.BEETROOT_SEEDS, Items.BEETROOT);
         // Compost bin: a composter and two sticks
         shapeless(RecipeCategory.MISC, PCFarming.COMPOST_BIN_ITEM.get(), 1)
                 .requires(Items.COMPOSTER)
@@ -428,6 +435,13 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.STICK)
                 .unlockedBy(getHasName(Items.COMPOSTER), has(Items.COMPOSTER))
                 .save(output, PCReferences.MODID + ".composter_block");
+    }
+
+    private void seedFrom(Item seed, Item crop) {
+        shapeless(RecipeCategory.MISC, seed, 1)
+                .requires(crop)
+                .unlockedBy(getHasName(crop), has(crop))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(seed).getPath() + "_from_" + BuiltInRegistries.ITEM.getKey(crop).getPath());
     }
 
     private void ringedHoe(Item hoe, Item previous, Item material) {

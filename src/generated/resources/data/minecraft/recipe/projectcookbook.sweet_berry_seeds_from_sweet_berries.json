@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "projectcookbook:sweet_berry_seeds"
+  }
+}

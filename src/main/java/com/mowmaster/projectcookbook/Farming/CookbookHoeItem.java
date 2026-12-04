@@ -123,7 +123,7 @@ public class CookbookHoeItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
-        return ReadingPaper.of(SoilReadings.linesFor(SoilReadings.lookedAtFarmland(player)));
+        return ReadingPaper.of(SoilReadings.lookedAtLines(player));
     }
 
     @Override

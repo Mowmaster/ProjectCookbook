@@ -316,11 +316,12 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Crops: what a harvest takes from the soil (and which nutrients matter to its quality)
         var crops = builder(PCDataMaps.CROP_NUTRIENTS);
-        crops.add(Blocks.WHEAT.builtInRegistryHolder(), new CropNeeds(12, 4, 4), false);
-        crops.add(Blocks.CARROTS.builtInRegistryHolder(), new CropNeeds(4, 4, 12), false);
-        crops.add(Blocks.POTATOES.builtInRegistryHolder(), new CropNeeds(4, 8, 10), false);
-        crops.add(Blocks.BEETROOTS.builtInRegistryHolder(), new CropNeeds(4, 12, 4), false);
-        crops.add(Blocks.TORCHFLOWER_CROP.builtInRegistryHolder(), new CropNeeds(6, 8, 6), false);
+        // nutrients N P K, water it likes (min-max %), climate it likes (biome temperature), water per growth stage
+        crops.add(Blocks.WHEAT.builtInRegistryHolder(), new CropNeeds(12, 4, 4, 25, 75, 0.2F, 1.2F, 5), false);
+        crops.add(Blocks.CARROTS.builtInRegistryHolder(), new CropNeeds(4, 4, 12, 35, 85, 0.0F, 1.0F, 6), false);
+        crops.add(Blocks.POTATOES.builtInRegistryHolder(), new CropNeeds(4, 8, 10, 40, 90, 0.0F, 0.9F, 6), false);
+        crops.add(Blocks.BEETROOTS.builtInRegistryHolder(), new CropNeeds(4, 12, 4, 30, 80, 0.3F, 1.4F, 5), false);
+        crops.add(Blocks.TORCHFLOWER_CROP.builtInRegistryHolder(), new CropNeeds(6, 8, 6, 30, 70, 0.5F, 2.0F, 4), false);
 
         // Compost bin layers: nitrogen (wool, feathers, grass and leaves; meat, which composts four times slower),
         // phosphorus (seeds, bones and bone meal, fish), potassium (fruit, flowers, straw, kelp, sticks)

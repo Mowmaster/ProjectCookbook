@@ -33,7 +33,7 @@ public class GuideToFarmingItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
-        List<Component> soil = SoilReadings.linesFor(SoilReadings.lookedAtFarmland(player));
+        List<Component> soil = SoilReadings.lookedAtLines(player);
         if (!soil.isEmpty()) return ReadingPaper.of(soil);
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("item." + PCReferences.MODID + ".guide_to_farming").withStyle(ChatFormatting.BOLD));

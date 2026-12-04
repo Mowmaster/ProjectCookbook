@@ -30,12 +30,17 @@ import java.util.function.UnaryOperator;
  * crops). A grown crop's harvest gets a quality from the soil it grew in:
  * <ul>
  * <li>Nutrients: the nutrients the crop needs (CropNeeds), as a share of full, give up to Fine 3 stars.</li>
- * <li>Wet farmland is fine; dry costs a star.</li>
+ * <li>Dry soil (under a quarter water) costs a star.</li>
  * <li>Rotation: a different crop than last time here is a star better.</li>
  * <li>Capped by the hoe the farmland was tilled with (its quality cap), and by the harvester's Farming skill.</li>
  * </ul>
  * Each harvest takes the crop's nutrients out of the soil, half as much again for each time in a row the same crop is
  * grown (up to 4: three times as much); fallow soil creeps back toward NATURAL; compost tops it up.
+ *
+ * Water is a nutrient too (0 to 100): each growth stage uses some (CropNeeds), rain puts some back (a unit a minute),
+ * and water nearby keeps the soil at least 100% next to it, 75% a block further, then 50% and 25%. Advanced farmland
+ * never dries out to dirt. A crop only grows while its soil's water and the climate (biome temperature) are in the
+ * ranges it likes, and while it has some of the nutrients it needs.
  */
 public final class Soil {
     private Soil() {}
@@ -116,13 +121,58 @@ public final class Soil {
     }
 
     /** The quality a crop here would be harvested at by this player (or by no one: Poor 3 stars at best). */
-    public static int harvestQuality(SoilData soil, Block crop, BlockState farmland, @Nullable Player player) {
+    public static int harvestQuality(SoilData soil, Block crop, int water, @Nullable Player player) {
         int level = Math.round(nutrientScore(soil, needs(crop)) / 100.0F * MAX_NUTRIENT_QUALITY);
-        if (!isWet(farmland)) level--;
+        // Dry soil (under a quarter full) costs a star
+        if (hydrationLevel(water) == 0) level--;
         if (isRotation(soil, BuiltInRegistries.BLOCK.getKey(crop))) level++;
         level = Math.min(level, soil.tilth());
         level = Math.min(level, player != null ? Skills.qualityCap(player, Skill.FARMING) : SoilData.DEFAULT_TILTH);
         return Mth.clamp(level, QualityTier.MIN_LEVEL, QualityTier.MAX_LEVEL);
+    }
+
+    // ---- Water and climate ----
+
+    /** Below this share of what it needs, a crop starves and stops growing. */
+    public static final int STARVING_SCORE = 10;
+
+    /** The water nearby keeps the soil at: 100 next to water, 75, 50, 25 further out (4 blocks across), else 0. */
+    public static int sourceWater(Level level, BlockPos farmland) {
+        int nearest = Integer.MAX_VALUE;
+        for (BlockPos pos : BlockPos.betweenClosed(farmland.offset(-4, 0, -4), farmland.offset(4, 1, 4))) {
+            if (level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)) {
+                int distance = Math.max(Math.abs(pos.getX() - farmland.getX()), Math.abs(pos.getZ() - farmland.getZ()));
+                nearest = Math.min(nearest, Math.max(1, distance));
+            }
+        }
+        return nearest > 4 ? 0 : 100 - 25 * (nearest - 1);
+    }
+
+    /** The soil's water, or what nearby water keeps it at, whichever is more. */
+    public static int water(Level level, BlockPos farmland, SoilData soil) {
+        return Math.max(soil.water(), sourceWater(level, farmland));
+    }
+
+    /** Hydration shown in 5 levels: 0 dry, then a level for each quarter (4 is full). */
+    public static int hydrationLevel(int water) {
+        return Math.min(4, water / 25);
+    }
+
+    public static float temperature(Level level, BlockPos pos) {
+        return level.getBiome(pos).value().getBaseTemperature();
+    }
+
+    /** Whether a crop on this soil grows right now, or why not. */
+    public static GrowthStatus growthStatus(Level level, BlockPos farmland, SoilData soil, Block crop) {
+        CropNeeds needs = needs(crop);
+        if (nutrientScore(soil, needs) < STARVING_SCORE) return GrowthStatus.STARVING;
+        int water = water(level, farmland, soil);
+        if (water < needs.waterMin()) return GrowthStatus.TOO_DRY;
+        if (water > needs.waterMax()) return GrowthStatus.TOO_WET;
+        float temperature = temperature(level, farmland.above());
+        if (temperature < needs.coldest()) return GrowthStatus.TOO_COLD;
+        if (temperature > needs.hottest()) return GrowthStatus.TOO_HOT;
+        return GrowthStatus.GROWING;
     }
 
     /** How hard this harvest is on the soil: 1, plus half for each time in a row the same crop was grown (up to 3). */
@@ -166,7 +216,12 @@ public final class Soil {
         lines.add(nutrient("nitrogen", soil.nitrogen()));
         lines.add(nutrient("phosphorus", soil.phosphorus()));
         lines.add(nutrient("potassium", soil.potassium()));
-        lines.add(line(isWet(farmState) ? "wet" : "dry").withStyle(isWet(farmState) ? ChatFormatting.DARK_AQUA : ChatFormatting.GOLD));
+        int water = water(level, farmland, soil);
+        int hydration = hydrationLevel(water);
+        lines.add(line("water", "▮".repeat(hydration) + "▯".repeat(4 - hydration), water)
+                .withStyle(hydration == 0 ? ChatFormatting.GOLD : ChatFormatting.DARK_AQUA));
+        int source = sourceWater(level, farmland);
+        if (source > 0) lines.add(line("water_source", source).withStyle(ChatFormatting.GRAY));
         lines.add(line("tilth", QualityTier.describe(soil.tilth())).withStyle(ChatFormatting.GRAY));
         soil.lastCrop().ifPresent(last -> {
             Block block = BuiltInRegistries.BLOCK.getValue(last);
@@ -178,10 +233,16 @@ public final class Soil {
             Identifier id = BuiltInRegistries.BLOCK.getKey(crop);
             lines.add(Component.empty());
             lines.add(crop.getName().copy().withStyle(ChatFormatting.UNDERLINE));
+            CropNeeds needs = needs(crop);
+            boolean grown = above.getBlock() instanceof net.minecraft.world.level.block.CropBlock cropBlock && cropBlock.isMaxAge(above);
+            GrowthStatus status = grown ? GrowthStatus.GROWN : growthStatus(level, farmland, soil, crop);
+            lines.add(status.displayName(needs.waterMin(), needs.waterMax()));
+            lines.add(line("likes", needs.waterMin(), needs.waterMax(), String.format("%.1f", needs.coldest()), String.format("%.1f", needs.hottest()),
+                    String.format("%.2f", temperature(level, farmland.above()))).withStyle(ChatFormatting.DARK_GRAY));
             if (isRotation(soil, id)) lines.add(line("rotation").withStyle(ChatFormatting.DARK_GREEN));
             float use = useMultiplier(soil, id);
             if (use > 1.0F) lines.add(line("same_crop", String.format("%.1f", use)).withStyle(ChatFormatting.GOLD));
-            lines.add(line("expected", QualityTier.describe(harvestQuality(soil, crop, farmState, player))));
+            lines.add(line("expected", QualityTier.describe(harvestQuality(soil, crop, water, player))));
         }
         return lines;
     }

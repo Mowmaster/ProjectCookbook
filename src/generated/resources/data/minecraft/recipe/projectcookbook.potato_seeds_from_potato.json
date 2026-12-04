@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:potato"
+  ],
+  "result": {
+    "id": "projectcookbook:potato_seeds"
+  }
+}

@@ -49,6 +49,16 @@ public final class SoilReadings {
         return Soil.farmlandAt(player.level(), blockHit.getBlockPos());
     }
 
+    /** What the paper shows for the block being looked at: a compost bin's state (the client has it), or the soil. */
+    public static List<Component> lookedAtLines(Player player) {
+        HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
+        if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
+                && player.level().getBlockEntity(blockHit.getBlockPos()) instanceof CompostBinBlockEntity bin) {
+            return bin.statusLines();
+        }
+        return linesFor(lookedAtFarmland(player));
+    }
+
     /** Whether a player holds something that reads soil (the guide, or a Cookbook hoe). */
     public static boolean readsSoil(Player player) {
         return GuideToFarmingItem.isHeld(player) || player.getMainHandItem().getItem() instanceof CookbookHoeItem || player.getOffhandItem().getItem() instanceof CookbookHoeItem;
