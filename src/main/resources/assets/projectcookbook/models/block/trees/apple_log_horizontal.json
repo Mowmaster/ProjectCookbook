@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "projectcookbook:block/trees/apple_log_top",
+    "side": "projectcookbook:block/trees/apple_log"
+  }
+}

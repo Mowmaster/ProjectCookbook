@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "projectcookbook:mesquite_log",
+      "projectcookbook:stripped_mesquite_log",
+      "projectcookbook:mesquite_wood",
+      "projectcookbook:stripped_mesquite_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:mesquite_planks"
+  }
+}

@@ -107,6 +107,18 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCArborist.CASK_ITEM.get(),
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/cask"), woodTint));
         customModelBlock(blockModels, com.mowmaster.projectcookbook.Registry.PCArborist.CHOPPING_BLOCK.get(), "chopping_block");
+        // Our trees (hand-made models in block/trees: column logs, cube planks and leaves, cross saplings)
+        for (com.mowmaster.projectcookbook.Registry.PCTrees.Tree tree : com.mowmaster.projectcookbook.Registry.PCTrees.TREES) {
+            String name = tree.name();
+            pillar(blockModels, tree.log().get(), "trees/" + name + "_log", "trees/" + name + "_log_horizontal");
+            pillar(blockModels, tree.strippedLog().get(), "trees/stripped_" + name + "_log", "trees/stripped_" + name + "_log_horizontal");
+            pillar(blockModels, tree.logWood().get(), "trees/" + name + "_wood", "trees/" + name + "_wood");
+            pillar(blockModels, tree.strippedWood().get(), "trees/stripped_" + name + "_wood", "trees/stripped_" + name + "_wood");
+            customModelBlock(blockModels, tree.planks().get(), "trees/" + name + "_planks");
+            customModelBlock(blockModels, tree.leaves().get(), "trees/" + name + "_leaves");
+            blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(tree.sapling().get(), BlockModelGenerators.plainVariant(block("trees/" + name + "_sapling"))));
+            itemModels.itemModelOutput.accept(tree.sapling().get().asItem(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + name + "_sapling")));
+        }
         for (var hoe : PCFarming.hoes()) {
             itemModels.itemModelOutput.accept(hoe.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + hoe.getId().getPath())));
         }
@@ -228,6 +240,17 @@ public class PCBasicModelProvider extends ModelProvider {
         Map<Integer, net.minecraft.client.renderer.item.ItemModel.Unbaked> levels = new java.util.HashMap<>();
         for (int level = 0; level <= 6; level++) levels.put(level, ItemModelUtils.plainModel(block("wateringcan_" + tier + "_" + level)));
         itemModels.itemModelOutput.accept(can.asItem(), ItemModelUtils.selectBlockItemProperty(WateringCanBlock.LEVEL, levels.get(0), levels));
+    }
+
+    /** A log-like block turned by its axis: the upright model, and the lying one turned to X or Z. The item uses the upright one. */
+    private static void pillar(BlockModelGenerators blockModels, Block block, String upright, String lying) {
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+                .with(PropertyDispatch.initial(BlockStateProperties.AXIS).generate(axis -> switch (axis) {
+                    case Y -> BlockModelGenerators.plainVariant(block(upright));
+                    case Z -> BlockModelGenerators.plainVariant(block(lying)).with(BlockModelGenerators.X_ROT_90);
+                    case X -> BlockModelGenerators.plainVariant(block(lying)).with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_90);
+                })));
+        blockModels.registerSimpleItemModel(block, block(upright));
     }
 
     /** Blockstate and item model pointing at a hand-made block model (block/<name>.json). */

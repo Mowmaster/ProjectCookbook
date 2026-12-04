@@ -120,6 +120,9 @@ public class PCCreativeTabs {
                 output.accept(PCFarming.CROP_BREEDER_STICKS_ITEM.get());
                 for (var axe : PCArborist.axes()) output.accept(axe.get());
                 output.accept(PCArborist.CHOPPING_BLOCK_ITEM.get());
+                for (PCTrees.Tree tree : PCTrees.TREES) {
+                    for (var block : tree.blocks()) output.accept(block.get());
+                }
                 for (String wood : new String[] {"oak", "dark_oak", "cherry", "acacia"}) {
                     net.minecraft.resources.Identifier id = net.minecraft.resources.Identifier.withDefaultNamespace(wood);
                     output.accept(com.mowmaster.projectcookbook.Arborist.WoodItems.withWood(new ItemStack(PCArborist.CASK_ITEM.get()), id));

@@ -336,6 +336,15 @@ public class PCDataMapProvider extends DataMapProvider {
         crops.add(Blocks.CHERRY_SAPLING.builtInRegistryHolder(), new CropNeeds(8, 10, 10, 30, 85, 0.3F, 1.0F, 8), false);
         crops.add(Blocks.PALE_OAK_SAPLING.builtInRegistryHolder(), new CropNeeds(10, 8, 10, 30, 90, 0.3F, 1.0F, 10), false);
         crops.add(Blocks.MANGROVE_PROPAGULE.builtInRegistryHolder(), new CropNeeds(10, 8, 8, 60, 100, 0.6F, 1.6F, 12), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.HICKORY.sapling(), new CropNeeds(10, 8, 10, 30, 85, 0.3F, 1.2F, 10), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.MAPLE.sapling(), new CropNeeds(10, 8, 8, 30, 85, 0.0F, 1.0F, 10), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.MESQUITE.sapling(), new CropNeeds(6, 6, 8, 5, 50, 1.0F, 2.5F, 4), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.APPLE.sapling(), new CropNeeds(10, 10, 12, 35, 85, 0.2F, 1.0F, 10), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.ALDER.sapling(), new CropNeeds(6, 8, 8, 50, 100, -0.2F, 0.9F, 12), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.PECAN.sapling(), new CropNeeds(12, 8, 10, 35, 90, 0.6F, 1.5F, 12), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.CHESTNUT.sapling(), new CropNeeds(10, 8, 10, 30, 85, 0.3F, 1.1F, 10), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.MULBERRY.sapling(), new CropNeeds(8, 8, 10, 30, 85, 0.5F, 1.5F, 8), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCTrees.JUNIPER.sapling(), new CropNeeds(6, 6, 6, 10, 70, -0.5F, 1.2F, 6), false);
         // Plants for fertilizer blocks (each block of a sugar cane, cactus, bamboo or kelp column is a harvest)
         crops.add(Blocks.SUGAR_CANE.builtInRegistryHolder(), new CropNeeds(3, 2, 6, 40, 100, 0.3F, 2.0F, 3), false);
         crops.add(Blocks.CACTUS.builtInRegistryHolder(), new CropNeeds(2, 2, 4, 0, 40, 0.8F, 2.5F, 1), false);

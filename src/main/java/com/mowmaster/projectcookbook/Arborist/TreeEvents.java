@@ -217,11 +217,42 @@ public final class TreeEvents {
 
     // ---- Leaves' drops ----
 
+    /** One in this many vanilla leaves drops a sapling of one of our trees that grows where that tree does. */
+    private static final int NEW_SAPLING_CHANCE = 150;
+
+    /** Our trees' saplings, from the vanilla leaves of trees like them: oak, birch, spruce, acacia and jungle. */
+    private static void newSapling(BlockDropsEvent event, ServerLevel level) {
+        BlockState state = event.getState();
+        if (!Trees.isTreeLeaves(state) || level.getRandom().nextInt(NEW_SAPLING_CHANCE) != 0) return;
+        List<com.mowmaster.projectcookbook.Registry.PCTrees.Tree> kin;
+        if (state.is(net.minecraft.world.level.block.Blocks.OAK_LEAVES) || state.is(net.minecraft.world.level.block.Blocks.DARK_OAK_LEAVES)) {
+            kin = List.of(com.mowmaster.projectcookbook.Registry.PCTrees.HICKORY, com.mowmaster.projectcookbook.Registry.PCTrees.APPLE,
+                    com.mowmaster.projectcookbook.Registry.PCTrees.PECAN, com.mowmaster.projectcookbook.Registry.PCTrees.CHESTNUT);
+        } else if (state.is(net.minecraft.world.level.block.Blocks.BIRCH_LEAVES)) {
+            kin = List.of(com.mowmaster.projectcookbook.Registry.PCTrees.ALDER, com.mowmaster.projectcookbook.Registry.PCTrees.MAPLE);
+        } else if (state.is(net.minecraft.world.level.block.Blocks.SPRUCE_LEAVES)) {
+            kin = List.of(com.mowmaster.projectcookbook.Registry.PCTrees.JUNIPER, com.mowmaster.projectcookbook.Registry.PCTrees.MAPLE);
+        } else if (state.is(net.minecraft.world.level.block.Blocks.ACACIA_LEAVES)) {
+            kin = List.of(com.mowmaster.projectcookbook.Registry.PCTrees.MESQUITE);
+        } else if (state.is(net.minecraft.world.level.block.Blocks.JUNGLE_LEAVES)) {
+            kin = List.of(com.mowmaster.projectcookbook.Registry.PCTrees.MULBERRY);
+        } else {
+            return;
+        }
+        ItemStack sapling = new ItemStack(kin.get(level.getRandom().nextInt(kin.size())).sapling().get());
+        BlockPos pos = event.getPos();
+        ItemEntity entity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sapling);
+        entity.setDefaultPickUpDelay();
+        event.getDrops().add(entity);
+    }
+
     /** Leaves drop their fruit with the tree's quality (from its soil), and their saplings with its genes. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onLeavesDrop(BlockDropsEvent event) {
-        if (event.isCanceled() || event.getDrops().isEmpty() || !event.getState().is(BlockTags.LEAVES)) return;
+        if (event.isCanceled() || !event.getState().is(BlockTags.LEAVES)) return;
         ServerLevel level = event.getLevel();
+        newSapling(event, level);
+        if (event.getDrops().isEmpty()) return;
         Integer quality;
         CropGenes genes;
         if (felling != null) {

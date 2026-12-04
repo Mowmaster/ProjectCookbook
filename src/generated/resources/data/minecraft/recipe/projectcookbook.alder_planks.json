@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "projectcookbook:alder_log",
+      "projectcookbook:stripped_alder_log",
+      "projectcookbook:alder_wood",
+      "projectcookbook:stripped_alder_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:alder_planks"
+  }
+}

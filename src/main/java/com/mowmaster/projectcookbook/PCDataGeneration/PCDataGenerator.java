@@ -31,6 +31,9 @@ public class PCDataGenerator
     @SubscribeEvent
     public static void gatherDataRegistryEntries(GatherDataRegistryEntriesEvent event) {
         event.gatherFor(PCReferences.MODID, Identifier.DEFAULT_NAMESPACE)
-                .add(PCBasicRecipeProvider.create());
+                .add(PCBasicRecipeProvider.create())
+                // Our trees: their features (worldgen/feature) and their blocks' loot tables
+                .add(net.minecraft.core.registries.Registries.FEATURE, com.mowmaster.projectcookbook.Registry.PCTrees::bootstrap)
+                .lootTable(new LootTableProvider.SubProviderEntry(PCTreeLoot::new, LootContextParamSets.BLOCK));
     }
 }

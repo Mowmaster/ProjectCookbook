@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "projectcookbook:hickory_log",
+      "projectcookbook:stripped_hickory_log",
+      "projectcookbook:hickory_wood",
+      "projectcookbook:stripped_hickory_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:hickory_planks"
+  }
+}

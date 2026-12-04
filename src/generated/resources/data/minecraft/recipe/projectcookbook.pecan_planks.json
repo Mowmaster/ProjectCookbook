@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "projectcookbook:pecan_log",
+      "projectcookbook:stripped_pecan_log",
+      "projectcookbook:pecan_wood",
+      "projectcookbook:stripped_pecan_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:pecan_planks"
+  }
+}

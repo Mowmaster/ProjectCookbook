@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "projectcookbook:alder_sapling",
+    "projectcookbook:apple_sapling",
+    "projectcookbook:chestnut_sapling",
+    "projectcookbook:hickory_sapling",
+    "projectcookbook:juniper_sapling",
+    "projectcookbook:maple_sapling",
+    "projectcookbook:mesquite_sapling",
+    "projectcookbook:mulberry_sapling",
+    "projectcookbook:pecan_sapling"
+  ]
+}

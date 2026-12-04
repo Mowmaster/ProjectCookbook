@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "projectcookbook:alder_leaves",
+    "projectcookbook:apple_leaves",
+    "projectcookbook:chestnut_leaves",
+    "projectcookbook:hickory_leaves",
+    "projectcookbook:juniper_leaves",
+    "projectcookbook:maple_leaves",
+    "projectcookbook:mesquite_leaves",
+    "projectcookbook:mulberry_leaves",
+    "projectcookbook:pecan_leaves"
+  ]
+}

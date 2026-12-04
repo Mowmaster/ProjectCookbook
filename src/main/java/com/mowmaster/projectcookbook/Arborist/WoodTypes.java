@@ -45,7 +45,17 @@ public final class WoodTypes {
             Map.entry("minecraft:birch", new Profile(Intensity.MILD, List.of("sweet", "light"), List.of())),
             Map.entry("minecraft:cherry", new Profile(Intensity.MILD, List.of("sweet", "fruity", "rosy_colour"), List.of("red_fruit", "almond", "sweetness"))),
             Map.entry("minecraft:acacia", new Profile(Intensity.STRONG, List.of("earthy", "bold"), List.of("floral", "honey", "fresh"))),
-            Map.entry("minecraft:pale_oak", new Profile(Intensity.MILD, List.of("smoky", "light"), List.of()))
+            Map.entry("minecraft:pale_oak", new Profile(Intensity.MILD, List.of("smoky", "light"), List.of())),
+            // Our trees
+            Map.entry("projectcookbook:hickory", new Profile(Intensity.STRONG, List.of("bacon", "savoury", "smoky"), List.of())),
+            Map.entry("projectcookbook:maple", new Profile(Intensity.MILD, List.of("sweet", "light"), List.of("sweetness", "caramel"))),
+            Map.entry("projectcookbook:mesquite", new Profile(Intensity.STRONG, List.of("earthy", "bold", "peppery"), List.of())),
+            Map.entry("projectcookbook:apple", new Profile(Intensity.MILD, List.of("sweet", "fruity"), List.of("orchard_fruit"))),
+            Map.entry("projectcookbook:alder", new Profile(Intensity.MILD, List.of("delicate", "sweet", "for_fish"), List.of())),
+            Map.entry("projectcookbook:pecan", new Profile(Intensity.MEDIUM, List.of("nutty", "rich", "sweet"), List.of())),
+            Map.entry("projectcookbook:chestnut", new Profile(Intensity.MEDIUM, List.of("nutty", "smoky"), List.of("tannin", "nutty", "dry"))),
+            Map.entry("projectcookbook:mulberry", new Profile(Intensity.MILD, List.of("sweet", "tangy"), List.of("dark_fruit", "spice", "balsamic"))),
+            Map.entry("projectcookbook:juniper", new Profile(Intensity.MEDIUM, List.of("resinous", "piney"), List.of("resinous", "piney", "herbal")))
     );
 
     /** What a cask, lid or stave made of more than one wood is: "Wooden". */

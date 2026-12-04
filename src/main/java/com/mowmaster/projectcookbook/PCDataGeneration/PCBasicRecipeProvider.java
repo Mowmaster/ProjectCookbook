@@ -434,6 +434,16 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                         tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCArborist.AXE_NETHERITE.get())
                 .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(output, PCReferences.MODID + ".axe_netherite_smithing");
+        // Our trees: wood from logs, and planks from any of their logs or wood
+        for (com.mowmaster.projectcookbook.Registry.PCTrees.Tree tree : com.mowmaster.projectcookbook.Registry.PCTrees.TREES) {
+            woodFromLogs(tree.logWood().get(), tree.log().get());
+            woodFromLogs(tree.strippedWood().get(), tree.strippedLog().get());
+            shapeless(RecipeCategory.BUILDING_BLOCKS, tree.planks().get(), 4)
+                    .requires(Ingredient.of(tree.log().get(), tree.strippedLog().get(), tree.logWood().get(), tree.strippedWood().get()))
+                    .group("planks")
+                    .unlockedBy(getHasName(tree.log().get()), has(tree.log().get()))
+                    .save(output, PCReferences.MODID + "." + tree.name() + "_planks");
+        }
         // Chopping block: two logs and a flint (staves, lids and casks are special recipes in data/projectcookbook/recipe)
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCArborist.CHOPPING_BLOCK_ITEM.get(), 1)
                 .requires(ItemTags.LOGS).requires(ItemTags.LOGS).requires(Items.FLINT)

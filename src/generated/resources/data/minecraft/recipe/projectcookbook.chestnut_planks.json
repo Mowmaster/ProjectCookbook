@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "projectcookbook:chestnut_log",
+      "projectcookbook:stripped_chestnut_log",
+      "projectcookbook:chestnut_wood",
+      "projectcookbook:stripped_chestnut_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:chestnut_planks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "projectcookbook:block/trees/stripped_pecan_log",
+    "side": "projectcookbook:block/trees/stripped_pecan_log"
+  }
+}

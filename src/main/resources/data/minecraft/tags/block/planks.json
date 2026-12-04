@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "projectcookbook:alder_planks",
+    "projectcookbook:apple_planks",
+    "projectcookbook:chestnut_planks",
+    "projectcookbook:hickory_planks",
+    "projectcookbook:juniper_planks",
+    "projectcookbook:maple_planks",
+    "projectcookbook:mesquite_planks",
+    "projectcookbook:mulberry_planks",
+    "projectcookbook:pecan_planks"
+  ]
+}

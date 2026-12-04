@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "projectcookbook:block/trees/mesquite_log",
+    "side": "projectcookbook:block/trees/mesquite_log"
+  }
+}

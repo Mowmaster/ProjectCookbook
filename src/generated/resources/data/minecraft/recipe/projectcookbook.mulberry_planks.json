@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "projectcookbook:mulberry_log",
+      "projectcookbook:stripped_mulberry_log",
+      "projectcookbook:mulberry_wood",
+      "projectcookbook:stripped_mulberry_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:mulberry_planks"
+  }
+}

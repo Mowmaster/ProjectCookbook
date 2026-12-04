@@ -57,6 +57,7 @@ public class ProjectCookbook {
         PCHusbandry.register(modEventBus);
         PCFarming.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCArborist.register(modEventBus);
+        com.mowmaster.projectcookbook.Registry.PCTrees.register(modEventBus);
         modEventBus.addListener(SoilReadings::register);
         PCCreativeTabs.register(modEventBus);
         PCMobEffects.register(modEventBus);

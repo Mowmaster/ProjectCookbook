@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "projectcookbook:juniper_log",
+      "projectcookbook:stripped_juniper_log",
+      "projectcookbook:juniper_wood",
+      "projectcookbook:stripped_juniper_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:juniper_planks"
+  }
+}
