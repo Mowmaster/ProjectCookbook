@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:wooden_axe"
+  ],
+  "result": {
+    "id": "projectcookbook:axe_wood"
+  }
+}

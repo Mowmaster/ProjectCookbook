@@ -326,6 +326,16 @@ public class PCDataMapProvider extends DataMapProvider {
         crops.add(Blocks.MELON_STEM.builtInRegistryHolder(), new CropNeeds(6, 8, 12, 40, 90, 0.5F, 2.0F, 6), false);
         crops.add(Blocks.PUMPKIN_STEM.builtInRegistryHolder(), new CropNeeds(6, 10, 10, 35, 85, 0.2F, 1.2F, 6), false);
         crops.add(Blocks.SWEET_BERRY_BUSH.builtInRegistryHolder(), new CropNeeds(4, 6, 10, 25, 80, -0.5F, 1.0F, 4), false);
+        // Trees: what growing one from a sapling takes from the soil, the water and climate it grows in
+        crops.add(Blocks.OAK_SAPLING.builtInRegistryHolder(), new CropNeeds(10, 8, 10, 25, 85, 0.3F, 1.2F, 10), false);
+        crops.add(Blocks.BIRCH_SAPLING.builtInRegistryHolder(), new CropNeeds(8, 8, 8, 30, 85, 0.0F, 0.9F, 8), false);
+        crops.add(Blocks.SPRUCE_SAPLING.builtInRegistryHolder(), new CropNeeds(8, 6, 8, 25, 80, -0.8F, 0.6F, 8), false);
+        crops.add(Blocks.JUNGLE_SAPLING.builtInRegistryHolder(), new CropNeeds(12, 8, 10, 50, 100, 0.8F, 2.0F, 14), false);
+        crops.add(Blocks.ACACIA_SAPLING.builtInRegistryHolder(), new CropNeeds(6, 8, 8, 10, 60, 1.0F, 2.5F, 6), false);
+        crops.add(Blocks.DARK_OAK_SAPLING.builtInRegistryHolder(), new CropNeeds(12, 10, 12, 35, 90, 0.4F, 1.0F, 12), false);
+        crops.add(Blocks.CHERRY_SAPLING.builtInRegistryHolder(), new CropNeeds(8, 10, 10, 30, 85, 0.3F, 1.0F, 8), false);
+        crops.add(Blocks.PALE_OAK_SAPLING.builtInRegistryHolder(), new CropNeeds(10, 8, 10, 30, 90, 0.3F, 1.0F, 10), false);
+        crops.add(Blocks.MANGROVE_PROPAGULE.builtInRegistryHolder(), new CropNeeds(10, 8, 8, 60, 100, 0.6F, 1.6F, 12), false);
         // Plants for fertilizer blocks (each block of a sugar cane, cactus, bamboo or kelp column is a harvest)
         crops.add(Blocks.SUGAR_CANE.builtInRegistryHolder(), new CropNeeds(3, 2, 6, 40, 100, 0.3F, 2.0F, 3), false);
         crops.add(Blocks.CACTUS.builtInRegistryHolder(), new CropNeeds(2, 2, 4, 0, 40, 0.8F, 2.5F, 1), false);

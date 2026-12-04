@@ -421,6 +421,19 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                         tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, PCFarming.HOE_NETHERITE.get())
                 .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(output, PCReferences.MODID + ".hoe_netherite_smithing");
+        // Cookbook axes: the vanilla wooden axe, then each tier ringed with 8 of its material; netherite at a smithing table
+        shapeless(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCArborist.AXE_WOOD.get(), 1)
+                .requires(Items.WOODEN_AXE)
+                .unlockedBy(getHasName(Items.WOODEN_AXE), has(Items.WOODEN_AXE))
+                .save(output, PCReferences.MODID + ".axe_wood");
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCArborist.AXE_STONE.get(), com.mowmaster.projectcookbook.Registry.PCArborist.AXE_WOOD.get(), Items.COBBLESTONE);
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCArborist.AXE_COPPER.get(), com.mowmaster.projectcookbook.Registry.PCArborist.AXE_STONE.get(), Items.COPPER_INGOT);
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCArborist.AXE_IRON.get(), com.mowmaster.projectcookbook.Registry.PCArborist.AXE_COPPER.get(), Items.IRON_INGOT);
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCArborist.AXE_GOLD.get(), com.mowmaster.projectcookbook.Registry.PCArborist.AXE_IRON.get(), Items.GOLD_INGOT);
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(com.mowmaster.projectcookbook.Registry.PCArborist.AXE_GOLD.get()),
+                        tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCArborist.AXE_NETHERITE.get())
+                .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                .save(output, PCReferences.MODID + ".axe_netherite_smithing");
         // Seeds from crops: any crop makes a seed of itself (no traits)
         seedFrom(PCFarming.CARROT_SEEDS.get(), Items.CARROT);
         seedFrom(PCFarming.POTATO_SEEDS.get(), Items.POTATO);

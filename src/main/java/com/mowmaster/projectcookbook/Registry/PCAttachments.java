@@ -27,6 +27,12 @@ public class PCAttachments {
                     .serialize(com.mowmaster.projectcookbook.Farming.PlantedGenes.ChunkGenes.CODEC.fieldOf("crops"))
                     .build());
 
+    /** Trees grown from saplings, and their genes (Arborist/TreeRecords; server only, saved with the chunk). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Arborist.TreeRecords.ChunkTrees>> TREES = ATTACHMENTS.register("trees",
+            () -> AttachmentType.builder(() -> new com.mowmaster.projectcookbook.Arborist.TreeRecords.ChunkTrees())
+                    .serialize(com.mowmaster.projectcookbook.Arborist.TreeRecords.ChunkTrees.CODEC.fieldOf("trees"))
+                    .build());
+
     /** A player's experience in each skill (Skills). */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<SkillData>> SKILLS = ATTACHMENTS.register("skills",
             () -> AttachmentType.builder(() -> new SkillData())

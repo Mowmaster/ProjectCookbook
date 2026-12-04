@@ -118,6 +118,7 @@ public class PCCreativeTabs {
                 output.accept(PCFarming.FERTILIZER_BLOCK_ITEM.get());
                 output.accept(PCFarming.CROP_STICKS_ITEM.get());
                 output.accept(PCFarming.CROP_BREEDER_STICKS_ITEM.get());
+                for (var axe : PCArborist.axes()) output.accept(axe.get());
                 for (var can : PCFarming.wateringCans()) {
                     output.accept(can.get());
                     ItemStack full = new ItemStack(can.get());

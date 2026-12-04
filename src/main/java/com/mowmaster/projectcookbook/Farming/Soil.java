@@ -169,13 +169,18 @@ public final class Soil {
 
     /** The quality a crop here would be harvested at by this player (or by no one: Poor 3 stars at best). */
     public static int harvestQuality(SoilData soil, Block crop, int water, @Nullable Player player) {
+        return harvestQuality(soil, crop, water, player, Skill.FARMING);
+    }
+
+    /** As harvestQuality, capped by another skill (Arborist for trees). */
+    public static int harvestQuality(SoilData soil, Block crop, int water, @Nullable Player player, Skill skill) {
         crop = plantOf(crop);
         int level = Math.round(nutrientScore(soil, needs(crop)) / 100.0F * MAX_NUTRIENT_QUALITY);
         // Dry soil (under a quarter full) costs a star
         if (hydrationLevel(water) == 0) level--;
         if (isRotation(soil, BuiltInRegistries.BLOCK.getKey(crop))) level++;
         level = Math.min(level, soil.tilth());
-        level = Math.min(level, player != null ? Skills.qualityCap(player, Skill.FARMING) : SoilData.DEFAULT_TILTH);
+        level = Math.min(level, player != null ? Skills.qualityCap(player, skill) : SoilData.DEFAULT_TILTH);
         return Mth.clamp(level, QualityTier.MIN_LEVEL, QualityTier.MAX_LEVEL);
     }
 

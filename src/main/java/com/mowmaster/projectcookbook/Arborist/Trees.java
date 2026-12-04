@@ -1,0 +1,163 @@
+package com.mowmaster.projectcookbook.Arborist;
+
+import com.mowmaster.projectcookbook.Farming.CropGenes;
+import com.mowmaster.projectcookbook.Farming.Soil;
+import com.mowmaster.projectcookbook.Farming.SoilData;
+import com.mowmaster.projectcookbook.Skills.Skill;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Finding trees in the world: the logs and leaves of a tree, its trunk's base, the soil it grows from (a fertilizer
+ * block, or advanced farmland), and from that its quality (as a harvest from that soil, for the sapling it grew from).
+ */
+public final class Trees {
+    private Trees() {}
+
+    /** Most logs and leaves felled at once. */
+    private static final int MAX_LOGS = 512;
+    private static final int MAX_LEAVES = 1024;
+
+    public static boolean isLog(BlockState state) {
+        return state.is(BlockTags.LOGS);
+    }
+
+    /** Leaves that grew on a tree (not placed by a player). */
+    public static boolean isTreeLeaves(BlockState state) {
+        return state.is(BlockTags.LEAVES) && !(state.hasProperty(LeavesBlock.PERSISTENT) && state.getValue(LeavesBlock.PERSISTENT));
+    }
+
+    /** The bottom of the trunk a log is in: straight down while there's the same kind of log. */
+    public static BlockPos base(Level level, BlockPos log) {
+        Block block = level.getBlockState(log).getBlock();
+        BlockPos at = log;
+        for (int i = 0; i < 64 && level.getBlockState(at.below()).is(block); i++) at = at.below();
+        return at;
+    }
+
+    /** A tree's logs and leaves, from one of its logs. */
+    public record Tree(BlockPos base, List<BlockPos> logs, List<BlockPos> leaves) {}
+
+    /**
+     * The tree a log belongs to: the logs touching it (diagonally too, as branches grow) at or above its trunk's base,
+     * and the tree leaves around them, out as far as leaves stay attached (their distance from a log).
+     */
+    public static Tree find(Level level, BlockPos log) {
+        BlockPos base = base(level, log);
+        Block logBlock = level.getBlockState(log).getBlock();
+        List<BlockPos> logs = new ArrayList<>();
+        Set<BlockPos> seen = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        queue.add(log.immutable());
+        seen.add(log.immutable());
+        while (!queue.isEmpty() && logs.size() < MAX_LOGS) {
+            BlockPos at = queue.poll();
+            logs.add(at);
+            for (BlockPos next : BlockPos.betweenClosed(at.offset(-1, 0, -1), at.offset(1, 1, 1))) {
+                if (next.getY() < base.getY() || seen.contains(next)) continue;
+                if (level.getBlockState(next).is(logBlock)) {
+                    seen.add(next.immutable());
+                    queue.add(next.immutable());
+                }
+            }
+            BlockPos below = at.below();
+            if (below.getY() >= base.getY() && !seen.contains(below) && level.getBlockState(below).is(logBlock)) {
+                seen.add(below);
+                queue.add(below);
+            }
+        }
+        // Leaves: outwards from the logs, each step one further from a log
+        List<BlockPos> leaves = new ArrayList<>();
+        ArrayDeque<BlockPos> leafQueue = new ArrayDeque<>();
+        for (BlockPos at : logs) {
+            for (Direction direction : Direction.values()) {
+                BlockPos next = at.relative(direction);
+                if (seen.add(next) && isTreeLeaves(level.getBlockState(next))) leafQueue.add(next);
+            }
+        }
+        while (!leafQueue.isEmpty() && leaves.size() < MAX_LEAVES) {
+            BlockPos at = leafQueue.poll();
+            leaves.add(at);
+            int distance = distance(level.getBlockState(at));
+            for (Direction direction : Direction.values()) {
+                BlockPos next = at.relative(direction);
+                if (seen.contains(next)) continue;
+                BlockState state = level.getBlockState(next);
+                if (isTreeLeaves(state) && distance(state) > distance) {
+                    seen.add(next);
+                    leafQueue.add(next);
+                }
+            }
+        }
+        return new Tree(base, logs, leaves);
+    }
+
+    private static int distance(BlockState leaves) {
+        return leaves.hasProperty(LeavesBlock.DISTANCE) ? leaves.getValue(LeavesBlock.DISTANCE) : 1;
+    }
+
+    /** The trunk base of the tree some leaves grow on (following them back to a log), or null if they hang free. */
+    public static @Nullable BlockPos baseOfLeaves(Level level, BlockPos leaves) {
+        BlockPos at = leaves;
+        for (int i = 0; i < 8; i++) {
+            int distance = distance(level.getBlockState(at));
+            BlockPos closer = null;
+            for (Direction direction : Direction.values()) {
+                BlockPos next = at.relative(direction);
+                BlockState state = level.getBlockState(next);
+                if (isLog(state)) return base(level, next);
+                if (isTreeLeaves(state) && distance(state) < distance) closer = next;
+            }
+            if (closer == null) return null;
+            at = closer;
+        }
+        return null;
+    }
+
+    /** The soil a tree grows from (fertilizer or advanced farmland under its trunk), or null. */
+    public static @Nullable BlockPos soilUnder(Level level, BlockPos base) {
+        BlockPos below = base.below();
+        return Soil.isSoil(level.getBlockState(below)) && Soil.get(level, below) != null ? below : null;
+    }
+
+    /** The sapling a tree grew from: its record's, or worked out from its log's name (oak_log: oak_sapling). */
+    public static Block saplingOf(Level level, BlockPos base) {
+        TreeRecords.Tree tree = TreeRecords.get(level, base);
+        if (tree != null) return tree.sapling();
+        Identifier log = BuiltInRegistries.BLOCK.getKey(level.getBlockState(base).getBlock());
+        String wood = WoodTypes.woodOf(log).getPath();
+        Identifier sapling = Identifier.fromNamespaceAndPath(log.getNamespace(), wood + "_sapling");
+        if (wood.equals("mangrove")) return Blocks.MANGROVE_PROPAGULE;
+        return BuiltInRegistries.BLOCK.getOptional(sapling).orElse(Blocks.OAK_SAPLING);
+    }
+
+    /** The genes of a tree grown from a sapling with genes, or null. */
+    public static @Nullable CropGenes genesOf(Level level, BlockPos base) {
+        TreeRecords.Tree tree = TreeRecords.get(level, base);
+        return tree == null ? null : tree.genes().orElse(null);
+    }
+
+    /** A tree's quality: a harvest from the soil it grows from (null if it grows from none). */
+    public static @Nullable Integer quality(Level level, BlockPos base, @Nullable Player player) {
+        BlockPos soilPos = soilUnder(level, base);
+        if (soilPos == null) return null;
+        SoilData soil = Soil.get(level, soilPos);
+        return soil == null ? null : Soil.harvestQuality(soil, saplingOf(level, base), Soil.water(level, soilPos, soil), player, Skill.ARBORIST);
+    }
+}

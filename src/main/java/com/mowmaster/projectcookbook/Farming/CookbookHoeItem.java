@@ -79,10 +79,20 @@ public class CookbookHoeItem extends Item implements IReadableItem {
             }
         }
 
+        // A fertilizer block: its soil allows up to this hoe's quality (as far as the player's Farming skill reaches)
+        if (farmland != null && farmland.equals(pos) && level.getBlockState(pos).getBlock() instanceof FertilizerBlock) {
+            if (!level.isClientSide()) {
+                int tilth = player != null ? Math.min(tilth(hoe), Skills.qualityCap(player, Skill.FARMING)) : tilth(hoe);
+                Soil.till(level, farmland, tilth);
+                level.playSound(null, farmland, SoundEvents.HOE_TILL.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         // Vanilla farmland: make it advanced
         if (farmland != null && farmland.equals(pos) && !Soil.isAdvanced(level, farmland)) {
             if (!level.isClientSide()) {
-                Soil.till(level, farmland, level.getBlockState(farmland).getBlock() instanceof FertilizerBlock ? FertilizerBlock.TILTH : tilth(hoe));
+                Soil.till(level, farmland, tilth(hoe));
                 level.playSound(null, farmland, SoundEvents.HOE_TILL.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;

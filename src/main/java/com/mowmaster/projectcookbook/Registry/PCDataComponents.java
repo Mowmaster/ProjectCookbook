@@ -78,6 +78,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Farming.CompostBagContents>> COMPOST_BAG = COMPONENTS.registerComponentType("compost_bag",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Farming.CompostBagContents.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Farming.CompostBagContents.STREAM_CODEC));
 
+    /** The kind of wood wood chips (and later staves and casks) came from, e.g. minecraft:oak (Arborist/WoodTypes). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> WOOD = COMPONENTS.registerComponentType("wood",
+            builder -> builder.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

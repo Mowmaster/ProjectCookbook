@@ -92,6 +92,10 @@ public class PCBasicModelProvider extends ModelProvider {
         // Farming
         itemModels.generateFlatItem(PCFarming.GUIDE_TO_FARMING.get(), ModelTemplates.FLAT_ITEM);
         for (var seed : PCFarming.seeds()) itemModels.generateFlatItem(seed.get(), ModelTemplates.FLAT_ITEM);
+        for (var axe : com.mowmaster.projectcookbook.Registry.PCArborist.axes()) {
+            itemModels.itemModelOutput.accept(axe.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + axe.getId().getPath())));
+        }
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCArborist.WOOD_CHIPS.get(), ModelTemplates.FLAT_ITEM);
         for (var hoe : PCFarming.hoes()) {
             itemModels.itemModelOutput.accept(hoe.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + hoe.getId().getPath())));
         }

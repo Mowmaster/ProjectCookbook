@@ -1,0 +1,66 @@
+package com.mowmaster.projectcookbook.Arborist;
+
+import com.mowmaster.projectcookbook.Quality.QualityHelper;
+import com.mowmaster.projectcookbook.Registry.PCArborist;
+import com.mowmaster.projectcookbook.Skills.Skill;
+import com.mowmaster.projectcookbook.Skills.Skills;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.gameevent.GameEvent;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * A Cookbook axe (wood to netherite): no durability, but it chops at half the speed of an ordinary axe. Chopping a
+ * log fells the whole tree, leaves and all (sneak to chop just the one log; TreeEvents). Right-click a log to strip it:
+ * it gives wood chips of that wood, with the tree's quality.
+ */
+public class CookbookAxeItem extends Item {
+    public CookbookAxeItem(Properties properties) {
+        super(properties);
+    }
+
+    /** The stripped form of a log or wood block (stripped_ + its name, if there is one), or null. */
+    public static @Nullable Block stripped(Block block) {
+        Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+        if (id.getPath().startsWith("stripped_")) return null;
+        return BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath(id.getNamespace(), "stripped_" + id.getPath())).orElse(null);
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+        if (!Trees.isLog(state)) return InteractionResult.PASS;
+        Block stripped = stripped(state.getBlock());
+        if (stripped == null) return InteractionResult.PASS;
+        if (!level.isClientSide()) {
+            Player player = context.getPlayer();
+            // The tree's quality, before the log is changed
+            Integer quality = Trees.quality(level, Trees.base(level, pos), player);
+            BlockState strippedState = stripped.defaultBlockState();
+            if (state.hasProperty(BlockStateProperties.AXIS) && strippedState.hasProperty(BlockStateProperties.AXIS)) {
+                strippedState = strippedState.setValue(BlockStateProperties.AXIS, state.getValue(BlockStateProperties.AXIS));
+            }
+            level.setBlock(pos, strippedState, Block.UPDATE_ALL_IMMEDIATE);
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, strippedState));
+            level.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 1.0F, 1.0F);            ItemStack chips = WoodChipsItem.of(PCArborist.WOOD_CHIPS.get(), WoodTypes.woodOf(state.getBlock()), 1 + level.getRandom().nextInt(2));
+            if (quality != null) chips = QualityHelper.withLevel(chips, quality);
+            Block.popResourceFromFace(level, pos, context.getClickedFace(), chips);
+            if (player != null) Skills.award(player, Skill.ARBORIST, 1);
+        }
+        return InteractionResult.SUCCESS;
+    }
+}

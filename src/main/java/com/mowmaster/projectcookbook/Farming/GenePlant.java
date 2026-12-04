@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
@@ -17,8 +18,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A plant that can have genes and grow in crop sticks: crops (wheat, carrots...), sweet berry bushes and glow berry
- * vines. Says how it ages, what it looks like at an age, whether it's ready to pick, and what's left after picking
+ * A plant that can have genes and grow in crop sticks: crops (wheat, carrots...), saplings, sweet berry bushes and
+ * glow berry vines. Says how it ages, what it looks like at an age, whether it's ready to pick, and what's left after picking
  * (crops are gone; bushes and vines stay and grow berries again).
  */
 public sealed interface GenePlant {
@@ -45,6 +46,7 @@ public sealed interface GenePlant {
     /** The plant a block is, or null if it can't have genes. Glow berry vine bodies count as the vine. */
     static @Nullable GenePlant of(Block block) {
         if (block instanceof CropBlock crop) return new Crop(crop);
+        if (block instanceof SaplingBlock sapling) return new Sapling(sapling);
         if (block instanceof SweetBerryBushBlock) return Bush.INSTANCE;
         if (block == Blocks.CAVE_VINES || block == Blocks.CAVE_VINES_PLANT) return Vine.INSTANCE;
         return null;
@@ -83,6 +85,44 @@ public sealed interface GenePlant {
         @Override
         public int ageOf(BlockState state) {
             return state.is(block) ? block.getAge(state) : -1;
+        }
+    }
+
+    /**
+     * A tree's sapling. In crop sticks it grows (ages 0 to 3) into a sapling ready to take (its genes kept): saplings are
+     * bred in sticks, and grow into trees once planted in the ground (Trees: growth genes make taller trees, yield genes
+     * more leaves).
+     */
+    record Sapling(SaplingBlock block) implements GenePlant {
+        @Override
+        public int maxAge() {
+            return 3;
+        }
+
+        @Override
+        public BlockState stateAt(int age) {
+            return block.defaultBlockState().setValue(SaplingBlock.STAGE, age >= 2 ? 1 : 0);
+        }
+
+        @Override
+        public int ageAfterPicking() {
+            return -1;
+        }
+
+        /** Nothing but the sapling itself (CropHarvest adds it, with its genes). */
+        @Override
+        public List<ItemStack> pick(ServerLevel level, BlockPos pos) {
+            return new ArrayList<>();
+        }
+
+        @Override
+        public boolean isGrown(BlockState state) {
+            return false;
+        }
+
+        @Override
+        public int ageOf(BlockState state) {
+            return state.is(block) ? state.getValue(SaplingBlock.STAGE) : -1;
         }
     }
 
