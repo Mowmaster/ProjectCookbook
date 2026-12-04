@@ -164,7 +164,11 @@ public final class Soil {
 
     /** Whether a crop on this soil grows right now, or why not. */
     public static GrowthStatus growthStatus(Level level, BlockPos farmland, SoilData soil, Block crop) {
-        CropNeeds needs = needs(crop);
+        return growthStatus(level, farmland, soil, needs(crop));
+    }
+
+    /** As growthStatus, for a crop's needs as its genes change them (CropGenes.adjust). */
+    public static GrowthStatus growthStatus(Level level, BlockPos farmland, SoilData soil, CropNeeds needs) {
         if (nutrientScore(soil, needs) < STARVING_SCORE) return GrowthStatus.STARVING;
         int water = water(level, farmland, soil);
         if (water < needs.waterMin()) return GrowthStatus.TOO_DRY;
@@ -205,10 +209,16 @@ public final class Soil {
         List<Component> lines = new ArrayList<>();
         BlockState farmState = level.getBlockState(farmland);
         SoilData soil = get(level, farmland);
+        CropSticksBlockEntity sticks = level.getBlockEntity(farmland.above()) instanceof CropSticksBlockEntity found && found.crop() != null ? found : null;
         if (soil == null) {
             if (isFarmland(farmState)) {
                 lines.add(line("vanilla").withStyle(ChatFormatting.BOLD));
                 lines.add(line("vanilla_how").withStyle(ChatFormatting.GRAY));
+                if (sticks != null) {
+                    lines.add(Component.empty());
+                    lines.add(sticks.crop().getName().copy().withStyle(ChatFormatting.UNDERLINE));
+                    sticksLines(lines, sticks);
+                }
             }
             return lines;
         }
@@ -228,14 +238,20 @@ public final class Soil {
             lines.add(line(soil.repeats() > 0 ? "last_crop_repeats" : "last_crop", block.getName(), soil.repeats() + 1).withStyle(ChatFormatting.GRAY));
         });
         BlockState above = level.getBlockState(farmland.above());
-        if (above.getBlock().builtInRegistryHolder().getData(PCDataMaps.CROP_NUTRIENTS) != null) {
-            Block crop = above.getBlock();
+        CropGenes planted = sticks == null ? PlantedGenes.get(level, farmland.above()) : null;
+        Block crop = sticks != null ? sticks.crop()
+                : above.getBlock().builtInRegistryHolder().getData(PCDataMaps.CROP_NUTRIENTS) != null || planted != null ? above.getBlock() : null;
+        if (crop != null) {
             Identifier id = BuiltInRegistries.BLOCK.getKey(crop);
             lines.add(Component.empty());
             lines.add(crop.getName().copy().withStyle(ChatFormatting.UNDERLINE));
-            CropNeeds needs = needs(crop);
-            boolean grown = above.getBlock() instanceof net.minecraft.world.level.block.CropBlock cropBlock && cropBlock.isMaxAge(above);
-            GrowthStatus status = grown ? GrowthStatus.GROWN : growthStatus(level, farmland, soil, crop);
+            CropGenes genes = sticks != null ? sticks.genes() : planted;
+            CropNeeds needs = genes != null ? genes.adjust(needs(crop)) : needs(crop);
+            GenePlant plant = GenePlant.of(above);
+            boolean grown = sticks != null ? sticks.isGrown() : plant != null && plant.isGrown(above);
+            if (sticks != null) sticksLines(lines, sticks);
+            else if (planted != null) lines.add(line("genes", planted.describe()));
+            GrowthStatus status = grown ? GrowthStatus.GROWN : growthStatus(level, farmland, soil, needs);
             lines.add(status.displayName(needs.waterMin(), needs.waterMax()));
             lines.add(line("likes", needs.waterMin(), needs.waterMax(), String.format("%.1f", needs.coldest()), String.format("%.1f", needs.hottest()),
                     String.format("%.2f", temperature(level, farmland.above()))).withStyle(ChatFormatting.DARK_GRAY));
@@ -245,5 +261,15 @@ public final class Soil {
             lines.add(line("expected", QualityTier.describe(harvestQuality(soil, crop, water, player))));
         }
         return lines;
+    }
+
+    /** A crop in sticks: how grown it is, its genes, and (breeder sticks) whether it's been crossbred. */
+    private static void sticksLines(List<Component> lines, CropSticksBlockEntity sticks) {
+        int max = sticks.plant().maxAge();
+        lines.add(line("stage", Math.min(sticks.age(), max), max).withStyle(ChatFormatting.GRAY));
+        lines.add(line("genes", sticks.genes().describe()));
+        if (sticks.isBreeder()) {
+            lines.add(line(sticks.bred() ? "bred" : "breeds_at", sticks.crossAge(), max).withStyle(ChatFormatting.DARK_PURPLE));
+        }
     }
 }

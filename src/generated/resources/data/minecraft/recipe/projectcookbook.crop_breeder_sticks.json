@@ -1,0 +1,22 @@
+{
+  "type": "projectcookbook:keep_hoe_shaped",
+  "key": {
+    "H": [
+      "projectcookbook:hoe_wood",
+      "projectcookbook:hoe_stone",
+      "projectcookbook:hoe_copper",
+      "projectcookbook:hoe_iron",
+      "projectcookbook:hoe_gold",
+      "projectcookbook:hoe_netherite"
+    ],
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SSS",
+    "SHS",
+    "SSS"
+  ],
+  "result": {
+    "id": "projectcookbook:crop_breeder_sticks"
+  }
+}

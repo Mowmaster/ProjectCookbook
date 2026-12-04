@@ -428,6 +428,25 @@ public class PCBasicRecipeProvider extends RecipeProvider {
         seedFrom(PCFarming.GLOW_BERRY_SEEDS.get(), Items.GLOW_BERRIES);
         seedFrom(Items.WHEAT_SEEDS, Items.WHEAT);
         seedFrom(Items.BEETROOT_SEEDS, Items.BEETROOT);
+        // Crop sticks: 4 sticks around a Cookbook hoe; breeder sticks: 8. The hoe is given back (KeepHoeShapedRecipe)
+        RecipeOutput keepHoe = KeepHoeRecipeOutput.wrap(output);
+        Ingredient anyHoe = Ingredient.of(PCFarming.hoes().stream().map(hoe -> hoe.get()));
+        shaped(RecipeCategory.MISC, PCFarming.CROP_STICKS_ITEM.get(), 4)
+                .define('S', Items.STICK)
+                .define('H', anyHoe)
+                .pattern(" S ")
+                .pattern("SHS")
+                .pattern(" S ")
+                .unlockedBy(getHasName(PCFarming.HOE_WOOD.get()), has(PCFarming.HOE_WOOD.get()))
+                .save(keepHoe, PCReferences.MODID + ".crop_sticks");
+        shaped(RecipeCategory.MISC, PCFarming.CROP_BREEDER_STICKS_ITEM.get(), 1)
+                .define('S', Items.STICK)
+                .define('H', anyHoe)
+                .pattern("SSS")
+                .pattern("SHS")
+                .pattern("SSS")
+                .unlockedBy(getHasName(PCFarming.HOE_WOOD.get()), has(PCFarming.HOE_WOOD.get()))
+                .save(keepHoe, PCReferences.MODID + ".crop_breeder_sticks");
         // Compost bin: a composter and two sticks
         shapeless(RecipeCategory.MISC, PCFarming.COMPOST_BIN_ITEM.get(), 1)
                 .requires(Items.COMPOSTER)

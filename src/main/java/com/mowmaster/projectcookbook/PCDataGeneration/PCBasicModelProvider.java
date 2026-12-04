@@ -96,6 +96,9 @@ public class PCBasicModelProvider extends ModelProvider {
         // The compost bin: the bin only (block/composter_bin); its layers are drawn by Client/CompostBinRenderer
         customModelBlock(blockModels, PCFarming.COMPOST_BIN.get(), "composter_bin");
         itemModels.generateFlatItem(PCFarming.COMPOST.get(), ModelTemplates.FLAT_ITEM);
+        // Crop sticks: the sticks only; the crop in them is drawn by Client/CropSticksRenderer
+        customModelBlock(blockModels, PCFarming.CROP_STICKS.get(), "crop_sticks");
+        customModelBlock(blockModels, PCFarming.CROP_BREEDER_STICKS.get(), "crop_breeder_sticks");
 
         // Husbandry
         // The guide-scene animal block is invisible; its blockstate points at an empty model

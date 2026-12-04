@@ -1,6 +1,7 @@
 package com.mowmaster.projectcookbook.Registry;
 
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Recipes.KeepHoeShapedRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualityCampfireRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualityShapelessRecipe;
 import com.mowmaster.projectcookbook.Recipes.QualitySmeltingRecipe;
@@ -26,6 +27,10 @@ public class PCRecipeSerializers {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<QualityCampfireRecipe>> QUALITY_CAMPFIRE = SERIALIZERS.register("quality_campfire_cooking",
             () -> new RecipeSerializer<>(AbstractCookingRecipe.cookingMapCodec(QualityCampfireRecipe::new), AbstractCookingRecipe.cookingStreamCodec(QualityCampfireRecipe::new)));
+
+    /** Shaped crafting that gives back the Cookbook hoe used (crop sticks, breeder sticks). */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<KeepHoeShapedRecipe>> KEEP_HOE_SHAPED = SERIALIZERS.register("keep_hoe_shaped",
+            () -> new RecipeSerializer<>(KeepHoeShapedRecipe.MAP_CODEC, KeepHoeShapedRecipe.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);

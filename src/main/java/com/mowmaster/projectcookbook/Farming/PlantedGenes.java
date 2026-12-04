@@ -1,0 +1,94 @@
+package com.mowmaster.projectcookbook.Farming;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mowmaster.projectcookbook.Registry.PCAttachments;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.chunk.LevelChunk;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The genes of plants (GenePlant) planted in the world from seeds that have genes (crop blocks have no block entity, so
+ * they're kept per chunk: a chunk attachment, PCAttachments.CROP_GENES; server only, saved with the chunk). Each entry
+ * remembers which crop it's for, so it's ignored (and cleared) once something else is there. Crops from seeds without
+ * genes have no entry and grow as plain crops.
+ */
+public final class PlantedGenes {
+    private record Entry(long pos, Block crop, CropGenes genes) {
+        static final Codec<Entry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Codec.LONG.fieldOf("pos").forGetter(Entry::pos),
+                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("crop").forGetter(Entry::crop),
+                CropGenes.CODEC.fieldOf("genes").forGetter(Entry::genes)
+        ).apply(instance, Entry::new));
+    }
+
+    /** One chunk's planted crops' genes. */
+    public static class ChunkGenes {
+        public static final Codec<ChunkGenes> CODEC = Entry.CODEC.listOf().xmap(ChunkGenes::new, ChunkGenes::entries);
+
+        private final Map<Long, Entry> entries = new HashMap<>();
+
+        public ChunkGenes() {
+        }
+
+        private ChunkGenes(List<Entry> list) {
+            for (Entry entry : list) entries.put(entry.pos(), entry);
+        }
+
+        private List<Entry> entries() {
+            return new ArrayList<>(entries.values());
+        }
+    }
+
+    private PlantedGenes() {}
+
+    /** Whether the block at a position is still the plant an entry was made for (a glow berry vine's head or body). */
+    private static boolean stillThere(Level level, BlockPos pos, Block plant) {
+        GenePlant there = GenePlant.of(level.getBlockState(pos));
+        return there != null && there.block() == plant;
+    }
+
+    /** The genes of the plant at a position, if it was planted from a seed with genes (and is still that plant). */
+    public static @Nullable CropGenes get(Level level, BlockPos pos) {
+        Entry entry = level.getChunkAt(pos).getData(PCAttachments.CROP_GENES).entries.get(pos.asLong());
+        return entry != null && stillThere(level, pos, entry.crop()) ? entry.genes() : null;
+    }
+
+    /** As get, and for glow berry vines, the genes of the vine they grew from (looking up the vine to where it was planted). */
+    public static @Nullable CropGenes find(Level level, BlockPos pos) {
+        GenePlant plant = GenePlant.of(level.getBlockState(pos));
+        if (plant == null) return null;
+        BlockPos at = pos;
+        for (int i = 0; i < 32 && plant.equals(GenePlant.of(level.getBlockState(at))); i++) {
+            CropGenes genes = get(level, at);
+            if (genes != null || plant != GenePlant.Vine.INSTANCE) return genes;
+            at = at.above();
+        }
+        return null;
+    }
+
+    public static void put(Level level, BlockPos pos, GenePlant plant, CropGenes genes) {
+        LevelChunk chunk = level.getChunkAt(pos);
+        chunk.getData(PCAttachments.CROP_GENES).entries.put(pos.asLong(), new Entry(pos.asLong(), plant.block(), genes));
+        chunk.markUnsaved();
+    }
+
+    public static void remove(Level level, BlockPos pos) {
+        LevelChunk chunk = level.getChunkAt(pos);
+        if (chunk.getData(PCAttachments.CROP_GENES).entries.remove(pos.asLong()) != null) chunk.markUnsaved();
+    }
+
+    /** Clears entries whose crop is gone (the once-a-minute pass). */
+    public static void prune(Level level, LevelChunk chunk) {
+        ChunkGenes genes = chunk.getData(PCAttachments.CROP_GENES);
+        if (genes.entries.values().removeIf(entry -> !stillThere(level, BlockPos.of(entry.pos()), entry.crop()))) chunk.markUnsaved();
+    }
+}

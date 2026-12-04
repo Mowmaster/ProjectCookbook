@@ -1,0 +1,23 @@
+{
+  "type": "projectcookbook:keep_hoe_shaped",
+  "key": {
+    "H": [
+      "projectcookbook:hoe_wood",
+      "projectcookbook:hoe_stone",
+      "projectcookbook:hoe_copper",
+      "projectcookbook:hoe_iron",
+      "projectcookbook:hoe_gold",
+      "projectcookbook:hoe_netherite"
+    ],
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " S ",
+    "SHS",
+    " S "
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:crop_sticks"
+  }
+}

@@ -38,7 +38,7 @@ public class GuideToFarmingItem extends Item implements IReadableItem {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("item." + PCReferences.MODID + ".guide_to_farming").withStyle(ChatFormatting.BOLD));
         lines.add(Component.translatable(KEY + "look").withStyle(ChatFormatting.GRAY));
-        for (String topic : new String[] {"hoe", "nutrients", "crops", "rotation", "water", "compost", "spread", "fallow", "skill"}) {
+        for (String topic : new String[] {"hoe", "nutrients", "crops", "rotation", "water", "compost", "spread", "fallow", "sticks", "breeding", "skill"}) {
             lines.add(Component.translatable(KEY + topic));
         }
         return ReadingPaper.of(lines);

@@ -184,6 +184,19 @@ public class PCTooltipEvents {
             lines.add(Component.translatable(PREFIX + "dish", dish.portions()).withStyle(ChatFormatting.GRAY));
         }
 
+        // Seed genes (from crop sticks): "Genes: GGYHWX", and what they do with shift held
+        com.mowmaster.projectcookbook.Farming.CropGenes genes = stack.get(PCDataComponents.SEED_GENES.get());
+        if (genes != null) {
+            lines.add(Component.translatable(PREFIX + "genes", genes.describe()).withStyle(ChatFormatting.GRAY));
+            if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
+                for (com.mowmaster.projectcookbook.Farming.Gene gene : com.mowmaster.projectcookbook.Farming.Gene.values()) {
+                    int count = genes.count(gene);
+                    if (count > 0) lines.add(Component.literal("  " + count + "× ").append(gene.displayName())
+                            .append(Component.translatable(PREFIX + "gene." + gene.name().toLowerCase()).withStyle(ChatFormatting.DARK_GRAY)));
+                }
+            }
+        }
+
         if (!lines.isEmpty()) {
             List<Component> tooltip = event.getToolTip();
             tooltip.addAll(Math.min(1, tooltip.size()), lines);

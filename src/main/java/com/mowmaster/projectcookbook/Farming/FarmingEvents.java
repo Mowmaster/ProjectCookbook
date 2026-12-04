@@ -1,51 +1,131 @@
 package com.mowmaster.projectcookbook.Farming;
 
 import com.mowmaster.projectcookbook.PCReferences;
-import com.mowmaster.projectcookbook.Quality.QualityHelper;
+import com.mowmaster.projectcookbook.Registry.PCAttachments;
+import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.FarmlandBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.FarmlandBlock;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 /**
- * Advanced farming at harvest: a grown crop on advanced farmland (tilled with a Cookbook hoe) gives produce with a
- * quality from the soil (Soil), and takes nutrients out of it. Tilling is in CookbookHoeItem, compost in CompostItem.
+ * Advanced farming in the world: crops on advanced farmland (tilled with a Cookbook hoe) grow only while water, climate
+ * and nutrients suit them, use water, and give produce a quality from the soil at harvest. Plants (GenePlant) planted
+ * from seeds with genes keep them (PlantedGenes): their genes change how fast they grow, how much they give and the
+ * water and climate they need, and their seeds keep them. Tilling is in CookbookHoeItem, compost in CompostItem, crop
+ * sticks in CropSticksBlock.
  */
 @EventBusSubscriber(modid = PCReferences.MODID)
 public final class FarmingEvents {
     private FarmingEvents() {}
 
-    /** Crops on advanced soil only grow while water, climate and nutrients suit them (Soil.growthStatus). */
+    // ---- Planting a seed with genes ----
+
+    private record Planting(CropGenes genes, long time) {}
+
+    /** The genes of the seed each player last right-clicked with (this tick), for the plant it places. */
+    private static final Map<UUID, Planting> PLANTING = new HashMap<>();
+
+    @SubscribeEvent
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        Player player = event.getEntity();
+        ItemStack stack = event.getItemStack();
+        CropGenes genes = stack.get(PCDataComponents.SEED_GENES.get());
+        if (genes != null && StickCrops.plantFor(stack) != null) PLANTING.put(player.getUUID(), new Planting(genes, level.getGameTime()));
+        else PLANTING.remove(player.getUUID());
+
+        // Picking berries from a bush or vine with genes, or a bush on advanced soil
+        if (stack.is(Items.BONE_MEAL)) return;
+        if (pickBerries(level, event.getPos(), player)) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+        }
+    }
+
+    /** A plant placed by a player: it keeps the genes of the seed they used (none: any old genes there are cleared). */
+    @SubscribeEvent
+    public static void onPlaced(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof Player player)) return;
+        GenePlant plant = GenePlant.of(event.getPlacedBlock());
+        if (plant == null) return;
+        Planting planting = PLANTING.remove(player.getUUID());
+        if (planting != null && planting.time() == level.getGameTime()) PlantedGenes.put(level, event.getPos(), plant, planting.genes());
+        else PlantedGenes.remove(level, event.getPos());
+    }
+
+    // ---- Growing ----
+
+    /** Plants on advanced soil only grow while water, climate and nutrients suit them (as their genes change them). */
     @SubscribeEvent
     public static void onCropGrow(CropGrowEvent.Pre event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos farmland = event.getPos().below();
         SoilData soil = Soil.get(level, farmland);
         if (soil == null) return;
-        if (!Soil.growthStatus(level, farmland, soil, event.getState().getBlock()).grows()) event.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+        if (!Soil.growthStatus(level, farmland, soil, needs(level, event.getPos(), event.getState().getBlock())).grows()) {
+            event.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+        }
     }
 
-    /** Each growth stage uses the crop's water from the soil. */
+    /** Each growth stage uses the plant's water from advanced soil; growth genes sometimes grow it a stage more. */
     @SubscribeEvent
     public static void onCropGrown(CropGrowEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
-        BlockPos farmland = event.getPos().below();
-        if (!Soil.isAdvanced(level, farmland)) return;
-        int use = Soil.needs(event.getState().getBlock()).waterUse();
-        Soil.update(level, farmland, soil -> soil.addWater(-use));
+        BlockPos pos = event.getPos();
+        BlockPos farmland = pos.below();
+        if (Soil.isAdvanced(level, farmland)) {
+            int use = needs(level, pos, event.getOriginalState().getBlock()).waterUse();
+            Soil.update(level, farmland, soil -> soil.addWater(-use));
+        }
+        CropGenes genes = PlantedGenes.get(level, pos);
+        if (genes == null || level.getRandom().nextFloat() >= genes.growthMultiplier() - 1.0F) return;
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof CropBlock crop && !crop.isMaxAge(state)) {
+            level.setBlock(pos, crop.getStateForAge(crop.getAge(state) + 1), Block.UPDATE_CLIENTS);
+        } else if (state.getBlock() instanceof SweetBerryBushBlock && state.getValue(SweetBerryBushBlock.AGE) < SweetBerryBushBlock.MAX_AGE) {
+            level.setBlock(pos, state.setValue(SweetBerryBushBlock.AGE, state.getValue(SweetBerryBushBlock.AGE) + 1), Block.UPDATE_CLIENTS);
+        }
     }
+
+    /** A plant's needs, as its genes (if it was planted with any) change them. */
+    private static CropNeeds needs(ServerLevel level, BlockPos pos, Block block) {
+        CropGenes genes = PlantedGenes.get(level, pos);
+        return genes != null ? genes.adjust(Soil.needs(block)) : Soil.needs(block);
+    }
+
+    // ---- Once a minute ----
 
     private static final int MINUTE = 20 * 60;
     /** Chunks around each player that the once-a-minute pass looks at. */
@@ -53,60 +133,112 @@ public final class FarmingEvents {
 
     /**
      * Once a minute, for advanced soil near players: keep the farmland moist (it never dries to dirt; its water is
-     * tracked instead), and in rain, a unit of water for soil open to the sky.
+     * tracked instead), and in rain, a unit of water for soil open to the sky. Genes of plants that are gone are cleared.
      */
     @SubscribeEvent
     public static void onLevelTick(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level) || level.getGameTime() % MINUTE != 0) return;
-        java.util.Set<Long> done = new java.util.HashSet<>();
+        PLANTING.clear();
+        Set<Long> done = new HashSet<>();
         for (var player : level.players()) {
             int cx = player.blockPosition().getX() >> 4, cz = player.blockPosition().getZ() >> 4;
             for (int x = cx - PASS_RADIUS; x <= cx + PASS_RADIUS; x++) {
                 for (int z = cz - PASS_RADIUS; z <= cz + PASS_RADIUS; z++) {
-                    if (!done.add(net.minecraft.world.level.ChunkPos.pack(x, z))) continue;
-                    net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
+                    if (!done.add(ChunkPos.pack(x, z))) continue;
+                    LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
                     if (chunk != null) passChunk(level, chunk);
                 }
             }
         }
     }
 
-    private static void passChunk(ServerLevel level, net.minecraft.world.level.chunk.LevelChunk chunk) {
-        SoilMap map = chunk.getData(com.mowmaster.projectcookbook.Registry.PCAttachments.SOIL);
-        java.util.List<BlockPos> rained = new java.util.ArrayList<>();
+    private static void passChunk(ServerLevel level, LevelChunk chunk) {
+        PlantedGenes.prune(level, chunk);
+        SoilMap map = chunk.getData(PCAttachments.SOIL);
+        List<BlockPos> rained = new ArrayList<>();
         map.forEach((pos, soil) -> {
             BlockState state = level.getBlockState(pos);
             if (!Soil.isFarmland(state)) return;
             if (state.getValue(FarmlandBlock.MOISTURE) < FarmlandBlock.MAX_MOISTURE) {
                 level.setBlock(pos, state.setValue(FarmlandBlock.MOISTURE, FarmlandBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS);
             }
-            if (level.isRainingAt(pos.above())) {
-                rained.add(pos);
-            }
+            if (level.isRainingAt(pos.above())) rained.add(pos);
         });
         for (BlockPos pos : rained) Soil.update(level, pos, soil -> soil.addWater(1));
     }
 
-    /** Harvest: grown crops' produce (not their seeds) gets a quality from the soil, which gives up nutrients. */
+    // ---- Harvest ----
+
+    /**
+     * A plant broken: grown, its produce gets a quality from advanced soil (which gives up nutrients) and more from yield
+     * genes, and its seeds keep its genes; not grown, what it gives back becomes its seed, with its genes.
+     */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHarvest(BlockDropsEvent event) {
         if (event.isCanceled()) return;
         BlockState state = event.getState();
-        if (!(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)) return;
+        GenePlant plant = GenePlant.of(state);
+        if (plant == null) return;
         ServerLevel level = event.getLevel();
-        BlockPos farmland = event.getPos().below();
-        if (!Soil.isFarmland(level.getBlockState(farmland))) return;
-
-        // Vanilla farmland grows vanilla crops
-        SoilData soil = Soil.get(level, farmland);
-        if (soil == null) return;
+        BlockPos pos = event.getPos();
+        boolean grown = plant.isGrown(state);
+        CropGenes genes = PlantedGenes.find(level, pos);
+        BlockPos farmland = pos.below();
+        boolean onFarmland = Soil.isFarmland(level.getBlockState(farmland));
+        SoilData soil = grown && onFarmland ? Soil.get(level, farmland) : null;
         Player player = event.getBreaker() instanceof Player breaker ? breaker : null;
-        int quality = Soil.harvestQuality(soil, crop, Soil.water(level, farmland, soil), player);
-        for (ItemEntity drop : event.getDrops()) {
-            ItemStack stack = drop.getItem();
-            if (stack.is(Tags.Items.SEEDS)) continue;
-            drop.setItem(QualityHelper.withLevel(stack.copy(), quality));
+        Integer quality = soil != null ? Soil.harvestQuality(soil, plant.block(), Soil.water(level, farmland, soil), player) : null;
+        if (genes == null && quality == null) return;
+
+        List<ItemEntity> entities = event.getDrops();
+        List<ItemStack> drops = new ArrayList<>();
+        for (ItemEntity entity : entities) drops.add(entity.getItem());
+        CropHarvest.apply(drops, plant.block(), genes, grown, quality, level.getRandom());
+        for (int i = 0; i < drops.size(); i++) {
+            if (i < entities.size()) {
+                entities.get(i).setItem(drops.get(i));
+            } else {
+                ItemEntity extra = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drops.get(i));
+                extra.setDefaultPickUpDelay();
+                entities.add(extra);
+            }
         }
-        Soil.update(level, farmland, current -> Soil.afterHarvest(current, crop, Soil.today(level)));
+        // Crops are one block; a vine's genes stay with where it was planted until the vine is gone
+        if (plant instanceof GenePlant.Crop) PlantedGenes.remove(level, pos);
+        if (soil != null && plant instanceof GenePlant.Crop) Soil.update(level, farmland, current -> Soil.afterHarvest(current, plant.block(), Soil.today(level)));
+    }
+
+    /**
+     * Picking sweet or glow berries (right-click) from a plant with genes, or a bush on advanced soil: as vanilla, but
+     * the berries get more from yield genes and a quality from the soil, and a seed with the plant's genes comes too.
+     * False (vanilla picks them) for plain plants.
+     */
+    private static boolean pickBerries(ServerLevel level, BlockPos pos, Player player) {
+        BlockState state = level.getBlockState(pos);
+        GenePlant plant = GenePlant.of(state);
+        if (plant == null || plant instanceof GenePlant.Crop || !plant.isGrown(state)) return false;
+        CropGenes genes = PlantedGenes.find(level, pos);
+        BlockPos farmland = pos.below();
+        SoilData soil = plant == GenePlant.Bush.INSTANCE && Soil.isFarmland(level.getBlockState(farmland)) ? Soil.get(level, farmland) : null;
+        if (genes == null && soil == null) return false;
+
+        Integer quality = soil != null ? Soil.harvestQuality(soil, plant.block(), Soil.water(level, farmland, soil), player) : null;
+        List<ItemStack> drops;
+        BlockState after;
+        if (plant == GenePlant.Bush.INSTANCE) {
+            drops = GenePlant.Bush.INSTANCE.pickAt(state.getValue(SweetBerryBushBlock.AGE), level.getRandom());
+            after = state.setValue(SweetBerryBushBlock.AGE, 1);
+            level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
+        } else {
+            drops = plant.pick(level, pos);
+            after = state.setValue(CaveVines.BERRIES, false);
+            level.playSound(null, pos, SoundEvents.CAVE_VINES_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
+        }
+        CropHarvest.apply(drops, plant.block(), genes, true, quality, level.getRandom());
+        for (ItemStack drop : drops) Block.popResource(level, pos, drop);
+        level.setBlock(pos, after, Block.UPDATE_CLIENTS);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, after));
+        if (soil != null) Soil.update(level, farmland, current -> Soil.afterHarvest(current, plant.block(), Soil.today(level)));
+        return true;
     }
 }

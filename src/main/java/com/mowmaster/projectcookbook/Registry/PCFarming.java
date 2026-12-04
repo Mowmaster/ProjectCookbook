@@ -3,6 +3,8 @@ package com.mowmaster.projectcookbook.Registry;
 import com.mowmaster.projectcookbook.Farming.CompostBinBlock;
 import com.mowmaster.projectcookbook.Farming.CompostItem;
 import com.mowmaster.projectcookbook.Farming.CookbookHoeItem;
+import com.mowmaster.projectcookbook.Farming.CropSticksBlock;
+import com.mowmaster.projectcookbook.Farming.CropSticksItem;
 import com.mowmaster.projectcookbook.Farming.GuideToFarmingItem;
 import com.mowmaster.projectcookbook.Farming.PlantSeedItem;
 import net.minecraft.world.level.block.Blocks;
@@ -59,6 +61,16 @@ public class PCFarming {
     public static final DeferredBlock<CompostBinBlock> COMPOST_BIN = BLOCKS.registerBlock("composter_block", CompostBinBlock::new,
             properties -> properties.mapColor(MapColor.WOOD).strength(0.6F).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> COMPOST_BIN_ITEM = ITEMS.registerSimpleBlockItem("composter_block", COMPOST_BIN);
+
+    // Crop sticks (grow a crop and keep its genes) and breeder sticks (crossbreed it from the crop sticks around it)
+    public static final DeferredBlock<CropSticksBlock> CROP_STICKS = BLOCKS.registerBlock("crop_sticks", properties -> new CropSticksBlock(false, properties),
+            properties -> properties.mapColor(MapColor.WOOD).instabreak().noCollision().sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredBlock<CropSticksBlock> CROP_BREEDER_STICKS = BLOCKS.registerBlock("crop_breeder_sticks", properties -> new CropSticksBlock(true, properties),
+            properties -> properties.mapColor(MapColor.WOOD).instabreak().noCollision().sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<CropSticksItem> CROP_STICKS_ITEM = ITEMS.registerItem("crop_sticks",
+            properties -> new CropSticksItem(CROP_STICKS.get(), properties), properties -> properties.useBlockDescriptionPrefix());
+    public static final DeferredItem<CropSticksItem> CROP_BREEDER_STICKS_ITEM = ITEMS.registerItem("crop_breeder_sticks",
+            properties -> new CropSticksItem(CROP_BREEDER_STICKS.get(), properties), properties -> properties.useBlockDescriptionPrefix());
 
     /** Held: the soil of the farmland or crop being looked at, on the reading HUD (or how it all works). */
     public static final DeferredItem<GuideToFarmingItem> GUIDE_TO_FARMING = ITEMS.registerItem("guide_to_farming",

@@ -66,6 +66,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompostContents>> COMPOST = COMPONENTS.registerComponentType("compost",
             builder -> builder.persistent(CompostContents.CODEC).networkSynchronized(CompostContents.STREAM_CODEC));
 
+    /** A seed's six genes (Farming/CropGenes), from crop sticks; seeds without it are wild. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Farming.CropGenes>> SEED_GENES = COMPONENTS.registerComponentType("seed_genes",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Farming.CropGenes.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Farming.CropGenes.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

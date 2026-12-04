@@ -22,5 +22,6 @@ public class PCClientRenderers {
         event.registerBlockEntityRenderer(PCBlockEntities.CURING_RACK.get(), CuringRackRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.GUIDE_ANIMAL.get(), GuideAnimalRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.COMPOST_BIN.get(), CompostBinRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.CROP_STICKS.get(), CropSticksRenderer::new);
     }
 }

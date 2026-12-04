@@ -21,6 +21,12 @@ public class PCAttachments {
                     .serialize(SoilMap.CODEC.fieldOf("soil"))
                     .build());
 
+    /** Genes of crops planted in farmland from seeds with genes (Farming/PlantedGenes; server only, saved with the chunk). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Farming.PlantedGenes.ChunkGenes>> CROP_GENES = ATTACHMENTS.register("crop_genes",
+            () -> AttachmentType.builder(() -> new com.mowmaster.projectcookbook.Farming.PlantedGenes.ChunkGenes())
+                    .serialize(com.mowmaster.projectcookbook.Farming.PlantedGenes.ChunkGenes.CODEC.fieldOf("crops"))
+                    .build());
+
     /** A player's experience in each skill (Skills). */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<SkillData>> SKILLS = ATTACHMENTS.register("skills",
             () -> AttachmentType.builder(() -> new SkillData())
