@@ -25,7 +25,7 @@ public class CropSticksItem extends BlockItem {
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
         GenePlant plant = GenePlant.of(state);
-        if (plant != null && plant.ageOf(state) >= 0 && Soil.isFarmland(level.getBlockState(pos.below()))) {
+        if (plant != null && plant.ageOf(state) >= 0 && Soil.isSoil(level.getBlockState(pos.below()))) {
             if (!level.isClientSide()) {
                 int age = plant.ageOf(state);
                 CropGenes planted = PlantedGenes.get(level, pos);

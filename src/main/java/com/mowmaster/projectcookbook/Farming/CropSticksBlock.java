@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Crop sticks and breeder sticks, on farmland (CropSticksBlockEntity holds the plant). Right-click with a seed (or a
+ * Crop sticks and breeder sticks, on farmland or a fertilizer block (CropSticksBlockEntity holds the plant). Right-click with a seed (or a
  * carrot, potato, sweet or glow berries...) to plant it; a seed with no genes gets random ones. Right-click a grown plant to pick it: the
  * seed it gives keeps its genes (berry plants stay and grow again). A crop in breeder sticks is crossbred from the crops in the crop sticks around it.
  */
@@ -62,7 +62,7 @@ public class CropSticksBlock extends BaseEntityBlock {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return Soil.isFarmland(level.getBlockState(pos.below()));
+        return Soil.isSoil(level.getBlockState(pos.below()));
     }
 
     @Override
