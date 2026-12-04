@@ -70,6 +70,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Farming.CropGenes>> SEED_GENES = COMPONENTS.registerComponentType("seed_genes",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Farming.CropGenes.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Farming.CropGenes.STREAM_CODEC));
 
+    /** Water in a watering can, in mB (Farming/WateringCanItem). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WATER = COMPONENTS.registerComponentType("water",
+            builder -> builder.persistent(Codec.intRange(0, 1_000_000)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

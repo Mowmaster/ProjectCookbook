@@ -1,5 +1,7 @@
 package com.mowmaster.projectcookbook.PCDataGeneration;
 
+import com.mowmaster.projectcookbook.Farming.WateringCanBlock;
+
 import com.mowmaster.projectcookbook.Cooking.DialStoveBlock;
 import com.mowmaster.projectcookbook.Cooking.DualOvenWarmerBlock;
 import com.mowmaster.projectcookbook.Cooking.StoveBlock;
@@ -99,6 +101,8 @@ public class PCBasicModelProvider extends ModelProvider {
         // Crop sticks: the sticks only; the crop in them is drawn by Client/CropSticksRenderer
         customModelBlock(blockModels, PCFarming.CROP_STICKS.get(), "crop_sticks");
         customModelBlock(blockModels, PCFarming.CROP_BREEDER_STICKS.get(), "crop_breeder_sticks");
+        // Watering cans: a model per fill level (block/wateringcan_<tier>_<level>.json), placed or held
+        for (var can : PCFarming.wateringCans()) wateringCan(blockModels, itemModels, can.get().getBlock(), can.getId().getPath().substring("watering_can_".length()));
 
         // Husbandry
         // The guide-scene animal block is invisible; its blockstate points at an empty model
@@ -196,6 +200,15 @@ public class PCBasicModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(model))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(block, model);
+    }
+
+    private static void wateringCan(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block can, String tier) {
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(can)
+                .with(PropertyDispatch.initial(WateringCanBlock.LEVEL).generate(level -> BlockModelGenerators.plainVariant(block("wateringcan_" + tier + "_" + level))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        Map<Integer, net.minecraft.client.renderer.item.ItemModel.Unbaked> levels = new java.util.HashMap<>();
+        for (int level = 0; level <= 6; level++) levels.put(level, ItemModelUtils.plainModel(block("wateringcan_" + tier + "_" + level)));
+        itemModels.itemModelOutput.accept(can.asItem(), ItemModelUtils.selectBlockItemProperty(WateringCanBlock.LEVEL, levels.get(0), levels));
     }
 
     /** Blockstate and item model pointing at a hand-made block model (block/<name>.json). */

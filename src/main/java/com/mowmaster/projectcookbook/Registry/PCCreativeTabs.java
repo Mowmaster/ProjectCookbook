@@ -116,6 +116,12 @@ public class PCCreativeTabs {
                 output.accept(PCFarming.COMPOST.get());
                 output.accept(PCFarming.CROP_STICKS_ITEM.get());
                 output.accept(PCFarming.CROP_BREEDER_STICKS_ITEM.get());
+                for (var can : PCFarming.wateringCans()) {
+                    output.accept(can.get());
+                    ItemStack full = new ItemStack(can.get());
+                    com.mowmaster.projectcookbook.Farming.WateringCanItem.setWater(full, can.get().capacity());
+                    output.accept(full);
+                }
                 for (var seed : PCFarming.seeds()) output.accept(seed.get());
             })
             .build());

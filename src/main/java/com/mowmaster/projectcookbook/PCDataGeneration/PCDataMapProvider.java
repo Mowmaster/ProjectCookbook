@@ -342,9 +342,9 @@ public class PCDataMapProvider extends DataMapProvider {
         compost.add(Tags.Items.FOODS_RAW_FISH, phosphorus, false);
         compost.add(Items.BONE_MEAL.builtInRegistryHolder(), phosphorus, false);
         compost.add(Tags.Items.FOODS_FRUIT, potassium, false);
-        compost.add(Tags.Items.FLOWERS, potassium, false);
-        compost.add(Tags.Items.FLOWERS_SMALL, potassium, false);
-        compost.add(Tags.Items.FLOWERS_TALL, potassium, false);        compost.add(Tags.Items.CROPS_WHEAT, potassium, false);
+        // Vanilla's flowers tag (small and tall); NeoForge's flower tags are deprecated
+        compost.add(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.withDefaultNamespace("flowers")), potassium, false);
+        compost.add(Tags.Items.CROPS_WHEAT, potassium, false);
         for (Item item : List.of(Items.KELP, Items.DRIED_KELP, Items.STICK, Items.SUGAR_CANE)) {
             compost.add(item.builtInRegistryHolder(), potassium, false);
         }

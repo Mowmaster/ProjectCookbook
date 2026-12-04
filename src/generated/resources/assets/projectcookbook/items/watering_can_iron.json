@@ -1,0 +1,62 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "block_state_property": "level",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:block/wateringcan_iron_0"
+        },
+        "when": "0"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:block/wateringcan_iron_1"
+        },
+        "when": "1"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:block/wateringcan_iron_2"
+        },
+        "when": "2"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:block/wateringcan_iron_3"
+        },
+        "when": "3"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:block/wateringcan_iron_4"
+        },
+        "when": "4"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:block/wateringcan_iron_5"
+        },
+        "when": "5"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:block/wateringcan_iron_6"
+        },
+        "when": "6"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:block/wateringcan_iron_0"
+    },
+    "property": "minecraft:block_state"
+  }
+}

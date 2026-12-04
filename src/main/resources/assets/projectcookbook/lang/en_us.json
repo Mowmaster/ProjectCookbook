@@ -404,7 +404,7 @@
   "soil.projectcookbook.guide.nutrients": "Soil has nitrogen (N), phosphorus (P) and potassium (K). Each crop needs its own mix: wheat N, beetroot P, carrots and potatoes K.",
   "soil.projectcookbook.guide.crops": "A grown crop's quality comes from how much of what it needs the soil has (up to Fine), and each harvest uses some up.",
   "soil.projectcookbook.guide.rotation": "Rotate crops: a different crop than last time is a star better. The same crop again uses half as much more each time (up to 3x).",
-  "soil.projectcookbook.guide.water": "Water is a nutrient too: water nearby keeps soil at 100% next to it (75%, 50%, 25% further out), rain adds a little, and crops use it as they grow. Each crop only grows within the water and climate it likes. Dry soil (under 25%) costs a star.",
+  "soil.projectcookbook.guide.water": "Water is a nutrient too: water nearby keeps soil at 100% next to it (75%, 50%, 25% further out), rain adds a little, and crops use it as they grow. A watering can (filled at water, a bucket a click) adds 10% to each block in its area. Each crop only grows within the water and climate it likes. Dry soil (under 25%) costs a star.",
   "soil.projectcookbook.guide.fallow": "Fallow soil slowly recovers to its natural level.",
   "soil.projectcookbook.guide.skill": "Your Farming skill caps the quality you harvest.",
   "item.projectcookbook.hoe_wood": "Wooden Cookbook Hoe",
@@ -470,5 +470,12 @@
   "soil.projectcookbook.bred": "Crossbred from its neighbours",
   "soil.projectcookbook.breeds_at": "Crossbreeds at stage %s of %s from the crop sticks around it",
   "soil.projectcookbook.guide.sticks": "Seeds with genes keep them wherever they're planted, and so do the seeds of what they grow. Seeds without genes get random ones in crop sticks (4 sticks around a Cookbook hoe; you keep the hoe). Place sticks on farmland, or over a growing crop or berry bush, and plant in them; right-click when grown to pick.",
-  "soil.projectcookbook.guide.breeding": "Genes: G growth, Y yield, H hardy are good; W thirsty, X empty are bad. Breeder sticks (8 sticks around a hoe) crossbreed their plant at half grown from half grown plants in sticks on its 4 sides: each slot takes the heaviest gene around it (bad genes weigh 1, good 0.6) if it outweighs its own."
+  "soil.projectcookbook.guide.breeding": "Genes: G growth, Y yield, H hardy are good; W thirsty, X empty are bad. Breeder sticks (8 sticks around a hoe) crossbreed their plant at half grown from half grown plants in sticks on its 4 sides: each slot takes the heaviest gene around it (bad genes weigh 1, good 0.6) if it outweighs its own.",
+  "block.projectcookbook.watering_can_wood": "Wooden Watering Can",
+  "block.projectcookbook.watering_can_stone": "Stone Watering Can",
+  "block.projectcookbook.watering_can_copper": "Copper Watering Can",
+  "block.projectcookbook.watering_can_iron": "Iron Watering Can",
+  "block.projectcookbook.watering_can_gold": "Golden Watering Can",
+  "block.projectcookbook.watering_can_netherite": "Netherite Watering Can",
+  "tooltip.projectcookbook.watering_can": "Water: %s / %s buckets"
 }

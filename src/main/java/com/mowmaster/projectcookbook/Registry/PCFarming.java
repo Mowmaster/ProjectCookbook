@@ -7,6 +7,10 @@ import com.mowmaster.projectcookbook.Farming.CropSticksBlock;
 import com.mowmaster.projectcookbook.Farming.CropSticksItem;
 import com.mowmaster.projectcookbook.Farming.GuideToFarmingItem;
 import com.mowmaster.projectcookbook.Farming.PlantSeedItem;
+import com.mowmaster.projectcookbook.Farming.WateringCanBlock;
+import com.mowmaster.projectcookbook.Farming.WateringCanItem;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.minecraft.world.level.block.Blocks;
 import com.mowmaster.projectcookbook.PCReferences;
 import net.minecraft.world.item.BlockItem;
@@ -72,6 +76,26 @@ public class PCFarming {
     public static final DeferredItem<CropSticksItem> CROP_BREEDER_STICKS_ITEM = ITEMS.registerItem("crop_breeder_sticks",
             properties -> new CropSticksItem(CROP_BREEDER_STICKS.get(), properties), properties -> properties.useBlockDescriptionPrefix());
 
+    // Watering cans: area as the hoes (radius), capacity in buckets (9 waterings of the area, rounded up; netherite 100)
+    public static final DeferredItem<WateringCanItem> WATERING_CAN_WOOD = wateringCan("watering_can_wood", 0, 1, false);
+    public static final DeferredItem<WateringCanItem> WATERING_CAN_STONE = wateringCan("watering_can_stone", 1, 9, false);
+    public static final DeferredItem<WateringCanItem> WATERING_CAN_COPPER = wateringCan("watering_can_copper", 2, 23, false);
+    public static final DeferredItem<WateringCanItem> WATERING_CAN_IRON = wateringCan("watering_can_iron", 3, 45, false);
+    public static final DeferredItem<WateringCanItem> WATERING_CAN_GOLD = wateringCan("watering_can_gold", 4, 73, false);
+    public static final DeferredItem<WateringCanItem> WATERING_CAN_NETHERITE = wateringCan("watering_can_netherite", 4, 100, true);
+
+    private static DeferredItem<WateringCanItem> wateringCan(String name, int radius, int buckets, boolean fireproof) {
+        DeferredBlock<WateringCanBlock> block = BLOCKS.registerBlock(name, WateringCanBlock::new,
+                properties -> properties.mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noOcclusion());
+        return ITEMS.registerItem(name, properties -> new WateringCanItem(block.get(), radius, buckets, properties),
+                properties -> fireproof ? properties.stacksTo(1).useBlockDescriptionPrefix().fireResistant() : properties.stacksTo(1).useBlockDescriptionPrefix());
+    }
+
+    /** Every watering can, worst to best. */
+    public static List<DeferredItem<WateringCanItem>> wateringCans() {
+        return List.of(WATERING_CAN_WOOD, WATERING_CAN_STONE, WATERING_CAN_COPPER, WATERING_CAN_IRON, WATERING_CAN_GOLD, WATERING_CAN_NETHERITE);
+    }
+
     /** Held: the soil of the farmland or crop being looked at, on the reading HUD (or how it all works). */
     public static final DeferredItem<GuideToFarmingItem> GUIDE_TO_FARMING = ITEMS.registerItem("guide_to_farming",
             GuideToFarmingItem::new, properties -> properties.stacksTo(1));
@@ -79,5 +103,11 @@ public class PCFarming {
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
         ITEMS.register(eventBus);
+        eventBus.addListener(PCFarming::registerCapabilities);
+    }
+
+    /** Pipes can fill placed watering cans (and take water out of them). */
+    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, PCBlockEntities.WATERING_CAN.get(), (can, side) -> can.tank());
     }
 }

@@ -447,6 +447,23 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .pattern("SSS")
                 .unlockedBy(getHasName(PCFarming.HOE_WOOD.get()), has(PCFarming.HOE_WOOD.get()))
                 .save(keepHoe, PCReferences.MODID + ".crop_breeder_sticks");
+        // Watering cans: planks around a bucket, then each tier ringed with 8 of its material; netherite at a smithing table
+        shaped(RecipeCategory.TOOLS, PCFarming.WATERING_CAN_WOOD.get())
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.BUCKET)
+                .pattern("P  ")
+                .pattern("PBP")
+                .pattern("PPP")
+                .unlockedBy(getHasName(Items.BUCKET), has(Items.BUCKET))
+                .save(output, PCReferences.MODID + ".watering_can_wood");
+        ringedHoe(PCFarming.WATERING_CAN_STONE.get(), PCFarming.WATERING_CAN_WOOD.get(), Items.COBBLESTONE);
+        ringedHoe(PCFarming.WATERING_CAN_COPPER.get(), PCFarming.WATERING_CAN_STONE.get(), Items.COPPER_INGOT);
+        ringedHoe(PCFarming.WATERING_CAN_IRON.get(), PCFarming.WATERING_CAN_COPPER.get(), Items.IRON_INGOT);
+        ringedHoe(PCFarming.WATERING_CAN_GOLD.get(), PCFarming.WATERING_CAN_IRON.get(), Items.GOLD_INGOT);
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(PCFarming.WATERING_CAN_GOLD.get()),
+                        tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, PCFarming.WATERING_CAN_NETHERITE.get())
+                .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                .save(output, PCReferences.MODID + ".watering_can_netherite_smithing");
         // Compost bin: a composter and two sticks
         shapeless(RecipeCategory.MISC, PCFarming.COMPOST_BIN_ITEM.get(), 1)
                 .requires(Items.COMPOSTER)

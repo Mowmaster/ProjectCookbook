@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "projectcookbook:water",
+              "minecraft:block_state"
+            ],
+            "source": "block_entity"
+          },
+          "name": "projectcookbook:watering_can_wood"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "projectcookbook:blocks/watering_can_wood"
+}

@@ -61,7 +61,8 @@ public final class SoilReadings {
 
     /** Whether a player holds something that reads soil (the guide, or a Cookbook hoe). */
     public static boolean readsSoil(Player player) {
-        return GuideToFarmingItem.isHeld(player) || player.getMainHandItem().getItem() instanceof CookbookHoeItem || player.getOffhandItem().getItem() instanceof CookbookHoeItem;
+        return GuideToFarmingItem.isHeld(player) || player.getMainHandItem().getItem() instanceof CookbookHoeItem || player.getOffhandItem().getItem() instanceof CookbookHoeItem
+                || player.getMainHandItem().getItem() instanceof WateringCanItem;
     }
 
     // ---- Payloads ----

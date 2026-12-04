@@ -184,6 +184,10 @@ public class PCTooltipEvents {
             lines.add(Component.translatable(PREFIX + "dish", dish.portions()).withStyle(ChatFormatting.GRAY));
         }
 
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Farming.WateringCanItem) {
+            lines.add(com.mowmaster.projectcookbook.Farming.WateringCanItem.waterLine(stack));
+        }
+
         // Seed genes (from crop sticks): "Genes: GGYHWX", and what they do with shift held
         com.mowmaster.projectcookbook.Farming.CropGenes genes = stack.get(PCDataComponents.SEED_GENES.get());
         if (genes != null) {

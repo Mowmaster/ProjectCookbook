@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "projectcookbook:watering_can_gold",
+  "result": {
+    "id": "projectcookbook:watering_can_netherite"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}
