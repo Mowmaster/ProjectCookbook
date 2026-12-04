@@ -1,0 +1,162 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.cooking.cookware.title"
+  },
+  "items": [
+    "projectcookbook:frying_pan_stone",
+    "projectcookbook:frying_pan_copper",
+    "projectcookbook:frying_pan_iron",
+    "projectcookbook:frying_pan_gold",
+    "projectcookbook:frying_pan_netherite",
+    "projectcookbook:cooking_pot_stone",
+    "projectcookbook:cooking_pot_copper",
+    "projectcookbook:cooking_pot_iron",
+    "projectcookbook:cooking_pot_gold",
+    "projectcookbook:cooking_pot_netherite",
+    "projectcookbook:stock_pot_stone",
+    "projectcookbook:stock_pot_copper",
+    "projectcookbook:stock_pot_iron",
+    "projectcookbook:stock_pot_gold",
+    "projectcookbook:stock_pot_netherite"
+  ],
+  "order": 6,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cookware.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "#minecraft:iron_tool_materials",
+        "#minecraft:iron_tool_materials",
+        "minecraft:stick"
+      ],
+      "result": "projectcookbook:frying_pan_iron",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cookware.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "#minecraft:iron_tool_materials",
+        "#minecraft:iron_tool_materials",
+        "#minecraft:iron_tool_materials",
+        "minecraft:bowl"
+      ],
+      "result": "projectcookbook:cooking_pot_iron",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cookware.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:cooking_pot_iron",
+        "#minecraft:iron_tool_materials",
+        "#minecraft:iron_tool_materials",
+        "#minecraft:iron_tool_materials"
+      ],
+      "result": "projectcookbook:stock_pot_iron",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cookware.4"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cookware.5"
+      },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_common[facing=south,lit=true,fuel=4,open=false]",
+      "ticks": 10,
+      "data": {
+        "phase": "running",
+        "fuel": 20000,
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [],
+          "heat": 1.0
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cookware.6"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    }
+  ]
+}

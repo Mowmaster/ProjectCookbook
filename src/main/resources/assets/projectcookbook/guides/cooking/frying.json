@@ -1,0 +1,317 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.cooking.frying.title"
+  },
+  "items": [
+    "projectcookbook:frying_pan_stone",
+    "projectcookbook:frying_pan_copper",
+    "projectcookbook:frying_pan_iron",
+    "projectcookbook:frying_pan_gold",
+    "projectcookbook:frying_pan_netherite"
+  ],
+  "order": 7,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_common[facing=south,lit=true,fuel=4,open=false]",
+      "ticks": 10,
+      "data": {
+        "phase": "running",
+        "fuel": 20000,
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [],
+          "heat": 1.0
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:beef"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [
+            {
+              "input": {
+                "id": "minecraft:beef"
+              },
+              "progress": 100,
+              "cook_ticks": 700,
+              "result": {
+                "id": "minecraft:cooked_beef"
+              }
+            }
+          ],
+          "heat": 1.0
+        }
+      }
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:egg"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [
+            {
+              "input": {
+                "id": "minecraft:beef"
+              },
+              "progress": 160,
+              "cook_ticks": 700,
+              "result": {
+                "id": "minecraft:cooked_beef"
+              }
+            },
+            {
+              "input": {
+                "id": "minecraft:egg"
+              },
+              "progress": 10,
+              "cook_ticks": 200,
+              "result": {
+                "id": "projectcookbook:fried_egg"
+              }
+            }
+          ],
+          "heat": 1.0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.frying.1"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [
+            {
+              "input": {
+                "id": "minecraft:beef"
+              },
+              "progress": 720,
+              "cook_ticks": 700,
+              "result": {
+                "id": "minecraft:cooked_beef"
+              }
+            },
+            {
+              "input": {
+                "id": "minecraft:egg"
+              },
+              "progress": 150,
+              "cook_ticks": 200,
+              "result": {
+                "id": "projectcookbook:fried_egg"
+              }
+            }
+          ],
+          "heat": 1.0
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.frying.2"
+      },
+      "ticks": 140,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [
+            {
+              "input": {
+                "id": "minecraft:egg"
+              },
+              "progress": 150,
+              "cook_ticks": 200,
+              "result": {
+                "id": "projectcookbook:fried_egg"
+              }
+            }
+          ],
+          "heat": 1.0
+        }
+      }
+    },
+    {
+      "type": "item",
+      "id": "steak",
+      "item": "minecraft:cooked_beef",
+      "at": [
+        2.5,
+        3.0,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        2.5,
+        2.1,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.frying.3"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        3.0,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "remove",
+      "id": "steak"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.frying.4"
+      },
+      "ticks": 80,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    }
+  ]
+}

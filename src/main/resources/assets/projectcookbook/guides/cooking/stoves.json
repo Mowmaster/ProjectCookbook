@@ -1,0 +1,150 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.cooking.stoves.title"
+  },
+  "items": [
+    "projectcookbook:stove_poor",
+    "projectcookbook:stove_common",
+    "projectcookbook:stove_fine",
+    "projectcookbook:stove_exquisite"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.stoves.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_poor[facing=south,lit=false,fuel=4]",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_common[facing=south,lit=false,fuel=4,open=false]",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_fine[facing=south,lit=false,dial=off]",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_exquisite[facing=south,lit=false,dial=off]",
+      "ticks": 6
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.stoves.2"
+      },
+      "ticks": 120,
+      "point": [
+        0.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.stoves.3"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.stoves.4"
+      },
+      "ticks": 110,
+      "point": [
+        4.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.stoves.5"
+      },
+      "ticks": 130,
+      "point": [
+        6.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.stoves.6"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

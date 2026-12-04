@@ -1,0 +1,243 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.cooking.dial_stoves.title"
+  },
+  "items": [
+    "projectcookbook:stove_fine",
+    "projectcookbook:stove_exquisite",
+    "projectcookbook:oven_warmer_fine",
+    "projectcookbook:oven_warmer_exquisite",
+    "projectcookbook:syn_gas",
+    "projectcookbook:bottled_lightning"
+  ],
+  "order": 4,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_fine[facing=south,lit=false,dial=off]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:oven_warmer_fine[facing=south,oven_open=false,warmer_open=false]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:oven_warmer_fine[facing=south,oven_open=false,warmer_open=false]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:syn_gas"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.dial_stoves.1"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_fine[facing=south,lit=true,dial=high]",
+      "data": {
+        "phase": "running",
+        "fuel": 8000
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.dial_stoves.2"
+      },
+      "ticks": 60,
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 60
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_fine[facing=south,lit=true,dial=medium]",
+      "data": {
+        "phase": "running",
+        "fuel": 8000
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.dial_stoves.3"
+      },
+      "ticks": 60,
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 60
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_fine[facing=south,lit=true,dial=low]",
+      "data": {
+        "phase": "running",
+        "fuel": 8000
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.dial_stoves.4"
+      },
+      "ticks": 60,
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 60
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.dial_stoves.5"
+      },
+      "ticks": 120,
+      "point": [
+        1.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.dial_stoves.6"
+      },
+      "ticks": 80
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    }
+  ]
+}

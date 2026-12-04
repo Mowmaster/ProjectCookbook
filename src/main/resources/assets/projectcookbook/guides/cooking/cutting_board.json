@@ -1,0 +1,196 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.cooking.cutting_board.title"
+  },
+  "items": [
+    "projectcookbook:cutting_board",
+    "projectcookbook:kitchen_knife"
+  ],
+  "order": 11,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cutting_board.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "#minecraft:wooden_slabs",
+        "minecraft:stick"
+      ],
+      "result": "projectcookbook:cutting_board",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cutting_board.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:iron_ingot",
+        "minecraft:stick"
+      ],
+      "result": "projectcookbook:kitchen_knife",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:cutting_board",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:melon"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cutting_board.3"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        1.2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:kitchen_knife"
+    },
+    {
+      "type": "idle",
+      "ticks": 6
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:kitchen_knife"
+    },
+    {
+      "type": "idle",
+      "ticks": 6
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.2,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:kitchen_knife"
+    },
+    {
+      "type": "idle",
+      "ticks": 6
+    },
+    {
+      "type": "item",
+      "id": "slices",
+      "item": {
+        "id": "minecraft:melon_slice",
+        "count": 9
+      },
+      "at": [
+        2.5,
+        1.8,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        2.5,
+        1.2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cutting_board.4"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        1.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "remove",
+      "id": "slices"
+    }
+  ]
+}

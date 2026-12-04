@@ -1,0 +1,161 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.cooking.heat.title"
+  },
+  "items": [
+    "projectcookbook:stove_poor",
+    "projectcookbook:stove_common",
+    "projectcookbook:stove_fine",
+    "projectcookbook:stove_exquisite"
+  ],
+  "order": 1,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_common[facing=south,lit=false,fuel=4,open=false]",
+      "ticks": 10,
+      "data": {
+        "phase": "cold",
+        "fuel": 0,
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [],
+          "heat": 0.0
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.heat.1"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:coal"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_common[facing=south,lit=true,fuel=4,open=false]",
+      "data": {
+        "phase": "heating",
+        "fuel": 1600,
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [],
+          "heat": 0.3
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.heat.2"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "phase": "running",
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:frying_pan_iron"
+          },
+          "pan": [],
+          "heat": 1.0
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.heat.3"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.heat.4"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.cooking.cast_iron_range.title"
+  },
+  "items": [
+    "projectcookbook:stove_common",
+    "projectcookbook:oven_warmer_common"
+  ],
+  "order": 3,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_common[facing=south,lit=false,fuel=0,open=true]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cast_iron_range.1"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.4,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.4,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:coal"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_common[facing=south,lit=true,fuel=2,open=true]",
+      "data": {
+        "phase": "running",
+        "fuel": 8000
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cast_iron_range.2"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.4,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.4,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:stove_common[facing=south,lit=true,fuel=2,open=false]",
+      "data": {
+        "phase": "running",
+        "fuel": 8000
+      }
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:oven_warmer_common[facing=south,open=false]",
+      "ticks": 8
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:oven_warmer_common[facing=south,open=false]",
+      "ticks": 8
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "state": "projectcookbook:oven_warmer_common[facing=south,open=false]",
+      "ticks": 8
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "projectcookbook:oven_warmer_common[facing=south,open=false]",
+      "ticks": 8
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cast_iron_range.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "highlight",
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        2,
+        2,
+        3
+      ],
+      "color": "#FF8800",
+      "ticks": 110
+    },
+    {
+      "type": "highlight",
+      "from": [
+        3,
+        1,
+        2
+      ],
+      "to": [
+        4,
+        2,
+        3
+      ],
+      "color": "#FF8800",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cast_iron_range.4"
+      },
+      "ticks": 110,
+      "point": [
+        1.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "highlight",
+      "from": [
+        0,
+        1,
+        2
+      ],
+      "to": [
+        1,
+        2,
+        3
+      ],
+      "color": "#FFDD55",
+      "ticks": 110
+    },
+    {
+      "type": "highlight",
+      "from": [
+        4,
+        1,
+        2
+      ],
+      "to": [
+        5,
+        2,
+        3
+      ],
+      "color": "#FFDD55",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cast_iron_range.5"
+      },
+      "ticks": 100,
+      "point": [
+        0.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.cooking.fuels.title"
+  },
+  "items": [
+    "projectcookbook:syn_gas",
+    "projectcookbook:red_water",
+    "projectcookbook:bottled_lightning"
+  ],
+  "order": 5,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:brewing_stand",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.fuels.1"
+      },
+      "ticks": 70,
+      "point": [
+        2.5,
+        1.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 70
+    },
+    {
+      "type": "item",
+      "id": "in",
+      "item": "minecraft:coal_block",
+      "at": [
+        2.5,
+        2.6,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false
+    },
+    {
+      "type": "item",
+      "id": "out",
+      "item": "projectcookbook:syn_gas",
+      "at": [
+        3.6,
+        1.6,
+        2.5
+      ],
+      "ticks": 20,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        2.5,
+        1.4,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.fuels.2"
+      },
+      "ticks": 90,
+      "point": [
+        3.6,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "remove",
+      "id": "in"
+    },
+    {
+      "type": "remove",
+      "id": "out"
+    },
+    {
+      "type": "item",
+      "id": "in",
+      "item": "minecraft:redstone",
+      "at": [
+        2.5,
+        2.6,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false
+    },
+    {
+      "type": "item",
+      "id": "out",
+      "item": "projectcookbook:red_water",
+      "at": [
+        3.6,
+        1.6,
+        2.5
+      ],
+      "ticks": 20,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        2.5,
+        1.4,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.fuels.3"
+      },
+      "ticks": 70,
+      "point": [
+        3.6,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 70
+    },
+    {
+      "type": "remove",
+      "id": "in"
+    },
+    {
+      "type": "remove",
+      "id": "out"
+    },
+    {
+      "type": "item",
+      "id": "in",
+      "item": "minecraft:copper_ingot",
+      "at": [
+        2.5,
+        2.6,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false
+    },
+    {
+      "type": "item",
+      "id": "out",
+      "item": "projectcookbook:bottled_lightning",
+      "at": [
+        3.6,
+        1.6,
+        2.5
+      ],
+      "ticks": 20,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        2.5,
+        1.4,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.fuels.4"
+      },
+      "ticks": 120,
+      "point": [
+        3.6,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "remove",
+      "id": "in"
+    },
+    {
+      "type": "remove",
+      "id": "out"
+    }
+  ]
+}
