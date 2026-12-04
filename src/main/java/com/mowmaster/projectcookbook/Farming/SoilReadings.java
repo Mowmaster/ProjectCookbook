@@ -49,6 +49,16 @@ public final class SoilReadings {
         return Soil.farmlandAt(player.level(), blockHit.getBlockPos());
     }
 
+    /** What the soil HUD asks the server about: a log being looked at (its tree), or the farmland (lookedAtFarmland). */
+    public static @Nullable BlockPos lookedAtReadable(Player player) {
+        HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
+        if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
+                && com.mowmaster.projectcookbook.Arborist.Trees.isLog(player.level().getBlockState(blockHit.getBlockPos()))) {
+            return blockHit.getBlockPos();
+        }
+        return lookedAtFarmland(player);
+    }
+
     /** What the paper shows for the block being looked at: a compost bin's state (the client has it), or the soil. */
     public static List<Component> lookedAtLines(Player player) {
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
@@ -56,7 +66,7 @@ public final class SoilReadings {
                 && player.level().getBlockEntity(blockHit.getBlockPos()) instanceof CompostBinBlockEntity bin) {
             return bin.statusLines();
         }
-        return linesFor(lookedAtFarmland(player));
+        return linesFor(lookedAtReadable(player));
     }
 
     /** Whether a player holds something that reads soil (the guide, or a Cookbook hoe). */

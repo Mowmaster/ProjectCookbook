@@ -159,6 +159,34 @@ public final class Trees {
         return tree == null ? null : tree.genes().orElse(null);
     }
 
+    /** The soil HUD's lines for a tree (looking at one of its logs): its wood, sapling, genes, quality and soil. */
+    public static List<net.minecraft.network.chat.Component> describe(Level level, BlockPos log, Player player) {
+        String key = "tree." + com.mowmaster.projectcookbook.PCReferences.MODID + ".";
+        List<net.minecraft.network.chat.Component> lines = new ArrayList<>();
+        BlockPos base = base(level, log);
+        Identifier wood = WoodTypes.woodOf(level.getBlockState(log).getBlock());
+        lines.add(net.minecraft.network.chat.Component.translatable(key + "title", WoodTypes.name(wood)).withStyle(net.minecraft.ChatFormatting.BOLD));
+        TreeRecords.Tree tree = TreeRecords.get(level, base);
+        if (tree == null) {
+            lines.add(net.minecraft.network.chat.Component.translatable(key + "wild").withStyle(net.minecraft.ChatFormatting.GRAY));
+        } else {
+            lines.add(net.minecraft.network.chat.Component.translatable(key + "grown_from", tree.sapling().getName()).withStyle(net.minecraft.ChatFormatting.GRAY));
+            lines.add(tree.genes().isPresent()
+                    ? net.minecraft.network.chat.Component.translatable(key + "genes", tree.genes().get().describe())
+                    : net.minecraft.network.chat.Component.translatable(key + "no_genes").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+        BlockPos soilPos = soilUnder(level, base);
+        if (soilPos == null) {
+            lines.add(net.minecraft.network.chat.Component.translatable(key + "no_soil").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+            return lines;
+        }
+        Integer quality = quality(level, base, player);
+        if (quality != null) lines.add(net.minecraft.network.chat.Component.translatable(key + "quality", com.mowmaster.projectcookbook.Quality.QualityTier.describe(quality)));
+        lines.add(net.minecraft.network.chat.Component.empty());
+        lines.addAll(Soil.describe(level, soilPos, player));
+        return lines;
+    }
+
     /** A tree's quality: a harvest from the soil it grows from (null if it grows from none). */
     public static @Nullable Integer quality(Level level, BlockPos base, @Nullable Player player) {
         BlockPos soilPos = soilUnder(level, base);

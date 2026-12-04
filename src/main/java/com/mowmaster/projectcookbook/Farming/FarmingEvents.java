@@ -69,8 +69,17 @@ public final class FarmingEvents {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         CropGenes genes = stack.get(PCDataComponents.SEED_GENES.get());
-        if (genes != null && StickCrops.plantFor(stack) != null) PLANTING.put(player.getUUID(), new Planting(genes, level.getGameTime()));
-        else PLANTING.remove(player.getUUID());
+        GenePlant plantable = StickCrops.plantFor(stack);
+        if (genes != null && plantable != null) {
+            PLANTING.put(player.getUUID(), new Planting(genes, level.getGameTime()));
+            // Also checked next tick, without the place event: where the plant would go, if it wasn't there already
+            BlockPos clicked = event.getPos();
+            BlockPos target = level.getBlockState(clicked).canBeReplaced() ? clicked : clicked.relative(event.getFace() != null ? event.getFace() : Direction.UP);
+            GenePlant there = GenePlant.of(level.getBlockState(target));
+            if (there == null || there.block() != plantable.block()) PENDING.add(new Pending(level.dimension(), target.immutable(), plantable.block(), genes, level.getGameTime()));
+        } else {
+            PLANTING.remove(player.getUUID());
+        }
 
         // Picking berries from a bush or vine with genes, or a bush on advanced soil
         if (stack.is(Items.BONE_MEAL)) return;
@@ -78,6 +87,25 @@ public final class FarmingEvents {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
         }
+    }
+
+    /** A planting with genes to check for next tick: if the plant is there then, it gets the genes. */
+    private record Pending(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension, BlockPos pos, Block plant, CropGenes genes, long time) {}
+
+    private static final List<Pending> PENDING = new ArrayList<>();
+
+    @SubscribeEvent
+    public static void onPlantingCheck(LevelTickEvent.Post event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || PENDING.isEmpty()) return;
+        PENDING.removeIf(pending -> {
+            if (pending.dimension() != level.dimension()) return false;
+            if (level.getGameTime() <= pending.time()) return false;
+            GenePlant there = GenePlant.of(level.getBlockState(pending.pos()));
+            if (there != null && there.block() == pending.plant() && PlantedGenes.get(level, pending.pos()) == null) {
+                PlantedGenes.put(level, pending.pos(), there, pending.genes());
+            }
+            return true;
+        });
     }
 
     /** A plant placed by a player: it keeps the genes of the seed they used (none: any old genes there are cleared). */

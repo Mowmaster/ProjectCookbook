@@ -29,7 +29,7 @@ public final class SoilReadingClient {
             return;
         }
         ticks++;
-        BlockPos farmland = SoilReadings.lookedAtFarmland(minecraft.player);
+        BlockPos farmland = SoilReadings.lookedAtReadable(minecraft.player);
         if (farmland == null) {
             lastAsked = null;
             return;

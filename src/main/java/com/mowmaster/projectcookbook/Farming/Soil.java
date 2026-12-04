@@ -260,6 +260,7 @@ public final class Soil {
 
     /** The lines about the soil at a position, or an empty list if it isn't farmland. */
     public static List<Component> describe(Level level, BlockPos farmland, Player player) {
+        if (com.mowmaster.projectcookbook.Arborist.Trees.isLog(level.getBlockState(farmland))) return com.mowmaster.projectcookbook.Arborist.Trees.describe(level, farmland, player);
         List<Component> lines = new ArrayList<>();
         BlockState farmState = level.getBlockState(farmland);
         SoilData soil = get(level, farmland);

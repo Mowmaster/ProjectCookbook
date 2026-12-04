@@ -673,5 +673,12 @@
   "wood.minecraft.pale_oak": "Pale Oak",
   "wood.minecraft.crimson": "Crimson",
   "wood.minecraft.warped": "Warped",
-  "wood.minecraft.bamboo": "Bamboo"
+  "wood.minecraft.bamboo": "Bamboo",
+  "tree.projectcookbook.title": "%s Tree",
+  "tree.projectcookbook.wild": "Wild (not grown from a sapling you planted)",
+  "tree.projectcookbook.grown_from": "Grown from %s",
+  "tree.projectcookbook.genes": "Genes: %s",
+  "tree.projectcookbook.no_genes": "No genes",
+  "tree.projectcookbook.no_soil": "Not growing from advanced soil",
+  "tree.projectcookbook.quality": "Fruit and chips: %s"
 }
