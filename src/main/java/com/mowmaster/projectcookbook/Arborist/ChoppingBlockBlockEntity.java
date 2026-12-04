@@ -17,6 +17,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 /** The logs stacked on a chopping block (one kind, up to a stack). */
 public class ChoppingBlockBlockEntity extends BlockEntity {
     private ItemStack logs = ItemStack.EMPTY;
+    /** Hits on the log on top so far (it splits after enough, by the axe's tier). */
+    private int hits;
 
     public ChoppingBlockBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.CHOPPING_BLOCK.get(), pos, state);
@@ -41,6 +43,16 @@ public class ChoppingBlockBlockEntity extends BlockEntity {
         return count;
     }
 
+    /** One hit on the top log; true once it's had the hits it takes to split. */
+    public boolean hit(int needed) {
+        if (logs.isEmpty()) return false;
+        hits++;
+        setChanged();
+        if (hits < needed) return false;
+        hits = 0;
+        return true;
+    }
+
     /** Takes one log off to split, or empty. */
     public ItemStack takeOne() {
         if (logs.isEmpty()) return ItemStack.EMPTY;
@@ -50,6 +62,7 @@ public class ChoppingBlockBlockEntity extends BlockEntity {
     }
 
     public ItemStack takeAll() {
+        hits = 0;
         ItemStack all = logs;
         logs = ItemStack.EMPTY;
         changed();
@@ -72,12 +85,14 @@ public class ChoppingBlockBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         logs = input.read("logs", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        hits = input.getIntOr("hits", 0);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.store("logs", ItemStack.OPTIONAL_CODEC, logs);
+        output.putInt("hits", hits);
     }
 
     @Override

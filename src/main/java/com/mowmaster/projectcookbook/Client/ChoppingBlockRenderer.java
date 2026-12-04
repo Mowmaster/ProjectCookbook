@@ -46,8 +46,8 @@ public class ChoppingBlockRenderer implements BlockEntityRenderer<ChoppingBlockB
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         if (state.log.isEmpty()) return;
         poseStack.pushPose();
+        // Full size in the "fixed" display is half a block: centred a quarter block up, it stands on the stump's top
         poseStack.translate(0.5F, 10.0F / 16.0F + 0.25F, 0.5F);
-        poseStack.scale(0.5F, 0.5F, 0.5F);
         state.log.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
     }
