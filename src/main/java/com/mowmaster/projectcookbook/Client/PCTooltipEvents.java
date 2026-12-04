@@ -184,6 +184,14 @@ public class PCTooltipEvents {
             lines.add(Component.translatable(PREFIX + "dish", dish.portions()).withStyle(ChatFormatting.GRAY));
         }
 
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Arborist.CaskItem || stack.getItem() instanceof com.mowmaster.projectcookbook.Arborist.WoodPartItem) {
+            Identifier wood = com.mowmaster.projectcookbook.Arborist.WoodItems.wood(stack);
+            if (wood != null) lines.addAll(com.mowmaster.projectcookbook.Arborist.WoodTypes.describe(wood, false, true));
+            if (stack.getItem() instanceof com.mowmaster.projectcookbook.Arborist.CaskItem) {
+                lines.add(Component.translatable(PREFIX + "cask_capacity", com.mowmaster.projectcookbook.Arborist.CaskBlock.CAPACITY / 1000).withStyle(ChatFormatting.DARK_GRAY));
+            }
+        }
+
         if (stack.getItem() instanceof com.mowmaster.projectcookbook.Arborist.WoodChipsItem) {
             Identifier wood = com.mowmaster.projectcookbook.Arborist.WoodChipsItem.wood(stack);
             if (wood != null) lines.addAll(com.mowmaster.projectcookbook.Arborist.WoodTypes.describe(wood, true, false));

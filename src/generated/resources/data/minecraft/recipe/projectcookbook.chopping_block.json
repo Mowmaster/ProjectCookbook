@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:logs",
+    "#minecraft:logs",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "projectcookbook:chopping_block"
+  }
+}

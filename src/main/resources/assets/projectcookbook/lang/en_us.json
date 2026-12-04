@@ -680,5 +680,14 @@
   "tree.projectcookbook.genes": "Genes: %s",
   "tree.projectcookbook.no_genes": "No genes",
   "tree.projectcookbook.no_soil": "Not growing from advanced soil",
-  "tree.projectcookbook.quality": "Fruit and chips: %s"
+  "tree.projectcookbook.quality": "Fruit and chips: %s",
+  "item.projectcookbook.stave": "Stave",
+  "item.projectcookbook.stave.of": "%s Stave",
+  "item.projectcookbook.barrel_lid": "Barrel Lid",
+  "item.projectcookbook.barrel_lid.of": "%s Barrel Lid",
+  "block.projectcookbook.cask": "Cask",
+  "item.projectcookbook.cask.of": "%s Cask",
+  "block.projectcookbook.chopping_block": "Chopping Block",
+  "wood.projectcookbook.mixed": "Wooden",
+  "tooltip.projectcookbook.cask_capacity": "Will hold %s buckets for ageing"
 }

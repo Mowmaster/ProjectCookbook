@@ -434,6 +434,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                         tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCArborist.AXE_NETHERITE.get())
                 .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(output, PCReferences.MODID + ".axe_netherite_smithing");
+        // Chopping block: two logs and a flint (staves, lids and casks are special recipes in data/projectcookbook/recipe)
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCArborist.CHOPPING_BLOCK_ITEM.get(), 1)
+                .requires(ItemTags.LOGS).requires(ItemTags.LOGS).requires(Items.FLINT)
+                .unlockedBy("has_log", has(ItemTags.LOGS))
+                .save(output, PCReferences.MODID + ".chopping_block");
         // Seeds from crops: any crop makes a seed of itself (no traits)
         seedFrom(PCFarming.CARROT_SEEDS.get(), Items.CARROT);
         seedFrom(PCFarming.POTATO_SEEDS.get(), Items.POTATO);

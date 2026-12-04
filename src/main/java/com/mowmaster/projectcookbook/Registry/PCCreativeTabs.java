@@ -119,6 +119,13 @@ public class PCCreativeTabs {
                 output.accept(PCFarming.CROP_STICKS_ITEM.get());
                 output.accept(PCFarming.CROP_BREEDER_STICKS_ITEM.get());
                 for (var axe : PCArborist.axes()) output.accept(axe.get());
+                output.accept(PCArborist.CHOPPING_BLOCK_ITEM.get());
+                for (String wood : new String[] {"oak", "dark_oak", "cherry", "acacia"}) {
+                    net.minecraft.resources.Identifier id = net.minecraft.resources.Identifier.withDefaultNamespace(wood);
+                    output.accept(com.mowmaster.projectcookbook.Arborist.WoodItems.withWood(new ItemStack(PCArborist.CASK_ITEM.get()), id));
+                }
+                output.accept(com.mowmaster.projectcookbook.Arborist.WoodItems.withWood(new ItemStack(PCArborist.STAVE.get()), net.minecraft.resources.Identifier.withDefaultNamespace("oak")));
+                output.accept(com.mowmaster.projectcookbook.Arborist.WoodItems.withWood(new ItemStack(PCArborist.BARREL_LID.get()), net.minecraft.resources.Identifier.withDefaultNamespace("oak")));
                 for (var can : PCFarming.wateringCans()) {
                     output.accept(can.get());
                     ItemStack full = new ItemStack(can.get());

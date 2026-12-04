@@ -96,6 +96,17 @@ public class PCBasicModelProvider extends ModelProvider {
             itemModels.itemModelOutput.accept(axe.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + axe.getId().getPath())));
         }
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCArborist.WOOD_CHIPS.get(), ModelTemplates.FLAT_ITEM);
+        // Woodworking: staves, lids and casks tinted their wood's colour (minecraft:dyed_color; mixed-wood brown otherwise)
+        net.minecraft.client.color.item.Dye woodTint = new net.minecraft.client.color.item.Dye(0xFF9C7A4D);
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCArborist.STAVE.get(),
+                ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/stave"), woodTint));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCArborist.BARREL_LID.get(),
+                ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/barrel_lid"), woodTint));
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(com.mowmaster.projectcookbook.Registry.PCArborist.CASK.get(),
+                BlockModelGenerators.plainVariant(Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/cask"))));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCArborist.CASK_ITEM.get(),
+                ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/cask"), woodTint));
+        customModelBlock(blockModels, com.mowmaster.projectcookbook.Registry.PCArborist.CHOPPING_BLOCK.get(), "chopping_block");
         for (var hoe : PCFarming.hoes()) {
             itemModels.itemModelOutput.accept(hoe.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + hoe.getId().getPath())));
         }

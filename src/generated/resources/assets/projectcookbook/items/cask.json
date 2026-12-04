@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "projectcookbook:block/cask",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -6522291
+      }
+    ]
+  }
+}

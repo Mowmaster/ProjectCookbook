@@ -32,6 +32,14 @@ public class PCRecipeSerializers {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<KeepHoeShapedRecipe>> KEEP_HOE_SHAPED = SERIALIZERS.register("keep_hoe_shaped",
             () -> new RecipeSerializer<>(KeepHoeShapedRecipe.MAP_CODEC, KeepHoeShapedRecipe.STREAM_CODEC));
 
+    /** Staves into planks, lids and casks, keeping their wood (Recipes/WoodworkingRecipes). */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.StavePlanks>> STAVE_PLANKS = SERIALIZERS.register("stave_planks",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.StavePlanks.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.StavePlanks.STREAM_CODEC));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.BarrelLid>> BARREL_LID = SERIALIZERS.register("barrel_lid",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.BarrelLid.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.BarrelLid.STREAM_CODEC));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask>> CASK = SERIALIZERS.register("cask",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);
     }

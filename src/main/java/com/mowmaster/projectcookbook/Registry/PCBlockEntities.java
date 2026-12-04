@@ -50,6 +50,11 @@ public class PCBlockEntities {
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Farming.WateringCanBlockEntity::new,
                     PCFarming.wateringCans().stream().map(can -> (net.minecraft.world.level.block.Block) can.get().getBlock()).collect(java.util.stream.Collectors.toSet())));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Arborist.ChoppingBlockBlockEntity>> CHOPPING_BLOCK = BLOCK_ENTITIES.register("chopping_block",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Arborist.ChoppingBlockBlockEntity::new, Set.of(PCArborist.CHOPPING_BLOCK.get())));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Arborist.CaskBlockEntity>> CASK = BLOCK_ENTITIES.register("cask",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Arborist.CaskBlockEntity::new, Set.of(PCArborist.CASK.get())));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }

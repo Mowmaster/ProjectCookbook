@@ -48,6 +48,28 @@ public final class WoodTypes {
             Map.entry("minecraft:pale_oak", new Profile(Intensity.MILD, List.of("smoky", "light"), List.of()))
     );
 
+    /** What a cask, lid or stave made of more than one wood is: "Wooden". */
+    public static final Identifier MIXED = Identifier.fromNamespaceAndPath(PCReferences.MODID, "mixed");
+    private static final int MIXED_COLOR = 0x9C7A4D;
+
+    /** A wood's colour (its planks' map colour), for tinting staves, lids and casks. */
+    public static int color(Identifier wood) {
+        if (wood.equals(MIXED)) return MIXED_COLOR;
+        Block planks = planks(wood);
+        return planks != null ? planks.defaultMapColor().col : MIXED_COLOR;
+    }
+
+    /** A wood's planks (minecraft:oak: minecraft:oak_planks), or null if it has none. */
+    public static @Nullable Block planks(Identifier wood) {
+        return BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath(wood.getNamespace(), wood.getPath() + "_planks")).orElse(null);
+    }
+
+    /** The wood two things made together are: theirs if it's the same, else mixed. */
+    public static Identifier combine(@Nullable Identifier a, @Nullable Identifier b) {
+        if (a == null) return b == null ? MIXED : b;
+        return b == null || a.equals(b) ? a : MIXED;
+    }
+
     /** The kind of wood a log, wood or stripped block is (minecraft:stripped_oak_log: minecraft:oak). */
     public static Identifier woodOf(Identifier block) {
         String path = block.getPath();
