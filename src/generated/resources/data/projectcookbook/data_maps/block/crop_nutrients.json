@@ -1,5 +1,14 @@
 {
   "values": {
+    "minecraft:bamboo": {
+      "coldest": 0.5,
+      "k": 4,
+      "n": 6,
+      "p": 2,
+      "water_max": 100,
+      "water_min": 30,
+      "water_use": 2
+    },
     "minecraft:beetroots": {
       "coldest": 0.3,
       "hottest": 1.4,
@@ -8,6 +17,16 @@
       "p": 12,
       "water_max": 80,
       "water_min": 30
+    },
+    "minecraft:cactus": {
+      "coldest": 0.8,
+      "hottest": 2.5,
+      "k": 4,
+      "n": 2,
+      "p": 2,
+      "water_max": 40,
+      "water_min": 0,
+      "water_use": 1
     },
     "minecraft:carrots": {
       "coldest": 0.0,
@@ -19,6 +38,24 @@
       "water_min": 35,
       "water_use": 6
     },
+    "minecraft:cave_vines": {
+      "coldest": -1.0,
+      "k": 6,
+      "n": 4,
+      "p": 6,
+      "water_max": 100,
+      "water_min": 0,
+      "water_use": 2
+    },
+    "minecraft:kelp": {
+      "coldest": -1.0,
+      "k": 4,
+      "n": 4,
+      "p": 4,
+      "water_max": 100,
+      "water_min": 0,
+      "water_use": 0
+    },
     "minecraft:melon_stem": {
       "coldest": 0.5,
       "k": 12,
@@ -26,6 +63,16 @@
       "p": 8,
       "water_min": 40,
       "water_use": 6
+    },
+    "minecraft:nether_wart": {
+      "coldest": -1.0,
+      "hottest": 3.0,
+      "k": 4,
+      "n": 4,
+      "p": 6,
+      "water_max": 100,
+      "water_min": 0,
+      "water_use": 2
     },
     "minecraft:potatoes": {
       "coldest": 0.0,
@@ -45,6 +92,15 @@
       "water_max": 85,
       "water_min": 35,
       "water_use": 6
+    },
+    "minecraft:sugar_cane": {
+      "coldest": 0.3,
+      "k": 6,
+      "n": 3,
+      "p": 2,
+      "water_max": 100,
+      "water_min": 40,
+      "water_use": 3
     },
     "minecraft:sweet_berry_bush": {
       "hottest": 1.0,

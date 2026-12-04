@@ -47,6 +47,11 @@ public class SoilMap {
         soil.forEach((pos, data) -> action.accept(BlockPos.of(pos), data));
     }
 
+    /** Forgets a position's soil. Whether there was any. */
+    public boolean remove(BlockPos pos) {
+        return soil.remove(pos.asLong()) != null;
+    }
+
     public void put(BlockPos pos, SoilData data) {
         soil.put(pos.asLong(), data);
     }

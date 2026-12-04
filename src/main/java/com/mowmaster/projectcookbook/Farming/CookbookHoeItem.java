@@ -82,7 +82,7 @@ public class CookbookHoeItem extends Item implements IReadableItem {
         // Vanilla farmland: make it advanced
         if (farmland != null && farmland.equals(pos) && !Soil.isAdvanced(level, farmland)) {
             if (!level.isClientSide()) {
-                Soil.till(level, farmland, tilth(hoe));
+                Soil.till(level, farmland, level.getBlockState(farmland).getBlock() instanceof FertilizerBlock ? FertilizerBlock.TILTH : tilth(hoe));
                 level.playSound(null, farmland, SoundEvents.HOE_TILL.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;

@@ -16,6 +16,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -60,11 +61,56 @@ public final class Soil {
         return state.getBlock() instanceof FarmlandBlock;
     }
 
-    /** The farmland for a clicked or looked-at block: itself, or the farmland under a crop. Null if neither. */
+    /** Whether a block can hold soil (SoilData): farmland, or a fertilizer block. */
+    public static boolean isSoil(BlockState state) {
+        return isFarmland(state) || state.getBlock() instanceof FertilizerBlock;
+    }
+
+    /** The soil (farmland or fertilizer) for a clicked or looked-at block, or a plant: see rootSoil. Null if none. */
     public static @Nullable BlockPos farmlandAt(Level level, BlockPos pos) {
-        if (isFarmland(level.getBlockState(pos))) return pos;
-        BlockPos below = pos.below();
-        return isFarmland(level.getBlockState(below)) ? below : null;
+        return rootSoil(level, pos);
+    }
+
+    /**
+     * The soil block (farmland or fertilizer) a position is, or that the plant there grows from: the block under it,
+     * following sugar cane, cactus, bamboo and kelp down to their base, or for glow berry vines, the block they hang from.
+     * Null if none.
+     */
+    public static @Nullable BlockPos rootSoil(Level level, BlockPos pos) {
+        BlockState plant = level.getBlockState(pos);
+        if (isSoil(plant)) return pos;
+        boolean vine = plant.is(Blocks.CAVE_VINES) || plant.is(Blocks.CAVE_VINES_PLANT);
+        BlockPos at = pos;
+        for (int i = 0; i < 32; i++) {
+            BlockPos next = vine ? at.above() : at.below();
+            BlockState nextState = level.getBlockState(next);
+            if (isSoil(nextState)) return next;
+            if (!(vine || FertilizerBlock.supports(plant)) || !sameStem(plant, nextState)) return null;
+            at = next;
+        }
+        return null;
+    }
+
+    /** Whether two blocks are parts of one plant's stem (a sugar cane column, a kelp or glow berry vine, bamboo...). */
+    public static boolean sameStem(BlockState plant, BlockState other) {
+        Block block = plantOf(plant.getBlock());
+        return block != Blocks.AIR && block == plantOf(other.getBlock());
+    }
+
+    /** The block that stands for a plant (its data map entry and the soil's memory of it): kelp for kelp plant, etc. */
+    public static Block plantOf(Block block) {
+        if (block == Blocks.KELP_PLANT) return Blocks.KELP;
+        if (block == Blocks.CAVE_VINES_PLANT) return Blocks.CAVE_VINES;
+        if (block == Blocks.BAMBOO_SAPLING) return Blocks.BAMBOO;
+        if (block == Blocks.TWISTING_VINES_PLANT) return Blocks.TWISTING_VINES;
+        if (block == Blocks.WEEPING_VINES_PLANT) return Blocks.WEEPING_VINES;
+        return block;
+    }
+
+    /** Forgets the soil at a position (a fertilizer block removed). */
+    public static void clear(Level level, BlockPos pos) {
+        LevelChunk chunk = level.getChunkAt(pos);
+        if (chunk.getData(PCAttachments.SOIL).remove(pos)) chunk.markUnsaved();
     }
 
     /** The advanced soil at a position, with its fallow recovery up to today; null for vanilla farmland. */
@@ -97,6 +143,7 @@ public final class Soil {
     }
 
     public static CropNeeds needs(Block crop) {
+        crop = plantOf(crop);
         CropNeeds needs = crop.builtInRegistryHolder().getData(PCDataMaps.CROP_NUTRIENTS);
         return needs != null && needs.total() > 0 ? needs : CropNeeds.DEFAULT;
     }
@@ -122,6 +169,7 @@ public final class Soil {
 
     /** The quality a crop here would be harvested at by this player (or by no one: Poor 3 stars at best). */
     public static int harvestQuality(SoilData soil, Block crop, int water, @Nullable Player player) {
+        crop = plantOf(crop);
         int level = Math.round(nutrientScore(soil, needs(crop)) / 100.0F * MAX_NUTRIENT_QUALITY);
         // Dry soil (under a quarter full) costs a star
         if (hydrationLevel(water) == 0) level--;
@@ -187,6 +235,7 @@ public final class Soil {
 
     /** The soil after a harvest: the crop's nutrients taken out. */
     public static SoilData afterHarvest(SoilData soil, Block crop, long day) {
+        crop = plantOf(crop);
         CropNeeds needs = needs(crop);
         Identifier id = BuiltInRegistries.BLOCK.getKey(crop);
         float use = useMultiplier(soil, id);
@@ -222,7 +271,7 @@ public final class Soil {
             }
             return lines;
         }
-        lines.add(line("title").withStyle(ChatFormatting.BOLD));
+        lines.add(line(farmState.getBlock() instanceof FertilizerBlock ? "title_fertilizer" : "title").withStyle(ChatFormatting.BOLD));
         lines.add(nutrient("nitrogen", soil.nitrogen()));
         lines.add(nutrient("phosphorus", soil.phosphorus()));
         lines.add(nutrient("potassium", soil.potassium()));
@@ -240,7 +289,7 @@ public final class Soil {
         BlockState above = level.getBlockState(farmland.above());
         CropGenes planted = sticks == null ? PlantedGenes.get(level, farmland.above()) : null;
         Block crop = sticks != null ? sticks.crop()
-                : above.getBlock().builtInRegistryHolder().getData(PCDataMaps.CROP_NUTRIENTS) != null || planted != null ? above.getBlock() : null;
+                : plantOf(above.getBlock()).builtInRegistryHolder().getData(PCDataMaps.CROP_NUTRIENTS) != null || planted != null ? above.getBlock() : null;
         if (crop != null) {
             Identifier id = BuiltInRegistries.BLOCK.getKey(crop);
             lines.add(Component.empty());

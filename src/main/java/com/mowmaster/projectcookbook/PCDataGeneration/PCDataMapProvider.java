@@ -326,6 +326,13 @@ public class PCDataMapProvider extends DataMapProvider {
         crops.add(Blocks.MELON_STEM.builtInRegistryHolder(), new CropNeeds(6, 8, 12, 40, 90, 0.5F, 2.0F, 6), false);
         crops.add(Blocks.PUMPKIN_STEM.builtInRegistryHolder(), new CropNeeds(6, 10, 10, 35, 85, 0.2F, 1.2F, 6), false);
         crops.add(Blocks.SWEET_BERRY_BUSH.builtInRegistryHolder(), new CropNeeds(4, 6, 10, 25, 80, -0.5F, 1.0F, 4), false);
+        // Plants for fertilizer blocks (each block of a sugar cane, cactus, bamboo or kelp column is a harvest)
+        crops.add(Blocks.SUGAR_CANE.builtInRegistryHolder(), new CropNeeds(3, 2, 6, 40, 100, 0.3F, 2.0F, 3), false);
+        crops.add(Blocks.CACTUS.builtInRegistryHolder(), new CropNeeds(2, 2, 4, 0, 40, 0.8F, 2.5F, 1), false);
+        crops.add(Blocks.BAMBOO.builtInRegistryHolder(), new CropNeeds(6, 2, 4, 30, 100, 0.5F, 2.0F, 2), false);
+        crops.add(Blocks.NETHER_WART.builtInRegistryHolder(), new CropNeeds(4, 6, 4, 0, 100, -1.0F, 3.0F, 2), false);
+        crops.add(Blocks.KELP.builtInRegistryHolder(), new CropNeeds(4, 4, 4, 0, 100, -1.0F, 2.0F, 0), false);
+        crops.add(Blocks.CAVE_VINES.builtInRegistryHolder(), new CropNeeds(4, 6, 6, 0, 100, -1.0F, 2.0F, 2), false);
 
         // Compost bin layers: nitrogen (wool, feathers, grass and leaves; meat, which composts four times slower),
         // phosphorus (seeds, bones and bone meal, fish), potassium (fruit, flowers, straw, kelp, sticks)

@@ -74,13 +74,13 @@ public class WateringCanItem extends BlockItem implements IReadableItem {
         stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(WateringCanBlock.LEVEL, WateringCanBlock.levelFor(water, can.capacity)));
     }
 
-    /** The farmland a can (or a Cookbook hoe, of this radius) affects around a centre. */
+    /** The soil (farmland or fertilizer blocks) a can (or a Cookbook hoe, of this radius) affects around a centre. */
     public static List<BlockPos> area(Level level, BlockPos center, int radius) {
         List<BlockPos> area = new ArrayList<>();
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
                 BlockPos pos = center.offset(dx, 0, dz);
-                if (Soil.isFarmland(level.getBlockState(pos))) area.add(pos);
+                if (Soil.isSoil(level.getBlockState(pos))) area.add(pos);
             }
         }
         return area;
@@ -142,7 +142,7 @@ public class WateringCanItem extends BlockItem implements IReadableItem {
                 if (soil.water() >= SoilData.MAX) continue;
                 Soil.update(level, pos, current -> current.addWater(WATER_PER_BLOCK));
             } else {
-                if (state.getValue(FarmlandBlock.MOISTURE) >= FarmlandBlock.MAX_MOISTURE) continue;
+                if (!state.hasProperty(FarmlandBlock.MOISTURE) || state.getValue(FarmlandBlock.MOISTURE) >= FarmlandBlock.MAX_MOISTURE) continue;
                 level.setBlock(pos, state.setValue(FarmlandBlock.MOISTURE, FarmlandBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS);
             }
             water -= MB_PER_BLOCK;

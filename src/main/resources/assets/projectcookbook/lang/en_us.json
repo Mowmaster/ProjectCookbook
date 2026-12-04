@@ -483,5 +483,6 @@
   "tooltip.projectcookbook.compost_bag": "Compost: %s",
   "tooltip.projectcookbook.compost_bag_room": " (you can fill it to %s)",
   "tooltip.projectcookbook.compost_bag_next": "Next: %s",
-  "soil.projectcookbook.guide.fertilizer": "Fertilizer block (compost and dirt): plant berries, sugar cane, kelp, nether wart, cactus, bamboo or saplings on it, with nothing else needed. What grows on it (or glow berries hanging from it) is harvested at Fine quality. Melons and pumpkins get their quality from the soil under their stem."
+  "soil.projectcookbook.guide.fertilizer": "Fertilizer block (compost and dirt): plant berries, sugar cane, kelp, nether wart, cactus, bamboo or saplings on it, with nothing else needed. It's soil like advanced farmland: its nutrients and water are used up by what grows on it (or glow berries hanging from it) and set the quality (up to Fine). Feed it with compost and a watering can. Melons and pumpkins get their quality from the soil under their stem.",
+  "soil.projectcookbook.title_fertilizer": "Fertilizer Block"
 }

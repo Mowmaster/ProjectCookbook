@@ -1,18 +1,15 @@
 package com.mowmaster.projectcookbook.Farming;
 
 import com.mowmaster.projectcookbook.Quality.QualityTier;
-import com.mowmaster.projectcookbook.Skills.Skill;
-import com.mowmaster.projectcookbook.Skills.Skills;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.TriState;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BambooSaplingBlock;
 import net.minecraft.world.level.block.BambooStalkBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CactusBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.KelpBlock;
@@ -21,17 +18,17 @@ import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.Nullable;
 
 /**
- * Fertilizer block (compost and dirt): rich ground that plants which don't grow on farmland can be planted on, needing
- * nothing else (no water for sugar cane, no soul sand for nether wart): sweet berries, sugar cane, kelp, nether wart,
- * cactus, bamboo, saplings, flowers... Glow berry vines can hang from it. What grows on it (or hangs from it) is
- * harvested at Fine quality (as far as the harvester's Farming skill allows). Crops still need farmland.
+ * Fertilizer block (compost and dirt): rich ground for plants that don't grow on farmland, needing nothing else (no
+ * water next to sugar cane, no soul sand for nether wart): sweet berries, sugar cane, kelp, nether wart, cactus,
+ * bamboo, saplings, flowers... Glow berry vines can hang from it. It's soil like advanced farmland (Soil): it has
+ * nutrients and water, which what grows on it (or hangs from it) uses up, and which set the quality of the harvest (up
+ * to Fine 3 stars). Compost, watering cans and rain feed it as they do farmland. Crops still need farmland.
  */
 public class FertilizerBlock extends Block {
-    /** The quality of harvests from plants on it: Fine, 3 stars. */
-    public static final int QUALITY = QualityTier.FINE.lastLevel();
+    /** The best quality it lets a harvest be (its tilth): Fine, 3 stars. */
+    public static final int TILTH = QualityTier.FINE.lastLevel();
 
     public FertilizerBlock(Properties properties) {
         super(properties);
@@ -50,33 +47,17 @@ public class FertilizerBlock extends Block {
         return facing == Direction.UP && supports(plant) ? TriState.TRUE : TriState.DEFAULT;
     }
 
-    /**
-     * Whether the plant at a position grows from a fertilizer block: the block under its stem (sugar cane, cactus, bamboo
-     * and kelp are followed down to their base), or for glow berry vines, the block they hang from.
-     */
-    public static boolean grownOnFertilizer(Level level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        boolean vine = state.is(Blocks.CAVE_VINES) || state.is(Blocks.CAVE_VINES_PLANT);
-        BlockPos at = pos;
-        for (int i = 0; i < 32; i++) {
-            BlockPos next = vine ? at.above() : at.below();
-            BlockState nextState = level.getBlockState(next);
-            if (nextState.getBlock() instanceof FertilizerBlock) return true;
-            if (!sameStem(state, nextState)) return false;
-            at = next;
-        }
-        return false;
+    /** Placed: fresh soil, as freshly tilled farmland (or what it had, if it was here before). */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide() && !oldState.is(this)) Soil.till(level, pos, TILTH);
     }
 
-    private static boolean sameStem(BlockState plant, BlockState other) {
-        if (plant.getBlock() == other.getBlock()) return true;
-        if ((plant.is(Blocks.CAVE_VINES) || plant.is(Blocks.CAVE_VINES_PLANT)) && (other.is(Blocks.CAVE_VINES) || other.is(Blocks.CAVE_VINES_PLANT))) return true;
-        if ((plant.is(Blocks.KELP) || plant.is(Blocks.KELP_PLANT)) && (other.is(Blocks.KELP) || other.is(Blocks.KELP_PLANT))) return true;
-        return (plant.is(Blocks.BAMBOO) || plant.is(Blocks.BAMBOO_SAPLING)) && (other.is(Blocks.BAMBOO) || other.is(Blocks.BAMBOO_SAPLING));
-    }
-
-    /** The quality a harvest from fertilizer gives this player (or no one: Poor 3 stars at best). */
-    public static int quality(@Nullable Player player) {
-        return Math.min(QUALITY, player != null ? Skills.qualityCap(player, Skill.FARMING) : SoilData.DEFAULT_TILTH);
+    /** Removed: its soil goes with it. */
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        if (!(level.getBlockState(pos).getBlock() instanceof FertilizerBlock)) Soil.clear(level, pos);
     }
 }
