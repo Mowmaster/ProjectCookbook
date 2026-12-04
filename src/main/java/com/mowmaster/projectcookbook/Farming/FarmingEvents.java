@@ -114,18 +114,23 @@ public final class FarmingEvents {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof Player player)) return;
         GenePlant plant = GenePlant.of(event.getPlacedBlock());
         if (plant == null) return;
-        Planting planting = PLANTING.remove(player.getUUID());
-        CropGenes genes = planting != null && planting.time() == level.getGameTime() ? planting.genes() : null;
-        // Or from the seed in hand (NeoForge gives the held stack back as it was while this event runs)
-        if (genes == null) {
-            for (ItemStack held : new ItemStack[] {player.getMainHandItem(), player.getOffhandItem()}) {
-                GenePlant planted = StickCrops.plantFor(held);
-                if (planted != null && planted.block() == plant.block() && held.has(PCDataComponents.SEED_GENES.get())) {
-                    genes = held.get(PCDataComponents.SEED_GENES.get());
-                    break;
-                }
+        // Not a planting: the plant was already there and only changed (NeoForge reports every block an item changes as
+        // placed, so bone meal growing a sapling a stage comes here too); its genes stay
+        GenePlant before = GenePlant.of(event.getBlockSnapshot().getState());
+        if (before != null && before.block() == plant.block()) return;
+        // Planted from which hand: an item that plants this (no such item: something else placed it; leave it be)
+        ItemStack seed = null;
+        for (ItemStack held : new ItemStack[] {player.getMainHandItem(), player.getOffhandItem()}) {
+            GenePlant planted = StickCrops.plantFor(held);
+            if (planted != null && planted.block() == plant.block()) {
+                seed = held;
+                break;
             }
         }
+        Planting planting = PLANTING.remove(player.getUUID());
+        if (seed == null && planting == null) return;
+        CropGenes genes = seed != null ? seed.get(PCDataComponents.SEED_GENES.get()) : null;
+        if (genes == null && planting != null && planting.time() == level.getGameTime()) genes = planting.genes();
         if (genes != null) PlantedGenes.put(level, event.getPos(), plant, genes);
         else PlantedGenes.remove(level, event.getPos());
     }
