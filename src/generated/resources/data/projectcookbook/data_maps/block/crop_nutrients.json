@@ -19,6 +19,14 @@
       "water_min": 35,
       "water_use": 6
     },
+    "minecraft:melon_stem": {
+      "coldest": 0.5,
+      "k": 12,
+      "n": 6,
+      "p": 8,
+      "water_min": 40,
+      "water_use": 6
+    },
     "minecraft:potatoes": {
       "coldest": 0.0,
       "hottest": 0.9,
@@ -27,6 +35,24 @@
       "p": 8,
       "water_min": 40,
       "water_use": 6
+    },
+    "minecraft:pumpkin_stem": {
+      "coldest": 0.2,
+      "hottest": 1.2,
+      "k": 10,
+      "n": 6,
+      "p": 10,
+      "water_max": 85,
+      "water_min": 35,
+      "water_use": 6
+    },
+    "minecraft:sweet_berry_bush": {
+      "hottest": 1.0,
+      "k": 10,
+      "n": 4,
+      "p": 6,
+      "water_max": 80,
+      "water_use": 4
     },
     "minecraft:torchflower_crop": {
       "coldest": 0.5,

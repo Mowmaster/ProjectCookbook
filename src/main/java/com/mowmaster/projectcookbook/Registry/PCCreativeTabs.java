@@ -114,6 +114,8 @@ public class PCCreativeTabs {
                 for (var hoe : PCFarming.hoes()) output.accept(hoe.get());
                 output.accept(PCFarming.COMPOST_BIN_ITEM.get());
                 output.accept(PCFarming.COMPOST.get());
+                output.accept(PCFarming.COMPOST_BAG.get());
+                output.accept(PCFarming.FERTILIZER_BLOCK_ITEM.get());
                 output.accept(PCFarming.CROP_STICKS_ITEM.get());
                 output.accept(PCFarming.CROP_BREEDER_STICKS_ITEM.get());
                 for (var can : PCFarming.wateringCans()) {

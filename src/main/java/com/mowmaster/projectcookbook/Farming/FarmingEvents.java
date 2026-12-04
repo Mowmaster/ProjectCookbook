@@ -3,7 +3,9 @@ package com.mowmaster.projectcookbook.Farming;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Registry.PCAttachments;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
+import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -13,7 +15,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
@@ -187,7 +192,8 @@ public final class FarmingEvents {
         boolean onFarmland = Soil.isFarmland(level.getBlockState(farmland));
         SoilData soil = grown && onFarmland ? Soil.get(level, farmland) : null;
         Player player = event.getBreaker() instanceof Player breaker ? breaker : null;
-        Integer quality = soil != null ? Soil.harvestQuality(soil, plant.block(), Soil.water(level, farmland, soil), player) : null;
+        Integer quality = soil != null ? Soil.harvestQuality(soil, plant.block(), Soil.water(level, farmland, soil), player)
+                : grown && FertilizerBlock.grownOnFertilizer(level, pos) ? FertilizerBlock.quality(player) : null;
         if (genes == null && quality == null) return;
 
         List<ItemEntity> entities = event.getDrops();
@@ -209,6 +215,45 @@ public final class FarmingEvents {
     }
 
     /**
+     * Other harvests that get a quality: melons and pumpkins from the soil under the stem they grew on (which gives up
+     * the nutrients), and plants grown on a fertilizer block (sugar cane, cactus, bamboo, kelp, grown nether wart...).
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onOtherHarvest(BlockDropsEvent event) {
+        if (event.isCanceled() || event.getDrops().isEmpty()) return;
+        BlockState state = event.getState();
+        if (GenePlant.of(state) != null) return;
+        ServerLevel level = event.getLevel();
+        BlockPos pos = event.getPos();
+        Player player = event.getBreaker() instanceof Player breaker ? breaker : null;
+        Integer quality = null;
+        if (state.is(Blocks.MELON) || state.is(Blocks.PUMPKIN)) {
+            quality = fromStem(level, pos, state.is(Blocks.MELON) ? Blocks.MELON_STEM : Blocks.PUMPKIN_STEM, player);
+        } else if (FertilizerBlock.supports(state) || state.is(Blocks.KELP_PLANT)) {
+            boolean ripe = !(state.getBlock() instanceof NetherWartBlock) || state.getValue(NetherWartBlock.AGE) >= NetherWartBlock.MAX_AGE;
+            if (ripe && FertilizerBlock.grownOnFertilizer(level, pos)) quality = FertilizerBlock.quality(player);
+        }
+        if (quality == null) return;
+        for (ItemEntity drop : event.getDrops()) drop.setItem(QualityHelper.withLevel(drop.getItem().copy(), quality));
+    }
+
+    /** A melon's or pumpkin's quality from the advanced soil under the stem it grew from (null if none), which gives up nutrients. */
+    private static @Nullable Integer fromStem(ServerLevel level, BlockPos fruit, Block stem, @Nullable Player player) {
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            BlockPos stemPos = fruit.relative(direction);
+            BlockState stemState = level.getBlockState(stemPos);
+            if (!(stemState.getBlock() instanceof AttachedStemBlock) || stemState.getValue(AttachedStemBlock.FACING) != direction.getOpposite()) continue;
+            BlockPos farmland = stemPos.below();
+            SoilData soil = Soil.get(level, farmland);
+            if (soil == null) return null;
+            int quality = Soil.harvestQuality(soil, stem, Soil.water(level, farmland, soil), player);
+            Soil.update(level, farmland, current -> Soil.afterHarvest(current, stem, Soil.today(level)));
+            return quality;
+        }
+        return null;
+    }
+
+    /**
      * Picking sweet or glow berries (right-click) from a plant with genes, or a bush on advanced soil: as vanilla, but
      * the berries get more from yield genes and a quality from the soil, and a seed with the plant's genes comes too.
      * False (vanilla picks them) for plain plants.
@@ -220,9 +265,11 @@ public final class FarmingEvents {
         CropGenes genes = PlantedGenes.find(level, pos);
         BlockPos farmland = pos.below();
         SoilData soil = plant == GenePlant.Bush.INSTANCE && Soil.isFarmland(level.getBlockState(farmland)) ? Soil.get(level, farmland) : null;
-        if (genes == null && soil == null) return false;
+        boolean fertilized = soil == null && FertilizerBlock.grownOnFertilizer(level, pos);
+        if (genes == null && soil == null && !fertilized) return false;
 
-        Integer quality = soil != null ? Soil.harvestQuality(soil, plant.block(), Soil.water(level, farmland, soil), player) : null;
+        Integer quality = soil != null ? Soil.harvestQuality(soil, plant.block(), Soil.water(level, farmland, soil), player)
+                : fertilized ? FertilizerBlock.quality(player) : null;
         List<ItemStack> drops;
         BlockState after;
         if (plant == GenePlant.Bush.INSTANCE) {

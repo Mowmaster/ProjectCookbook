@@ -322,6 +322,10 @@ public class PCDataMapProvider extends DataMapProvider {
         crops.add(Blocks.POTATOES.builtInRegistryHolder(), new CropNeeds(4, 8, 10, 40, 90, 0.0F, 0.9F, 6), false);
         crops.add(Blocks.BEETROOTS.builtInRegistryHolder(), new CropNeeds(4, 12, 4, 30, 80, 0.3F, 1.4F, 5), false);
         crops.add(Blocks.TORCHFLOWER_CROP.builtInRegistryHolder(), new CropNeeds(6, 8, 6, 30, 70, 0.5F, 2.0F, 4), false);
+        // Melons and pumpkins: their quality comes from the soil under the stem
+        crops.add(Blocks.MELON_STEM.builtInRegistryHolder(), new CropNeeds(6, 8, 12, 40, 90, 0.5F, 2.0F, 6), false);
+        crops.add(Blocks.PUMPKIN_STEM.builtInRegistryHolder(), new CropNeeds(6, 10, 10, 35, 85, 0.2F, 1.2F, 6), false);
+        crops.add(Blocks.SWEET_BERRY_BUSH.builtInRegistryHolder(), new CropNeeds(4, 6, 10, 25, 80, -0.5F, 1.0F, 4), false);
 
         // Compost bin layers: nitrogen (wool, feathers, grass and leaves; meat, which composts four times slower),
         // phosphorus (seeds, bones and bone meal, fish), potassium (fruit, flowers, straw, kelp, sticks)

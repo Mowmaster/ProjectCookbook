@@ -1,6 +1,8 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Farming.CompostBagItem;
 import com.mowmaster.projectcookbook.Farming.CompostBinBlock;
+import com.mowmaster.projectcookbook.Farming.FertilizerBlock;
 import com.mowmaster.projectcookbook.Farming.CompostItem;
 import com.mowmaster.projectcookbook.Farming.CookbookHoeItem;
 import com.mowmaster.projectcookbook.Farming.CropSticksBlock;
@@ -61,6 +63,14 @@ public class PCFarming {
 
     /** From a compost bin; what it adds is in projectcookbook:compost. */
     public static final DeferredItem<CompostItem> COMPOST = ITEMS.registerItem("compost", CompostItem::new);
+
+    /** Holds compost like a bundle (100 per Farming level); dyeable. */
+    public static final DeferredItem<CompostBagItem> COMPOST_BAG = ITEMS.registerItem("compost_bag", CompostBagItem::new, properties -> properties.stacksTo(1));
+
+    /** Compost and dirt: ground for berries, sugar cane, kelp, nether wart, saplings..., harvested at Fine quality. */
+    public static final DeferredBlock<FertilizerBlock> FERTILIZER_BLOCK = BLOCKS.registerBlock("fertilizer_block", FertilizerBlock::new,
+            properties -> properties.mapColor(MapColor.DIRT).strength(0.6F).sound(SoundType.ROOTED_DIRT));
+    public static final DeferredItem<BlockItem> FERTILIZER_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("fertilizer_block", FERTILIZER_BLOCK);
 
     public static final DeferredBlock<CompostBinBlock> COMPOST_BIN = BLOCKS.registerBlock("composter_block", CompostBinBlock::new,
             properties -> properties.mapColor(MapColor.WOOD).strength(0.6F).sound(SoundType.WOOD).noOcclusion());

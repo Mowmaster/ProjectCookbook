@@ -431,7 +431,7 @@
   "soil.projectcookbook.rotation": "Rotated crop: a star better",
   "soil.projectcookbook.same_crop": "Same crop again: uses %sx the nutrients",
   "soil.projectcookbook.guide.hoe": "Till with a Cookbook hoe for advanced farmland: vanilla hoes make vanilla farmland, which grows plain crops.",
-  "soil.projectcookbook.guide.compost": "Compost: fill a compost bin (nitrogen: wool, feathers, grass, leaves; phosphorus: seeds, bones, fish; potassium: fruit, flowers, wheat, kelp, sticks). One kind gives +20 of it; an even mix +15 each; other mixes +2 per layer of each.",
+  "soil.projectcookbook.guide.compost": "Compost from a compost bin adds nutrients: right-click advanced farmland with it, or a compost bag (holds 100 per Farming level; right-click compost onto it in your inventory), or hold either in your off hand and use a Cookbook hoe to spread it over the hoe's area.",
   "soil.projectcookbook.guide.spread": "Right-click farmland with compost, or use a Cookbook hoe with compost in your other hand to spread it: wood 1x1 up to gold and netherite 9x9.",
   "soil.projectcookbook.guide.tilling": "The hoe's quality cap is the best the soil grows.",
   "item.projectcookbook.carrot_seeds": "Carrot Seeds",
@@ -477,5 +477,11 @@
   "block.projectcookbook.watering_can_iron": "Iron Watering Can",
   "block.projectcookbook.watering_can_gold": "Golden Watering Can",
   "block.projectcookbook.watering_can_netherite": "Netherite Watering Can",
-  "tooltip.projectcookbook.watering_can": "Water: %s / %s buckets"
+  "tooltip.projectcookbook.watering_can": "Water: %s / %s buckets",
+  "item.projectcookbook.compost_bag": "Compost Bag",
+  "block.projectcookbook.fertilizer_block": "Fertilizer Block",
+  "tooltip.projectcookbook.compost_bag": "Compost: %s",
+  "tooltip.projectcookbook.compost_bag_room": " (you can fill it to %s)",
+  "tooltip.projectcookbook.compost_bag_next": "Next: %s",
+  "soil.projectcookbook.guide.fertilizer": "Fertilizer block (compost and dirt): plant berries, sugar cane, kelp, nether wart, cactus, bamboo or saplings on it, with nothing else needed. What grows on it (or glow berries hanging from it) is harvested at Fine quality. Melons and pumpkins get their quality from the soil under their stem."
 }

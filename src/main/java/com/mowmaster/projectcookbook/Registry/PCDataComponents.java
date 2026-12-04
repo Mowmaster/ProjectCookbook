@@ -74,6 +74,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WATER = COMPONENTS.registerComponentType("water",
             builder -> builder.persistent(Codec.intRange(0, 1_000_000)).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** The compost in a compost bag (Farming/CompostBagContents). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Farming.CompostBagContents>> COMPOST_BAG = COMPONENTS.registerComponentType("compost_bag",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Farming.CompostBagContents.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Farming.CompostBagContents.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

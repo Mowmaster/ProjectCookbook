@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "projectcookbook:item/compost_bag",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -7644629
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

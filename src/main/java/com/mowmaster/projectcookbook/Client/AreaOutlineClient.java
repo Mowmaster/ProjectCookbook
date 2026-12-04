@@ -39,7 +39,7 @@ public final class AreaOutlineClient {
         if (held.getItem() instanceof WateringCanItem can) {
             radius = can.radius();
             color = WATER_COLOR;
-        } else if (held.getItem() instanceof CookbookHoeItem hoe && player.getOffhandItem().getItem() instanceof CompostItem) {
+        } else if (held.getItem() instanceof CookbookHoeItem hoe && (player.getOffhandItem().getItem() instanceof CompostItem || player.getOffhandItem().getItem() instanceof com.mowmaster.projectcookbook.Farming.CompostBagItem)) {
             radius = hoe.radius();
             color = COMPOST_COLOR;
         } else {

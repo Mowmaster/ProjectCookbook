@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "projectcookbook:compost",
+    "L": "minecraft:leather",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "LSL",
+    "LCL",
+    "LLL"
+  ],
+  "result": {
+    "id": "projectcookbook:compost_bag"
+  }
+}

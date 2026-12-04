@@ -98,6 +98,10 @@ public class PCBasicModelProvider extends ModelProvider {
         // The compost bin: the bin only (block/composter_bin); its layers are drawn by Client/CompostBinRenderer
         customModelBlock(blockModels, PCFarming.COMPOST_BIN.get(), "composter_bin");
         itemModels.generateFlatItem(PCFarming.COMPOST.get(), ModelTemplates.FLAT_ITEM);
+        // Compost bag: the hand-made two-layer model (item/compost_bag): the bag dyed (brown undyed), the compost at its top as is
+        itemModels.itemModelOutput.accept(PCFarming.COMPOST_BAG.get(), ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/compost_bag"),
+                new net.minecraft.client.color.item.Dye(0xFF8B5A2B), ItemModelUtils.constantTint(-1)));
+        customModelBlock(blockModels, PCFarming.FERTILIZER_BLOCK.get(), "fertilizer_block");
         // Crop sticks: the sticks only; the crop in them is drawn by Client/CropSticksRenderer
         customModelBlock(blockModels, PCFarming.CROP_STICKS.get(), "crop_sticks");
         customModelBlock(blockModels, PCFarming.CROP_BREEDER_STICKS.get(), "crop_breeder_sticks");

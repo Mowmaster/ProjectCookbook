@@ -184,6 +184,12 @@ public class PCTooltipEvents {
             lines.add(Component.translatable(PREFIX + "dish", dish.portions()).withStyle(ChatFormatting.GRAY));
         }
 
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Farming.CompostBagItem) {
+            lines.add(com.mowmaster.projectcookbook.Farming.CompostBagItem.describe(stack, event.getEntity()));
+            com.mowmaster.projectcookbook.Farming.CompostContents next = com.mowmaster.projectcookbook.Farming.CompostBagItem.next(stack);
+            if (next != null) lines.add(Component.translatable(PREFIX + "compost_bag_next", com.mowmaster.projectcookbook.Farming.CompostItem.describe(next)).withStyle(ChatFormatting.GRAY));
+        }
+
         if (stack.getItem() instanceof com.mowmaster.projectcookbook.Farming.WateringCanItem) {
             lines.add(com.mowmaster.projectcookbook.Farming.WateringCanItem.waterLine(stack));
         }

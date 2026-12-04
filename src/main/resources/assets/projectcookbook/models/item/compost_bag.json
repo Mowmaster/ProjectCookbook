@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "projectcookbook:item/compost_bag",
+    "layer1": "projectcookbook:item/compost_bag_overlay"
+  }
+}

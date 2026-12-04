@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_compost_bag",
+  "result": {
+    "id": "projectcookbook:compost_bag"
+  },
+  "target": "projectcookbook:compost_bag"
+}

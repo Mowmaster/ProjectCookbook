@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * A Cookbook hoe (wood to netherite; no durability). Tilling dirt, grass or a path with it makes advanced farmland
  * (Soil), whose crops get a quality; vanilla hoes make vanilla farmland. Used on vanilla farmland, it makes it advanced.
- * Used on farmland with compost in the off hand, it spreads one compost on each block of advanced soil in an area
+ * Used on farmland with compost (or a compost bag) in the off hand, it spreads one compost on each block of advanced soil in an area
  * (1x1 wood, 3x3 stone, 5x5 copper, 7x7 iron, 9x9 gold and netherite; netherite also adds 5 to each nutrient), skipping
  * soil already full of what the compost adds. Held, it shows the soil being looked at on the reading HUD.
  */
@@ -68,7 +68,7 @@ public class CookbookHoeItem extends Item implements IReadableItem {
         // Compost from the off hand, over an area
         if (farmland != null && player != null && context.getHand() == InteractionHand.MAIN_HAND) {
             ItemStack offhand = player.getOffhandItem();
-            if (offhand.getItem() instanceof CompostItem) {
+            if (offhand.getItem() instanceof CompostItem || offhand.getItem() instanceof CompostBagItem) {
                 if (level.isClientSide()) return InteractionResult.SUCCESS;
                 int used = spreadCompost(level, farmland, offhand, player);
                 if (used > 0) {
@@ -101,19 +101,20 @@ public class CookbookHoeItem extends Item implements IReadableItem {
         return InteractionResult.PASS;
     }
 
-    /** One compost per block of advanced soil in the area that can take it. Returns how many were used. */
-    private int spreadCompost(Level level, BlockPos center, ItemStack compost, Player player) {
+    /**
+     * One compost per block of advanced soil in the area that can take it, from a compost stack or a compost bag (which
+     * may hold more than one kind). Returns how many were used.
+     */
+    private int spreadCompost(Level level, BlockPos center, ItemStack source, Player player) {
+        boolean bag = source.getItem() instanceof CompostBagItem;
         int used = 0;
-        CompostContents contents = CompostItem.contents(compost);
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                if (compost.isEmpty()) return used;
-                BlockPos pos = center.offset(dx, 0, dz);
-                if (!Soil.isFarmland(level.getBlockState(pos))) continue;
-                if (CompostItem.apply(level, pos, contents, bonus)) {
-                    compost.consume(1, player);
-                    used++;
-                }
+        for (BlockPos pos : WateringCanItem.area(level, center, radius)) {
+            CompostContents contents = bag ? CompostBagItem.next(source) : source.isEmpty() ? null : CompostItem.contents(source);
+            if (contents == null) return used;
+            if (CompostItem.apply(level, pos, contents, bonus)) {
+                if (bag) CompostBagItem.useOne(source);
+                else source.consume(1, player);
+                used++;
             }
         }
         return used;

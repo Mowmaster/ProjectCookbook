@@ -464,6 +464,21 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                         tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, PCFarming.WATERING_CAN_NETHERITE.get())
                 .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(output, PCReferences.MODID + ".watering_can_netherite_smithing");
+        // Compost bag: string and leather; fertilizer block: any compost and dirt
+        shaped(RecipeCategory.TOOLS, PCFarming.COMPOST_BAG.get())
+                .define('S', Items.STRING)
+                .define('L', Items.LEATHER)
+                .define('C', PCFarming.COMPOST.get())
+                .pattern("LSL")
+                .pattern("LCL")
+                .pattern("LLL")
+                .unlockedBy(getHasName(PCFarming.COMPOST.get()), has(PCFarming.COMPOST.get()))
+                .save(output, PCReferences.MODID + ".compost_bag");
+        shapeless(RecipeCategory.BUILDING_BLOCKS, PCFarming.FERTILIZER_BLOCK_ITEM.get(), 1)
+                .requires(Items.DIRT)
+                .requires(PCFarming.COMPOST.get())
+                .unlockedBy(getHasName(PCFarming.COMPOST.get()), has(PCFarming.COMPOST.get()))
+                .save(output, PCReferences.MODID + ".fertilizer_block");
         // Compost bin: a composter and two sticks
         shapeless(RecipeCategory.MISC, PCFarming.COMPOST_BIN_ITEM.get(), 1)
                 .requires(Items.COMPOSTER)

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "projectcookbook:block/fertilizer_block"
+    }
+  }
+}
