@@ -43,24 +43,30 @@ public final class Trees {
         return state.is(BlockTags.LEAVES) && !(state.hasProperty(LeavesBlock.PERSISTENT) && state.getValue(LeavesBlock.PERSISTENT));
     }
 
-    /** The bottom of the trunk a log is in: straight down while there's the same kind of log. */
+    /** The bottom of the trunk a log is in: straight down while there's log of the same wood (stripped or not). */
     public static BlockPos base(Level level, BlockPos log) {
-        Block block = level.getBlockState(log).getBlock();
+        Identifier wood = WoodTypes.woodOf(level.getBlockState(log).getBlock());
         BlockPos at = log;
-        for (int i = 0; i < 64 && level.getBlockState(at.below()).is(block); i++) at = at.below();
+        for (int i = 0; i < 64 && sameWood(level.getBlockState(at.below()), wood); i++) at = at.below();
         return at;
+    }
+
+    /** Whether a block is a log (or wood, stripped or not) of this wood. */
+    public static boolean sameWood(BlockState state, Identifier wood) {
+        return isLog(state) && WoodTypes.woodOf(state.getBlock()).equals(wood);
     }
 
     /** A tree's logs and leaves, from one of its logs. */
     public record Tree(BlockPos base, List<BlockPos> logs, List<BlockPos> leaves) {}
 
     /**
-     * The tree a log belongs to: the logs touching it (diagonally too, as branches grow) at or above its trunk's base,
+     * The tree a log belongs to: the logs of its wood (stripped ones too) touching it (diagonally too, as branches grow)
+     * at or above its trunk's base,
      * and the tree leaves around them, out as far as leaves stay attached (their distance from a log).
      */
     public static Tree find(Level level, BlockPos log) {
         BlockPos base = base(level, log);
-        Block logBlock = level.getBlockState(log).getBlock();
+        Identifier wood = WoodTypes.woodOf(level.getBlockState(log).getBlock());
         List<BlockPos> logs = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
@@ -71,13 +77,13 @@ public final class Trees {
             logs.add(at);
             for (BlockPos next : BlockPos.betweenClosed(at.offset(-1, 0, -1), at.offset(1, 1, 1))) {
                 if (next.getY() < base.getY() || seen.contains(next)) continue;
-                if (level.getBlockState(next).is(logBlock)) {
+                if (sameWood(level.getBlockState(next), wood)) {
                     seen.add(next.immutable());
                     queue.add(next.immutable());
                 }
             }
             BlockPos below = at.below();
-            if (below.getY() >= base.getY() && !seen.contains(below) && level.getBlockState(below).is(logBlock)) {
+            if (below.getY() >= base.getY() && !seen.contains(below) && sameWood(level.getBlockState(below), wood)) {
                 seen.add(below);
                 queue.add(below);
             }

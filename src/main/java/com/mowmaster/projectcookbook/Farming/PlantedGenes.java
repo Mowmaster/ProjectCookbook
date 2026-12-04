@@ -86,9 +86,32 @@ public final class PlantedGenes {
         if (chunk.getData(PCAttachments.CROP_GENES).entries.remove(pos.asLong()) != null) chunk.markUnsaved();
     }
 
-    /** Clears entries whose crop is gone (the once-a-minute pass). */
+    /**
+     * Clears entries whose crop is gone (the once-a-minute pass). A sapling that has grown into a tree (a log where it
+     * was) is left for saplingsGrown to pick up.
+     */
     public static void prune(Level level, LevelChunk chunk) {
         ChunkGenes genes = chunk.getData(PCAttachments.CROP_GENES);
-        if (genes.entries.values().removeIf(entry -> !stillThere(level, BlockPos.of(entry.pos()), entry.crop()))) chunk.markUnsaved();
+        if (genes.entries.values().removeIf(entry -> !stillThere(level, BlockPos.of(entry.pos()), entry.crop()) && !grewIntoTree(level, entry))) chunk.markUnsaved();
+    }
+
+    private static boolean grewIntoTree(Level level, Entry entry) {
+        return entry.crop() instanceof net.minecraft.world.level.block.SaplingBlock && level.getBlockState(BlockPos.of(entry.pos())).is(net.minecraft.tags.BlockTags.LOGS);
+    }
+
+    /** A sapling with genes that has grown into a tree. */
+    public record GrownSapling(BlockPos pos, Block sapling, CropGenes genes) {}
+
+    /** The saplings in a chunk that have grown into trees since they were planted (their entries are taken out). */
+    public static List<GrownSapling> saplingsGrown(Level level, LevelChunk chunk) {
+        ChunkGenes genes = chunk.getData(PCAttachments.CROP_GENES);
+        List<GrownSapling> grown = new ArrayList<>();
+        genes.entries.values().removeIf(entry -> {
+            if (!grewIntoTree(level, entry)) return false;
+            grown.add(new GrownSapling(BlockPos.of(entry.pos()), entry.crop(), entry.genes()));
+            return true;
+        });
+        if (!grown.isEmpty()) chunk.markUnsaved();
+        return grown;
     }
 }

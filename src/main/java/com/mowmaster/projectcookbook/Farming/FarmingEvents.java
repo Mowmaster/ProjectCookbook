@@ -87,7 +87,18 @@ public final class FarmingEvents {
         GenePlant plant = GenePlant.of(event.getPlacedBlock());
         if (plant == null) return;
         Planting planting = PLANTING.remove(player.getUUID());
-        if (planting != null && planting.time() == level.getGameTime()) PlantedGenes.put(level, event.getPos(), plant, planting.genes());
+        CropGenes genes = planting != null && planting.time() == level.getGameTime() ? planting.genes() : null;
+        // Or from the seed in hand (NeoForge gives the held stack back as it was while this event runs)
+        if (genes == null) {
+            for (ItemStack held : new ItemStack[] {player.getMainHandItem(), player.getOffhandItem()}) {
+                GenePlant planted = StickCrops.plantFor(held);
+                if (planted != null && planted.block() == plant.block() && held.has(PCDataComponents.SEED_GENES.get())) {
+                    genes = held.get(PCDataComponents.SEED_GENES.get());
+                    break;
+                }
+            }
+        }
+        if (genes != null) PlantedGenes.put(level, event.getPos(), plant, genes);
         else PlantedGenes.remove(level, event.getPos());
     }
 

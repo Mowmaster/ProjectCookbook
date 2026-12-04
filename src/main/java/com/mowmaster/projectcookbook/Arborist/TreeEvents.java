@@ -85,12 +85,29 @@ public final class TreeEvents {
 
     @SubscribeEvent
     public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || GROWING.isEmpty()) return;
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
         GROWING.removeIf(growing -> {
             if (growing.dimension() != level.dimension()) return false;
             if (level.getGameTime() > growing.time() && Trees.isLog(level.getBlockState(growing.pos()))) grown(level, growing);
             return level.getGameTime() > growing.time();
         });
+        // Saplings with genes that grew into trees (however they grew: bone meal, random ticks, other mods)
+        if (level.getGameTime() % 20 == 0) {
+            Set<Long> done = new HashSet<>();
+            for (var player : level.players()) {
+                int cx = player.blockPosition().getX() >> 4, cz = player.blockPosition().getZ() >> 4;
+                for (int x = cx - 6; x <= cx + 6; x++) {
+                    for (int z = cz - 6; z <= cz + 6; z++) {
+                        if (!done.add(net.minecraft.world.level.ChunkPos.pack(x, z))) continue;
+                        var chunk = level.getChunkSource().getChunkNow(x, z);
+                        if (chunk == null) continue;
+                        for (PlantedGenes.GrownSapling sapling : PlantedGenes.saplingsGrown(level, chunk)) {
+                            grown(level, new Growing(level.dimension(), sapling.pos(), sapling.sapling(), sapling.genes(), level.getGameTime()));
+                        }
+                    }
+                }
+            }
+        }
         if (level.getGameTime() % (20 * 60) == 0) {
             for (var player : level.players()) {
                 var chunk = level.getChunkSource().getChunkNow(player.blockPosition().getX() >> 4, player.blockPosition().getZ() >> 4);
@@ -102,6 +119,8 @@ public final class TreeEvents {
     /** A tree just grew from a sapling: remember it, and let its genes shape it. */
     private static void grown(ServerLevel level, Growing growing) {
         BlockPos base = Trees.base(level, growing.pos());
+        // Already seen (the growth event and the check for grown saplings can both find it)
+        if (TreeRecords.get(level, base) != null) return;
         TreeRecords.put(level, base, new TreeRecords.Tree(growing.sapling(), java.util.Optional.ofNullable(growing.genes())));
         PlantedGenes.remove(level, growing.pos());
         if (growing.genes() == null) return;
