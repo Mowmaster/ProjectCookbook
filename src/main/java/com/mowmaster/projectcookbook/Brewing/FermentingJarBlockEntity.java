@@ -348,6 +348,12 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         return stage == Stage.EMPTY || (stage == Stage.FILTERED && drink != null && drink.similar(added));
     }
 
+    /** A still's spirit drips into an empty jar, or one already collecting the same spirit (its quality may shift as the run goes). */
+    public boolean canCollectSpirit(Drink spirit, int amount) {
+        if (room() < amount) return false;
+        return stage == Stage.EMPTY || (stage == Stage.FILTERED && drink != null && drink.kind() == spirit.kind() && drink.fruit().equals(spirit.fruit()));
+    }
+
     public void pourIn(Drink added, int amount, long day) {
         Drink poured = added.unbottled(day);
         if (stage == Stage.EMPTY || drink == null) {
@@ -403,7 +409,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         if (stage != Stage.FILTERED || drink == null || volume < amount) return null;
         Drink drawn = drink;
         volume -= amount;
-        if (volume < BOTTLE) empty();
+        if (volume <= 0) empty();
         else changed();
         return drawn;
     }

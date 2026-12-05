@@ -42,6 +42,10 @@ public class HydrometerItem extends Item implements IReadableItem {
                 && level.getBlockEntity(blockHit.getBlockPos()) instanceof com.mowmaster.projectcookbook.Arborist.CaskBlockEntity cask) {
             return ReadingPaper.of(cask.readings());
         }
+        if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
+                && level.getBlockEntity(blockHit.getBlockPos()) instanceof AlcoholStillBlockEntity still) {
+            return ReadingPaper.of(still.readings());
+        }
         String key = "hydrometer." + PCReferences.MODID + ".";
         return ReadingPaper.of(List.of(
                 Component.translatable("item." + PCReferences.MODID + ".hydrometer").withStyle(ChatFormatting.BOLD),
@@ -50,6 +54,7 @@ public class HydrometerItem extends Item implements IReadableItem {
                 Component.translatable(key + "cider"),
                 Component.translatable(key + "beer"),
                 Component.translatable(key + "wine"),
+                Component.translatable(key + "still"),
                 Component.translatable(key + "yeast"),
                 Component.translatable(key + "fruit"),
                 Component.translatable(key + "filter")));

@@ -449,6 +449,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(ItemTags.WOODEN_SLABS)
                 .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
                 .save(output, PCReferences.MODID + ".fermenting_jar");
+        shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.ALCOHOL_STILL_ITEM.get(), 1)
+                .pattern(" C ").pattern("CBC").pattern("III")
+                .define('C', Items.COPPER_INGOT).define('B', Items.BUCKET).define('I', Items.IRON_INGOT)
+                .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                .save(output, PCReferences.MODID + ".alcohol_still");
         shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.CLAY_JAR_ITEM.get(), 1)
                 .pattern(" C ").pattern("C C").pattern("CCC")
                 .define('C', Items.CLAY_BALL)

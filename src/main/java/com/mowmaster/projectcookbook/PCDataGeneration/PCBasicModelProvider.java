@@ -137,6 +137,10 @@ public class PCBasicModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.CLAY_JAR.get())
                 .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.FermentingJarBlock.LEVEL).generate(level -> BlockModelGenerators.plainVariant(block("clay_jar")))));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCBrewing.CLAY_JAR.get(), block("clay_jar"));
+        // The alcohol still (block/alcohol_still: its spout to the left of its front), turned to face where it was placed
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.ALCOHOL_STILL.get(), BlockModelGenerators.plainVariant(block("alcohol_still")))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCBrewing.ALCOHOL_STILL.get(), block("alcohol_still"));
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);

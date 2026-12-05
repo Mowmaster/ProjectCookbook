@@ -95,6 +95,11 @@ public class PCBrewing {
             properties -> properties.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.0F).sound(SoundType.DECORATED_POT).noOcclusion());
     public static final DeferredItem<BlockItem> CLAY_JAR_ITEM = ITEMS.registerSimpleBlockItem("clay_jar", CLAY_JAR);
 
+    /** Distils finished brews into spirits (and pomace into grappa), over heat, into a fermenting jar beside it. */
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Brewing.AlcoholStillBlock> ALCOHOL_STILL = BLOCKS.registerBlock("alcohol_still", com.mowmaster.projectcookbook.Brewing.AlcoholStillBlock::new,
+            properties -> properties.mapColor(MapColor.COLOR_ORANGE).strength(2.0F).sound(SoundType.COPPER).noOcclusion().requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> ALCOHOL_STILL_ITEM = ITEMS.registerSimpleBlockItem("alcohol_still", ALCOHOL_STILL);
+
     /** Natural yeast: a log with mushrooms growing on it. */
     public static final DeferredItem<Item> YEAST_LOG = ITEMS.registerSimpleItem("yeast_log");
     public static final DeferredItem<HydrometerItem> HYDROMETER = ITEMS.registerItem("hydrometer", HydrometerItem::new, properties -> properties.stacksTo(1));

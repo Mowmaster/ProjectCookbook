@@ -22,7 +22,21 @@ public enum BrewKind implements StringRepresentable {
     /** From white grapes, crushed and pressed. */
     WHITE_WINE("white_wine", 1, 4, 0xE6D47E, 14.0F, 48, 110),
     /** From berries crushed into must (named for its fruit). */
-    FRUIT_WINE("fruit_wine", 1, 4, 0xB0305A, 14.0F, 40, 90);
+    FRUIT_WINE("fruit_wine", 1, 4, 0xB0305A, 14.0F, 40, 90),
+    // Spirits, from the alcohol still (Spirits): distilled from a finished brew, they don't ferment; casks colour and
+    // deepen them slowly, and they keep a long time
+    /** From beer. */
+    WHISKEY("whiskey", 1, 1, Spirits.CLEAR, 40.0F, 120, 600),
+    /** From red or white wine. */
+    BRANDY("brandy", 1, 1, Spirits.CLEAR, 40.0F, 120, 600),
+    /** From cider. */
+    APPLE_BRANDY("apple_brandy", 1, 1, Spirits.CLEAR, 40.0F, 100, 500),
+    /** From mead. */
+    HONEY_SPIRIT("honey_spirit", 1, 1, Spirits.CLEAR, 40.0F, 100, 500),
+    /** From fruit wine (named for its fruit). */
+    FRUIT_BRANDY("fruit_brandy", 1, 1, Spirits.CLEAR, 40.0F, 80, 400),
+    /** From pomace and water. */
+    GRAPPA("grappa", 1, 1, Spirits.CLEAR, 40.0F, 60, 400);
 
     public static final Codec<BrewKind> CODEC = StringRepresentable.fromEnum(BrewKind::values);
 
@@ -76,9 +90,11 @@ public enum BrewKind implements StringRepresentable {
         return color;
     }
 
-    /** The colour cask ageing takes it towards (over 24 days), or -1 if it keeps its own (BrewKind: cider ambers). */
+    /** The colour cask ageing takes it towards (over 24 days), or -1 if it keeps its own (cider and brown spirits amber). */
     public int caskColor() {
-        return this == CIDER ? 0xB8742A : -1;
+        if (this == CIDER) return 0xB8742A;
+        if (this == WHISKEY || this == BRANDY || this == APPLE_BRANDY || this == HONEY_SPIRIT) return Spirits.CASK_AMBER;
+        return -1;
     }
 
     /** Whether a cask softens its fruit flavour (a step every 12 days) where bottles keep it (cider). */
@@ -95,6 +111,12 @@ public enum BrewKind implements StringRepresentable {
             case RED_WINE -> net.minecraft.world.effect.MobEffects.HEALTH_BOOST;
             case WHITE_WINE -> net.minecraft.world.effect.MobEffects.SPEED;
             case FRUIT_WINE -> net.minecraft.world.effect.MobEffects.JUMP_BOOST;
+            case WHISKEY -> net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE;
+            case BRANDY -> net.minecraft.world.effect.MobEffects.ABSORPTION;
+            case APPLE_BRANDY -> net.minecraft.world.effect.MobEffects.HASTE;
+            case HONEY_SPIRIT -> net.minecraft.world.effect.MobEffects.REGENERATION;
+            case FRUIT_BRANDY -> net.minecraft.world.effect.MobEffects.SPEED;
+            case GRAPPA -> net.minecraft.world.effect.MobEffects.RESISTANCE;
         };
     }
 
@@ -105,6 +127,11 @@ public enum BrewKind implements StringRepresentable {
      */
     public boolean isWine() {
         return this == RED_WINE || this == WHITE_WINE || this == FRUIT_WINE;
+    }
+
+    /** A spirit from the still (it can be distilled once more, but not fermented). */
+    public boolean isSpirit() {
+        return ordinal() >= WHISKEY.ordinal();
     }
 
     /** Whether it ferments on its skins (red and fruit wines): filtering it leaves pomace. */
