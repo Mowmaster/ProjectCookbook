@@ -38,6 +38,10 @@ public class HydrometerItem extends Item implements IReadableItem {
                 && level.getBlockEntity(blockHit.getBlockPos()) instanceof FermentingJarBlockEntity jar) {
             return ReadingPaper.of(jar.readings());
         }
+        if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
+                && level.getBlockEntity(blockHit.getBlockPos()) instanceof com.mowmaster.projectcookbook.Arborist.CaskBlockEntity cask) {
+            return ReadingPaper.of(cask.readings());
+        }
         String key = "hydrometer." + PCReferences.MODID + ".";
         return ReadingPaper.of(List.of(
                 Component.translatable("item." + PCReferences.MODID + ".hydrometer").withStyle(ChatFormatting.BOLD),

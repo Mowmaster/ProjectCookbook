@@ -218,16 +218,16 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         if (player != null) quality = Math.min(quality, Skills.qualityCap(player, Skill.BREWING));
         quality = QualityTier.clampLevel(quality);
         Optional<FruitIntensity> intensity = fruit != null ? Optional.ofNullable(FruitIntensity.ofDays(fruitDays())) : Optional.empty();
-        drink = new Drink(kind, abv(), sugarLeft(), Optional.ofNullable(fruit), intensity, quality, yeast, color());
+        drink = Drink.fresh(kind, abv(), sugarLeft(), Optional.ofNullable(fruit), intensity, quality, yeast, color());
         stage = Stage.FILTERED;
         changed();
     }
 
-    /** Draws a bottle's worth of the finished drink, or null. */
-    public @Nullable Drink draw() {
-        if (stage != Stage.FILTERED || drink == null || volume < BOTTLE) return null;
+    /** Draws this much (a bottle's, a bucket's) of the finished drink, or null if there isn't that much. */
+    public @Nullable Drink draw(int amount) {
+        if (stage != Stage.FILTERED || drink == null || volume < amount) return null;
         Drink drawn = drink;
-        volume -= BOTTLE;
+        volume -= amount;
         if (volume < BOTTLE) empty();
         else changed();
         return drawn;
@@ -280,7 +280,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         lines.add(Component.translatable(key + "stage." + stage.name().toLowerCase()).withStyle(ChatFormatting.YELLOW));
         if (stage == Stage.FILTERED && drink != null) {
             lines.add(drink.name().copy().withStyle(ChatFormatting.UNDERLINE));
-            lines.addAll(drink.describe());
+            lines.addAll(drink.describe(level != null ? Ageing.today(level) : 0L));
             lines.add(QualityTier.describe(drink.quality()));
             return lines;
         }

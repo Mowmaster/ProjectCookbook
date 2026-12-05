@@ -16,6 +16,9 @@ public class PCMobEffects {
     public static final DeferredHolder<MobEffect, SatiatedEffect> SATIATED = EFFECTS.register("satiated", SatiatedEffect::new);
     public static final DeferredHolder<MobEffect, HeartyEffect> HEARTY = EFFECTS.register("hearty", HeartyEffect::new);
 
+    /** From deep, well aged drinks: hits heal you (Brewing/LifestealEffect). */
+    public static final DeferredHolder<MobEffect, com.mowmaster.projectcookbook.Brewing.LifestealEffect> LIFESTEAL = EFFECTS.register("lifesteal", com.mowmaster.projectcookbook.Brewing.LifestealEffect::new);
+
     public static void register(IEventBus eventBus) {
         EFFECTS.register(eventBus);
     }

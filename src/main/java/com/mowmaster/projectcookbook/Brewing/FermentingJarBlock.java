@@ -148,13 +148,14 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
             }
             return InteractionResult.SUCCESS;
         }
-        // Bottle it
-        if (stack.is(Items.GLASS_BOTTLE) && jar.stage() == FermentingJarBlockEntity.Stage.FILTERED) {
+        // Bottle it, or take a bucket of it (to fill a cask)
+        if ((stack.is(Items.GLASS_BOTTLE) || stack.is(Items.BUCKET)) && jar.stage() == FermentingJarBlockEntity.Stage.FILTERED) {
+            boolean bucket = stack.is(Items.BUCKET);
             if (server) {
-                Drink drink = jar.draw();
+                Drink drink = jar.draw(bucket ? FermentingJarBlockEntity.BUCKET : FermentingJarBlockEntity.BOTTLE);
                 if (drink == null) return InteractionResult.FAIL;
-                give(player, hand, stack, DrinkItem.of(drink));
-                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+                give(player, hand, stack, bucket ? DrinkBucketItem.of(drink) : DrinkItem.of(drink, Ageing.today(level)));
+                level.playSound(null, pos, bucket ? SoundEvents.BUCKET_FILL : SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
         }

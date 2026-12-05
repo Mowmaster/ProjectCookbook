@@ -37,8 +37,37 @@ public class PCBrewing {
     public static final DeferredItem<DrinkItem> DRINK_BOTTLE = ITEMS.registerItem("drink_bottle", DrinkItem::new,
             properties -> properties.stacksTo(16).component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.DYED_COLOR, true)));
 
+    /** A bucket of a finished drink, to fill a cask with. */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.DrinkBucketItem> DRINK_BUCKET = ITEMS.registerItem("drink_bucket", com.mowmaster.projectcookbook.Brewing.DrinkBucketItem::new,
+            properties -> properties.stacksTo(1)
+                    .component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.DYED_COLOR, true)));
+
+    // ---- The drink fluid: what pipes carry out of (and into) casks; each stack carries its drink (projectcookbook:drink) ----
+
+    public static final DeferredRegister<net.neoforged.neoforge.fluids.FluidType> FLUID_TYPES = DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.FLUID_TYPES, PCReferences.MODID);
+    public static final DeferredRegister<net.minecraft.world.level.material.Fluid> FLUIDS = DeferredRegister.create(net.minecraft.core.registries.Registries.FLUID, PCReferences.MODID);
+
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.neoforged.neoforge.fluids.FluidType, net.neoforged.neoforge.fluids.FluidType> DRINK_FLUID_TYPE = FLUID_TYPES.register("drink",
+            () -> new net.neoforged.neoforge.fluids.FluidType(net.neoforged.neoforge.fluids.FluidType.Properties.create().descriptionId("fluid." + PCReferences.MODID + ".drink").density(1000).viscosity(1200)));
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.material.Fluid, net.neoforged.neoforge.fluids.BaseFlowingFluid.Source> DRINK_FLUID = FLUIDS.register("drink",
+            () -> new net.neoforged.neoforge.fluids.BaseFlowingFluid.Source(drinkFluidProperties()));
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.material.Fluid, net.neoforged.neoforge.fluids.BaseFlowingFluid.Flowing> DRINK_FLOWING = FLUIDS.register("flowing_drink",
+            () -> new net.neoforged.neoforge.fluids.BaseFlowingFluid.Flowing(drinkFluidProperties()));
+
+    private static net.neoforged.neoforge.fluids.BaseFlowingFluid.Properties drinkFluidProperties() {
+        return new net.neoforged.neoforge.fluids.BaseFlowingFluid.Properties(DRINK_FLUID_TYPE, DRINK_FLUID, DRINK_FLOWING);
+    }
+
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
         ITEMS.register(eventBus);
+        FLUID_TYPES.register(eventBus);
+        FLUIDS.register(eventBus);
+        eventBus.addListener(PCBrewing::registerCapabilities);
+    }
+
+    /** Pipes can fill casks with the drink fluid, and draw it (aged) out of them. */
+    private static void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, PCBlockEntities.CASK.get(), (cask, side) -> cask.tank());
     }
 }

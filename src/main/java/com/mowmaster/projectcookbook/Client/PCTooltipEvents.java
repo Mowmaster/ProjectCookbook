@@ -198,7 +198,10 @@ public class PCTooltipEvents {
         }
 
         com.mowmaster.projectcookbook.Brewing.Drink drink = stack.get(PCDataComponents.DRINK.get());
-        if (drink != null) lines.addAll(drink.describe());
+        if (drink != null) {
+            Level clientLevel = net.minecraft.client.Minecraft.getInstance().level;
+            lines.addAll(drink.describe(clientLevel != null ? com.mowmaster.projectcookbook.Brewing.Ageing.today(clientLevel) : 0L));
+        }
 
         if (stack.getItem() instanceof com.mowmaster.projectcookbook.Farming.CompostBagItem) {
             lines.add(com.mowmaster.projectcookbook.Farming.CompostBagItem.describe(stack, event.getEntity()));

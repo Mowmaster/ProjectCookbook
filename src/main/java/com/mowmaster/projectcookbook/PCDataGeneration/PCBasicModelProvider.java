@@ -114,6 +114,8 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.YEAST_LOG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HYDROMETER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.FILTER_CLOTH.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BUCKET.get(),
+                ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bucket"), ItemModelUtils.constantTint(-1), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BOTTLE.get(),
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bottle"), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
         // Our trees (hand-made models in block/trees: column logs, cube planks and leaves, cross saplings)

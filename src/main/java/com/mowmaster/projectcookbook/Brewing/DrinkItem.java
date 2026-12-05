@@ -1,7 +1,6 @@
 package com.mowmaster.projectcookbook.Brewing;
 
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
-import com.mowmaster.projectcookbook.Quality.QualityTier;
 import com.mowmaster.projectcookbook.Registry.PCBrewing;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import net.minecraft.core.component.DataComponents;
@@ -10,8 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -23,9 +20,8 @@ import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A bottle of a finished drink (projectcookbook:drink), its liquid in the drink's colour. Drunk: for now, mead
- * regenerates (longer the stronger and better it is), and strong drinks (12% or more) make you a little dizzy.
- * Ageing (casks, bottles) and richer effects come next.
+ * A bottle of a finished drink (projectcookbook:drink), its liquid in the drink's colour. It keeps ageing in the bottle
+ * (slowly: Ageing). Drunk, it does what DrinkEffects says, for the drink as it is that day.
  */
 public class DrinkItem extends Item {
     public DrinkItem(Properties properties) {
@@ -36,7 +32,9 @@ public class DrinkItem extends Item {
         return stack.get(PCDataComponents.DRINK.get());
     }
 
-    public static ItemStack of(Drink drink) {
+    /** A bottle of this drink, bottled on this day (bottle ageing counts on from it). */
+    public static ItemStack of(Drink drink, long day) {
+        drink = drink.bottled(day);
         ItemStack stack = new ItemStack(PCBrewing.DRINK_BOTTLE.get());
         stack.set(PCDataComponents.DRINK.get(), drink);
         stack.set(DataComponents.DYED_COLOR, new DyedItemColor(drink.color()));
@@ -68,12 +66,7 @@ public class DrinkItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         Drink drink = drink(stack);
-        if (drink != null && level instanceof ServerLevel) {
-            int quality = QualityTier.fromLevel(drink.quality()).ordinal();
-            int seconds = Math.round((5 + drink.abv() * 2) * (1.0F + 0.25F * quality));
-            entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, seconds * 20, 0));
-            if (drink.abv() >= 12.0F) entity.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
-        }
+        if (drink != null && level instanceof ServerLevel) DrinkEffects.apply(entity, drink, Ageing.today(level));
         entity.playSound(SoundEvents.GENERIC_DRINK.value(), 1.0F, 1.0F);
         if (entity instanceof Player player && player.getAbilities().instabuild) return stack;
         stack.shrink(1);

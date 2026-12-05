@@ -73,12 +73,12 @@ public class PCDataMapProvider extends DataMapProvider {
         sugars.add(Items.HONEY_BOTTLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.MEAD, 100, 80), false);
         // Fruit to flavour a brew after primary fermentation: volume, sugar, colour
         var fruits = builder(PCDataMaps.BREW_FRUITS);
-        fruits.add(Items.SWEET_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 3, 0xA0223A), false);
-        fruits.add(Items.GLOW_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 4, 0xF0A030), false);
-        fruits.add(Items.APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 6, 0xD8C060), false);
-        fruits.add(Items.MELON_SLICE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(40, 3, 0xE85A5A), false);
-        fruits.add(Items.CHORUS_FRUIT.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 3, 0x9A6AB0), false);
-        fruits.add(Items.GOLDEN_APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 10, 0xF2D24A), false);
+        fruits.add(Items.SWEET_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 3, 0xA0223A, Optional.of(net.minecraft.world.effect.MobEffects.RESISTANCE)), false);
+        fruits.add(Items.GLOW_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 4, 0xF0A030, Optional.of(net.minecraft.world.effect.MobEffects.NIGHT_VISION)), false);
+        fruits.add(Items.APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 6, 0xD8C060, Optional.of(net.minecraft.world.effect.MobEffects.SPEED)), false);
+        fruits.add(Items.MELON_SLICE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(40, 3, 0xE85A5A, Optional.of(net.minecraft.world.effect.MobEffects.HEALTH_BOOST)), false);
+        fruits.add(Items.CHORUS_FRUIT.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 3, 0x9A6AB0, Optional.of(net.minecraft.world.effect.MobEffects.SLOW_FALLING)), false);
+        fruits.add(Items.GOLDEN_APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 10, 0xF2D24A, Optional.of(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)), false);
     }
 
     private void qualityTools() {

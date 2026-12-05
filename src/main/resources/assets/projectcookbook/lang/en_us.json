@@ -859,5 +859,21 @@
   "hydrometer.projectcookbook.mead": "Mead: 4 honey bottles to a bucket of water (about 23% sugar, 12.5% alcohol). More honey: sweeter or stronger.",
   "hydrometer.projectcookbook.yeast": "Yeast starts it: natural (a yeast log and mushroom; may fail, may add quality) or regular (fermented spider eye; reliable).",
   "hydrometer.projectcookbook.fruit": "After 2 days fruit can go in; 2 to 4 more days, from crisp to intense. Primary is fully done by day 6.",
-  "hydrometer.projectcookbook.filter": "Finish with a filter cloth, then bottle it."
+  "hydrometer.projectcookbook.filter": "Finish with a filter cloth, then bottle it, or take buckets of it to age in a cask (every 6 days: stronger, deeper, more of the wood).",
+  "item.projectcookbook.drink_bucket": "Bucket of Drink",
+  "item.projectcookbook.drink_bucket.of": "Bucket of %s",
+  "fluid.projectcookbook.drink": "Drink",
+  "effect.projectcookbook.lifesteal": "Lifesteal",
+  "drink.projectcookbook.aged": "Aged: %s days in cask, %s in bottle",
+  "drink.projectcookbook.depth.0": "Flavour: young",
+  "drink.projectcookbook.depth.1": "Flavour: rounded",
+  "drink.projectcookbook.depth.2": "Flavour: deep",
+  "drink.projectcookbook.depth.3": "Flavour: complex",
+  "drink.projectcookbook.depth.4": "Flavour: profound",
+  "drink.projectcookbook.notes": "%s cask: %s",
+  "drink.projectcookbook.past_peak": "Past its peak",
+  "drink.projectcookbook.turned": "It has turned",
+  "cask.projectcookbook.empty": "Empty: pour in bottles or buckets of a finished drink",
+  "cask.projectcookbook.volume": "%s / %s mB",
+  "cask.projectcookbook.still_filling": "More of the same brew can go in for its first day"
 }
