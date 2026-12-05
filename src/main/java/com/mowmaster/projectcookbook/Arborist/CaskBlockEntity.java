@@ -38,8 +38,9 @@ import java.util.List;
 /**
  * A cask: its wood (its colour, and the notes it gives what ages in it) and the drink ageing in it, up to 8 buckets of
  * one brew. The drink is kept as it went in (base) with the day clock it was filled at; what comes out (bottles,
- * buckets, pipes) is it with its cask days added (Ageing). More of the same brew can go in until it has started ageing
- * (a day). Pipes see it as a tank of the drink fluid (projectcookbook:drink, carrying the drink as it is now).
+ * buckets, pipes) is it with its cask days added (Ageing). Drinks that can't be told apart (Drink.similar) can be poured
+ * in on top, any time: they're mixed, their alcohol, quality and ageing averaged (Drink.blend). Pipes see it as a tank of
+ * the drink fluid (projectcookbook:drink, carrying the drink as it is now); they can only add more of exactly that.
  */
 public class CaskBlockEntity extends BlockEntity implements ITintHolder {
     public static final int CAPACITY = CaskBlock.CAPACITY;
@@ -85,19 +86,20 @@ public class CaskBlockEntity extends BlockEntity implements ITintHolder {
         return base == null ? null : base.casked(caskDays(), wood);
     }
 
-    /** Whether this drink can go in: it's empty, or it's the same brew and hasn't started ageing yet. */
+    /** Whether this drink can go in: it's empty, or what's in it can't be told apart from it (Drink.similar). */
     public boolean canAdd(Drink drink, int amount) {
         if (room() < amount) return false;
-        return base == null || (base.sameBrew(drink) && caskDays() < 1.0F);
+        Drink now = drink();
+        return now == null || now.similar(drink);
     }
 
-    /** Pours a drink in (from a bottle or bucket). */
+    /** Pours a drink in (from a bottle or bucket): into an empty cask, or mixed with what's there (Drink.blend). */
     public void add(Drink drink, int amount) {
         if (!canAdd(drink, amount) || level == null) return;
-        if (base == null) {
-            base = drink.unbottled(Ageing.today(level));
-            filledAt = clock();
-        }
+        long day = Ageing.today(level);
+        Drink now = drink();
+        base = now == null ? drink.unbottled(day) : now.blend(volume(), drink, amount, day);
+        filledAt = clock();
         syncTank(volume() + amount);
         changed();
     }
@@ -137,7 +139,7 @@ public class CaskBlockEntity extends BlockEntity implements ITintHolder {
         public boolean isValid(int index, FluidResource resource) {
             if (!resource.is(PCBrewing.DRINK_FLUID_TYPE.get())) return false;
             Drink drink = resource.getComponents().get(PCDataComponents.DRINK.get());
-            return drink != null && (base == null || (base.sameBrew(drink) && caskDays() < 1.0F) || resource.equals(getResource(0)));
+            return drink != null && (base == null || resource.equals(getResource(0)));
         }
 
         @Override
@@ -179,7 +181,6 @@ public class CaskBlockEntity extends BlockEntity implements ITintHolder {
         long day = level != null ? Ageing.today(level) : 0L;
         lines.addAll(now.describe(day));
         lines.add(QualityTier.describe(Ageing.of(now, day).quality()));
-        if (caskDays() < 1.0F) lines.add(Component.translatable(key + "still_filling").withStyle(ChatFormatting.DARK_GRAY));
         return lines;
     }
 

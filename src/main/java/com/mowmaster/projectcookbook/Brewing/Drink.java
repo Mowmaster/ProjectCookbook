@@ -72,6 +72,37 @@ public record Drink(BrewKind kind, float abv, float sugar, Optional<Identifier> 
                 && intensity.equals(other.intensity) && quality == other.quality && yeast == other.yeast;
     }
 
+    /**
+     * Whether two drinks can't be told apart, so they can share a cask: the same drink, fruit and fruit flavour, the
+     * same sweetness and quality tier, and within 1% alcohol of each other. Their yeast and ageing can differ.
+     */
+    public boolean similar(Drink other) {
+        return kind == other.kind && fruit.equals(other.fruit) && intensity.equals(other.intensity)
+                && sweetness(sugar).equals(sweetness(other.sugar)) && Math.abs(abv - other.abv) <= 1.0F
+                && com.mowmaster.projectcookbook.Quality.QualityTier.fromLevel(quality) == com.mowmaster.projectcookbook.Quality.QualityTier.fromLevel(other.quality);
+    }
+
+    /**
+     * This drink (this much of it) mixed with another (that much): alcohol, sugar, colour, quality and ageing averaged
+     * by how much of each; the yeast, cask wood and the rest are this one's. Neither is in a bottle any more.
+     */
+    public Drink blend(int volume, Drink other, int otherVolume, long day) {
+        float total = Math.max(1, volume + otherVolume);
+        float a = volume / total, b = otherVolume / total;
+        int mixedColor = mixColor(color, other.color, b);
+        int mixedQuality = Math.round(quality * a + other.quality * b);
+        return new Drink(kind, abv * a + other.abv * b, sugar * a + other.sugar * b, fruit, intensity, mixedQuality, yeast, mixedColor,
+                caskDays * a + other.caskDays * b, caskWood.isPresent() ? caskWood : other.caskWood,
+                bottleDays(day) * a + other.bottleDays(day) * b, -1L);
+    }
+
+    private static int mixColor(int x, int y, float share) {
+        int r = Math.round((x >> 16 & 0xFF) * (1 - share) + (y >> 16 & 0xFF) * share);
+        int g = Math.round((x >> 8 & 0xFF) * (1 - share) + (y >> 8 & 0xFF) * share);
+        int bl = Math.round((x & 0xFF) * (1 - share) + (y & 0xFF) * share);
+        return r << 16 | g << 8 | bl;
+    }
+
     /** How sweet it is, from the sugar left in it. */
     public static String sweetness(float sugar) {
         if (sugar < 1.0F) return "dry";

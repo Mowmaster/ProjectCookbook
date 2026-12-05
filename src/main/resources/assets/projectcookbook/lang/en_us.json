@@ -873,7 +873,6 @@
   "drink.projectcookbook.notes": "%s cask: %s",
   "drink.projectcookbook.past_peak": "Past its peak",
   "drink.projectcookbook.turned": "It has turned",
-  "cask.projectcookbook.empty": "Empty: pour in bottles or buckets of a finished drink",
-  "cask.projectcookbook.volume": "%s / %s mB",
-  "cask.projectcookbook.still_filling": "More of the same brew can go in for its first day"
+  "cask.projectcookbook.empty": "Empty: pour in bottles or buckets of a finished drink (similar drinks mix)",
+  "cask.projectcookbook.volume": "%s / %s mB"
 }
