@@ -13,6 +13,7 @@ public class PCClientRenderers {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(PCEntities.PLATE.get(), PlateEntityRenderer::new);
+        event.registerEntityRenderer(PCEntities.BOTTLE.get(), BottleEntityRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.SERVING_DISH.get(), ServingDishRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.STOVE.get(), CooktopRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.OVEN_WARMER.get(), CooktopRenderer::new);

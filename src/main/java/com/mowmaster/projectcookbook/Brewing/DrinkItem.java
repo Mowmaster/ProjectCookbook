@@ -62,6 +62,33 @@ public class DrinkItem extends Item {
         return drink != null ? drink.name() : super.getName(stack);
     }
 
+    /** A bottle just sealed with wax stops ageing on the day it's taken from the crafting grid. */
+    @Override
+    public void onCraftedBy(ItemStack stack, Player player) {
+        super.onCraftedBy(stack, player);
+        stopAgeingIfWaxed(stack, player.level());
+    }
+
+    /** (And on any later tick, if it was made some other way.) */
+    @Override
+    public void inventoryTick(ItemStack stack, ServerLevel level, net.minecraft.world.entity.Entity entity, net.minecraft.world.entity.EquipmentSlot slot) {
+        super.inventoryTick(stack, level, entity, slot);
+        stopAgeingIfWaxed(stack, level);
+    }
+
+    private static void stopAgeingIfWaxed(ItemStack stack, Level level) {
+        Drink drink = drink(stack);
+        if (drink == null || !drink.waxed() || drink.bottledDay() < 0) return;
+        stack.set(PCDataComponents.DRINK.get(), drink.sealedOn(Ageing.today(level)));
+    }
+
+    /** Sneak and right-click the top of a block: sets the bottle down there (BottleEntity). */
+    @Override
+    public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+        if (context.getPlayer() == null || !context.getPlayer().isSecondaryUseActive()) return InteractionResult.PASS;
+        return BottleEntity.place(context);
+    }
+
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);

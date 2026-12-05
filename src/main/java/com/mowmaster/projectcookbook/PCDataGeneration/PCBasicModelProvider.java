@@ -218,13 +218,22 @@ public class PCBasicModelProvider extends ModelProvider {
                 ItemModelUtils.plainModel(dirty), ItemModelUtils.plainModel(clean)));
     }
 
+    /** A drink bottle: plain or labelled, each with a wax-tipped cork if sealed (item/brewing/<model>[_labeled][_waxed]). */
     private static void drinkBottle(ItemModelGenerators itemModels, Item item, String model) {
-        Identifier plain = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + model);
-        Identifier labelled = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + model + "_labeled");
         net.minecraft.client.color.item.Dye liquid = new net.minecraft.client.color.item.Dye(0xFFE3A93B);
+        net.minecraft.client.color.item.CustomModelDataSource label = new net.minecraft.client.color.item.CustomModelDataSource(0, 0xFF000000 | com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER);
+        var plain = ItemModelUtils.tintedModel(bottleModel(model, ""), liquid);
+        var waxed = ItemModelUtils.tintedModel(bottleModel(model, "_waxed"), liquid);
+        var labelled = ItemModelUtils.tintedModel(bottleModel(model, "_labeled"), liquid, label);
+        var labelledWaxed = ItemModelUtils.tintedModel(bottleModel(model, "_labeled_waxed"), liquid, label);
+        var isWaxed = ItemModelUtils.hasComponent(PCDataComponents.WAXED.get());
         itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()),
-                ItemModelUtils.tintedModel(labelled, liquid, new net.minecraft.client.color.item.CustomModelDataSource(0, 0xFF000000 | com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER)),
-                ItemModelUtils.tintedModel(plain, liquid)));
+                ItemModelUtils.conditional(isWaxed, labelledWaxed, labelled),
+                ItemModelUtils.conditional(isWaxed, waxed, plain)));
+    }
+
+    private static Identifier bottleModel(String model, String variant) {
+        return Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + model + variant);
     }
 
     /** A climbing vine's top and lower blocks: block/<name>_top(<ripe>) and block/<name>(<ripe>). */

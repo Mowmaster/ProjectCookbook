@@ -17,6 +17,10 @@ public class PCEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<PlateEntity>> PLATE = ENTITIES.registerEntityType("plate", PlateEntity::new, MobCategory.MISC,
             builder -> builder.sized(0.75F, 0.125F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noLootTable().noSummon());
 
+    /** Bottles set down in the world (Brewing/BottleEntity), like plates. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.mowmaster.projectcookbook.Brewing.BottleEntity>> BOTTLE = ENTITIES.registerEntityType("bottle", com.mowmaster.projectcookbook.Brewing.BottleEntity::new, MobCategory.MISC,
+            builder -> builder.sized(0.35F, 0.6F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noLootTable().noSummon());
+
     /** A butchered mob's body on the ground; picked up as a carcass. */
     public static final DeferredHolder<EntityType<?>, EntityType<CarcassEntity>> CARCASS = ENTITIES.registerEntityType("carcass", CarcassEntity::new, MobCategory.MISC,
             builder -> builder.sized(1.0F, 0.6F).clientTrackingRange(10).noLootTable().noSummon());

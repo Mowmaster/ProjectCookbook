@@ -45,4 +45,17 @@ public final class BrewingEvents {
         drop.setDefaultPickUpDelay();
         event.getDrops().add(drop);
     }
+
+    /** Sneak and right-click the top of a block with a plain glass bottle: sets it down (BottleEntity), like our bottles. */
+    @SubscribeEvent
+    public static void onPlaceGlassBottle(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        net.minecraft.world.entity.player.Player player = event.getEntity();
+        if (!event.getItemStack().is(net.minecraft.world.item.Items.GLASS_BOTTLE) || !player.isSecondaryUseActive()
+                || event.getFace() != net.minecraft.core.Direction.UP) return;
+        net.minecraft.world.InteractionResult result = BottleEntity.place(new net.minecraft.world.item.context.UseOnContext(player, event.getHand(), event.getHitVec()));
+        if (result.consumesAction()) {
+            event.setCanceled(true);
+            event.setCancellationResult(result);
+        }
+    }
 }

@@ -25,7 +25,7 @@ import java.util.Optional;
  */
 public record Drink(BrewKind kind, float abv, float sugar, Optional<Identifier> fruit, Optional<FruitIntensity> intensity,
                     int quality, Yeast yeast, int color, float caskDays, Optional<Identifier> caskWood, float bottleDays, long bottledDay,
-                    Optional<BeerProfile> beer, float clayDays, boolean refined) {
+                    Optional<BeerProfile> beer, float clayDays, boolean refined, boolean waxed) {
     public static final Codec<Drink> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BrewKind.CODEC.fieldOf("kind").forGetter(Drink::kind),
             Codec.FLOAT.fieldOf("abv").forGetter(Drink::abv),
@@ -41,7 +41,8 @@ public record Drink(BrewKind kind, float abv, float sugar, Optional<Identifier> 
             Codec.LONG.optionalFieldOf("bottled_day", -1L).forGetter(Drink::bottledDay),
             BeerProfile.CODEC.optionalFieldOf("beer").forGetter(Drink::beer),
             Codec.FLOAT.optionalFieldOf("clay_days", 0.0F).forGetter(Drink::clayDays),
-            Codec.BOOL.optionalFieldOf("refined", false).forGetter(Drink::refined)
+            Codec.BOOL.optionalFieldOf("refined", false).forGetter(Drink::refined),
+            Codec.BOOL.optionalFieldOf("waxed", false).forGetter(Drink::waxed)
     ).apply(instance, Drink::new));
 
     public static final StreamCodec<ByteBuf, Drink> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
@@ -49,32 +50,51 @@ public record Drink(BrewKind kind, float abv, float sugar, Optional<Identifier> 
     /** A freshly filtered drink (no ageing yet). */
     public static Drink fresh(BrewKind kind, float abv, float sugar, Optional<Identifier> fruit, Optional<FruitIntensity> intensity, int quality, Yeast yeast, int color,
                               Optional<BeerProfile> beer) {
-        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, 0.0F, Optional.empty(), 0.0F, -1L, beer, 0.0F, false);
+        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, 0.0F, Optional.empty(), 0.0F, -1L, beer, 0.0F, false, false);
     }
 
     /** Put in a bottle on this day: bottle ageing counts on from it. */
     public Drink bottled(long day) {
-        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays(day), day, beer, clayDays, refined);
+        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays(day), day, beer, clayDays, refined, false);
     }
 
     /** Poured out of a bottle (into a cask): its bottle days so far kept, no longer counting. */
     public Drink unbottled(long day) {
-        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays(day), -1L, beer, clayDays, refined);
+        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays(day), -1L, beer, clayDays, refined, false);
     }
 
     /** With more cask ageing, in a cask of this wood. */
     public Drink casked(float days, Identifier wood) {
-        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays + days, Optional.of(wood), bottleDays, bottledDay, beer, clayDays, refined);
+        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays + days, Optional.of(wood), bottleDays, bottledDay, beer, clayDays, refined, waxed);
     }
 
     /** With more rest in a sealed clay jar. */
     public Drink clayAged(float days) {
-        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays, bottledDay, beer, clayDays + days, refined);
+        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays, bottledDay, beer, clayDays + days, refined, waxed);
     }
 
     /** Filtered again after ageing (a wine needs it to be exquisite). */
     public Drink asRefined() {
-        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays, bottledDay, beer, clayDays, true);
+        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays, bottledDay, beer, clayDays, true, waxed);
+    }
+
+    /**
+     * Sealed with wax (a bottle crafted with honeycomb): it stops ageing for good. The wax goes on in crafting, where the
+     * day isn't known, so the bottle is marked first and its ageing stopped on the day it's taken (sealedOn).
+     */
+    public Drink asWaxed() {
+        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays, bottledDay, beer, clayDays, refined, true);
+    }
+
+    /** A waxed bottle's ageing stopped on this day (if it hasn't been yet). */
+    public Drink sealedOn(long day) {
+        if (!waxed || bottledDay < 0) return this;
+        return new Drink(kind, abv, sugar, fruit, intensity, quality, yeast, color, caskDays, caskWood, bottleDays(day), -1L, beer, clayDays, refined, true);
+    }
+
+    /** All the days it has aged, wherever (cask, clay and bottle days, as they are). */
+    public float totalDays(long day) {
+        return caskDays + Math.min(clayDays, Ageing.CLAY_MAX_DAYS) + bottleDays(day);
     }
 
     /** Bottle days up to this day (still counting while bottled). */
@@ -113,7 +133,7 @@ public record Drink(BrewKind kind, float abv, float sugar, Optional<Identifier> 
                 caskDays * a + other.caskDays * b, caskWood.isPresent() ? caskWood : other.caskWood,
                 bottleDays(day) * a + other.bottleDays(day) * b, -1L,
                 beer.map(mine -> other.beer.map(theirs -> mine.blend(theirs, b)).orElse(mine)).or(() -> other.beer),
-                clayDays * a + other.clayDays * b, refined && other.refined);
+                clayDays * a + other.clayDays * b, refined && other.refined, false);
     }
 
     private static int mixColor(int x, int y, float share) {
@@ -147,7 +167,10 @@ public record Drink(BrewKind kind, float abv, float sugar, Optional<Identifier> 
         lines.add(Component.translatable(key + "sweetness." + sweetness(sugar)).withStyle(ChatFormatting.GRAY));
         beer.ifPresent(profile -> lines.addAll(profile.describe()));
         aged.intensity().ifPresent(level -> lines.add(Component.translatable(key + "fruit_flavour", level.displayName()).withStyle(ChatFormatting.LIGHT_PURPLE)));
-        if (aged.ageDays() > 0.0F) {
+        if (waxed) {
+            lines.add(Component.translatable(key + "waxed", String.format("%.0f", totalDays(day))).withStyle(ChatFormatting.GOLD));
+            if (aged.ageDays() > 0.0F) lines.add(Component.translatable(key + "depth." + aged.depth()).withStyle(ChatFormatting.DARK_AQUA));
+        } else if (aged.ageDays() > 0.0F) {
             lines.add(Component.translatable(key + "aged", String.format("%.0f", caskDays), String.format("%.0f", bottleDays(day))).withStyle(ChatFormatting.DARK_AQUA));
             if (clayDays > 0.0F) lines.add(Component.translatable(key + "clay_aged", String.format("%.0f", Math.min(clayDays, Ageing.CLAY_MAX_DAYS))).withStyle(ChatFormatting.DARK_AQUA));
             lines.add(Component.translatable(key + "depth." + aged.depth()).withStyle(ChatFormatting.DARK_AQUA));

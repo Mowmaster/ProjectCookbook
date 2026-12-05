@@ -971,5 +971,8 @@
   "item.projectcookbook.tall_bottle": "Tall Bottle",
   "item.projectcookbook.flask": "Flask",
   "item.projectcookbook.jug": "Jug",
-  "item.projectcookbook.bottle_label": "Bottle Label"
+  "item.projectcookbook.bottle_label": "Bottle Label",
+  "screen.projectcookbook.label": "Write on the label",
+  "drink.projectcookbook.waxed": "Sealed with wax: aged %s days",
+  "entity.projectcookbook.bottle": "Bottle"
 }

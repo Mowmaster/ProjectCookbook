@@ -118,11 +118,11 @@ public class PCBrewing {
     }
 
     /** Empty bottles to draw drinks into, besides the plain glass bottle. */
-    public static final DeferredItem<Item> TALL_BOTTLE = ITEMS.registerSimpleItem("tall_bottle");
-    public static final DeferredItem<Item> FLASK = ITEMS.registerSimpleItem("flask");
-    public static final DeferredItem<Item> JUG = ITEMS.registerSimpleItem("jug");
-    /** A label for a bottle of a drink: dye it, name it in an anvil, and craft it with the bottle (BottleLabel). */
-    public static final DeferredItem<Item> BOTTLE_LABEL = ITEMS.registerSimpleItem("bottle_label");
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.EmptyBottleItem> TALL_BOTTLE = ITEMS.registerItem("tall_bottle", com.mowmaster.projectcookbook.Brewing.EmptyBottleItem::new);
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.EmptyBottleItem> FLASK = ITEMS.registerItem("flask", com.mowmaster.projectcookbook.Brewing.EmptyBottleItem::new);
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.EmptyBottleItem> JUG = ITEMS.registerItem("jug", com.mowmaster.projectcookbook.Brewing.EmptyBottleItem::new);
+    /** A label for a bottle of a drink: dye it, write on it (right-click), and craft it with the bottle (BottleLabel). */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.LabelItem> BOTTLE_LABEL = ITEMS.registerItem("bottle_label", com.mowmaster.projectcookbook.Brewing.LabelItem::new);
 
     /** A bucket of a finished drink, to fill a cask with. */
     public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.DrinkBucketItem> DRINK_BUCKET = ITEMS.registerItem("drink_bucket", com.mowmaster.projectcookbook.Brewing.DrinkBucketItem::new,

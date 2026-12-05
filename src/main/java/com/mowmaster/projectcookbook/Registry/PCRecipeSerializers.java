@@ -44,6 +44,10 @@ public class PCRecipeSerializers {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe>> LABEL_BOTTLE = SERIALIZERS.register("label_bottle",
             () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe.STREAM_CODEC));
 
+    /** A bottle of a drink and a honeycomb: sealed with wax, it stops ageing (Recipes/WaxBottleRecipe). */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe>> WAX_BOTTLE = SERIALIZERS.register("wax_bottle",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);
     }

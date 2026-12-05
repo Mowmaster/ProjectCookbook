@@ -3,28 +3,62 @@
     "type": "minecraft:condition",
     "component": "projectcookbook:bottle_label",
     "on_false": {
-      "type": "minecraft:model",
-      "model": "projectcookbook:item/brewing/drink_flask",
-      "tints": [
-        {
-          "type": "minecraft:dye",
-          "default": -1857221
-        }
-      ]
+      "type": "minecraft:condition",
+      "component": "projectcookbook:waxed",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "projectcookbook:item/brewing/drink_flask",
+        "tints": [
+          {
+            "type": "minecraft:dye",
+            "default": -1857221
+          }
+        ]
+      },
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "projectcookbook:item/brewing/drink_flask_waxed",
+        "tints": [
+          {
+            "type": "minecraft:dye",
+            "default": -1857221
+          }
+        ]
+      },
+      "property": "minecraft:has_component"
     },
     "on_true": {
-      "type": "minecraft:model",
-      "model": "projectcookbook:item/brewing/drink_flask_labeled",
-      "tints": [
-        {
-          "type": "minecraft:dye",
-          "default": -1857221
-        },
-        {
-          "type": "minecraft:custom_model_data",
-          "default": -857127
-        }
-      ]
+      "type": "minecraft:condition",
+      "component": "projectcookbook:waxed",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "projectcookbook:item/brewing/drink_flask_labeled",
+        "tints": [
+          {
+            "type": "minecraft:dye",
+            "default": -1857221
+          },
+          {
+            "type": "minecraft:custom_model_data",
+            "default": -857127
+          }
+        ]
+      },
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "projectcookbook:item/brewing/drink_flask_labeled_waxed",
+        "tints": [
+          {
+            "type": "minecraft:dye",
+            "default": -1857221
+          },
+          {
+            "type": "minecraft:custom_model_data",
+            "default": -857127
+          }
+        ]
+      },
+      "property": "minecraft:has_component"
     },
     "property": "minecraft:has_component"
   }

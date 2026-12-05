@@ -1,9 +1,12 @@
 {
+  "format_version": "26.3",
+  "credit": "Made with Blockbench",
   "textures": {
     "0": "projectcookbook:block/bottle_cork",
+    "1": "projectcookbook:block/bottle_glass",
     "2": "projectcookbook:block/clear_glass",
-    "3": "projectcookbook:block/pot_liquid",
-    "particle": "projectcookbook:block/clear_glass"
+    "particle": "projectcookbook:block/bottle_glass",
+    "liquid": "projectcookbook:block/pot_liquid"
   },
   "elements": [
     {
@@ -21,55 +24,55 @@
       "faces": {
         "north": {
           "uv": [
-            6.5,
-            4,
-            9.5,
+            0,
+            0,
+            8,
             16
           ],
-          "texture": "#2"
+          "texture": "#1"
         },
         "east": {
           "uv": [
-            6.5,
-            4,
-            9.5,
+            0,
+            0,
+            8,
             16
           ],
-          "texture": "#2"
+          "texture": "#1"
         },
         "south": {
           "uv": [
-            6.5,
-            4,
-            9.5,
+            0,
+            0,
+            8,
             16
           ],
-          "texture": "#2"
+          "texture": "#1"
         },
         "west": {
           "uv": [
-            6.5,
-            4,
-            9.5,
+            0,
+            0,
+            8,
             16
           ],
-          "texture": "#2"
+          "texture": "#1"
         },
         "up": {
           "uv": [
-            6.5,
-            6.5,
-            9.5,
-            9.5
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#2"
         },
         "down": {
           "uv": [
-            6.5,
-            6.5,
-            9.5,
-            9.5
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#2"
         }
@@ -90,55 +93,55 @@
       "faces": {
         "north": {
           "uv": [
-            7.25,
-            1,
-            8.75,
-            4
+            0.5,
+            0.5,
+            7.5,
+            15.25
           ],
-          "texture": "#2"
+          "texture": "#1"
         },
         "east": {
           "uv": [
-            7.25,
-            1,
-            8.75,
-            4
+            0.5,
+            0.5,
+            7.5,
+            15.5
           ],
-          "texture": "#2"
+          "texture": "#1"
         },
         "south": {
           "uv": [
-            7.25,
-            1,
-            8.75,
-            4
+            0.5,
+            0.5,
+            7.5,
+            15.5
           ],
-          "texture": "#2"
+          "texture": "#1"
         },
         "west": {
           "uv": [
-            7.25,
-            1,
-            8.75,
-            4
+            0.5,
+            0.5,
+            7.5,
+            15.5
           ],
-          "texture": "#2"
+          "texture": "#1"
         },
         "up": {
           "uv": [
-            7.25,
-            7.25,
-            8.75,
-            8.75
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#2"
         },
         "down": {
           "uv": [
-            7.25,
-            7.25,
-            8.75,
-            8.75
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#2"
         }
@@ -148,66 +151,66 @@
       "name": "cork",
       "from": [
         7.5,
-        15,
+        14,
         7.5
       ],
       "to": [
         8.5,
-        16.5,
+        15.75,
         8.5
       ],
       "faces": {
         "north": {
           "uv": [
-            7.5,
-            -0.5,
-            8.5,
-            1
+            0.5,
+            0.5,
+            3.5,
+            6
           ],
           "texture": "#0"
         },
         "east": {
           "uv": [
-            7.5,
-            -0.5,
-            8.5,
-            1
+            0.5,
+            0.5,
+            3.5,
+            6
           ],
           "texture": "#0"
         },
         "south": {
           "uv": [
-            7.5,
-            -0.5,
-            8.5,
-            1
+            0.5,
+            0.5,
+            3.5,
+            6
           ],
           "texture": "#0"
         },
         "west": {
           "uv": [
-            7.5,
-            -0.5,
-            8.5,
-            1
+            0.5,
+            0.5,
+            3.5,
+            6
           ],
           "texture": "#0"
         },
         "up": {
           "uv": [
+            4.5,
+            0.5,
             7.5,
-            7.5,
-            8.5,
-            8.5
+            3.5
           ],
           "texture": "#0"
         },
         "down": {
           "uv": [
+            4.5,
+            0.5,
             7.5,
-            7.5,
-            8.5,
-            8.5
+            3.5
           ],
           "texture": "#0"
         }
@@ -233,7 +236,7 @@
             9.4,
             15.9
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "east": {
@@ -243,7 +246,7 @@
             9.4,
             15.9
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "south": {
@@ -253,7 +256,7 @@
             9.4,
             15.9
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "west": {
@@ -263,7 +266,7 @@
             9.4,
             15.9
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "up": {
@@ -273,7 +276,7 @@
             9.4,
             9.4
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "down": {
@@ -283,7 +286,7 @@
             9.4,
             9.4
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         }
       }
@@ -308,7 +311,7 @@
             8.65,
             4
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "east": {
@@ -318,7 +321,7 @@
             8.65,
             4
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "south": {
@@ -328,7 +331,7 @@
             8.65,
             4
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "west": {
@@ -338,7 +341,7 @@
             8.65,
             4
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "up": {
@@ -348,7 +351,7 @@
             8.65,
             8.65
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         },
         "down": {
@@ -358,55 +361,14 @@
             8.65,
             8.65
           ],
-          "texture": "#3",
+          "texture": "#liquid",
           "tintindex": 0
         }
       }
     }
   ],
   "display": {
-    "gui": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1.2,
-        1.2,
-        1.2
-      ]
-    },
-    "ground": {
-      "translation": [
-        0,
-        2,
-        0
-      ],
-      "scale": [
-        0.6,
-        0.6,
-        0.6
-      ]
-    },
-    "fixed": {
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
     "thirdperson_righthand": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
       "translation": [
         0,
         2,
@@ -419,11 +381,6 @@
       ]
     },
     "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
       "translation": [
         0,
         2,
@@ -467,6 +424,25 @@
         0.7,
         0.7,
         0.7
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "gui": {
+      "scale": [
+        1.2,
+        1.2,
+        1.2
       ]
     }
   }

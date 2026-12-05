@@ -94,6 +94,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Brewing.BottleLabel>> BOTTLE_LABEL = COMPONENTS.registerComponentType("bottle_label",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Brewing.BottleLabel.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Brewing.BottleLabel.STREAM_CODEC));
 
+    /** A bottle of a drink sealed with wax (its ageing stopped: Drink.waxed); its item model shows a wax-tipped cork. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> WAXED = COMPONENTS.registerComponentType("waxed",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }
