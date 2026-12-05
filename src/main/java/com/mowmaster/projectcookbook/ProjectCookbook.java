@@ -58,6 +58,7 @@ public class ProjectCookbook {
         PCFarming.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCArborist.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCTrees.register(modEventBus);
+        com.mowmaster.projectcookbook.Registry.PCBrewing.register(modEventBus);
         modEventBus.addListener(SoilReadings::register);
         PCCreativeTabs.register(modEventBus);
         PCMobEffects.register(modEventBus);
@@ -76,6 +77,8 @@ public class ProjectCookbook {
         ReadingSight.addCondition(GuideToAnimalHusbandryItem::isHeld);
         // So does holding the Guide to Farming or a Cookbook hoe (their paper shows the soil being looked at)
         ReadingSight.addCondition(SoilReadings::readsSoil);
+        // So does holding a hydrometer (its paper reads the fermenting jar being looked at)
+        ReadingSight.addCondition(com.mowmaster.projectcookbook.Brewing.HydrometerItem::isHeld);
 
 
         LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());

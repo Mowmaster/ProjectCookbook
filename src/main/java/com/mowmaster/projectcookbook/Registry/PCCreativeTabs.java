@@ -174,6 +174,21 @@ public class PCCreativeTabs {
             })
             .build());
 
+    /** Brewing: the fermenting jar, yeasts, hydrometer, filter cloth. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BREWING = TABS.register("brewing", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".brewing"))
+            .icon(() -> new ItemStack(PCBrewing.FERMENTING_JAR_ITEM.get()))
+            .withTabsBefore(DINING.key())
+            .displayItems((parameters, output) -> {
+                output.accept(PCBrewing.FERMENTING_JAR_ITEM.get());
+                output.accept(PCBrewing.HYDROMETER.get());
+                output.accept(PCBrewing.YEAST_LOG.get());
+                output.accept(net.minecraft.world.item.Items.FERMENTED_SPIDER_EYE);
+                output.accept(PCBrewing.FILTER_CLOTH.get());
+                output.accept(net.minecraft.world.item.Items.HONEY_BOTTLE);
+            })
+            .build());
+
     public static void register(IEventBus eventBus) {
         TABS.register(eventBus);
     }

@@ -107,6 +107,15 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCArborist.CASK_ITEM.get(),
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/cask"), woodTint));
         customModelBlock(blockModels, com.mowmaster.projectcookbook.Registry.PCArborist.CHOPPING_BLOCK.get(), "chopping_block");
+        // Brewing: the fermenting jar by fill level (block/brewing/fermenting_jar_<level>, the liquid tinted), tools, drinks
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.FERMENTING_JAR.get())
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.FermentingJarBlock.LEVEL).generate(level -> BlockModelGenerators.plainVariant(block("brewing/fermenting_jar_" + level)))));
+        blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCBrewing.FERMENTING_JAR.get(), Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/fermenting_jar"));
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.YEAST_LOG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HYDROMETER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.FILTER_CLOTH.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BOTTLE.get(),
+                ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bottle"), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
         // Our trees (hand-made models in block/trees: column logs, cube planks and leaves, cross saplings)
         for (com.mowmaster.projectcookbook.Registry.PCTrees.Tree tree : com.mowmaster.projectcookbook.Registry.PCTrees.TREES) {
             String name = tree.name();

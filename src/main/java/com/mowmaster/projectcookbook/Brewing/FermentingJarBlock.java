@@ -1,0 +1,185 @@
+package com.mowmaster.projectcookbook.Brewing;
+
+import com.mowmaster.mowlib.tint.IColorableBlock;
+import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Quality.QualityHelper;
+import com.mowmaster.projectcookbook.Registry.PCBrewing;
+import com.mowmaster.projectcookbook.Registry.PCDataMaps;
+import com.mowmaster.projectcookbook.Skills.Skill;
+import com.mowmaster.projectcookbook.Skills.Skills;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * A fermenting jar (FermentingJarBlockEntity has the brew). Right-click with: a water bucket; honey (or another brew
+ * sugar); yeast (a yeast log or a fermented spider eye) to start it fermenting; fruit after primary fermentation; a
+ * filter cloth to finish it; glass bottles to draw it off. Sneak empty-handed to pour it all away. A hydrometer reads
+ * it. Its liquid is drawn in the brew's colour (MowLib tinting, tintindex 0) at its fill level (LEVEL).
+ */
+public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlock {
+    public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 8);
+    private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 14.0, 13.0);
+
+    public FermentingJarBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(LEVEL, 0));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LEVEL);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new FermentingJarBlockEntity(pos, state);
+    }
+
+    @Override
+    public boolean usesTintBlockEntity() {
+        return false;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    private static void say(Player player, String key) {
+        player.sendOverlayMessage(Component.translatable("jar." + PCReferences.MODID + "." + key));
+    }
+
+    private static void give(Player player, InteractionHand hand, ItemStack stack, ItemStack result) {
+        if (player.getAbilities().instabuild) return;
+        stack.shrink(1);
+        if (stack.isEmpty()) player.setItemInHand(hand, result);
+        else if (!player.getInventory().add(result)) Block.popResource(player.level(), player.blockPosition(), result);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof FermentingJarBlockEntity jar)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        boolean server = !level.isClientSide();
+
+        // Water
+        if (stack.is(Items.WATER_BUCKET)) {
+            if (!jar.canAddBase() || jar.room() < FermentingJarBlockEntity.BUCKET) return InteractionResult.FAIL;
+            if (server) {
+                jar.addWater(FermentingJarBlockEntity.BUCKET);
+                give(player, hand, stack, new ItemStack(Items.BUCKET));
+                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        // Sugar (honey...)
+        BrewSugar sugar = stack.typeHolder().getData(PCDataMaps.BREW_SUGARS);
+        if (sugar != null) {
+            if (!jar.canAddBase() || jar.room() < sugar.volume()) return InteractionResult.FAIL;
+            if (server) {
+                if (!jar.addSugar(sugar, QualityHelper.getLevel(stack))) {
+                    say(player, "wrong_brew");
+                    return InteractionResult.FAIL;
+                }
+                net.minecraft.world.item.ItemStackTemplate remainder = stack.getItem().getCraftingRemainder();
+                ItemStack left = remainder != null ? remainder.create() : ItemStack.EMPTY;
+                give(player, hand, stack, left);
+                level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        // Yeast
+        Yeast yeast = Yeast.of(stack);
+        if (yeast != null) {
+            if (!jar.canAddYeast()) return InteractionResult.FAIL;
+            if (server) {
+                RandomSource random = level.getRandom();
+                boolean took = jar.addYeast(yeast, player, random);
+                stack.consume(1, player);
+                say(player, took ? "yeast_took" : "yeast_failed");
+                if (took) Skills.award(player, Skill.BREWING, 2);
+                level.playSound(null, pos, took ? SoundEvents.BREWING_STAND_BREW : SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 1.2F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        // Fruit
+        BrewFruit fruit = stack.typeHolder().getData(PCDataMaps.BREW_FRUITS);
+        if (fruit != null) {
+            Identifier id = stack.typeHolder().unwrapKey().map(key -> key.identifier()).orElse(null);
+            if (id == null || !jar.canAddFruit(id) || jar.room() < fruit.volume()) return InteractionResult.FAIL;
+            if (server) {
+                jar.addFruit(id, fruit, QualityHelper.getLevel(stack));
+                stack.consume(1, player);
+                level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4F, 1.4F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        // Filter
+        if (stack.is(PCBrewing.FILTER_CLOTH.get())) {
+            if (!jar.canFilter()) {
+                if (server) say(player, "not_ready");
+                return InteractionResult.FAIL;
+            }
+            if (server) {
+                jar.filter(player);
+                stack.consume(1, player);
+                Skills.award(player, Skill.BREWING, 3);
+                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8F, 0.8F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        // Bottle it
+        if (stack.is(Items.GLASS_BOTTLE) && jar.stage() == FermentingJarBlockEntity.Stage.FILTERED) {
+            if (server) {
+                Drink drink = jar.draw();
+                if (drink == null) return InteractionResult.FAIL;
+                give(player, hand, stack, DrinkItem.of(drink));
+                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    /** Sneak empty-handed: pours the brew away. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof FermentingJarBlockEntity jar) || jar.stage() == FermentingJarBlockEntity.Stage.EMPTY) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide()) {
+            jar.empty();
+            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 0.8F);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Bubbles while it ferments. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof FermentingJarBlockEntity jar
+                && (jar.stage() == FermentingJarBlockEntity.Stage.PRIMARY || jar.stage() == FermentingJarBlockEntity.Stage.FRUIT) && random.nextInt(3) == 0) {
+            level.addParticle(ParticleTypes.BUBBLE_POP, pos.getX() + 0.35 + random.nextDouble() * 0.3, pos.getY() + 0.75, pos.getZ() + 0.35 + random.nextDouble() * 0.3, 0, 0.02, 0);
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "values": {
+    "minecraft:honey_bottle": {
+      "brew": "mead",
+      "sugar": 80,
+      "volume": 100
+    }
+  }
+}

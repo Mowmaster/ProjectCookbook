@@ -82,6 +82,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> WOOD = COMPONENTS.registerComponentType("wood",
             builder -> builder.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
 
+    /** A bottled drink (Brewing/Drink). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Brewing.Drink>> DRINK = COMPONENTS.registerComponentType("drink",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Brewing.Drink.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Brewing.Drink.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

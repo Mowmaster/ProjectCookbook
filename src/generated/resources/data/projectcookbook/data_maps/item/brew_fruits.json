@@ -1,0 +1,34 @@
+{
+  "values": {
+    "minecraft:apple": {
+      "color": 14205024,
+      "sugar": 6,
+      "volume": 50
+    },
+    "minecraft:chorus_fruit": {
+      "color": 10119856,
+      "sugar": 3,
+      "volume": 30
+    },
+    "minecraft:glow_berries": {
+      "color": 15769648,
+      "sugar": 4,
+      "volume": 25
+    },
+    "minecraft:golden_apple": {
+      "color": 15913546,
+      "sugar": 10,
+      "volume": 50
+    },
+    "minecraft:melon_slice": {
+      "color": 15227482,
+      "sugar": 3,
+      "volume": 40
+    },
+    "minecraft:sweet_berries": {
+      "color": 10494522,
+      "sugar": 3,
+      "volume": 25
+    }
+  }
+}

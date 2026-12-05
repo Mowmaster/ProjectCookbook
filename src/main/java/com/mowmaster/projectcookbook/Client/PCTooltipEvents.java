@@ -197,6 +197,9 @@ public class PCTooltipEvents {
             if (wood != null) lines.addAll(com.mowmaster.projectcookbook.Arborist.WoodTypes.describe(wood, true, false));
         }
 
+        com.mowmaster.projectcookbook.Brewing.Drink drink = stack.get(PCDataComponents.DRINK.get());
+        if (drink != null) lines.addAll(drink.describe());
+
         if (stack.getItem() instanceof com.mowmaster.projectcookbook.Farming.CompostBagItem) {
             lines.add(com.mowmaster.projectcookbook.Farming.CompostBagItem.describe(stack, event.getEntity()));
             com.mowmaster.projectcookbook.Farming.CompostContents next = com.mowmaster.projectcookbook.Farming.CompostBagItem.next(stack);

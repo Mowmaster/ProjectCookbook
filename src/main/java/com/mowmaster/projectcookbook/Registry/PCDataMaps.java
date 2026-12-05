@@ -126,12 +126,26 @@ public class PCDataMaps {
             .synced(StoveFuel.CODEC, false)
             .build();
 
+    /** Brew bases (honey...): the brew, volume and sugar each adds to a fermenting jar (Brewing/BrewSugar). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Brewing.BrewSugar> BREW_SUGARS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "brew_sugars"), Registries.ITEM, com.mowmaster.projectcookbook.Brewing.BrewSugar.CODEC)
+            .synced(com.mowmaster.projectcookbook.Brewing.BrewSugar.CODEC, false)
+            .build();
+
+    /** Fruit for flavouring a brew after primary fermentation (Brewing/BrewFruit). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Brewing.BrewFruit> BREW_FRUITS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "brew_fruits"), Registries.ITEM, com.mowmaster.projectcookbook.Brewing.BrewFruit.CODEC)
+            .synced(com.mowmaster.projectcookbook.Brewing.BrewFruit.CODEC, false)
+            .build();
+
     public static void register(IEventBus eventBus) {
         eventBus.addListener(PCDataMaps::registerDataMaps);
     }
 
     private static void registerDataMaps(RegisterDataMapTypesEvent event) {
         event.register(FOOD_GROUPS);
+        event.register(BREW_SUGARS);
+        event.register(BREW_FRUITS);
         event.register(QUALITY_TOOLS);
         event.register(DISHES);
         event.register(GARNISHES);

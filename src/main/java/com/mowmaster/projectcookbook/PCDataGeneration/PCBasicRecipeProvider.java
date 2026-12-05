@@ -444,6 +444,23 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                     .unlockedBy(getHasName(tree.log().get()), has(tree.log().get()))
                     .save(output, PCReferences.MODID + "." + tree.name() + "_planks");
         }
+        // Brewing: fermenting jar (glass and a wooden slab), yeast log (a log and a mushroom), hydrometer, filter cloth
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.FERMENTING_JAR_ITEM.get(), 1)
+                .requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(ItemTags.WOODEN_SLABS)
+                .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
+                .save(output, PCReferences.MODID + ".fermenting_jar");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.YEAST_LOG.get(), 1)
+                .requires(ItemTags.LOGS).requires(Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM))
+                .unlockedBy("has_mushroom", has(Items.BROWN_MUSHROOM))
+                .save(output, PCReferences.MODID + ".yeast_log");
+        shapeless(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCBrewing.HYDROMETER.get(), 1)
+                .requires(Items.GLASS_BOTTLE).requires(Items.IRON_NUGGET).requires(Items.PAPER)
+                .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(Items.GLASS_BOTTLE))
+                .save(output, PCReferences.MODID + ".hydrometer");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.FILTER_CLOTH.get(), 2)
+                .requires(Items.STRING).requires(Items.STRING).requires(Items.STRING)
+                .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+                .save(output, PCReferences.MODID + ".filter_cloth");
         // Chopping block: two logs and a flint (staves, lids and casks are special recipes in data/projectcookbook/recipe)
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCArborist.CHOPPING_BLOCK_ITEM.get(), 1)
                 .requires(ItemTags.LOGS).requires(ItemTags.LOGS).requires(Items.FLINT)
