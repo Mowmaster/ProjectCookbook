@@ -70,7 +70,7 @@ public class ExpandedHiveBlock extends BeehiveBlock {
         if (target <= current || !(state.is(Blocks.BEEHIVE) || state.getBlock() instanceof ExpandedHiveBlock)) return;
         String key = "hive." + PCReferences.MODID + ".";
         if (Skills.level(player, Skill.APIARIST) < levelFor(tier)) {
-            player.sendSystemMessage(Component.translatable(key + "expand_needs", levelFor(tier), target));
+            player.sendOverlayMessage(Component.translatable(key + "expand_needs", levelFor(tier), target));
             return;
         }
         if (state.is(Blocks.BEEHIVE) && level.getBlockEntity(pos) instanceof BeehiveBlockEntity vanilla) {
@@ -84,7 +84,7 @@ public class ExpandedHiveBlock extends BeehiveBlock {
         }
         if (level.getBlockEntity(pos) instanceof ExpandedHiveBlockEntity expanded) {
             expanded.setCapacity(target);
-            player.sendSystemMessage(Component.translatable(key + "expanded", target));
+            player.sendOverlayMessage(Component.translatable(key + "expanded", target));
         }
     }
 }

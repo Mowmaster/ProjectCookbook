@@ -62,6 +62,7 @@ public class ProjectCookbook {
         com.mowmaster.projectcookbook.Registry.PCApiarist.register(modEventBus);
         modEventBus.addListener(SoilReadings::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Brewing.LabelItem::register);
+        modEventBus.addListener(com.mowmaster.projectcookbook.Apiarist.HiveReadings::register);
         PCCreativeTabs.register(modEventBus);
         PCMobEffects.register(modEventBus);
 
@@ -81,6 +82,8 @@ public class ProjectCookbook {
         ReadingSight.addCondition(SoilReadings::readsSoil);
         // So does holding a hydrometer (its paper reads the fermenting jar being looked at)
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Brewing.HydrometerItem::isHeld);
+        // So does holding a bee smoker (its paper shows the hive being looked at)
+        ReadingSight.addCondition(com.mowmaster.projectcookbook.Apiarist.HiveReadings::isHeld);
 
 
         LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());

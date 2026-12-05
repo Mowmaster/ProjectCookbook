@@ -1074,5 +1074,9 @@
   "hive.projectcookbook.sluggish": "Smoked by a campfire too long: the bees are sluggish",
   "hive.projectcookbook.expanded": "The hive is expanded: it now houses %s bees",
   "hive.projectcookbook.expand_needs": "An Apiarist level of %s is needed to expand the hive to %s bees with this smoker",
-  "apiary.projectcookbook.no_hive": "An apiary has to be under a beehive"
+  "apiary.projectcookbook.no_hive": "An apiary has to be under a beehive",
+  "hive.projectcookbook.honey": "Honey: %s / %s",
+  "hive.projectcookbook.apiary_honey": "Honey: %s / %s",
+  "hive.projectcookbook.smoked": "Smoked: calm for %s more seconds",
+  "hive.projectcookbook.not_smoked": "Not smoked: harvesting will anger the bees"
 }

@@ -1,6 +1,9 @@
 package com.mowmaster.projectcookbook.Apiarist;
 
+import com.mowmaster.mowlib.reading.IReadableItem;
+import com.mowmaster.mowlib.reading.ReadingPaper;
 import com.mowmaster.projectcookbook.PCReferences;
+import org.jspecify.annotations.Nullable;
 import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,9 +26,9 @@ import net.minecraft.world.level.block.BeehiveBlock;
 /**
  * A bee smoker, in tiers (SmokerTier): fuelled with wood chips (click them onto it in your inventory, or hold them in
  * your other hand and use it), each puff smokes a hive (or an apiary) for a while, so harvesting it doesn't anger the
- * bees. Smoking a hive also tells you how it's doing (HiveConditions).
+ * bees. Held, it shows how the hive you look at is doing on the reading HUD (HiveReadings).
  */
-public class SmokerItem extends Item {
+public class SmokerItem extends Item implements IReadableItem {
     /** Puffs of smoke a wood chip gives. */
     public static final int PUFFS_PER_CHIP = 2;
 
@@ -100,13 +103,27 @@ public class SmokerItem extends Item {
             server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0.01);
             server.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.4F, 1.6F);
             if (player != null && level.getBlockState(hive).getBlock() instanceof BeehiveBlock) {
-                player.sendSystemMessage(Component.translatable("smoker." + PCReferences.MODID + ".smoked", tier.smokeTicks() / 20));
-                for (Component line : HiveConditions.of(level, hive).describe()) player.sendSystemMessage(line);
+                player.sendOverlayMessage(Component.translatable("smoker." + PCReferences.MODID + ".smoked", tier.smokeTicks() / 20));
                 // A better smoker in good enough hands expands the hive to house more bees
                 ExpandedHiveBlock.upgrade(level, hive, player, tier);
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    // ---- The reading HUD: the hive being looked at (HiveReadings) ----
+
+    @Override
+    public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        java.util.List<Component> lines = new java.util.ArrayList<>();
+        lines.add(Component.translatable("tooltip." + PCReferences.MODID + ".smoker_fuel", fuel(stack), tier.capacity()).withStyle(net.minecraft.ChatFormatting.GRAY));
+        lines.addAll(HiveReadings.linesFor(HiveReadings.lookedAt(player)));
+        return ReadingPaper.of(lines);
+    }
+
+    @Override
+    public boolean readWhenHeld(ItemStack stack) {
+        return true;
     }
 
     // ---- The fuel as a bar ----
