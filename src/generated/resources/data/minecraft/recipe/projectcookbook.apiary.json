@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "minecraft:honeycomb",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "PHP",
+    "H H",
+    "PHP"
+  ],
+  "result": {
+    "id": "projectcookbook:apiary"
+  }
+}

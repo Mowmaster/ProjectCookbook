@@ -106,6 +106,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SMOKER_FUEL = COMPONENTS.registerComponentType("smoker_fuel",
             builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** How many bees an expanded hive houses, kept on its item (Apiarist/ExpandedHiveBlockEntity). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HIVE_CAPACITY = COMPONENTS.registerComponentType("hive_capacity",
+            builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

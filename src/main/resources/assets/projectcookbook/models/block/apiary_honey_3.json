@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "particle": "projectcookbook:block/apiary/apiary_side_honeyed",
+    "top": "projectcookbook:block/apiary/apiary_bottom",
+    "bottom": "projectcookbook:block/apiary/apiary_bottom",
+    "side": "projectcookbook:block/apiary/apiary_side_honeyed",
+    "front": "projectcookbook:block/apiary/apiary_front_honeyed_2"
+  }
+}

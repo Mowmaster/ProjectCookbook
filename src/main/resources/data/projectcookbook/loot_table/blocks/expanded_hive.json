@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "modifier": [
+                {
+                  "type": "minecraft:copy_components",
+                  "include": [
+                    "minecraft:bees",
+                    "projectcookbook:hive_capacity"
+                  ],
+                  "source": "block_entity"
+                },
+                {
+                  "type": "minecraft:copy_state",
+                  "block": "projectcookbook:expanded_hive",
+                  "properties": [
+                    "honey_level"
+                  ]
+                }
+              ],
+              "name": "projectcookbook:expanded_hive"
+            },
+            {
+              "type": "minecraft:item",
+              "modifier": [
+                {
+                  "type": "minecraft:copy_components",
+                  "include": [
+                    "projectcookbook:hive_capacity"
+                  ],
+                  "source": "block_entity"
+                }
+              ],
+              "name": "projectcookbook:expanded_hive"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "projectcookbook:blocks/expanded_hive"
+}

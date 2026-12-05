@@ -102,6 +102,8 @@ public class SmokerItem extends Item {
             if (player != null && level.getBlockState(hive).getBlock() instanceof BeehiveBlock) {
                 player.sendSystemMessage(Component.translatable("smoker." + PCReferences.MODID + ".smoked", tier.smokeTicks() / 20));
                 for (Component line : HiveConditions.of(level, hive).describe()) player.sendSystemMessage(line);
+                // A better smoker in good enough hands expands the hive to house more bees
+                ExpandedHiveBlock.upgrade(level, hive, player, tier);
             }
         }
         return InteractionResult.SUCCESS;

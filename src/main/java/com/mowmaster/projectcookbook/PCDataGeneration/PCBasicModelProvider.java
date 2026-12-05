@@ -154,6 +154,17 @@ public class PCBasicModelProvider extends ModelProvider {
         for (var smoker : com.mowmaster.projectcookbook.Registry.PCApiarist.smokers()) {
             itemModels.itemModelOutput.accept(smoker.get(), ItemModelUtils.plainModel(block("apiarist/" + smoker.getId().getPath())));
         }
+        // Expanded hives look like beehives (vanilla's models); apiaries by honey (block/apiary, block/apiary_honey_<1-5>), front to the north
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCApiarist.EXPANDED_HIVE.get())
+                .with(PropertyDispatch.initial(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL).generate(level ->
+                        BlockModelGenerators.plainVariant(Identifier.withDefaultNamespace(level >= 5 ? "block/beehive_honey" : "block/beehive_empty"))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCApiarist.EXPANDED_HIVE_ITEM.get(), ItemModelUtils.plainModel(Identifier.withDefaultNamespace("block/beehive_empty")));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCApiarist.APIARY.get())
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Apiarist.ApiaryBlock.HONEY).generate(honey ->
+                        BlockModelGenerators.plainVariant(block(honey == 0 ? "apiary" : "apiary_honey_" + honey))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCApiarist.APIARY.get(), block("apiary"));
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);

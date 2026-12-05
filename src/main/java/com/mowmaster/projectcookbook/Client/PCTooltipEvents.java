@@ -207,6 +207,8 @@ public class PCTooltipEvents {
 
         Component honey = com.mowmaster.projectcookbook.Apiarist.FlowerHoney.describe(stack);
         if (honey != null) lines.add(honey);
+        Integer hiveCapacity = stack.get(PCDataComponents.HIVE_CAPACITY.get());
+        if (hiveCapacity != null) lines.add(Component.translatable(PREFIX + "hive_capacity", hiveCapacity).withStyle(ChatFormatting.GOLD));
         if (stack.getItem() instanceof com.mowmaster.projectcookbook.Apiarist.SmokerItem smoker) {
             lines.add(Component.translatable(PREFIX + "smoker_fuel", com.mowmaster.projectcookbook.Apiarist.SmokerItem.fuel(stack), smoker.tier().capacity()).withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(PREFIX + "smoker_time", smoker.tier().smokeTicks() / 20).withStyle(ChatFormatting.DARK_GRAY));

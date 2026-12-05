@@ -45,6 +45,8 @@
     "projectcookbook:stripped_mulberry_log",
     "projectcookbook:stripped_mulberry_wood",
     "projectcookbook:stripped_pecan_log",
-    "projectcookbook:stripped_pecan_wood"
+    "projectcookbook:stripped_pecan_wood",
+    "projectcookbook:expanded_hive",
+    "projectcookbook:apiary"
   ]
 }

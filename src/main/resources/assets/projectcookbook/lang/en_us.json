@@ -1066,5 +1066,13 @@
   "hive.projectcookbook.no_sky": "no sky",
   "hive.projectcookbook.storm": "A storm: the bees will be angry whatever you do",
   "hive.projectcookbook.monsters": "%s monsters nearby are upsetting the bees",
-  "hive.projectcookbook.campfire": "A campfire smokes it"
+  "hive.projectcookbook.campfire": "A campfire smokes it",
+  "block.projectcookbook.expanded_hive": "Expanded Beehive",
+  "block.projectcookbook.apiary": "Apiary",
+  "tooltip.projectcookbook.hive_capacity": "Houses %s bees",
+  "hive.projectcookbook.bees": "Bees inside: %s (houses %s)",
+  "hive.projectcookbook.sluggish": "Smoked by a campfire too long: the bees are sluggish",
+  "hive.projectcookbook.expanded": "The hive is expanded: it now houses %s bees",
+  "hive.projectcookbook.expand_needs": "An Apiarist level of %s is needed to expand the hive to %s bees with this smoker",
+  "apiary.projectcookbook.no_hive": "An apiary has to be under a beehive"
 }

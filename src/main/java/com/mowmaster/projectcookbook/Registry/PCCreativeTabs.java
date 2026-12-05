@@ -221,6 +221,7 @@ public class PCCreativeTabs {
             .displayItems((parameters, output) -> {
                 for (var smoker : PCApiarist.smokers()) output.accept(smoker.get());
                 output.accept(net.minecraft.world.item.Items.BEEHIVE);
+                output.accept(PCApiarist.APIARY_ITEM.get());
             })
             .build());
 

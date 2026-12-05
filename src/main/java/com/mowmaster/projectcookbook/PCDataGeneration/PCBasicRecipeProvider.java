@@ -463,6 +463,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                         tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_NETHERITE.get())
                 .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(output, PCReferences.MODID + ".smoker_netherite_smithing");
+        shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCApiarist.APIARY_ITEM.get())
+                .pattern("PHP").pattern("H H").pattern("PHP")
+                .define('P', ItemTags.PLANKS).define('H', Items.HONEYCOMB)
+                .unlockedBy(getHasName(Items.HONEYCOMB), has(Items.HONEYCOMB))
+                .save(output, PCReferences.MODID + ".apiary");
         // Bottles and labels
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE.get(), 1)
                 .requires(Items.GLASS_BOTTLE).requires(Items.GLASS)

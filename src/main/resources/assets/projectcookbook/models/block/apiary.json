@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "projectcookbook:block/apiary/apiary_side",
+    "down": "projectcookbook:block/apiary/apiary_bottom",
+    "up": "projectcookbook:block/apiary/apiary_bottom",
+    "north": "projectcookbook:block/apiary/apiary_side",
+    "south": "projectcookbook:block/apiary/apiary_side",
+    "east": "projectcookbook:block/apiary/apiary_side",
+    "west": "projectcookbook:block/apiary/apiary_side"
+  }
+}

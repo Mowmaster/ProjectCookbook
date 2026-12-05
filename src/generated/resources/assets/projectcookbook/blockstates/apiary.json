@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=east,honey=0": {
+      "model": "projectcookbook:block/apiary",
+      "y": 90
+    },
+    "facing=east,honey=1": {
+      "model": "projectcookbook:block/apiary_honey_1",
+      "y": 90
+    },
+    "facing=east,honey=2": {
+      "model": "projectcookbook:block/apiary_honey_2",
+      "y": 90
+    },
+    "facing=east,honey=3": {
+      "model": "projectcookbook:block/apiary_honey_3",
+      "y": 90
+    },
+    "facing=east,honey=4": {
+      "model": "projectcookbook:block/apiary_honey_4",
+      "y": 90
+    },
+    "facing=east,honey=5": {
+      "model": "projectcookbook:block/apiary_honey_5",
+      "y": 90
+    },
+    "facing=north,honey=0": {
+      "model": "projectcookbook:block/apiary"
+    },
+    "facing=north,honey=1": {
+      "model": "projectcookbook:block/apiary_honey_1"
+    },
+    "facing=north,honey=2": {
+      "model": "projectcookbook:block/apiary_honey_2"
+    },
+    "facing=north,honey=3": {
+      "model": "projectcookbook:block/apiary_honey_3"
+    },
+    "facing=north,honey=4": {
+      "model": "projectcookbook:block/apiary_honey_4"
+    },
+    "facing=north,honey=5": {
+      "model": "projectcookbook:block/apiary_honey_5"
+    },
+    "facing=south,honey=0": {
+      "model": "projectcookbook:block/apiary",
+      "y": 180
+    },
+    "facing=south,honey=1": {
+      "model": "projectcookbook:block/apiary_honey_1",
+      "y": 180
+    },
+    "facing=south,honey=2": {
+      "model": "projectcookbook:block/apiary_honey_2",
+      "y": 180
+    },
+    "facing=south,honey=3": {
+      "model": "projectcookbook:block/apiary_honey_3",
+      "y": 180
+    },
+    "facing=south,honey=4": {
+      "model": "projectcookbook:block/apiary_honey_4",
+      "y": 180
+    },
+    "facing=south,honey=5": {
+      "model": "projectcookbook:block/apiary_honey_5",
+      "y": 180
+    },
+    "facing=west,honey=0": {
+      "model": "projectcookbook:block/apiary",
+      "y": 270
+    },
+    "facing=west,honey=1": {
+      "model": "projectcookbook:block/apiary_honey_1",
+      "y": 270
+    },
+    "facing=west,honey=2": {
+      "model": "projectcookbook:block/apiary_honey_2",
+      "y": 270
+    },
+    "facing=west,honey=3": {
+      "model": "projectcookbook:block/apiary_honey_3",
+      "y": 270
+    },
+    "facing=west,honey=4": {
+      "model": "projectcookbook:block/apiary_honey_4",
+      "y": 270
+    },
+    "facing=west,honey=5": {
+      "model": "projectcookbook:block/apiary_honey_5",
+      "y": 270
+    }
+  }
+}

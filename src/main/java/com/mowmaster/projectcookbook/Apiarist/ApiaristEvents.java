@@ -76,6 +76,10 @@ public final class ApiaristEvents {
             if (random.nextFloat() < SPREAD_CHANCE) spread(level, flowerPos, flower, random);
         }
 
+        // Apiaries under the hive fill with extra honey
+        ApiaryBlock.onNectar(level, hivePos, hive, random);
+        hive = level.getBlockState(hivePos);
+
         // Extra pollen: honey a level faster
         float chance = POLLEN_CHANCE;
         if (level.canSeeSky(hivePos.above())) chance += POLLEN_BONUS;

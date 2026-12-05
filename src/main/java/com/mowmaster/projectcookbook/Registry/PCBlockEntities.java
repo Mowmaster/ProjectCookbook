@@ -66,6 +66,9 @@ public class PCBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Brewing.AlcoholStillBlockEntity>> ALCOHOL_STILL = BLOCK_ENTITIES.register("alcohol_still",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Brewing.AlcoholStillBlockEntity::new, Set.of(PCBrewing.ALCOHOL_STILL.get())));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Apiarist.ExpandedHiveBlockEntity>> EXPANDED_HIVE = BLOCK_ENTITIES.register("expanded_hive",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Apiarist.ExpandedHiveBlockEntity::new, Set.of(PCApiarist.EXPANDED_HIVE.get())));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }

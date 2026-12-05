@@ -30,7 +30,7 @@ import java.util.Set;
  * near it (bad), and whether it's smoked (by a campfire under it or a smoker; not smoked, the bees come out angry).
  */
 public record HiveConditions(@Nullable Identifier flower, int flowerCount, int kinds, boolean sky, int openSides,
-                             boolean storm, int monsters, boolean campfire, boolean smoked) {
+                             boolean storm, int monsters, boolean campfire, boolean smoked, int bees, int capacity, boolean sluggish) {
     public static final int FLOWER_RADIUS = 5;
     public static final int MONSTER_RADIUS = 8;
 
@@ -52,8 +52,15 @@ public record HiveConditions(@Nullable Identifier flower, int flowerCount, int k
         int monsters = level.getEntitiesOfClass(Monster.class, new AABB(pos).inflate(MONSTER_RADIUS)).size();
         boolean campfire = CampfireBlock.isSmokeyPos(level, pos);
         boolean smoked = campfire || HiveRecords.isSmokedBySmoker(level, pos);
+        int bees = level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive ? hive.getOccupantCount() : 0;
+        int capacity = ExpandedHiveBlockEntity.BASE_CAPACITY;
+        boolean sluggish = false;
+        if (level.getBlockEntity(pos) instanceof ExpandedHiveBlockEntity expanded) {
+            capacity = expanded.capacity();
+            sluggish = expanded.isSluggish();
+        }
         return new HiveConditions(flower, count, kinds.size(), level.canSeeSky(pos.above()), open, level.isThundering() && level.isRainingAt(pos.above()),
-                monsters, campfire, smoked);
+                monsters, campfire, smoked, bees, capacity, sluggish);
     }
 
     /** Whether the bees come out angry when it's harvested. */
@@ -91,6 +98,8 @@ public record HiveConditions(@Nullable Identifier flower, int flowerCount, int k
         if (storm) lines.add(Component.translatable(key + "storm").withStyle(ChatFormatting.RED));
         if (monsters > 0) lines.add(Component.translatable(key + "monsters", monsters).withStyle(ChatFormatting.RED));
         if (campfire) lines.add(Component.translatable(key + "campfire").withStyle(ChatFormatting.YELLOW));
+        if (sluggish) lines.add(Component.translatable(key + "sluggish").withStyle(ChatFormatting.RED));
+        lines.add(Component.translatable(key + "bees", bees, capacity).withStyle(ChatFormatting.GRAY));
         return lines;
     }
 }
