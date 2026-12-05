@@ -23,6 +23,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.animal.cow.MushroomCow;
 import net.minecraft.world.entity.animal.fox.Fox;
@@ -127,7 +128,7 @@ public class HusbandryEvents {
 
     /** The skill looking after an animal trains: Apiarist for bees, Ranching for the rest. */
     public static Skill skillFor(Entity animal) {
-        return animal instanceof net.minecraft.world.entity.animal.bee.Bee ? Skill.APIARIST : Skill.RANCHING;
+        return animal instanceof Bee ? Skill.APIARIST : Skill.RANCHING;
     }
 
     /** The quality a tagged animal's products have now (0 for animals whose care isn't tracked). */
@@ -141,6 +142,14 @@ public class HusbandryEvents {
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof Animal animal) || animal.level().isClientSide()) return;
+        // A tagged bee that has gathered nectar has fed itself today (checked each second: it doesn't carry it for long)
+        if (animal instanceof Bee nectarBee && animal.tickCount % 20 == 0 && nectarBee.hasNectar()) {
+            AnimalCare beeCare = care(nectarBee);
+            if (beeCare != null && !beeCare.fedToday()) {
+                beeCare.feed(0);
+                nectarBee.syncData(PCAttachments.ANIMAL_CARE);
+            }
+        }
         // Spread the checks out over the interval rather than all on one tick
         if ((animal.tickCount + animal.getId()) % CHECK_INTERVAL != 0) return;
         LivestockData data = livestock(animal);
@@ -173,13 +182,13 @@ public class HusbandryEvents {
         // Players see how stressed it is: tell them when that changes
         if (stressLevel(care.stress()) != stressBefore) changed = true;
         if (care.setNow(now)) changed = true;
-        // A bee carrying nectar has fed itself today
-        if (animal instanceof net.minecraft.world.entity.animal.bee.Bee bee && bee.hasNectar() && !care.fedToday()) {
-            care.feed(0);
+        // How far it's wandered today
+        // (a bee from its hive, counting height)
+        if (animal instanceof Bee bee && bee.hasHive() && bee.getHivePos() != null) {
+            if (care.wanderFrom(animal.blockPosition(), bee.getHivePos())) changed = true;
+        } else if (care.wander(animal.blockPosition())) {
             changed = true;
         }
-        // How far it's wandered today
-        if (care.wander(animal.blockPosition())) changed = true;
         // A baby at full care grows twice as fast for a while each day
         if (animal.isBaby() && care.useGrowthBoost(CHECK_INTERVAL)) {
             animal.ageUp(CHECK_INTERVAL / 20);
@@ -190,7 +199,7 @@ public class HusbandryEvents {
             care.setDay(day);
             changed = true;
         } else if (day > care.day()) {
-            care.endDay(day, trait, animal.blockPosition());
+            care.endDay(day, trait, animal.blockPosition(), animal instanceof Bee);
             changed = true;
         }
         if (changed) animal.syncData(PCAttachments.ANIMAL_CARE);

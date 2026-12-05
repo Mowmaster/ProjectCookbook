@@ -112,6 +112,35 @@ public final class ApiaristEvents {
         }
     }
 
+    // ---- Pollen falling from a tagged bee ----
+
+    /** How often (ticks) a tagged bee carrying nectar drops pollen on what's below it. */
+    public static final int POLLEN_DROP_TICKS = 60;
+    /** How far below a bee its pollen can land. */
+    public static final int POLLEN_DROP_REACH = 4;
+
+    /**
+     * A tagged bee carrying nectar drops pollen now and then: its happiness (care %) is the chance it bone-meals the
+     * block it lands on (a crop, grass, a sapling... anything bone meal works on).
+     */
+    @SubscribeEvent
+    public static void onBeeTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof Bee bee) || !(bee.level() instanceof ServerLevel level)) return;
+        if ((bee.tickCount + bee.getId()) % POLLEN_DROP_TICKS != 0 || !bee.hasNectar()) return;
+        com.mowmaster.projectcookbook.Husbandry.AnimalCare care = com.mowmaster.projectcookbook.Husbandry.HusbandryEvents.care(bee);
+        if (care == null || level.getRandom().nextInt(100) >= care.care()) return;
+        BlockPos at = bee.blockPosition();
+        for (int i = 0; i <= POLLEN_DROP_REACH; i++, at = at.below()) {
+            BlockState state = level.getBlockState(at);
+            if (state.isAir()) continue;
+            if (state.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock
+                    && net.minecraft.world.item.BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, at)) {
+                level.levelEvent(net.minecraft.world.level.block.LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, at, 15);
+            }
+            return;
+        }
+    }
+
     // ---- Harvesting ----
 
     @SubscribeEvent

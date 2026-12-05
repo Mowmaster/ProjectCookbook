@@ -69,6 +69,11 @@ public class AnimalCare {
     public static final int FREE_RANGE_ROAM = 10;
     public static final int CRAMPED = -5;
     public static final int FREE_RANGE = 3;
+    /**
+     * Bees: free range once they've flown this far from their hive (counting height), or made a nectar trip. They're
+     * never cramped: a bee working the flowers by its hive is still a busy bee.
+     */
+    public static final int BEE_FREE_RANGE_ROAM = 5;
 
     // What's happening right now (flags), for players looking at it
     public static final int NOW_CROWDED = 1;
@@ -301,6 +306,25 @@ public class AnimalCare {
         return true;
     }
 
+    /** A bee: how far it is from its hive (counting height); true if that's the farthest yet today. */
+    public boolean wanderFrom(BlockPos pos, BlockPos home) {
+        anchor = home.immutable();
+        int distance = (int) Math.sqrt(pos.distSqr(home));
+        if (distance <= roam) return false;
+        roam = distance;
+        return true;
+    }
+
+    /** Whether today counts as free range (bees: far enough from the hive, or a nectar trip made). */
+    public boolean freeRange(boolean bee) {
+        return bee ? roam >= BEE_FREE_RANGE_ROAM || fed : roam >= FREE_RANGE_ROAM;
+    }
+
+    /** Whether it's been kept in too small a pen today (never for bees). */
+    public boolean cramped(boolean bee) {
+        return !bee && anchor != null && roam < CRAMPED_ROAM;
+    }
+
     /** Rolls genetics for an animal that wasn't bred on a farm: average, give or take. */
     public boolean rollGenetics(RandomSource random) {
         if (genetics != GENES_UNSET) return false;
@@ -326,6 +350,11 @@ public class AnimalCare {
 
     /** Ends the day: care goes up or down for what happened, then today starts fresh. */
     public void endDay(long newDay, AnimalTrait trait, BlockPos pos) {
+        endDay(newDay, trait, pos, false);
+    }
+
+    /** As endDay, for a bee (its pasture judged from its hive: see BEE_FREE_RANGE_ROAM) or not. */
+    public void endDay(long newDay, AnimalTrait trait, BlockPos pos, boolean bee) {
         int change = fed ? FED + PER_FEED_STAR * feedLevel : HUNGRY;
         if (brushed) change += BRUSHED;
         if (crowded()) change += CROWDED;
@@ -348,10 +377,10 @@ public class AnimalCare {
         else if (stress == 0) change += CALM_DAY;
 
         // Pasture
-        boolean cramped = anchor != null && roam < CRAMPED_ROAM;
+        boolean cramped = cramped(bee);
         if (anchor != null) {
             if (cramped) change += CRAMPED;
-            else if (roam >= FREE_RANGE_ROAM) change += FREE_RANGE;
+            else if (freeRange(bee)) change += FREE_RANGE;
         }
 
         // A perfect day: everything done, nothing wrong. Five in a row earn a free pass, which saves a day that wasn't.

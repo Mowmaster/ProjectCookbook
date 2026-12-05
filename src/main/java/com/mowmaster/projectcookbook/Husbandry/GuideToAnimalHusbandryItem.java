@@ -116,8 +116,9 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
         if (care.exposed() && trait != AnimalTrait.HARDY) lines.add(line("exposed").withStyle(ChatFormatting.GOLD));
         if (care.threatened()) lines.add(line("threatened").withStyle(ChatFormatting.GOLD));
         if (care.hasAnchor()) {
-            boolean freeRange = care.roam() >= AnimalCare.FREE_RANGE_ROAM;
-            boolean cramped = care.roam() < AnimalCare.CRAMPED_ROAM;
+            boolean bee = animal instanceof net.minecraft.world.entity.animal.bee.Bee;
+            boolean freeRange = care.freeRange(bee);
+            boolean cramped = care.cramped(bee);
             lines.add(line(freeRange ? "free_range" : cramped ? "guide.cramped" : "roamed", care.roam())
                     .withStyle(freeRange ? ChatFormatting.DARK_GREEN : cramped ? ChatFormatting.GOLD : ChatFormatting.GRAY));
         }
