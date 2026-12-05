@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_bottle_label",
+  "result": {
+    "id": "projectcookbook:bottle_label"
+  },
+  "target": "projectcookbook:bottle_label"
+}

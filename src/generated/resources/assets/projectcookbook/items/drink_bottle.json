@@ -1,12 +1,31 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "projectcookbook:item/brewing/drink_bottle",
-    "tints": [
-      {
-        "type": "minecraft:dye",
-        "default": -1857221
-      }
-    ]
+    "type": "minecraft:condition",
+    "component": "projectcookbook:bottle_label",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:item/brewing/drink_bottle",
+      "tints": [
+        {
+          "type": "minecraft:dye",
+          "default": -1857221
+        }
+      ]
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:item/brewing/drink_bottle_labeled",
+      "tints": [
+        {
+          "type": "minecraft:dye",
+          "default": -1857221
+        },
+        {
+          "type": "minecraft:custom_model_data",
+          "default": -857127
+        }
+      ]
+    },
+    "property": "minecraft:has_component"
   }
 }

@@ -106,9 +106,23 @@ public class PCBrewing {
     /** Filters a finished brew (used up). */
     public static final DeferredItem<Item> FILTER_CLOTH = ITEMS.registerSimpleItem("filter_cloth");
 
-    /** A bottle of a finished drink (projectcookbook:drink), tinted its colour. */
-    public static final DeferredItem<DrinkItem> DRINK_BOTTLE = ITEMS.registerItem("drink_bottle", DrinkItem::new,
-            properties -> properties.stacksTo(16).component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.DYED_COLOR, true)));
+    /** Bottles of a finished drink (projectcookbook:drink), tinted its colour, in each bottle shape (BottleShape). */
+    public static final DeferredItem<DrinkItem> DRINK_BOTTLE = drinkBottle("drink_bottle", com.mowmaster.projectcookbook.Brewing.BottleShape.CLASSIC);
+    public static final DeferredItem<DrinkItem> DRINK_TALL_BOTTLE = drinkBottle("drink_tall_bottle", com.mowmaster.projectcookbook.Brewing.BottleShape.TALL);
+    public static final DeferredItem<DrinkItem> DRINK_FLASK = drinkBottle("drink_flask", com.mowmaster.projectcookbook.Brewing.BottleShape.FLASK);
+    public static final DeferredItem<DrinkItem> DRINK_JUG = drinkBottle("drink_jug", com.mowmaster.projectcookbook.Brewing.BottleShape.JUG);
+
+    private static DeferredItem<DrinkItem> drinkBottle(String name, com.mowmaster.projectcookbook.Brewing.BottleShape shape) {
+        return ITEMS.registerItem(name, properties -> new DrinkItem(shape, properties),
+                properties -> properties.stacksTo(16).component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.DYED_COLOR, true)));
+    }
+
+    /** Empty bottles to draw drinks into, besides the plain glass bottle. */
+    public static final DeferredItem<Item> TALL_BOTTLE = ITEMS.registerSimpleItem("tall_bottle");
+    public static final DeferredItem<Item> FLASK = ITEMS.registerSimpleItem("flask");
+    public static final DeferredItem<Item> JUG = ITEMS.registerSimpleItem("jug");
+    /** A label for a bottle of a drink: dye it, name it in an anvil, and craft it with the bottle (BottleLabel). */
+    public static final DeferredItem<Item> BOTTLE_LABEL = ITEMS.registerSimpleItem("bottle_label");
 
     /** A bucket of a finished drink, to fill a cask with. */
     public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.DrinkBucketItem> DRINK_BUCKET = ITEMS.registerItem("drink_bucket", com.mowmaster.projectcookbook.Brewing.DrinkBucketItem::new,

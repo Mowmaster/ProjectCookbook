@@ -964,5 +964,12 @@
   "still.projectcookbook.cant_add": "That can't go in with what's in the still",
   "still.projectcookbook.too_strong": "It's already been distilled twice",
   "still.projectcookbook.emptied": "Emptied the still",
-  "hydrometer.projectcookbook.still": "Still: over heat, with a jar under its spout, it distils a finished brew to 40% (beer: whiskey; wine: brandy; cider: apple brandy; mead: honey spirit; fruit wine: fruit brandy), or pomace and water to grappa. Run a spirit through again: 65%, a star better. Low heat: a star better; high heat scorches it."
+  "hydrometer.projectcookbook.still": "Still: over heat, with a jar under its spout, it distils a finished brew to 40% (beer: whiskey; wine: brandy; cider: apple brandy; mead: honey spirit; fruit wine: fruit brandy), or pomace and water to grappa. Run a spirit through again: 65%, a star better. Low heat: a star better; high heat scorches it.",
+  "item.projectcookbook.drink_tall_bottle": "Tall Bottle of Drink",
+  "item.projectcookbook.drink_flask": "Flask of Drink",
+  "item.projectcookbook.drink_jug": "Jug of Drink",
+  "item.projectcookbook.tall_bottle": "Tall Bottle",
+  "item.projectcookbook.flask": "Flask",
+  "item.projectcookbook.jug": "Jug",
+  "item.projectcookbook.bottle_label": "Bottle Label"
 }

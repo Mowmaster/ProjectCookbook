@@ -106,7 +106,7 @@ public class AlcoholStillBlock extends BaseEntityBlock {
         boolean server = !level.isClientSide();
         // A finished brew (or a once-distilled spirit)
         Drink drink = stack.get(PCDataComponents.DRINK.get());
-        if (drink != null && (stack.is(PCBrewing.DRINK_BUCKET.get()) || stack.is(PCBrewing.DRINK_BOTTLE.get()))) {
+        if (drink != null && (stack.is(PCBrewing.DRINK_BUCKET.get()) || BottleShape.isFilled(stack))) {
             boolean bucket = stack.is(PCBrewing.DRINK_BUCKET.get());
             int amount = bucket ? FermentingJarBlockEntity.BUCKET : FermentingJarBlockEntity.BOTTLE;
             if (!still.canAddWash(drink, amount)) {
@@ -115,7 +115,7 @@ public class AlcoholStillBlock extends BaseEntityBlock {
             }
             if (server) {
                 still.addWash(drink, amount, Ageing.today(level));
-                give(player, hand, stack, new ItemStack(bucket ? Items.BUCKET : Items.GLASS_BOTTLE));
+                give(player, hand, stack, new ItemStack(bucket ? Items.BUCKET : BottleShape.emptyOf(stack)));
                 level.playSound(null, pos, bucket ? SoundEvents.BUCKET_EMPTY : SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;

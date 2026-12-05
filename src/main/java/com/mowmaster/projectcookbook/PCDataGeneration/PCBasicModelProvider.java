@@ -120,8 +120,17 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.FILTER_CLOTH.get(), ModelTemplates.FLAT_ITEM);
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BUCKET.get(),
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bucket"), ItemModelUtils.constantTint(-1), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
-        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BOTTLE.get(),
-                ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bottle"), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
+        // Drink bottles, each shape (item/brewing/drink_<shape>): the liquid in the drink's colour (tintindex 0); labelled
+        // (item/brewing/drink_<shape>_labeled), the label in its colour too (tintindex 1, from custom_model_data)
+        drinkBottle(itemModels, com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BOTTLE.get(), "drink_bottle");
+        drinkBottle(itemModels, com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_TALL_BOTTLE.get(), "drink_tall_bottle");
+        drinkBottle(itemModels, com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_FLASK.get(), "drink_flask");
+        drinkBottle(itemModels, com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_JUG.get(), "drink_jug");
+        for (var empty : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE, com.mowmaster.projectcookbook.Registry.PCBrewing.FLASK, com.mowmaster.projectcookbook.Registry.PCBrewing.JUG)) {
+            itemModels.itemModelOutput.accept(empty.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + empty.getId().getPath())));
+        }
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.BOTTLE_LABEL.get(),
+                ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/bottle_label"), new net.minecraft.client.color.item.Dye(0xFF000000 | com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER)));
         // Climbing vines: hand-made cross models in block/ for the top and the vine under it, with and without fruit
         vine(blockModels, com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_PLANT.get(), "hops", "_cones");
         vine(blockModels, com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPE_VINE.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPE_VINE_PLANT.get(), "red_grape_vine", "_ripe");
@@ -207,6 +216,15 @@ public class PCBasicModelProvider extends ModelProvider {
         Identifier dirty = tier.isEdible() ? clean : Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/plate_" + tier.getName() + "_dirty");
         itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.DIRTY.get()),
                 ItemModelUtils.plainModel(dirty), ItemModelUtils.plainModel(clean)));
+    }
+
+    private static void drinkBottle(ItemModelGenerators itemModels, Item item, String model) {
+        Identifier plain = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + model);
+        Identifier labelled = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + model + "_labeled");
+        net.minecraft.client.color.item.Dye liquid = new net.minecraft.client.color.item.Dye(0xFFE3A93B);
+        itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()),
+                ItemModelUtils.tintedModel(labelled, liquid, new net.minecraft.client.color.item.CustomModelDataSource(0, 0xFF000000 | com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER)),
+                ItemModelUtils.tintedModel(plain, liquid)));
     }
 
     /** A climbing vine's top and lower blocks: block/<name>_top(<ripe>) and block/<name>(<ripe>). */

@@ -40,6 +40,10 @@ public class PCRecipeSerializers {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask>> CASK = SERIALIZERS.register("cask",
             () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask.STREAM_CODEC));
 
+    /** A bottle of a drink and a label: the labelled bottle (Recipes/LabelBottleRecipe). */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe>> LABEL_BOTTLE = SERIALIZERS.register("label_bottle",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);
     }

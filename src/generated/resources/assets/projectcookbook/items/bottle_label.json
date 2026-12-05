@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "projectcookbook:item/bottle_label",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -857127
+      }
+    ]
+  }
+}

@@ -170,7 +170,7 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         }
         // Pour a finished drink in (to move or mix it)
         Drink poured = stack.get(com.mowmaster.projectcookbook.Registry.PCDataComponents.DRINK.get());
-        if (poured != null && (stack.is(PCBrewing.DRINK_BUCKET.get()) || stack.is(PCBrewing.DRINK_BOTTLE.get()))) {
+        if (poured != null && (stack.is(PCBrewing.DRINK_BUCKET.get()) || BottleShape.isFilled(stack))) {
             boolean bucket = stack.is(PCBrewing.DRINK_BUCKET.get());
             int amount = bucket ? FermentingJarBlockEntity.BUCKET : FermentingJarBlockEntity.BOTTLE;
             if (!jar.canPourIn(poured, amount)) {
@@ -179,7 +179,7 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
             }
             if (server) {
                 jar.pourIn(poured, amount, Ageing.today(level));
-                give(player, hand, stack, new ItemStack(bucket ? Items.BUCKET : Items.GLASS_BOTTLE));
+                give(player, hand, stack, new ItemStack(bucket ? Items.BUCKET : BottleShape.emptyOf(stack)));
                 level.playSound(null, pos, bucket ? SoundEvents.BUCKET_EMPTY : SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
@@ -210,12 +210,13 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
             return InteractionResult.SUCCESS;
         }
         // Bottle it, or take a bucket of it (to fill a cask)
-        if ((stack.is(Items.GLASS_BOTTLE) || stack.is(Items.BUCKET)) && jar.stage() == FermentingJarBlockEntity.Stage.FILTERED) {
+        BottleShape shape = BottleShape.ofEmpty(stack);
+        if ((shape != null || stack.is(Items.BUCKET)) && jar.stage() == FermentingJarBlockEntity.Stage.FILTERED) {
             boolean bucket = stack.is(Items.BUCKET);
             if (server) {
                 Drink drink = jar.draw(bucket ? FermentingJarBlockEntity.BUCKET : FermentingJarBlockEntity.BOTTLE);
                 if (drink == null) return InteractionResult.FAIL;
-                give(player, hand, stack, bucket ? DrinkBucketItem.of(drink) : DrinkItem.of(drink, Ageing.today(level)));
+                give(player, hand, stack, bucket ? DrinkBucketItem.of(drink) : DrinkItem.of(shape, drink, Ageing.today(level)));
                 level.playSound(null, pos, bucket ? SoundEvents.BUCKET_FILL : SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;

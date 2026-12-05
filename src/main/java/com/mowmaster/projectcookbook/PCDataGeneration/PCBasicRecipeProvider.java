@@ -449,6 +449,27 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(ItemTags.WOODEN_SLABS)
                 .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
                 .save(output, PCReferences.MODID + ".fermenting_jar");
+        // Bottles and labels
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE.get(), 1)
+                .requires(Items.GLASS_BOTTLE).requires(Items.GLASS)
+                .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(Items.GLASS_BOTTLE))
+                .save(output, PCReferences.MODID + ".tall_bottle");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.FLASK.get(), 1)
+                .requires(Items.GLASS_BOTTLE).requires(Items.GLASS_PANE)
+                .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(Items.GLASS_BOTTLE))
+                .save(output, PCReferences.MODID + ".flask");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.JUG.get(), 1)
+                .requires(Items.GLASS_BOTTLE).requires(Items.GLASS).requires(Items.GLASS)
+                .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(Items.GLASS_BOTTLE))
+                .save(output, PCReferences.MODID + ".jug");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.BOTTLE_LABEL.get(), 4)
+                .requires(Items.PAPER).requires(Items.SLIME_BALL)
+                .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
+                .save(output, PCReferences.MODID + ".bottle_label");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.BOTTLE_LABEL.get(), 4)
+                .requires(Items.PAPER).requires(Items.HONEY_BOTTLE)
+                .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
+                .save(output, PCReferences.MODID + ".bottle_label_from_honey");
         shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.ALCOHOL_STILL_ITEM.get(), 1)
                 .pattern(" C ").pattern("CBC").pattern("III")
                 .define('C', Items.COPPER_INGOT).define('B', Items.BUCKET).define('I', Items.IRON_INGOT)

@@ -200,6 +200,8 @@ public class PCTooltipEvents {
         com.mowmaster.projectcookbook.Brewing.Drink drink = stack.get(PCDataComponents.DRINK.get());
         if (drink != null) {
             Level clientLevel = net.minecraft.client.Minecraft.getInstance().level;
+            com.mowmaster.projectcookbook.Brewing.BottleLabel label = stack.get(PCDataComponents.BOTTLE_LABEL.get());
+            if (label != null && label.text().isPresent()) lines.add(drink.name().copy().withStyle(ChatFormatting.WHITE));
             lines.addAll(drink.describe(clientLevel != null ? com.mowmaster.projectcookbook.Brewing.Ageing.today(clientLevel) : 0L));
         }
 

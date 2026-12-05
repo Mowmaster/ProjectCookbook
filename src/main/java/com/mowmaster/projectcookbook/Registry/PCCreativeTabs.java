@@ -198,6 +198,10 @@ public class PCCreativeTabs {
                 output.accept(PCBrewing.WORT_BUCKET.get());
                 output.accept(PCBrewing.CLAY_JAR_ITEM.get());
                 output.accept(PCBrewing.ALCOHOL_STILL_ITEM.get());
+                output.accept(PCBrewing.TALL_BOTTLE.get());
+                output.accept(PCBrewing.FLASK.get());
+                output.accept(PCBrewing.JUG.get());
+                output.accept(PCBrewing.BOTTLE_LABEL.get());
                 output.accept(PCBrewing.RED_GRAPE_CUTTING.get());
                 output.accept(PCBrewing.WHITE_GRAPE_CUTTING.get());
                 output.accept(PCBrewing.RED_GRAPES.get());
