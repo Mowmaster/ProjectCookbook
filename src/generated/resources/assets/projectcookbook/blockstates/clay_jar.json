@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "projectcookbook:block/clay_jar"
+    },
+    "level=1": {
+      "model": "projectcookbook:block/clay_jar"
+    },
+    "level=2": {
+      "model": "projectcookbook:block/clay_jar"
+    },
+    "level=3": {
+      "model": "projectcookbook:block/clay_jar"
+    },
+    "level=4": {
+      "model": "projectcookbook:block/clay_jar"
+    },
+    "level=5": {
+      "model": "projectcookbook:block/clay_jar"
+    },
+    "level=6": {
+      "model": "projectcookbook:block/clay_jar"
+    },
+    "level=7": {
+      "model": "projectcookbook:block/clay_jar"
+    },
+    "level=8": {
+      "model": "projectcookbook:block/clay_jar"
+    }
+  }
+}

@@ -5,6 +5,16 @@
         "id": "projectcookbook:crushed_apples"
       }
     },
+    "minecraft:glow_berries": {
+      "result": {
+        "id": "projectcookbook:crushed_glow_berries"
+      }
+    },
+    "minecraft:sweet_berries": {
+      "result": {
+        "id": "projectcookbook:crushed_sweet_berries"
+      }
+    },
     "minecraft:wheat": {
       "result": {
         "id": "projectcookbook:crushed_grain"
@@ -13,6 +23,16 @@
     "projectcookbook:malt": {
       "result": {
         "id": "projectcookbook:crushed_malt"
+      }
+    },
+    "projectcookbook:red_grapes": {
+      "result": {
+        "id": "projectcookbook:crushed_red_grapes"
+      }
+    },
+    "projectcookbook:white_grapes": {
+      "result": {
+        "id": "projectcookbook:crushed_white_grapes"
       }
     }
   }

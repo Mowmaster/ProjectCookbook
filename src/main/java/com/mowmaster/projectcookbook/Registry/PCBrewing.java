@@ -1,5 +1,7 @@
 package com.mowmaster.projectcookbook.Registry;
 
+import com.mowmaster.projectcookbook.Brewing.ClimbingVineBlock;
+import com.mowmaster.projectcookbook.Brewing.ClimbingVinePlantBlock;
 import com.mowmaster.projectcookbook.Brewing.DrinkItem;
 import com.mowmaster.projectcookbook.Brewing.FermentingJarBlock;
 import com.mowmaster.projectcookbook.Brewing.HydrometerItem;
@@ -42,15 +44,13 @@ public class PCBrewing {
     // ---- Beer: hops, malt, wort ----
 
     /** Hops: a vine climbing up from the soil (its growing top; HOPS_PLANT is the rest of it), ripening cones. */
-    public static final DeferredBlock<com.mowmaster.projectcookbook.Brewing.HopsBlock> HOPS = BLOCKS.registerBlock("hops", com.mowmaster.projectcookbook.Brewing.HopsBlock::new,
-            properties -> properties.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CAVE_VINES)
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
-    public static final DeferredBlock<com.mowmaster.projectcookbook.Brewing.HopsPlantBlock> HOPS_PLANT = BLOCKS.registerBlock("hops_plant", com.mowmaster.projectcookbook.Brewing.HopsPlantBlock::new,
-            properties -> properties.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CAVE_VINES)
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+    public static final DeferredBlock<ClimbingVineBlock> HOPS = BLOCKS.registerBlock("hops",
+            properties -> new ClimbingVineBlock(properties, () -> PCBrewing.HOPS_PLANT.get(), () -> PCBrewing.HOP_CONES.get(), () -> PCBrewing.HOPS_RHIZOME.get(), 4, 2), PCBrewing::vineProperties);
+    public static final DeferredBlock<ClimbingVinePlantBlock> HOPS_PLANT = BLOCKS.registerBlock("hops_plant",
+            properties -> new ClimbingVinePlantBlock(properties, () -> PCBrewing.HOPS.get()), PCBrewing::vineProperties);
     /** Plants hops (on farmland, a fertilizer block, or dirt). Found in grass. */
     public static final DeferredItem<com.mowmaster.projectcookbook.Farming.PlantSeedItem> HOPS_RHIZOME = ITEMS.registerItem("hops_rhizome",
-            properties -> new com.mowmaster.projectcookbook.Farming.PlantSeedItem(() -> HOPS.get(), false, properties));
+            properties -> new com.mowmaster.projectcookbook.Farming.PlantSeedItem(() -> PCBrewing.HOPS.get(), false, properties));
     public static final DeferredItem<Item> HOP_CONES = ITEMS.registerSimpleItem("hop_cones");
     /** Wheat sprouted in a fermenting jar of water (2 days). */
     public static final DeferredItem<Item> MALT = ITEMS.registerSimpleItem("malt");
@@ -61,6 +61,39 @@ public class PCBrewing {
     public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.WortBucketItem> WORT_BUCKET = ITEMS.registerItem("wort_bucket", com.mowmaster.projectcookbook.Brewing.WortBucketItem::new,
             properties -> properties.stacksTo(1)
                     .component(DataComponents.USE_REMAINDER, new net.minecraft.world.item.component.UseRemainder(new net.minecraft.world.item.ItemStackTemplate(net.minecraft.world.item.Items.BUCKET))));
+
+    // ---- Wine: grape vines, crushed fruit, the clay jar ----
+
+    /** Red and white grape vines: climbing vines like hops, a little shorter. */
+    public static final DeferredBlock<ClimbingVineBlock> RED_GRAPE_VINE = BLOCKS.registerBlock("red_grape_vine",
+            properties -> new ClimbingVineBlock(properties, () -> PCBrewing.RED_GRAPE_VINE_PLANT.get(), () -> PCBrewing.RED_GRAPES.get(), () -> PCBrewing.RED_GRAPE_CUTTING.get(), 3, 3), PCBrewing::vineProperties);
+    public static final DeferredBlock<ClimbingVinePlantBlock> RED_GRAPE_VINE_PLANT = BLOCKS.registerBlock("red_grape_vine_plant",
+            properties -> new ClimbingVinePlantBlock(properties, () -> PCBrewing.RED_GRAPE_VINE.get()), PCBrewing::vineProperties);
+    public static final DeferredBlock<ClimbingVineBlock> WHITE_GRAPE_VINE = BLOCKS.registerBlock("white_grape_vine",
+            properties -> new ClimbingVineBlock(properties, () -> PCBrewing.WHITE_GRAPE_VINE_PLANT.get(), () -> PCBrewing.WHITE_GRAPES.get(), () -> PCBrewing.WHITE_GRAPE_CUTTING.get(), 3, 3), PCBrewing::vineProperties);
+    public static final DeferredBlock<ClimbingVinePlantBlock> WHITE_GRAPE_VINE_PLANT = BLOCKS.registerBlock("white_grape_vine_plant",
+            properties -> new ClimbingVinePlantBlock(properties, () -> PCBrewing.WHITE_GRAPE_VINE.get()), PCBrewing::vineProperties);
+    public static final DeferredItem<Item> RED_GRAPES = ITEMS.registerSimpleItem("red_grapes",
+            properties -> properties.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()));
+    public static final DeferredItem<Item> WHITE_GRAPES = ITEMS.registerSimpleItem("white_grapes",
+            properties -> properties.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()));
+    /** Plant grape vines (on farmland, a fertilizer block, or dirt). Found in grass, or from grapes. */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Farming.PlantSeedItem> RED_GRAPE_CUTTING = ITEMS.registerItem("red_grape_cutting",
+            properties -> new com.mowmaster.projectcookbook.Farming.PlantSeedItem(() -> PCBrewing.RED_GRAPE_VINE.get(), false, properties));
+    public static final DeferredItem<com.mowmaster.projectcookbook.Farming.PlantSeedItem> WHITE_GRAPE_CUTTING = ITEMS.registerItem("white_grape_cutting",
+            properties -> new com.mowmaster.projectcookbook.Farming.PlantSeedItem(() -> PCBrewing.WHITE_GRAPE_VINE.get(), false, properties));
+    /** Grape and berry must from the crushing tub: red grapes and berries ferment on their skins in the jar; white grapes are pressed first. */
+    public static final DeferredItem<Item> CRUSHED_RED_GRAPES = ITEMS.registerSimpleItem("crushed_red_grapes");
+    public static final DeferredItem<Item> CRUSHED_WHITE_GRAPES = ITEMS.registerSimpleItem("crushed_white_grapes");
+    public static final DeferredItem<Item> CRUSHED_SWEET_BERRIES = ITEMS.registerSimpleItem("crushed_sweet_berries");
+    public static final DeferredItem<Item> CRUSHED_GLOW_BERRIES = ITEMS.registerSimpleItem("crushed_glow_berries");
+    /**
+     * A clay jar: a fermenting jar of clay. Wine fermented in it is a little rougher; sealed (a clay ball) it rests a
+     * finished wine (6 to 12 days), which a glass jar can't.
+     */
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Brewing.ClayJarBlock> CLAY_JAR = BLOCKS.registerBlock("clay_jar", com.mowmaster.projectcookbook.Brewing.ClayJarBlock::new,
+            properties -> properties.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.0F).sound(SoundType.DECORATED_POT).noOcclusion());
+    public static final DeferredItem<BlockItem> CLAY_JAR_ITEM = ITEMS.registerSimpleBlockItem("clay_jar", CLAY_JAR);
 
     /** Natural yeast: a log with mushrooms growing on it. */
     public static final DeferredItem<Item> YEAST_LOG = ITEMS.registerSimpleItem("yeast_log");
@@ -91,6 +124,16 @@ public class PCBrewing {
 
     private static net.neoforged.neoforge.fluids.BaseFlowingFluid.Properties drinkFluidProperties() {
         return new net.neoforged.neoforge.fluids.BaseFlowingFluid.Properties(DRINK_FLUID_TYPE, DRINK_FLUID, DRINK_FLOWING);
+    }
+
+    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties vineProperties(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        return properties.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CAVE_VINES)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED);
+    }
+
+    /** The climbing vines' tops (each with its lower blocks): hops and grapes. */
+    public static java.util.List<DeferredBlock<ClimbingVineBlock>> vines() {
+        return java.util.List.of(HOPS, RED_GRAPE_VINE, WHITE_GRAPE_VINE);
     }
 
     public static void register(IEventBus eventBus) {

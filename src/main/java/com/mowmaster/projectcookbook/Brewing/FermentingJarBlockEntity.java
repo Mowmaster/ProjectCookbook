@@ -43,7 +43,9 @@ import java.util.Optional;
  *     the yeast's tolerance. Time is the day clock, so sleeping through the night counts.</li>
  * <li>Fruit (optional), after primary's first days: a fruit's sugar ferments too, and the longer it's in (2 to 4 days)
  *     the stronger its flavour (FruitIntensity).</li>
- * <li>Filtered (filter cloth): the drink is settled (Drink) and can be drawn off into bottles.</li>
+ * <li>Filtered (filter cloth): the drink is settled (Drink) and can be drawn off into bottles. Finished drinks can be
+ *     poured back in (to move or mix them). A wine aged 6 days can be filtered again (refined).</li>
+ * <li>Sealed (clay jars only, a clay ball): a finished wine rests (Ageing: up to 12 days count).</li>
  * </ol>
  */
 public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder {
@@ -56,8 +58,8 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     private static final float TICKS_PER_DAY = 24000.0F;
     private static final int WATER_COLOR = 0x3F76E4;
 
-    /** Malting (wheat steeping in water) is last only so older saves keep their stages. */
-    public enum Stage { EMPTY, MIXING, PRIMARY, FRUIT, FILTERED, MALTING }
+    /** Malting (wheat steeping in water) and sealed (a wine resting in a clay jar) are last only so older saves keep their stages. */
+    public enum Stage { EMPTY, MIXING, PRIMARY, FRUIT, FILTERED, MALTING, SEALED }
 
     /** Days wheat steeps in water to sprout into malt. */
     public static final int MALT_DAYS = 2;
@@ -82,6 +84,16 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     private @Nullable BeerProfile beer;
     private int maltGrain;
     private long maltStart;
+    /** The first sugar source (must, honey...) and its quality, and whether everything since was the same at the same quality. */
+    private @Nullable Identifier source;
+    private int sourceQuality;
+    private boolean sameSource = true;
+    private int sourceCount;
+    /** The fruit a fruit wine's must came from. */
+    private @Nullable Identifier baseFruit;
+    /** Must that went in on its skins (red and fruit wine): filtering it leaves pomace. */
+    private int skins;
+    private long sealedAt;
 
     public FermentingJarBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.FERMENTING_JAR.get(), pos, state);
@@ -97,6 +109,23 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
 
     public @Nullable Drink drink() {
         return drink;
+    }
+
+    public int maltGrain() {
+        return maltGrain;
+    }
+
+    public @Nullable Identifier fruitItem() {
+        return fruit;
+    }
+
+    public int fruitCount() {
+        return fruitCount;
+    }
+
+    /** A clay jar (ClayJarBlock): rougher wine when it ferments in it, but it can seal a wine to rest. */
+    public boolean isClay() {
+        return getBlockState().getBlock() instanceof ClayJarBlock;
     }
 
     // ---- Reading the brew (any side: the day clock is synced) ----
@@ -126,7 +155,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
 
     /** Alcohol so far: primary's sugar over its days, and the fruit's over its own. */
     public float abv() {
-        if (stage == Stage.FILTERED) return drink != null ? drink.abv() : 0.0F;
+        if (stage == Stage.FILTERED || stage == Stage.SEALED) return drink != null ? drink.abv() : 0.0F;
         if (kind == null || yeast == null || volume <= 0 || (stage != Stage.PRIMARY && stage != Stage.FRUIT)) return 0.0F;
         float base = sugar * 100.0F / volume * ABV_PER_SUGAR * Math.min(1.0F, primaryDays() / kind.primaryFullDays());
         float fromFruit = fruitSugar * 100.0F / volume * ABV_PER_SUGAR * Math.min(1.0F, fruitDays() / FruitIntensity.FULL_DAYS);
@@ -135,7 +164,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
 
     /** Sugar % left (what a hydrometer reads once it's fermenting). */
     public float sugarLeft() {
-        if (stage == Stage.FILTERED) return drink != null ? drink.sugar() : 0.0F;
+        if (stage == Stage.FILTERED || stage == Stage.SEALED) return drink != null ? drink.sugar() : 0.0F;
         return Math.max(0.0F, startingSugar() - abv() / ABV_PER_SUGAR);
     }
 
@@ -228,9 +257,18 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         changed();
     }
 
-    /** Adds a sugar source (honey...): it decides what the brew is. False if it's a different brew. */
-    public boolean addSugar(BrewSugar source, int quality) {
+    /** Adds a sugar source (honey, must, juice...): it decides what the brew is. False if it's a different brew. */
+    public boolean addSugar(BrewSugar source, int quality, @Nullable Identifier item) {
         if (kind != null && kind != source.kind()) return false;
+        if (sourceCount == 0) {
+            this.source = item;
+            sourceQuality = quality;
+        } else if (item == null || !item.equals(this.source) || quality != sourceQuality) {
+            sameSource = false;
+        }
+        sourceCount++;
+        if (source.kind().onSkins()) skins++;
+        if (baseFruit == null) baseFruit = source.fruit().orElse(null);
         kind = source.kind();
         volume += source.volume();
         sugar += source.sugar();
@@ -277,14 +315,85 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         changed();
     }
 
-    /** Filters it: the drink is settled (its quality capped by the filterer's Brewing skill). */
-    public void filter(@Nullable Player player) {
-        if (!canFilter() || kind == null || yeast == null) return;
+    /** Whether a wine's must was all one grape (or berry) at one quality, at least 4 of them: better wine. */
+    public boolean singleSource() {
+        return kind != null && kind.isWine() && sameSource && sourceCount >= 4;
+    }
+
+    /**
+     * Filters it: the drink is settled (its quality capped by the filterer's Brewing skill). A wine of a single grape is
+     * better for it; one fermented in a clay jar is rougher. Returns the pomace left (red and fruit wines: their skins).
+     */
+    public int filter(@Nullable Player player) {
+        if (!canFilter() || kind == null || yeast == null) return 0;
         int quality = (qualityCount > 0 ? Math.round((float) qualitySum / qualityCount) : 0) + bonus;
+        if (singleSource()) quality++;
+        if (isClay() && kind.isWine()) quality--;
         if (player != null) quality = Math.min(quality, Skills.qualityCap(player, Skill.BREWING));
         quality = QualityTier.clampLevel(quality);
         Optional<FruitIntensity> intensity = fruit != null ? Optional.ofNullable(FruitIntensity.ofDays(fruitDays())) : Optional.empty();
-        drink = Drink.fresh(kind, abv(), sugarLeft(), Optional.ofNullable(fruit), intensity, quality, yeast, color(), Optional.ofNullable(beer));
+        Optional<Identifier> flavour = Optional.ofNullable(fruit != null ? fruit : baseFruit);
+        drink = Drink.fresh(kind, abv(), sugarLeft(), flavour, intensity, quality, yeast, color(), Optional.ofNullable(beer));
+        stage = Stage.FILTERED;
+        int pomace = kind.onSkins() ? (skins + 1) / 2 : 0;
+        changed();
+        return pomace;
+    }
+
+    // ---- Finished drinks: poured in (to move or mix them), refined, sealed to rest ----
+
+    /** A finished drink can be poured into an empty jar, or one holding a drink it can't be told from. */
+    public boolean canPourIn(Drink added, int amount) {
+        if (room() < amount) return false;
+        return stage == Stage.EMPTY || (stage == Stage.FILTERED && drink != null && drink.similar(added));
+    }
+
+    public void pourIn(Drink added, int amount, long day) {
+        Drink poured = added.unbottled(day);
+        if (stage == Stage.EMPTY || drink == null) {
+            drink = poured;
+            kind = poured.kind();
+            volume = amount;
+            stage = Stage.FILTERED;
+        } else {
+            drink = drink.blend(volume, poured, amount, day);
+            volume += amount;
+        }
+        changed();
+    }
+
+    /** A wine aged 6 days or more (in a cask, clay or bottles) can be filtered again: it can then be exquisite. */
+    public boolean canRefine(long day) {
+        return stage == Stage.FILTERED && drink != null && drink.kind().isWine() && !drink.refined()
+                && Ageing.of(drink, day).ageDays() >= Ageing.REFINE_AFTER_DAYS;
+    }
+
+    public void refine() {
+        if (drink == null) return;
+        drink = drink.asRefined();
+        changed();
+    }
+
+    /** A clay jar can be sealed over a finished wine, to rest it. */
+    public boolean canSeal() {
+        return isClay() && stage == Stage.FILTERED && drink != null && drink.kind().isWine();
+    }
+
+    public void seal() {
+        if (!canSeal()) return;
+        stage = Stage.SEALED;
+        sealedAt = clock();
+        changed();
+    }
+
+    public float sealedDays() {
+        return stage == Stage.SEALED ? Math.max(0.0F, (clock() - sealedAt) / TICKS_PER_DAY) : 0.0F;
+    }
+
+    /** Opens it: the wine has rested for the days it was sealed. */
+    public void unseal() {
+        if (stage != Stage.SEALED || drink == null) return;
+        drink = drink.clayAged(sealedDays());
         stage = Stage.FILTERED;
         changed();
     }
@@ -315,6 +424,13 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         beer = null;
         maltGrain = 0;
         maltStart = 0;
+        source = null;
+        sourceQuality = 0;
+        sameSource = true;
+        sourceCount = 0;
+        baseFruit = null;
+        skins = 0;
+        sealedAt = 0;
         changed();
     }
 
@@ -352,10 +468,16 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
             if (maltReady()) lines.add(Component.translatable(key + "malt_ready").withStyle(ChatFormatting.GREEN));
             return lines;
         }
-        if (stage == Stage.FILTERED && drink != null) {
-            lines.add(drink.name().copy().withStyle(ChatFormatting.UNDERLINE));
-            lines.addAll(drink.describe(level != null ? Ageing.today(level) : 0L));
-            lines.add(QualityTier.describe(drink.quality()));
+        if ((stage == Stage.FILTERED || stage == Stage.SEALED) && drink != null) {
+            Drink shown = stage == Stage.SEALED ? drink.clayAged(sealedDays()) : drink;
+            lines.add(shown.name().copy().withStyle(ChatFormatting.UNDERLINE));
+            if (stage == Stage.SEALED) {
+                lines.add(Component.translatable(key + "sealed_days", String.format("%.1f", sealedDays()), (int) Ageing.CLAY_MAX_DAYS).withStyle(ChatFormatting.GRAY));
+            }
+            long today = level != null ? Ageing.today(level) : 0L;
+            lines.addAll(shown.describe(today));
+            if (stage == Stage.FILTERED && canRefine(today)) lines.add(Component.translatable(key + "can_refine").withStyle(ChatFormatting.GREEN));
+            lines.add(QualityTier.describe(Ageing.of(shown, today).quality()));
             return lines;
         }
         lines.add(Component.translatable(key + "sugar", String.format("%.1f", sugarLeft())).withStyle(ChatFormatting.AQUA));
@@ -372,6 +494,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
             lines.add(Component.translatable(key + "fruit", BuiltInRegistries.ITEM.getValue(fruit).getDefaultInstance().getHoverName(), fruitCount, String.format("%.1f", fruitDays()),
                     intensity != null ? intensity.displayName() : Component.translatable(key + "fruit_not_yet")).withStyle(ChatFormatting.LIGHT_PURPLE));
         }
+        if (singleSource()) lines.add(Component.translatable(key + "single_source").withStyle(ChatFormatting.LIGHT_PURPLE));
         if (canFilter()) lines.add(Component.translatable(key + "can_filter").withStyle(ChatFormatting.GREEN));
         return lines;
     }
@@ -415,6 +538,13 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         beer = input.read("beer", BeerProfile.CODEC).orElse(null);
         maltGrain = input.getIntOr("malt_grain", 0);
         maltStart = input.getLongOr("malt_start", 0L);
+        source = input.read("source", Identifier.CODEC).orElse(null);
+        sourceQuality = input.getIntOr("source_quality", 0);
+        sameSource = input.getBooleanOr("same_source", true);
+        sourceCount = input.getIntOr("source_count", 0);
+        baseFruit = input.read("base_fruit", Identifier.CODEC).orElse(null);
+        skins = input.getIntOr("skins", 0);
+        sealedAt = input.getLongOr("sealed_at", 0L);
         if (level != null && level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
@@ -439,6 +569,13 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         output.storeNullable("beer", BeerProfile.CODEC, beer);
         output.putInt("malt_grain", maltGrain);
         output.putLong("malt_start", maltStart);
+        output.storeNullable("source", Identifier.CODEC, source);
+        output.putInt("source_quality", sourceQuality);
+        output.putBoolean("same_source", sameSource);
+        output.putInt("source_count", sourceCount);
+        output.storeNullable("base_fruit", Identifier.CODEC, baseFruit);
+        output.putInt("skins", skins);
+        output.putLong("sealed_at", sealedAt);
     }
 
     @Override

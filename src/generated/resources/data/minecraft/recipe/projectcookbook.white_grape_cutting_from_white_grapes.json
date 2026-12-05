@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:white_grapes"
+  ],
+  "result": {
+    "id": "projectcookbook:white_grape_cutting"
+  }
+}

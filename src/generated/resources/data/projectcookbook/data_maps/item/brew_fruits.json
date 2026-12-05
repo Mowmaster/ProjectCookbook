@@ -35,6 +35,18 @@
       "effect": "minecraft:resistance",
       "sugar": 3,
       "volume": 25
+    },
+    "projectcookbook:red_grapes": {
+      "color": 6953530,
+      "effect": "minecraft:health_boost",
+      "sugar": 5,
+      "volume": 30
+    },
+    "projectcookbook:white_grapes": {
+      "color": 14209136,
+      "effect": "minecraft:speed",
+      "sugar": 5,
+      "volume": 30
     }
   }
 }

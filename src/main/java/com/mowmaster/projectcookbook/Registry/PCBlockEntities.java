@@ -56,7 +56,7 @@ public class PCBlockEntities {
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Arborist.CaskBlockEntity::new, Set.of(PCArborist.CASK.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Brewing.FermentingJarBlockEntity>> FERMENTING_JAR = BLOCK_ENTITIES.register("fermenting_jar",
-            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Brewing.FermentingJarBlockEntity::new, Set.of(PCBrewing.FERMENTING_JAR.get())));
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Brewing.FermentingJarBlockEntity::new, Set.of(PCBrewing.FERMENTING_JAR.get(), PCBrewing.CLAY_JAR.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Brewing.CrushingTubBlockEntity>> CRUSHING_TUB = BLOCK_ENTITIES.register("crushing_tub",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Brewing.CrushingTubBlockEntity::new, Set.of(PCBrewing.CRUSHING_TUB.get())));

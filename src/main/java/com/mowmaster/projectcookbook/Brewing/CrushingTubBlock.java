@@ -24,8 +24,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A crushing tub: right-click with fruit to put it in (up to 16 of one kind, projectcookbook:crushing), then crush it:
- * right-click empty-handed, or jump on it (counts double). When it's crushed (8 crushes) the crushed fruit pops out,
- * ready for a fruit press. Sneak empty-handed to take the fruit back out.
+ * right-click empty-handed, or jump on it (counts double). Each fruit takes 2 crushes, one at a time, and what it
+ * crushes into stays in the tub: once all the fruit is crushed, take it out empty-handed (for a fruit press, or a
+ * fermenting jar). Sneak empty-handed to take everything out.
  */
 public class CrushingTubBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 8.0, 15.0);
@@ -55,12 +56,20 @@ public class CrushingTubBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
+    /** Empty-handed: crushes the fruit; with none left, takes out what's crushed. Sneak: takes everything out. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof CrushingTubBlockEntity tub) || tub.fruit().isEmpty()) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof CrushingTubBlockEntity tub) || (tub.fruit().isEmpty() && tub.crushed().isEmpty())) return InteractionResult.PASS;
         if (!level.isClientSide()) {
-            if (player.isShiftKeyDown()) CooktopInteractions.give(player, tub.takeAll(), level, pos);
-            else crush(level, pos, tub, 1);
+            if (player.isShiftKeyDown()) {
+                CooktopInteractions.give(player, tub.takeAll(), level, pos);
+                CooktopInteractions.give(player, tub.takeCrushed(), level, pos);
+            } else if (tub.fruit().isEmpty()) {
+                CooktopInteractions.give(player, tub.takeCrushed(), level, pos);
+                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
+            } else {
+                crush(level, pos, tub, 1);
+            }
         }
         return InteractionResult.SUCCESS;
     }
@@ -76,11 +85,10 @@ public class CrushingTubBlock extends BaseEntityBlock {
 
     private static void crush(Level level, BlockPos pos, CrushingTubBlockEntity tub, int amount) {
         ItemStack fruit = tub.fruit().copy();
-        ItemStack crushed = tub.crush(amount);
+        if (!tub.crush(amount)) return;
         level.playSound(null, pos, SoundEvents.SLIME_BLOCK_STEP, SoundSource.BLOCKS, 0.8F, 1.0F + level.getRandom().nextFloat() * 0.3F);
         if (level instanceof ServerLevel server && !fruit.isEmpty()) {
             server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(fruit, 1)), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.25, 0.1, 0.25, 0.05);
         }
-        if (!crushed.isEmpty()) Block.popResource(level, pos.above(), crushed);
     }
 }

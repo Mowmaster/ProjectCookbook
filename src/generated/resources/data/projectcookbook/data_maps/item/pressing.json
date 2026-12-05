@@ -4,6 +4,11 @@
       "brew": "cider",
       "sugar": 14,
       "volume": 125
+    },
+    "projectcookbook:crushed_white_grapes": {
+      "brew": "white_wine",
+      "sugar": 23,
+      "volume": 100
     }
   }
 }

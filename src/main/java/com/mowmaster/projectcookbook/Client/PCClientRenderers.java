@@ -24,5 +24,8 @@ public class PCClientRenderers {
         event.registerBlockEntityRenderer(PCBlockEntities.COMPOST_BIN.get(), CompostBinRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.CROP_STICKS.get(), CropSticksRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.CHOPPING_BLOCK.get(), ChoppingBlockRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.CRUSHING_TUB.get(), CrushingTubRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.FRUIT_PRESS.get(), FruitPressRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.FERMENTING_JAR.get(), FermentingJarRenderer::new);
     }
 }

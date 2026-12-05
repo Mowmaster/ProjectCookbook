@@ -79,6 +79,16 @@ public class PCDataMapProvider extends DataMapProvider {
         // Beer: wheat and malt crush into grain for the wort pot
         crushing.add(Items.WHEAT.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GRAIN.get())), false);
         crushing.add(com.mowmaster.projectcookbook.Registry.PCBrewing.MALT, new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get())), false);
+        // Wine: grapes and berries crush into must. Red grapes and berries go into the jar as they are (fermenting on their
+        // skins: about 24% sugar for red, a little less for berries); white grapes are pressed first
+        crushing.add(com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_RED_GRAPES.get())), false);
+        crushing.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_WHITE_GRAPES.get())), false);
+        crushing.add(Items.SWEET_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_SWEET_BERRIES.get())), false);
+        crushing.add(Items.GLOW_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GLOW_BERRIES.get())), false);
+        sugars.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_RED_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.RED_WINE, 125, 30), false);
+        sugars.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_SWEET_BERRIES, new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.FRUIT_WINE, 125, 22, Optional.of(Identifier.withDefaultNamespace("sweet_berries"))), false);
+        sugars.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GLOW_BERRIES, new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.FRUIT_WINE, 125, 24, Optional.of(Identifier.withDefaultNamespace("glow_berries"))), false);
+        pressing.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_WHITE_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.WHITE_WINE, 100, 23), false);
         // Spices boiled with a beer's wort: a flavour note, and an effect
         var spices = builder(PCDataMaps.BREW_SPICES);
         spices.add(Items.COCOA_BEANS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("chocolate", Optional.of(net.minecraft.world.effect.MobEffects.SPEED)), false);
@@ -88,6 +98,8 @@ public class PCDataMapProvider extends DataMapProvider {
         spices.add(Items.GLOW_LICHEN.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("earthy", Optional.of(net.minecraft.world.effect.MobEffects.NIGHT_VISION)), false);
         // Fruit to flavour a brew after primary fermentation: volume, sugar, colour
         var fruits = builder(PCDataMaps.BREW_FRUITS);
+        fruits.add(com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 5, 0x6A1A3A, Optional.of(net.minecraft.world.effect.MobEffects.HEALTH_BOOST)), false);
+        fruits.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 5, 0xD8D070, Optional.of(net.minecraft.world.effect.MobEffects.SPEED)), false);
         fruits.add(Items.SWEET_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 3, 0xA0223A, Optional.of(net.minecraft.world.effect.MobEffects.RESISTANCE)), false);
         fruits.add(Items.GLOW_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 4, 0xF0A030, Optional.of(net.minecraft.world.effect.MobEffects.NIGHT_VISION)), false);
         fruits.add(Items.APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 6, 0xD8C060, Optional.of(net.minecraft.world.effect.MobEffects.SPEED)), false);
@@ -387,6 +399,8 @@ public class PCDataMapProvider extends DataMapProvider {
         crops.add(Blocks.KELP.builtInRegistryHolder(), new CropNeeds(4, 4, 4, 0, 100, -1.0F, 2.0F, 0), false);
         crops.add(Blocks.CAVE_VINES.builtInRegistryHolder(), new CropNeeds(4, 6, 6, 0, 100, -1.0F, 2.0F, 2), false);
         crops.add(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS, new CropNeeds(8, 6, 8, 35, 85, -0.3F, 1.2F, 4), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPE_VINE, new CropNeeds(6, 8, 10, 25, 70, 0.3F, 1.6F, 4), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPE_VINE, new CropNeeds(6, 8, 10, 30, 75, 0.0F, 1.3F, 4), false);
 
         // Compost bin layers: nitrogen (wool, feathers, grass and leaves; meat, which composts four times slower),
         // phosphorus (seeds, bones and bone meal, fish), potassium (fruit, flowers, straw, kelp, sticks)
@@ -397,6 +411,8 @@ public class PCDataMapProvider extends DataMapProvider {
         Compostable potassium = new Compostable(CompostElement.POTASSIUM, false);
         compost.add(ItemTags.WOOL, nitrogen, false);
         compost.add(com.mowmaster.projectcookbook.Registry.PCBrewing.POMACE, potassium, false);
+        compost.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_RED_GRAPES, potassium, false);
+        compost.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_WHITE_GRAPES, potassium, false);
         compost.add(ItemTags.LEAVES, nitrogen, false);
         for (Item item : List.of(Items.FEATHER, Items.SHORT_GRASS, Items.TALL_GRASS, Items.FERN, Items.LARGE_FERN, Items.LEAF_LITTER, Items.BUSH)) {
             compost.add(item.builtInRegistryHolder(), nitrogen, false);

@@ -17,13 +17,17 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-/** The fruit in a crushing tub (up to 16 of one kind) and how far it's been crushed. */
+/**
+ * The fruit in a crushing tub (up to 16 of one kind), crushed one at a time: each takes CRUSHES_PER_ITEM crushes, and
+ * what it crushes into stays in the tub (taken out empty-handed once the fruit is all crushed).
+ */
 public class CrushingTubBlockEntity extends BlockEntity {
     public static final int MAX = 16;
-    /** Crushes (a right-click each, or a jump on it for two) to crush what's in it. */
-    public static final int CRUSHES = 8;
+    /** Crushes (a right-click each, or a jump on it for two) to crush one fruit. */
+    public static final int CRUSHES_PER_ITEM = 2;
 
     private ItemStack fruit = ItemStack.EMPTY;
+    private ItemStack crushed = ItemStack.EMPTY;
     private int crushes;
 
     public CrushingTubBlockEntity(BlockPos pos, BlockState state) {
@@ -34,41 +38,70 @@ public class CrushingTubBlockEntity extends BlockEntity {
         return fruit;
     }
 
+    /** What's been crushed so far. */
+    public ItemStack crushed() {
+        return crushed;
+    }
+
+    /** How far the fruit on top is crushed (0 to 1). */
+    public float progress() {
+        return Math.min(1.0F, (float) crushes / CRUSHES_PER_ITEM);
+    }
+
     public static @Nullable BrewCrush crush(ItemStack stack) {
         return stack.isEmpty() ? null : stack.typeHolder().getData(PCDataMaps.CRUSHING);
     }
 
+    /** What one of this fruit crushes into (with its quality), or empty. */
+    private static ItemStack resultOf(ItemStack stack) {
+        BrewCrush recipe = crush(stack);
+        if (recipe == null) return ItemStack.EMPTY;
+        return QualityHelper.copyLevel(stack, recipe.result().create());
+    }
+
+    /** Fruit of one kind, and only if what it crushes into can go with what's already crushed. */
     public boolean canAdd(ItemStack stack) {
-        if (crush(stack) == null) return false;
+        ItemStack result = resultOf(stack);
+        if (result.isEmpty()) return false;
+        if (!crushed.isEmpty() && !ItemStack.isSameItemSameComponents(crushed, result)) return false;
         return fruit.isEmpty() || (ItemStack.isSameItemSameComponents(fruit, stack) && fruit.getCount() < MAX);
     }
 
     public int add(ItemStack stack) {
         if (!canAdd(stack)) return 0;
         int count = Math.min(MAX - fruit.getCount(), stack.getCount());
-        if (fruit.isEmpty()) fruit = stack.copyWithCount(count);
-        else fruit.grow(count);
-        crushes = 0;
+        if (fruit.isEmpty()) {
+            fruit = stack.copyWithCount(count);
+            crushes = 0;
+        } else {
+            fruit.grow(count);
+        }
         changed();
         return count;
     }
 
-    /** Crushes it this much; returns what it crushed into once it's done (else empty). */
-    public ItemStack crush(int amount) {
-        BrewCrush recipe = crush(fruit);
-        if (recipe == null) return ItemStack.EMPTY;
+    /** Crushes this much: each fruit crushed moves into the crushed pile. False if there's nothing (or no room) to crush. */
+    public boolean crush(int amount) {
+        if (fruit.isEmpty() || crushed.getCount() >= crushed.getMaxStackSize() && !crushed.isEmpty()) return false;
         crushes += amount;
-        if (crushes < CRUSHES) {
-            setChanged();
-            return ItemStack.EMPTY;
+        while (crushes >= CRUSHES_PER_ITEM && !fruit.isEmpty()) {
+            ItemStack result = resultOf(fruit);
+            if (result.isEmpty()) break;
+            if (crushed.isEmpty()) crushed = result;
+            else crushed.grow(result.getCount());
+            fruit.shrink(1);
+            crushes -= CRUSHES_PER_ITEM;
         }
-        ItemStack crushed = recipe.result().create();
-        crushed.setCount(crushed.getCount() * fruit.getCount());
-        crushed = QualityHelper.copyLevel(fruit, crushed);
-        fruit = ItemStack.EMPTY;
-        crushes = 0;
+        if (fruit.isEmpty()) crushes = 0;
         changed();
-        return crushed;
+        return true;
+    }
+
+    public ItemStack takeCrushed() {
+        ItemStack all = crushed;
+        crushed = ItemStack.EMPTY;
+        changed();
+        return all;
     }
 
     public ItemStack takeAll() {
@@ -83,6 +116,7 @@ public class CrushingTubBlockEntity extends BlockEntity {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
         if (level != null && !fruit.isEmpty()) Block.popResource(level, pos, takeAll());
+        if (level != null && !crushed.isEmpty()) Block.popResource(level, pos, takeCrushed());
     }
 
     private void changed() {
@@ -94,6 +128,7 @@ public class CrushingTubBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         fruit = input.read("fruit", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        crushed = input.read("crushed", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
         crushes = input.getIntOr("crushes", 0);
     }
 
@@ -101,6 +136,7 @@ public class CrushingTubBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.store("fruit", ItemStack.OPTIONAL_CODEC, fruit);
+        output.store("crushed", ItemStack.OPTIONAL_CODEC, crushed);
         output.putInt("crushes", crushes);
     }
 

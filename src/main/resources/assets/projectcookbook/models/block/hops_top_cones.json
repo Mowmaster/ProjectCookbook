@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "projectcookbook:block/brewing/hops_top_cones"
+    "cross": "projectcookbook:block/hops_top_cones"
   }
 }

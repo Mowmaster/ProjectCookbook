@@ -122,11 +122,22 @@ public class PCBasicModelProvider extends ModelProvider {
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bucket"), ItemModelUtils.constantTint(-1), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BOTTLE.get(),
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bottle"), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
-        // Beer: hops (hand-made cross models in block/brewing, with and without cones: the top, and the vine under it), malt, wort
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS.get())
-                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.HopsBlock.CONES).generate(cones -> BlockModelGenerators.plainVariant(block(cones ? "brewing/hops_top_cones" : "brewing/hops_top")))));
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_PLANT.get())
-                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.HopsBlock.CONES).generate(cones -> BlockModelGenerators.plainVariant(block(cones ? "brewing/hops_cones" : "brewing/hops")))));
+        // Climbing vines: hand-made cross models in block/ for the top and the vine under it, with and without fruit
+        vine(blockModels, com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_PLANT.get(), "hops", "_cones");
+        vine(blockModels, com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPE_VINE.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPE_VINE_PLANT.get(), "red_grape_vine", "_ripe");
+        vine(blockModels, com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPE_VINE.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPE_VINE_PLANT.get(), "white_grape_vine", "_ripe");
+        // Wine: grapes, cuttings, must, the clay jar (one model, block/clay_jar, whatever it holds)
+        for (var item : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPES, com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPES,
+                com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_RED_GRAPES, com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_WHITE_GRAPES,
+                com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_SWEET_BERRIES, com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GLOW_BERRIES)) {
+            itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
+        }
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPE_CUTTING.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPE_CUTTING.get(), ModelTemplates.FLAT_ITEM);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.CLAY_JAR.get())
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.FermentingJarBlock.LEVEL).generate(level -> BlockModelGenerators.plainVariant(block("clay_jar")))));
+        blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCBrewing.CLAY_JAR.get(), block("clay_jar"));
+        // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.MALT.get(), ModelTemplates.FLAT_ITEM);
@@ -192,6 +203,14 @@ public class PCBasicModelProvider extends ModelProvider {
         Identifier dirty = tier.isEdible() ? clean : Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/plate_" + tier.getName() + "_dirty");
         itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.DIRTY.get()),
                 ItemModelUtils.plainModel(dirty), ItemModelUtils.plainModel(clean)));
+    }
+
+    /** A climbing vine's top and lower blocks: block/<name>_top(<ripe>) and block/<name>(<ripe>). */
+    private static void vine(BlockModelGenerators blockModels, Block head, Block body, String name, String ripe) {
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(head)
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.ClimbingVineBlock.RIPE).generate(on -> BlockModelGenerators.plainVariant(block(name + "_top" + (on ? ripe : ""))))));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(body)
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.ClimbingVineBlock.RIPE).generate(on -> BlockModelGenerators.plainVariant(block(name + (on ? ripe : ""))))));
     }
 
     private static Identifier block(String name) {

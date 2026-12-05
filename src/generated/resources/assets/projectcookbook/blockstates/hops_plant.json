@@ -1,10 +1,10 @@
 {
   "variants": {
-    "cones=false": {
-      "model": "projectcookbook:block/brewing/hops"
+    "ripe=false": {
+      "model": "projectcookbook:block/hops"
     },
-    "cones=true": {
-      "model": "projectcookbook:block/brewing/hops_cones"
+    "ripe=true": {
+      "model": "projectcookbook:block/hops_cones"
     }
   }
 }

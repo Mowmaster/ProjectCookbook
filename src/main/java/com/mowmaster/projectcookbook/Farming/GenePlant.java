@@ -1,7 +1,7 @@
 package com.mowmaster.projectcookbook.Farming;
 
 import net.minecraft.server.level.ServerLevel;
-import com.mowmaster.projectcookbook.Brewing.HopsBlock;
+import com.mowmaster.projectcookbook.Brewing.ClimbingVineBlock;
 import com.mowmaster.projectcookbook.Registry.PCBrewing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -182,12 +182,14 @@ public sealed interface GenePlant {
 
     /**
      * Vines that grow fruit on their blocks, picked by right-click: glow berries (hanging from the block they're planted
-     * under) and hops (climbing up from the soil). In sticks, a vine grows (ages 0 to 3) until it has fruit, and is picked
+     * under), and hops and grapes (climbing up from the soil). In sticks, a vine grows (ages 0 to 3) until it has fruit, and is picked
      * back to 1. Its genes stay with the block it was planted at (toRoot leads there from the rest of the vine).
      */
     enum Vine implements GenePlant {
         GLOW_BERRIES(() -> Blocks.CAVE_VINES, () -> Blocks.CAVE_VINES_PLANT, CaveVines.BERRIES, () -> Items.GLOW_BERRIES, Direction.UP),
-        HOPS(() -> PCBrewing.HOPS.get(), () -> PCBrewing.HOPS_PLANT.get(), HopsBlock.CONES, () -> PCBrewing.HOP_CONES.get(), Direction.DOWN);
+        HOPS(() -> PCBrewing.HOPS.get(), () -> PCBrewing.HOPS_PLANT.get(), ClimbingVineBlock.RIPE, () -> PCBrewing.HOP_CONES.get(), Direction.DOWN),
+        RED_GRAPES(() -> PCBrewing.RED_GRAPE_VINE.get(), () -> PCBrewing.RED_GRAPE_VINE_PLANT.get(), ClimbingVineBlock.RIPE, () -> PCBrewing.RED_GRAPES.get(), Direction.DOWN),
+        WHITE_GRAPES(() -> PCBrewing.WHITE_GRAPE_VINE.get(), () -> PCBrewing.WHITE_GRAPE_VINE_PLANT.get(), ClimbingVineBlock.RIPE, () -> PCBrewing.WHITE_GRAPES.get(), Direction.DOWN);
 
         private final Supplier<Block> head;
         private final Supplier<Block> body;
@@ -248,7 +250,7 @@ public sealed interface GenePlant {
         @Override
         public List<ItemStack> pick(ServerLevel level, BlockPos pos) {
             List<ItemStack> drops = new ArrayList<>();
-            drops.add(new ItemStack(fruit.get(), this == HOPS ? 1 + level.getRandom().nextInt(2) : 1));
+            drops.add(new ItemStack(fruit.get(), head.get() instanceof ClimbingVineBlock climbing ? climbing.picked(level.getRandom()) : 1));
             return drops;
         }
 

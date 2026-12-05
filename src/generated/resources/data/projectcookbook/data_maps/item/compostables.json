@@ -68,6 +68,12 @@
     "minecraft:tall_grass": {
       "element": "nitrogen"
     },
+    "projectcookbook:crushed_red_grapes": {
+      "element": "potassium"
+    },
+    "projectcookbook:crushed_white_grapes": {
+      "element": "potassium"
+    },
     "projectcookbook:pomace": {
       "element": "potassium"
     }

@@ -6,7 +6,7 @@
         "type": "minecraft:match_block",
         "blocks": "projectcookbook:hops",
         "state": {
-          "cones": "true"
+          "ripe": "true"
         }
       },
       "entries": [

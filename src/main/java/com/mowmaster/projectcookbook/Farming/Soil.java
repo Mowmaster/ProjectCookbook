@@ -101,7 +101,8 @@ public final class Soil {
     public static Block plantOf(Block block) {
         if (block == Blocks.KELP_PLANT) return Blocks.KELP;
         if (block == Blocks.CAVE_VINES_PLANT) return Blocks.CAVE_VINES;
-        if (block == com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_PLANT.get()) return com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS.get();
+        GenePlant.Vine vine = GenePlant.Vine.of(block);
+        if (vine != null) return vine.block();
         if (block == Blocks.BAMBOO_SAPLING) return Blocks.BAMBOO;
         if (block == Blocks.TWISTING_VINES_PLANT) return Blocks.TWISTING_VINES;
         if (block == Blocks.WEEPING_VINES_PLANT) return Blocks.WEEPING_VINES;

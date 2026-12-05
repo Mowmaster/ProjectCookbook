@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:projectcookbook.white_grape_cutting_from_white_grapes"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_white_grapes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "projectcookbook:white_grapes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_white_grapes"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:projectcookbook.white_grape_cutting_from_white_grapes"
+    ]
+  }
+}

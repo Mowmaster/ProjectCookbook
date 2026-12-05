@@ -4,6 +4,23 @@
       "brew": "mead",
       "sugar": 80,
       "volume": 100
+    },
+    "projectcookbook:crushed_glow_berries": {
+      "brew": "fruit_wine",
+      "fruit": "minecraft:glow_berries",
+      "sugar": 24,
+      "volume": 125
+    },
+    "projectcookbook:crushed_red_grapes": {
+      "brew": "red_wine",
+      "sugar": 30,
+      "volume": 125
+    },
+    "projectcookbook:crushed_sweet_berries": {
+      "brew": "fruit_wine",
+      "fruit": "minecraft:sweet_berries",
+      "sugar": 22,
+      "volume": 125
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=false": {
+      "model": "projectcookbook:block/white_grape_vine"
+    },
+    "ripe=true": {
+      "model": "projectcookbook:block/white_grape_vine_ripe"
+    }
+  }
+}

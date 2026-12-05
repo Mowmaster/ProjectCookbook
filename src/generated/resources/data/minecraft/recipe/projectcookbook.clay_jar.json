@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:clay_ball"
+  },
+  "pattern": [
+    " C ",
+    "C C",
+    "CCC"
+  ],
+  "result": {
+    "id": "projectcookbook:clay_jar"
+  }
+}

@@ -34,7 +34,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A fermenting jar (FermentingJarBlockEntity has the brew). Right-click with: a water bucket; honey (or another brew
  * sugar), or a bucket of wort for beer; wheat in plain water to malt it (taken out empty-handed once sprouted); yeast (a yeast log or a fermented spider eye) to start it fermenting; fruit after primary fermentation; a
- * filter cloth to finish it; glass bottles to draw it off. Sneak empty-handed to pour it all away. A hydrometer reads
+ * filter cloth to finish it (and again to refine an aged wine); glass bottles or a bucket to draw it off; a bottle or
+ * bucket of a finished drink to pour it in; a clay ball to seal a clay jar over a wine (empty-handed opens it). Sneak empty-handed to pour it all away. A hydrometer reads
  * it. Its liquid is drawn in the brew's colour (MowLib tinting, tintindex 0) at its fill level (LEVEL).
  */
 public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlock {
@@ -120,7 +121,7 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         if (sugar != null) {
             if (!jar.canAddBase() || jar.room() < sugar.volume()) return InteractionResult.FAIL;
             if (server) {
-                if (!jar.addSugar(sugar, QualityHelper.getLevel(stack))) {
+                if (!jar.addSugar(sugar, QualityHelper.getLevel(stack), net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()))) {
                     say(player, "wrong_brew");
                     return InteractionResult.FAIL;
                 }
@@ -157,14 +158,51 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
             }
             return InteractionResult.SUCCESS;
         }
-        // Filter
+        // Seal a clay jar over a finished wine (clay ball), to rest it
+        if (stack.is(Items.CLAY_BALL) && jar.canSeal()) {
+            if (server) {
+                jar.seal();
+                stack.consume(1, player);
+                say(player, "sealed");
+                level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0F, 0.8F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        // Pour a finished drink in (to move or mix it)
+        Drink poured = stack.get(com.mowmaster.projectcookbook.Registry.PCDataComponents.DRINK.get());
+        if (poured != null && (stack.is(PCBrewing.DRINK_BUCKET.get()) || stack.is(PCBrewing.DRINK_BOTTLE.get()))) {
+            boolean bucket = stack.is(PCBrewing.DRINK_BUCKET.get());
+            int amount = bucket ? FermentingJarBlockEntity.BUCKET : FermentingJarBlockEntity.BOTTLE;
+            if (!jar.canPourIn(poured, amount)) {
+                if (server) say(player, "cant_pour");
+                return InteractionResult.FAIL;
+            }
+            if (server) {
+                jar.pourIn(poured, amount, Ageing.today(level));
+                give(player, hand, stack, new ItemStack(bucket ? Items.BUCKET : Items.GLASS_BOTTLE));
+                level.playSound(null, pos, bucket ? SoundEvents.BUCKET_EMPTY : SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        // Filter: a brew that's done fermenting, or a wine again after ageing (refining it)
+        if (stack.is(PCBrewing.FILTER_CLOTH.get()) && jar.canRefine(Ageing.today(level))) {
+            if (server) {
+                jar.refine();
+                stack.consume(1, player);
+                say(player, "refined");
+                Skills.award(player, Skill.BREWING, 3);
+                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8F, 1.1F);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (stack.is(PCBrewing.FILTER_CLOTH.get())) {
             if (!jar.canFilter()) {
                 if (server) say(player, "not_ready");
                 return InteractionResult.FAIL;
             }
             if (server) {
-                jar.filter(player);
+                int pomace = jar.filter(player);
+                if (pomace > 0) Block.popResource(level, pos.above(), new ItemStack(PCBrewing.POMACE.get(), pomace));
                 stack.consume(1, player);
                 Skills.award(player, Skill.BREWING, 3);
                 level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8F, 0.8F);
@@ -185,9 +223,17 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
-    /** Empty-handed: takes sprouted malt out. Sneak empty-handed: pours the brew away. */
+    /** Empty-handed: opens a sealed clay jar, or takes sprouted malt out. Sneak empty-handed: pours the brew away. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof FermentingJarBlockEntity sealed && sealed.stage() == FermentingJarBlockEntity.Stage.SEALED) {
+            if (!level.isClientSide()) {
+                sealed.unseal();
+                say(player, "unsealed");
+                level.playSound(null, pos, SoundEvents.DECORATED_POT_BREAK, SoundSource.BLOCKS, 0.6F, 1.2F);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof FermentingJarBlockEntity malting && malting.stage() == FermentingJarBlockEntity.Stage.MALTING) {
             if (!level.isClientSide()) {
                 ItemStack malt = malting.takeMalt();

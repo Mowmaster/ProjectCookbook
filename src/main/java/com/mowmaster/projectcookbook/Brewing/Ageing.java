@@ -17,6 +17,8 @@ import java.util.List;
  * <li>Flavour depth (0 to 4): a level per 6 days of ageing (cask days, plus bottle days over 4). Each level adds a
  *     quality star, and deeper drinks have richer effects (DrinkEffects).</li>
  * <li>Past its peak (BrewKind.peakDays) it loses a star every 12 days; past BrewKind.turnDays it has turned.</li>
+ * <li>Wine: resting in a sealed clay jar counts as ageing (up to 12 days; no alcohol or wood from it). A wine stops at
+ *     fine quality until it's filtered again after 6 days of ageing (refined).</li>
  * <li>Cider: a cask turns it amber (over 24 days) and softens its fruit (a step every 12 days); bottles keep it fresh.</li>
  * </ul>
  */
@@ -27,10 +29,16 @@ public final class Ageing {
     public static final float ABV_PER_STEP = 4.0F;
     public static final float BOTTLE_SLOWER = 4.0F;
     public static final int MAX_DEPTH = 4;
+    /** Days of rest in a sealed clay jar that count (more does nothing). */
+    public static final float CLAY_MAX_DAYS = 12.0F;
+    /** Highest quality a wine reaches until it's filtered again after ageing (the top of fine). */
+    public static final int UNREFINED_CAP = QualityTier.EXQUISITE.ordinal() * QualityTier.GRADES - 1;
+    /** Days of ageing a wine needs before filtering it again refines it. */
+    public static final float REFINE_AFTER_DAYS = 6.0F;
 
     /** A drink as it is now: its alcohol, flavour depth, quality, the cask notes it has, and whether it's past its best. */
     public record Aged(float abv, float ageDays, int depth, int quality, List<String> notes, boolean pastPeak, boolean turned,
-                       int color, java.util.Optional<FruitIntensity> intensity) {
+                       int color, java.util.Optional<FruitIntensity> intensity, boolean capped) {
         public MutableComponent notesText() {
             MutableComponent text = Component.empty();
             for (int i = 0; i < notes.size(); i++) {
@@ -48,7 +56,7 @@ public final class Ageing {
 
     public static Aged of(Drink drink, long day) {
         float cask = drink.caskDays();
-        float age = cask + drink.bottleDays(day) / BOTTLE_SLOWER;
+        float age = cask + Math.min(drink.clayDays(), CLAY_MAX_DAYS) + drink.bottleDays(day) / BOTTLE_SLOWER;
         float abv = Math.min(Math.max(drink.abv(), drink.kind().maxAbv()), drink.abv() + ABV_PER_STEP * cask / DAYS_PER_STEP);
         int depth = Math.min(MAX_DEPTH, (int) (age / DAYS_PER_STEP));
         List<String> wood = drink.caskWood().map(id -> WoodTypes.profile(id).caskNotes()).orElse(List.of());
@@ -66,7 +74,10 @@ public final class Ageing {
             int softened = Math.max(0, intensity.get().ordinal() - (int) (cask / 12.0F));
             intensity = java.util.Optional.of(FruitIntensity.values()[softened]);
         }
-        return new Aged(abv, age, depth, QualityTier.clampLevel(quality), notes, pastPeak, turned, color, intensity);
+        // An unrefined wine stops at fine
+        boolean capped = drink.kind().isWine() && !drink.refined() && quality > UNREFINED_CAP;
+        if (capped) quality = UNREFINED_CAP;
+        return new Aged(abv, age, depth, QualityTier.clampLevel(quality), notes, pastPeak, turned, color, intensity, capped);
     }
 
     private static int mix(int x, int y, float share) {

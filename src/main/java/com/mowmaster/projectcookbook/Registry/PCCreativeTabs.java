@@ -196,6 +196,15 @@ public class PCCreativeTabs {
                 output.accept(PCBrewing.CRUSHED_GRAIN.get());
                 output.accept(PCBrewing.CRUSHED_MALT.get());
                 output.accept(PCBrewing.WORT_BUCKET.get());
+                output.accept(PCBrewing.CLAY_JAR_ITEM.get());
+                output.accept(PCBrewing.RED_GRAPE_CUTTING.get());
+                output.accept(PCBrewing.WHITE_GRAPE_CUTTING.get());
+                output.accept(PCBrewing.RED_GRAPES.get());
+                output.accept(PCBrewing.WHITE_GRAPES.get());
+                output.accept(PCBrewing.CRUSHED_RED_GRAPES.get());
+                output.accept(PCBrewing.CRUSHED_WHITE_GRAPES.get());
+                output.accept(PCBrewing.CRUSHED_SWEET_BERRIES.get());
+                output.accept(PCBrewing.CRUSHED_GLOW_BERRIES.get());
             })
             .build());
 

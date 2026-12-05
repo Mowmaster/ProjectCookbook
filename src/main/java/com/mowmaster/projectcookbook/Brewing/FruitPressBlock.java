@@ -80,7 +80,7 @@ public class FruitPressBlock extends BaseEntityBlock {
             return InteractionResult.FAIL;
         }
         ItemStack one = press.takeOne();
-        if (!jar.addSugar(juice, QualityHelper.getLevel(one))) {
+        if (!jar.addSugar(juice, QualityHelper.getLevel(one), net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(one.getItem()))) {
             press.add(one);
             say(player, "wrong_brew");
             return InteractionResult.FAIL;

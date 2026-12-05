@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "projectcookbook:hops",
-    "projectcookbook:hops_plant"
+    "projectcookbook:hops_plant",
+    "projectcookbook:red_grape_vine",
+    "projectcookbook:red_grape_vine_plant",
+    "projectcookbook:white_grape_vine",
+    "projectcookbook:white_grape_vine_plant"
   ]
 }

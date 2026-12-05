@@ -449,6 +449,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(ItemTags.WOODEN_SLABS)
                 .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
                 .save(output, PCReferences.MODID + ".fermenting_jar");
+        shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.CLAY_JAR_ITEM.get(), 1)
+                .pattern(" C ").pattern("C C").pattern("CCC")
+                .define('C', Items.CLAY_BALL)
+                .unlockedBy(getHasName(Items.CLAY_BALL), has(Items.CLAY_BALL))
+                .save(output, PCReferences.MODID + ".clay_jar");
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.YEAST_LOG.get(), 1)
                 .requires(ItemTags.LOGS).requires(Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM))
                 .unlockedBy("has_mushroom", has(Items.BROWN_MUSHROOM))
@@ -481,6 +486,8 @@ public class PCBasicRecipeProvider extends RecipeProvider {
         seedFrom(PCFarming.SWEET_BERRY_SEEDS.get(), Items.SWEET_BERRIES);
         seedFrom(PCFarming.GLOW_BERRY_SEEDS.get(), Items.GLOW_BERRIES);
         seedFrom(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get());
+        seedFrom(com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPE_CUTTING.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPES.get());
+        seedFrom(com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPE_CUTTING.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPES.get());
         seedFrom(Items.WHEAT_SEEDS, Items.WHEAT);
         seedFrom(Items.BEETROOT_SEEDS, Items.BEETROOT);
         // Crop sticks: 4 sticks around a Cookbook hoe; breeder sticks: 8. The hoe is given back (KeepHoeShapedRecipe)
