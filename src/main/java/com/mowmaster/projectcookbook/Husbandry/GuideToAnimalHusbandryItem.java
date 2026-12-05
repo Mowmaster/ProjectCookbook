@@ -30,7 +30,7 @@ import java.util.List;
  * Guide to Animal Husbandry. Held (either hand), it shows MowLib's reading HUD (holding it counts as being able to
  * read, see ProjectCookbook): the paper on the left lists everything about the farm animal being looked at (care,
  * quality, today's feeding, fattening, genetics, breed, stress, pasture), or how husbandry works when not looking at
- * one.
+ * one. Bees are the bee smoker's to read (Apiarist/SmokerItem).
  */
 public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
     private static final String KEY = "husbandry." + PCReferences.MODID + ".";
@@ -46,14 +46,20 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
-        Animal animal = lookedAtLivestock(level, player);
+        // Bees are read with a bee smoker (each skill has its own tool), not the guide
+        Animal animal = lookedAtLivestock(level, player, found -> !(found instanceof net.minecraft.world.entity.animal.bee.Bee));
         if (animal == null) return ReadingPaper.of(howTo());
-        AnimalCare care = HusbandryEvents.care(animal);
-        return ReadingPaper.of(care == null ? untagged(animal) : animalLines(animal, care));
+        return ReadingPaper.of(describe(animal));
     }
 
-    /** The farm animal under the crosshair, within reach and not behind a block (works on both sides). */
-    private static @Nullable Animal lookedAtLivestock(Level level, Player player) {
+    /** Everything the paper shows about a farm animal: its care if it's tagged, or how to tag it. */
+    public static List<Component> describe(Animal animal) {
+        AnimalCare care = HusbandryEvents.care(animal);
+        return care == null ? untagged(animal) : animalLines(animal, care);
+    }
+
+    /** The farm animal (of those wanted) under the crosshair, within reach and not behind a block (works on both sides). */
+    public static @Nullable Animal lookedAtLivestock(Level level, Player player, java.util.function.Predicate<Animal> wanted) {
         double reach = player.entityInteractionRange();
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getViewVector(1.0F).scale(reach));
@@ -61,7 +67,7 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
         if (block.getType() != HitResult.Type.MISS) end = block.getLocation();
         AABB area = player.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1.0);
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(player, eye, end, area,
-                entity -> entity instanceof Animal && !entity.isSpectator() && HusbandryEvents.livestock(entity) != null, eye.distanceToSqr(end));
+                entity -> entity instanceof Animal found && !entity.isSpectator() && HusbandryEvents.livestock(entity) != null && wanted.test(found), eye.distanceToSqr(end));
         Entity entity = hit != null ? hit.getEntity() : null;
         return entity instanceof Animal animal ? animal : null;
     }
@@ -116,9 +122,12 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
                     .withStyle(freeRange ? ChatFormatting.DARK_GREEN : cramped ? ChatFormatting.GOLD : ChatFormatting.GRAY));
         }
 
-        // Fattening (grown animals)
-        lines.add(Component.empty());
-        if (animal.isBaby()) {
+        // Fattening (grown animals that a feed fattens; not bees)
+        boolean fattens = FatteningFeed.anyFor(animal.getType());
+        if (fattens) lines.add(Component.empty());
+        if (!fattens) {
+            // Nothing to show
+        } else if (animal.isBaby()) {
             lines.add(line("guide.too_young").withStyle(ChatFormatting.GRAY));
         } else {
             lines.add(line("fatness", HangingCarcassEntity.fatnessDots(care.fatness())).withStyle(ChatFormatting.GOLD));

@@ -50,7 +50,7 @@ public record HiveConditions(@Nullable Identifier flower, int flowerCount, int k
             if (level.getBlockState(pos.relative(direction)).isAir()) open++;
         }
         int monsters = level.getEntitiesOfClass(Monster.class, new AABB(pos).inflate(MONSTER_RADIUS)).size();
-        boolean campfire = CampfireBlock.isSmokeyPos(level, pos);
+        boolean campfire = Smokable.campfireSmoked(level, pos);
         boolean smoked = campfire || HiveRecords.isSmokedBySmoker(level, pos);
         int bees = level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity hive ? hive.getOccupantCount() : 0;
         int capacity = ExpandedHiveBlockEntity.BASE_CAPACITY;

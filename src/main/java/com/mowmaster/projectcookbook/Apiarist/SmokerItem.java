@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.BeehiveBlock;
 /**
  * A bee smoker, in tiers (SmokerTier): fuelled with wood chips (click them onto it in your inventory, or hold them in
  * your other hand and use it), each puff smokes a hive (or an apiary) for a while, so harvesting it doesn't anger the
- * bees. Held, it shows how the hive you look at is doing on the reading HUD (HiveReadings).
+ * bees. Held, it shows how the hive you look at is doing on the reading HUD (HiveReadings), or a bee's care.
  */
 public class SmokerItem extends Item implements IReadableItem {
     /** Puffs of smoke a wood chip gives. */
@@ -89,7 +89,7 @@ public class SmokerItem extends Item implements IReadableItem {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
-        if (!(level.getBlockState(pos).getBlock() instanceof BeehiveBlock) && !Smokable.is(level, pos)) return InteractionResult.PASS;
+        if (!smokable(level, pos)) return InteractionResult.PASS;
         ItemStack stack = context.getItemInHand();
         Player player = context.getPlayer();
         if (fuel(stack) <= 0) {
@@ -97,11 +97,7 @@ public class SmokerItem extends Item implements IReadableItem {
             return InteractionResult.FAIL;
         }
         if (level instanceof ServerLevel server) {
-            BlockPos hive = Smokable.hiveFor(level, pos);
-            HiveRecords.smoke(level, hive, level.getGameTime() + tier.smokeTicks());
-            if (player == null || !player.getAbilities().instabuild) setFuel(stack, fuel(stack) - 1);
-            server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0.01);
-            server.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.4F, 1.6F);
+            BlockPos hive = puff(server, pos, stack, player == null || !player.getAbilities().instabuild);
             if (player != null && level.getBlockState(hive).getBlock() instanceof BeehiveBlock) {
                 player.sendOverlayMessage(Component.translatable("smoker." + PCReferences.MODID + ".smoked", tier.smokeTicks() / 20));
                 // A better smoker in good enough hands expands the hive to house more bees
@@ -111,13 +107,51 @@ public class SmokerItem extends Item implements IReadableItem {
         return InteractionResult.SUCCESS;
     }
 
+    /** Whether a block can be smoked: a hive, or an apiary under one. */
+    public static boolean smokable(Level level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() instanceof BeehiveBlock || Smokable.is(level, pos);
+    }
+
+    /** A puff of smoke into a hive (or the hive an apiary serves): calm for the tier's time. Returns the hive. */
+    public BlockPos puff(ServerLevel level, BlockPos pos, ItemStack stack, boolean useFuel) {
+        BlockPos hive = Smokable.hiveFor(level, pos);
+        HiveRecords.smoke(level, hive, level.getGameTime() + tier.smokeTicks());
+        if (useFuel) setFuel(stack, fuel(stack) - 1);
+        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0.01);
+        level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4F, 1.6F);
+        return hive;
+    }
+
+    /**
+     * Dispensers smoke the hive or apiary in front of them with a smoker (using its fuel): automated harvesting stays
+     * calm. Only a player's smoking expands hives.
+     */
+    public static void registerDispensing() {
+        for (var smoker : com.mowmaster.projectcookbook.Registry.PCApiarist.smokers()) {
+            net.minecraft.world.level.block.DispenserBlock.registerBehavior(smoker.get(), new net.minecraft.core.dispenser.OptionalDispenseItemBehavior() {
+                @Override
+                protected ItemStack execute(net.minecraft.core.dispenser.BlockSource source, ItemStack stack) {
+                    BlockPos target = source.pos().relative(source.state().getValue(net.minecraft.world.level.block.DispenserBlock.FACING));
+                    boolean can = stack.getItem() instanceof SmokerItem item && fuel(stack) > 0 && smokable(source.level(), target);
+                    setSuccess(can);
+                    if (can) ((SmokerItem) stack.getItem()).puff(source.level(), target, stack, true);
+                    return stack;
+                }
+            });
+        }
+    }
+
     // ---- The reading HUD: the hive being looked at (HiveReadings) ----
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
         java.util.List<Component> lines = new java.util.ArrayList<>();
         lines.add(Component.translatable("tooltip." + PCReferences.MODID + ".smoker_fuel", fuel(stack), tier.capacity()).withStyle(net.minecraft.ChatFormatting.GRAY));
-        lines.addAll(HiveReadings.linesFor(HiveReadings.lookedAt(player)));
+        // A bee: its care, as the husbandry guide shows other animals'
+        net.minecraft.world.entity.animal.Animal bee = com.mowmaster.projectcookbook.Husbandry.GuideToAnimalHusbandryItem.lookedAtLivestock(level, player,
+                found -> found instanceof net.minecraft.world.entity.animal.bee.Bee);
+        if (bee != null) lines.addAll(com.mowmaster.projectcookbook.Husbandry.GuideToAnimalHusbandryItem.describe(bee));
+        else lines.addAll(HiveReadings.linesFor(HiveReadings.lookedAt(player)));
         return ReadingPaper.of(lines);
     }
 

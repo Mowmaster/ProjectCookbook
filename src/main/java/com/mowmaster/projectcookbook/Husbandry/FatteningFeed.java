@@ -19,4 +19,12 @@ public record FatteningFeed(List<EntityType<?>> animals) {
     public boolean feeds(EntityType<?> type) {
         return animals.contains(type);
     }
+
+    /** Whether any feed fattens this kind of animal (bees, kept for honey, have none: no fatness for them). */
+    public static boolean anyFor(EntityType<?> type) {
+        for (FatteningFeed feed : BuiltInRegistries.ITEM.getDataMap(com.mowmaster.projectcookbook.Registry.PCDataMaps.FATTENING_FEEDS).values()) {
+            if (feed.feeds(type)) return true;
+        }
+        return false;
+    }
 }

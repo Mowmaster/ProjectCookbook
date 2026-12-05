@@ -81,7 +81,7 @@ public final class HiveReadings {
         HiveRecords.Hive record = HiveRecords.get(level, hive);
         long smokeLeft = record != null ? record.smokedUntil() - level.getGameTime() : 0;
         if (smokeLeft > 0) lines.add(Component.translatable(key + "smoked", smokeLeft / 20).withStyle(ChatFormatting.AQUA));
-        else if (!net.minecraft.world.level.block.CampfireBlock.isSmokeyPos(level, hive)) lines.add(Component.translatable(key + "not_smoked").withStyle(ChatFormatting.YELLOW));
+        else if (!Smokable.campfireSmoked(level, hive)) lines.add(Component.translatable(key + "not_smoked").withStyle(ChatFormatting.YELLOW));
         // Its apiaries, top to bottom
         BlockPos at = hive.below();
         for (int i = 1; i <= ApiaryBlock.MAX_STACK; i++) {

@@ -52,11 +52,11 @@
       "text": {
         "translate": "guide.projectcookbook.apiarist.bee_care.4"
       },
-      "ticks": 90
+      "ticks": 110
     },
     {
       "type": "idle",
-      "ticks": 90
+      "ticks": 110
     }
   ]
 }

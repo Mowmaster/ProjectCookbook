@@ -23,7 +23,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 /**
  * Dispensers harvesting hives and apiaries: glass bottles and shears give the usual amounts (no Apiarist extras), with
  * the hive's honey kind and quality, up to the top of common (an Apiarist's hand does better). Anything else a
- * dispenser does with them is left to vanilla.
+ * dispenser does with them is left to vanilla. A dispenser with a smoker smokes the hive or apiary in front of it.
  */
 public final class HiveDispensing {
     private HiveDispensing() {}
@@ -35,6 +35,7 @@ public final class HiveDispensing {
     public static void register() {
         wrap(Items.GLASS_BOTTLE, true);
         wrap(Items.SHEARS, false);
+        SmokerItem.registerDispensing();
     }
 
     private static void wrap(net.minecraft.world.item.Item item, boolean bottle) {

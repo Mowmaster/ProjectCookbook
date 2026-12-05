@@ -146,11 +146,22 @@
       "text": {
         "translate": "guide.projectcookbook.apiarist.smokers.6"
       },
-      "ticks": 130
+      "ticks": 150
     },
     {
       "type": "idle",
-      "ticks": 130
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.smokers.7"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
     }
   ]
 }

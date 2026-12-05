@@ -93,7 +93,7 @@ public class ExpandedHiveBlockEntity extends BeehiveBlockEntity {
 
     /** Vanilla's ticking, unless the bees are sluggish from long campfire smoke (then only half the time). */
     public static void tick(Level level, BlockPos pos, BlockState state, ExpandedHiveBlockEntity hive) {
-        if (CampfireBlock.isSmokeyPos(level, pos)) hive.campfireTicks++;
+        if (Smokable.campfireSmoked(level, pos)) hive.campfireTicks++;
         else hive.campfireTicks = 0;
         if (hive.isSluggish() && level.getRandom().nextBoolean()) return;
         BeehiveBlockEntity.serverTick(level, pos, state, hive);

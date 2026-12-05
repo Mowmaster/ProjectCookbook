@@ -4,7 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 /**
- * Blocks a smoker smokes besides hives: an apiary, which smokes the hive it serves.
+ * Blocks a smoker smokes besides hives: an apiary, which smokes the hive it serves. And campfire smoke, which rises
+ * through a hive's apiaries.
  */
 public final class Smokable {
     private Smokable() {}
@@ -20,5 +21,15 @@ public final class Smokable {
             if (hive != null) return hive;
         }
         return pos;
+    }
+
+    /**
+     * Whether a campfire smokes a hive: one under it (as vanilla), or under the bottom of the apiaries stacked under it
+     * (their smoke rises through them).
+     */
+    public static boolean campfireSmoked(Level level, BlockPos hive) {
+        BlockPos bottom = hive;
+        for (int i = 0; i < ApiaryBlock.MAX_STACK && level.getBlockState(bottom.below()).getBlock() instanceof ApiaryBlock; i++) bottom = bottom.below();
+        return net.minecraft.world.level.block.CampfireBlock.isSmokeyPos(level, bottom);
     }
 }
