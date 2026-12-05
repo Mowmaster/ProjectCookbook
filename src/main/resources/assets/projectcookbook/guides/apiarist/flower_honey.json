@@ -1,0 +1,286 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.apiarist.flower_honey.title"
+  },
+  "items": [
+    "minecraft:honey_bottle",
+    "minecraft:beehive",
+    "minecraft:bee_nest"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:beehive[facing=south,honey_level=5]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        4
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        0
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        4
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        0
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        4
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        4
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        0
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        4
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        0
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        4
+      ],
+      "state": "minecraft:dandelion",
+      "ticks": 3
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.flower_honey.1"
+      },
+      "ticks": 150,
+      "point": [
+        3.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.5,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "item",
+      "id": "h",
+      "item": {
+        "id": "minecraft:honey_bottle",
+        "components": {
+          "projectcookbook:honey_flower": "minecraft:dandelion",
+          "minecraft:item_name": {
+            "translate": "item.projectcookbook.flower_honey",
+            "with": [
+              {
+                "translate": "block.minecraft.dandelion"
+              }
+            ]
+          }
+        }
+      },
+      "at": [
+        3.5,
+        2.6,
+        3.4
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.8,
+      "spin": false,
+      "from": [
+        3.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.flower_honey.2"
+      },
+      "ticks": 150,
+      "point": [
+        3.5,
+        2.6,
+        3.4
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "remove",
+      "id": "h"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.flower_honey.3"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.flower_honey.4"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

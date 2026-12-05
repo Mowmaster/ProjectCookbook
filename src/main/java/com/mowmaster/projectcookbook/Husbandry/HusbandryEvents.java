@@ -125,6 +125,11 @@ public class HusbandryEvents {
         return care != null && care.tagged() ? care : null;
     }
 
+    /** The skill looking after an animal trains: Apiarist for bees, Ranching for the rest. */
+    public static Skill skillFor(Entity animal) {
+        return animal instanceof net.minecraft.world.entity.animal.bee.Bee ? Skill.APIARIST : Skill.RANCHING;
+    }
+
     /** The quality a tagged animal's products have now (0 for animals whose care isn't tracked). */
     public static int productQuality(Entity animal) {
         AnimalCare care = care(animal);
@@ -168,6 +173,11 @@ public class HusbandryEvents {
         // Players see how stressed it is: tell them when that changes
         if (stressLevel(care.stress()) != stressBefore) changed = true;
         if (care.setNow(now)) changed = true;
+        // A bee carrying nectar has fed itself today
+        if (animal instanceof net.minecraft.world.entity.animal.bee.Bee bee && bee.hasNectar() && !care.fedToday()) {
+            care.feed(0);
+            changed = true;
+        }
         // How far it's wandered today
         if (care.wander(animal.blockPosition())) changed = true;
         // A baby at full care grows twice as fast for a while each day
@@ -243,7 +253,7 @@ public class HusbandryEvents {
             if (level instanceof ServerLevel serverLevel) {
                 AnimalCare care = animal.getData(PCAttachments.ANIMAL_CARE);
                 care.tag();
-                Skills.award(player, Skill.RANCHING, 5);
+                Skills.award(player, skillFor(animal), 5);
                 care.rollGenetics(animal.getRandom());
                 animal.syncData(PCAttachments.ANIMAL_CARE);
                 stack.consume(1, player);
@@ -283,7 +293,7 @@ public class HusbandryEvents {
                     player.sendOverlayMessage(Component.translatable(key + "overfed"));
                 } else {
                     care.fatten();
-                    Skills.award(player, Skill.RANCHING, 1);
+                    Skills.award(player, skillFor(animal), 1);
                 }
                 animal.syncData(PCAttachments.ANIMAL_CARE);
                 stack.consume(1, player);
@@ -300,7 +310,7 @@ public class HusbandryEvents {
             if (care.brushedToday()) return;
             if (level instanceof ServerLevel serverLevel) {
                 care.brush();
-                Skills.award(player, Skill.RANCHING, 2);
+                Skills.award(player, skillFor(animal), 2);
                 animal.syncData(PCAttachments.ANIMAL_CARE);
                 serverLevel.playSound(null, animal.getX(), animal.getY(), animal.getZ(), SoundEvents.BRUSH_GENERIC, SoundSource.NEUTRAL, 1.0F, 1.0F);
                 serverLevel.sendParticles(ParticleTypes.HEART, animal.getX(), animal.getY() + animal.getBbHeight(), animal.getZ(), 2, 0.2, 0.1, 0.2, 0.0);
@@ -315,7 +325,7 @@ public class HusbandryEvents {
         if (stack.is(Items.BUCKET) && !animal.isBaby() && (animal instanceof Cow || animal instanceof Goat)) {
             if (level instanceof ServerLevel serverLevel) {
                 ItemStack milk = Skills.cap(QualityHelper.withLevel(new ItemStack(Items.MILK_BUCKET), care.qualityLevel()), player, Skill.RANCHING);
-                Skills.award(player, Skill.RANCHING, 1);
+                Skills.award(player, skillFor(animal), 1);
                 stack.consume(1, player);
                 if (!player.getInventory().add(milk)) player.spawnAtLocation(serverLevel, milk);
                 serverLevel.playSound(null, animal.getX(), animal.getY(), animal.getZ(), animal instanceof Goat ? SoundEvents.GOAT_MILK : SoundEvents.COW_MILK, SoundSource.NEUTRAL, 1.0F, 1.0F);
@@ -330,7 +340,7 @@ public class HusbandryEvents {
         if (animal.isFood(stack) && !care.fedToday()) {
             if (level instanceof ServerLevel serverLevel) {
                 care.feed(QualityHelper.getLevel(stack));
-                Skills.award(player, Skill.RANCHING, 2);
+                Skills.award(player, skillFor(animal), 2);
                 animal.syncData(PCAttachments.ANIMAL_CARE);
                 if (!animal.isBaby() && !animal.canFallInLove()) {
                     stack.consume(1, player);
@@ -363,7 +373,7 @@ public class HusbandryEvents {
         if (careA == null || careB == null) return;
         AnimalCare baby = child.getData(PCAttachments.ANIMAL_CARE);
         baby.tag();
-        if (event.getCausedByPlayer() != null) Skills.award(event.getCausedByPlayer(), Skill.RANCHING, 5);
+        if (event.getCausedByPlayer() != null) Skills.award(event.getCausedByPlayer(), skillFor(child), 5);
         baby.setCare((AnimalCare.START + (careA.care() + careB.care()) / 2) / 2);
 
         careA.rollGenetics(parentA.getRandom());

@@ -16,7 +16,8 @@ import java.util.Map;
 
 /**
  * What we remember about each beehive (any hive, vanilla or ours), kept per chunk (PCAttachments.HIVES; server only,
- * saved with the chunk): the flowers its bees have brought nectar from lately, and until when it's smoked (a smoker).
+ * saved with the chunk): the flowers its bees have brought nectar from lately, how well cared for its tagged bees are,
+ * and until when it's smoked (a smoker).
  */
 public final class HiveRecords {
     private HiveRecords() {}
@@ -26,7 +27,18 @@ public final class HiveRecords {
 
     public static final class Hive {
         private final List<Identifier> trips = new ArrayList<>();
+        /** Care quality of the tagged bees on recent trips home. */
+        private final List<Integer> care = new ArrayList<>();
         private long smokedUntil;
+
+        public List<Integer> care() {
+            return care;
+        }
+
+        void addCare(int quality) {
+            care.add(quality);
+            while (care.size() > TRIPS) care.removeFirst();
+        }
 
         public List<Identifier> trips() {
             return trips;
@@ -42,10 +54,11 @@ public final class HiveRecords {
         }
     }
 
-    private record Entry(long pos, List<Identifier> trips, long smokedUntil) {
+    private record Entry(long pos, List<Identifier> trips, List<Integer> care, long smokedUntil) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.LONG.fieldOf("pos").forGetter(Entry::pos),
                 Identifier.CODEC.listOf().optionalFieldOf("trips", List.of()).forGetter(Entry::trips),
+                Codec.INT.listOf().optionalFieldOf("care", List.of()).forGetter(Entry::care),
                 Codec.LONG.optionalFieldOf("smoked_until", 0L).forGetter(Entry::smokedUntil)
         ).apply(instance, Entry::new));
     }
@@ -62,6 +75,7 @@ public final class HiveRecords {
             for (Entry entry : entries) {
                 Hive hive = new Hive();
                 hive.trips.addAll(entry.trips());
+                hive.care.addAll(entry.care());
                 hive.smokedUntil = entry.smokedUntil();
                 hives.put(entry.pos(), hive);
             }
@@ -69,7 +83,7 @@ public final class HiveRecords {
 
         private List<Entry> entries() {
             List<Entry> list = new ArrayList<>();
-            hives.forEach((pos, hive) -> list.add(new Entry(pos, List.copyOf(hive.trips), hive.smokedUntil)));
+            hives.forEach((pos, hive) -> list.add(new Entry(pos, List.copyOf(hive.trips), List.copyOf(hive.care), hive.smokedUntil)));
             return list;
         }
     }
@@ -87,6 +101,20 @@ public final class HiveRecords {
     /** A bee came home with nectar from this flower. */
     public static void addTrip(Level level, BlockPos hive, Identifier flower) {
         getOrCreate(level, hive).addTrip(flower);
+    }
+
+    /** A tagged bee came home: its care quality counts towards the hive's honey. */
+    public static void addCare(Level level, BlockPos hive, int quality) {
+        getOrCreate(level, hive).addCare(quality);
+    }
+
+    /** The average care quality of the tagged bees coming home lately, or -1 if none are tagged. */
+    public static float averageCare(Level level, BlockPos pos) {
+        Hive hive = get(level, pos);
+        if (hive == null || hive.care.isEmpty()) return -1;
+        float sum = 0;
+        for (int quality : hive.care) sum += quality;
+        return sum / hive.care.size();
     }
 
     /** Smoked (a smoker) until this game time. */

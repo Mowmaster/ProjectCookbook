@@ -84,6 +84,8 @@ public class ProjectCookbook {
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Brewing.HydrometerItem::isHeld);
         // So does holding a bee smoker (its paper shows the hive being looked at)
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Apiarist.HiveReadings::isHeld);
+        // Dispensers harvest hives and apiaries with their honey kind and some quality
+        event.enqueueWork(com.mowmaster.projectcookbook.Apiarist.HiveDispensing::register);
 
 
         LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());

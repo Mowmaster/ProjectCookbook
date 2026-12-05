@@ -1,0 +1,104 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.apiarist.flower_mead.title"
+  },
+  "items": [
+    "minecraft:honey_bottle",
+    "projectcookbook:fermenting_jar"
+  ],
+  "order": 7,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=5]",
+      "ticks": 10,
+      "data": {
+        "stage": 1,
+        "volume": 1400,
+        "kind": "mead",
+        "sugar": 320.0
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:honey_bottle",
+        "components": {
+          "projectcookbook:honey_flower": "minecraft:poppy",
+          "minecraft:item_name": {
+            "translate": "item.projectcookbook.flower_honey",
+            "with": [
+              {
+                "translate": "block.minecraft.poppy"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.flower_mead.1"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.flower_mead.2"
+      },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.flower_mead.3"
+      },
+      "ticks": 160
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    }
+  ]
+}

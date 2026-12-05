@@ -76,6 +76,10 @@ public final class ApiaristEvents {
             if (random.nextFloat() < SPREAD_CHANCE) spread(level, flowerPos, flower, random);
         }
 
+        // A tagged bee's care counts towards the hive's honey
+        com.mowmaster.projectcookbook.Husbandry.AnimalCare care = com.mowmaster.projectcookbook.Husbandry.HusbandryEvents.care(bee);
+        if (care != null) HiveRecords.addCare(level, hivePos, care.qualityLevel());
+
         // Apiaries under the hive fill with extra honey
         ApiaryBlock.onNectar(level, hivePos, hive, random);
         hive = level.getBlockState(hivePos);

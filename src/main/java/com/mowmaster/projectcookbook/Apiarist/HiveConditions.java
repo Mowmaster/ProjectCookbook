@@ -27,10 +27,10 @@ import java.util.Set;
  * How a hive is doing, for its honey's quality and how much a harvest gives (ApiaristEvents): the flowers around it
  * (one kind for a flower honey: the more of it the better; mixed: the more kinds the better), sky over it (good), how
  * open it is (air on more of its sides and top is better), a storm (bad: the bees are angry whatever you do), monsters
- * near it (bad), and whether it's smoked (by a campfire under it or a smoker; not smoked, the bees come out angry).
+ * near it (bad), how well cared for its tagged bees are (good), and whether it's smoked (by a campfire under it or a smoker; not smoked, the bees come out angry).
  */
 public record HiveConditions(@Nullable Identifier flower, int flowerCount, int kinds, boolean sky, int openSides,
-                             boolean storm, int monsters, boolean campfire, boolean smoked, int bees, int capacity, boolean sluggish) {
+                             boolean storm, int monsters, boolean campfire, boolean smoked, int bees, int capacity, boolean sluggish, float care) {
     public static final int FLOWER_RADIUS = 5;
     public static final int MONSTER_RADIUS = 8;
 
@@ -60,7 +60,7 @@ public record HiveConditions(@Nullable Identifier flower, int flowerCount, int k
             sluggish = expanded.isSluggish();
         }
         return new HiveConditions(flower, count, kinds.size(), level.canSeeSky(pos.above()), open, level.isThundering() && level.isRainingAt(pos.above()),
-                monsters, campfire, smoked, bees, capacity, sluggish);
+                monsters, campfire, smoked, bees, capacity, sluggish, HiveRecords.averageCare(level, pos));
     }
 
     /** Whether the bees come out angry when it's harvested. */
@@ -83,6 +83,8 @@ public record HiveConditions(@Nullable Identifier flower, int flowerCount, int k
         if (storm) base -= 2;
         if (monsters > 0) base--;
         if (!smoked) base -= 2;
+        // Well cared-for (tagged) bees make better honey: up to 2 levels more
+        if (care >= 0) base += Math.round(care / 4.0F);
         return Mth.clamp(base, 0, AnimalCare.MAX_QUALITY + 2);
     }
 
@@ -100,6 +102,7 @@ public record HiveConditions(@Nullable Identifier flower, int flowerCount, int k
         if (campfire) lines.add(Component.translatable(key + "campfire").withStyle(ChatFormatting.YELLOW));
         if (sluggish) lines.add(Component.translatable(key + "sluggish").withStyle(ChatFormatting.RED));
         lines.add(Component.translatable(key + "bees", bees, capacity).withStyle(ChatFormatting.GRAY));
+        if (care >= 0) lines.add(Component.translatable(key + "care", com.mowmaster.projectcookbook.Quality.QualityTier.describe(Math.round(care))).withStyle(ChatFormatting.GRAY));
         return lines;
     }
 }

@@ -441,6 +441,8 @@ public class PCDataMapProvider extends DataMapProvider {
         livestock.add(EntityTypes.GOAT.builtInRegistryHolder(), new LivestockData(6, 8), false);
         livestock.add(EntityTypes.CHICKEN.builtInRegistryHolder(), new LivestockData(12, 6), false);
         livestock.add(EntityTypes.RABBIT.builtInRegistryHolder(), new LivestockData(12, 6), false);
+        // Bees: many to a hive, and hives near each other
+        livestock.add(EntityTypes.BEE.builtInRegistryHolder(), new LivestockData(24, 8), false);
 
         var fattening = builder(PCDataMaps.FATTENING_FEEDS);
         fattening.add(PCHusbandry.FATTENING_GRAIN_MIX, new FatteningFeed(List.of(EntityTypes.COW, EntityTypes.MOOSHROOM, EntityTypes.SHEEP, EntityTypes.GOAT)), false);

@@ -1,5 +1,8 @@
 {
   "values": {
+    "minecraft:bee": {
+      "crowd_limit": 24
+    },
     "minecraft:chicken": {
       "crowd_limit": 12,
       "crowd_radius": 6

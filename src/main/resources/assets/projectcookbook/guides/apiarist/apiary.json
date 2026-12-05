@@ -1,0 +1,200 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.apiarist.apiary.title"
+  },
+  "items": [
+    "projectcookbook:apiary"
+  ],
+  "order": 5,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.apiary.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "#minecraft:planks",
+        "minecraft:honeycomb",
+        "#minecraft:planks",
+        "minecraft:honeycomb",
+        [],
+        "minecraft:honeycomb",
+        "#minecraft:planks",
+        "minecraft:honeycomb",
+        "#minecraft:planks"
+      ],
+      "result": "projectcookbook:apiary",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        3,
+        2
+      ],
+      "state": "projectcookbook:expanded_hive[facing=south,honey_level=3]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:apiary[facing=south,honey=0]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:apiary[facing=south,honey=0]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.apiary.2"
+      },
+      "ticks": 170,
+      "point": [
+        2.5,
+        2.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:apiary[facing=south,honey=1]"
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:apiary[facing=south,honey=2]"
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:apiary[facing=south,honey=3]"
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:apiary[facing=south,honey=4]"
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:apiary[facing=south,honey=5]"
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:apiary[facing=south,honey=2]"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.apiary.3"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        2.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.apiary.4"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    }
+  ]
+}

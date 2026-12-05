@@ -1,0 +1,103 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.apiarist.expanded_hives.title"
+  },
+  "items": [
+    "projectcookbook:expanded_hive",
+    "projectcookbook:smoker_stone",
+    "projectcookbook:smoker_copper",
+    "projectcookbook:smoker_iron",
+    "projectcookbook:smoker_gold",
+    "projectcookbook:smoker_netherite"
+  ],
+  "order": 4,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:beehive[facing=south,honey_level=2]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.expanded_hives.1"
+      },
+      "ticks": 140,
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:smoker_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:expanded_hive[facing=south,honey_level=2]"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.expanded_hives.2"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.expanded_hives.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    }
+  ]
+}
