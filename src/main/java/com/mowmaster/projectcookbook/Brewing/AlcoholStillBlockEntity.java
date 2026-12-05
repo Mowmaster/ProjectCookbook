@@ -195,7 +195,9 @@ public class AlcoholStillBlockEntity extends BlockEntity {
             }
             if (still.water <= 0) still.finish(jar, spirit);
         }
-        still.setChanged();
+        // Tell clients (the hydrometer's reading) twice a second while it runs
+        if (level.getGameTime() % 10 == 0) still.changed();
+        else still.setChanged();
     }
 
     /** The run's done: the last of the spirit goes into the jar (what it can take), and the still is empty again. */
