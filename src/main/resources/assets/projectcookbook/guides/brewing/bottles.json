@@ -1,0 +1,161 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.bottles.title"
+  },
+  "items": [
+    "projectcookbook:tall_bottle",
+    "projectcookbook:flask",
+    "projectcookbook:jug",
+    "projectcookbook:drink_bottle"
+  ],
+  "order": 9,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.bottles.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:glass_bottle",
+        "minecraft:glass"
+      ],
+      "result": "projectcookbook:tall_bottle",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.bottles.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:glass_bottle",
+        "minecraft:glass_pane"
+      ],
+      "result": "projectcookbook:flask",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.bottles.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:glass_bottle",
+        "minecraft:glass",
+        "minecraft:glass"
+      ],
+      "result": "projectcookbook:jug",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=8]",
+      "ticks": 10,
+      "data": {
+        "stage": 4,
+        "volume": 3000,
+        "kind": "red_wine"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:tall_bottle"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "item",
+      "id": "b",
+      "item": "projectcookbook:drink_tall_bottle",
+      "at": [
+        2.5,
+        1.9,
+        3.2
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.8,
+      "spin": false,
+      "from": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.bottles.4"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        1.9,
+        3.2
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "remove",
+      "id": "b"
+    }
+  ]
+}

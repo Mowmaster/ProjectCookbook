@@ -1,0 +1,164 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.wine.title"
+  },
+  "items": [
+    "projectcookbook:crushed_red_grapes",
+    "projectcookbook:crushed_white_grapes",
+    "projectcookbook:crushed_sweet_berries",
+    "projectcookbook:crushed_glow_berries",
+    "projectcookbook:pomace"
+  ],
+  "order": 6,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wine.1"
+      },
+      "ticks": 80
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=5]",
+      "ticks": 10,
+      "data": {
+        "stage": 1,
+        "volume": 2000,
+        "kind": "red_wine",
+        "sugar": 480.0
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wine.2"
+      },
+      "ticks": 140,
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=4]",
+      "ticks": 10,
+      "data": {
+        "stage": 1,
+        "volume": 1600,
+        "kind": "white_wine",
+        "sugar": 368.0
+      }
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        2,
+        2
+      ],
+      "state": "projectcookbook:fruit_press",
+      "ticks": 10,
+      "data": {
+        "crushed": {
+          "id": "projectcookbook:crushed_white_grapes",
+          "count": 6
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wine.3"
+      },
+      "ticks": 130,
+      "point": [
+        4.5,
+        2.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wine.4"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wine.5"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wine.6"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wine.7"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.wort.title"
+  },
+  "items": [
+    "projectcookbook:wort_bucket",
+    "projectcookbook:crushed_malt",
+    "projectcookbook:crushed_grain",
+    "projectcookbook:hop_cones"
+  ],
+  "order": 3,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wort.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "item",
+      "id": "i1",
+      "item": {
+        "id": "projectcookbook:crushed_malt",
+        "count": 4
+      },
+      "at": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false
+    },
+    {
+      "type": "item",
+      "id": "i2",
+      "item": "minecraft:water_bucket",
+      "at": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "item",
+      "id": "i3",
+      "item": "projectcookbook:wort_bucket",
+      "at": [
+        3.5,
+        1.6,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.8,
+      "spin": false
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wort.2"
+      },
+      "ticks": 140,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "remove",
+      "id": "i1"
+    },
+    {
+      "type": "remove",
+      "id": "i2"
+    },
+    {
+      "type": "remove",
+      "id": "i3"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wort.3"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "item",
+      "id": "h",
+      "item": {
+        "id": "projectcookbook:hop_cones"
+      },
+      "at": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.8,
+      "spin": false
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wort.4"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wort.5"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wort.6"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "remove",
+      "id": "h"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.wort.7"
+      },
+      "ticks": 100
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    }
+  ]
+}

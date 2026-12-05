@@ -1,0 +1,126 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.grapes.title"
+  },
+  "items": [
+    "projectcookbook:red_grape_cutting",
+    "projectcookbook:white_grape_cutting",
+    "projectcookbook:red_grapes",
+    "projectcookbook:white_grapes"
+  ],
+  "order": 5,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.grapes.1"
+      },
+      "ticks": 100
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        2,
+        2
+      ],
+      "state": "projectcookbook:red_grape_vine_plant[ripe=false]",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        3,
+        2
+      ],
+      "state": "projectcookbook:red_grape_vine[age=2,ripe=true]",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        2,
+        2
+      ],
+      "state": "projectcookbook:white_grape_vine_plant[ripe=true]",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        3,
+        2
+      ],
+      "state": "projectcookbook:white_grape_vine[age=2,ripe=false]",
+      "ticks": 6
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.grapes.2"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        3.0,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.grapes.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    }
+  ]
+}

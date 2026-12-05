@@ -1,0 +1,290 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.crushing_tub.title"
+  },
+  "items": [
+    "projectcookbook:crushing_tub",
+    "projectcookbook:crushed_grain",
+    "projectcookbook:crushed_malt",
+    "projectcookbook:crushed_apples"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:crushing_tub",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:apple",
+        "count": 6
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "fruit": {
+          "id": "minecraft:apple",
+          "count": 6
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.crushing_tub.1"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "fruit": {
+          "id": "minecraft:apple",
+          "count": 6
+        },
+        "crushes": 1
+      }
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "fruit": {
+          "id": "minecraft:apple",
+          "count": 5
+        },
+        "crushed": {
+          "id": "projectcookbook:crushed_apples"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.crushing_tub.2"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "fruit": {
+          "id": "minecraft:apple",
+          "count": 4
+        },
+        "crushed": {
+          "id": "projectcookbook:crushed_apples",
+          "count": 2
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "fruit": {
+          "id": "minecraft:apple",
+          "count": 3
+        },
+        "crushed": {
+          "id": "projectcookbook:crushed_apples",
+          "count": 3
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "fruit": {
+          "id": "minecraft:apple",
+          "count": 2
+        },
+        "crushed": {
+          "id": "projectcookbook:crushed_apples",
+          "count": 4
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "fruit": {
+          "id": "minecraft:apple"
+        },
+        "crushed": {
+          "id": "projectcookbook:crushed_apples",
+          "count": 5
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "crushed": {
+          "id": "projectcookbook:crushed_apples",
+          "count": 6
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 8
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.crushing_tub.3"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.crushing_tub.4"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    }
+  ]
+}

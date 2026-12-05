@@ -1,0 +1,233 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.still.title"
+  },
+  "items": [
+    "projectcookbook:alcohol_still"
+  ],
+  "order": 8,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.still.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        [],
+        "minecraft:copper_ingot",
+        [],
+        "minecraft:copper_ingot",
+        "minecraft:bucket",
+        "minecraft:copper_ingot",
+        "minecraft:iron_ingot",
+        "minecraft:iron_ingot",
+        "minecraft:iron_ingot"
+      ],
+      "result": "projectcookbook:alcohol_still",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:campfire[lit=true,facing=south]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        2,
+        2
+      ],
+      "state": "projectcookbook:alcohol_still[facing=north]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=0]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.still.2"
+      },
+      "ticks": 120,
+      "point": [
+        3.5,
+        2.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        2.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:drink_bucket"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.still.3"
+      },
+      "ticks": 110,
+      "point": [
+        3.5,
+        2.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=1]",
+      "data": {
+        "stage": 4,
+        "volume": 150,
+        "kind": "whiskey"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=2]",
+      "data": {
+        "stage": 4,
+        "volume": 300,
+        "kind": "whiskey"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=3]",
+      "data": {
+        "stage": 4,
+        "volume": 450,
+        "kind": "whiskey"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.still.4"
+      },
+      "ticks": 140,
+      "point": [
+        2.5,
+        2.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.still.5"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.still.6"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.still.7"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.malting.title"
+  },
+  "items": [
+    "projectcookbook:malt",
+    "projectcookbook:fermenting_jar"
+  ],
+  "order": 1,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=0]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=3]",
+      "data": {
+        "stage": 1,
+        "volume": 1000
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.malting.1"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:wheat",
+        "count": 8
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 5,
+        "volume": 1000,
+        "malt_grain": 8,
+        "malt_start": 0
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.malting.2"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 5,
+        "volume": 1000,
+        "malt_grain": 8,
+        "malt_start": -24000
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 5,
+        "volume": 1000,
+        "malt_grain": 8,
+        "malt_start": -48000
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.malting.3"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=0]",
+      "data": {
+        "stage": 0,
+        "volume": 0
+      }
+    },
+    {
+      "type": "item",
+      "id": "malt",
+      "item": {
+        "id": "projectcookbook:malt",
+        "count": 8
+      },
+      "at": [
+        2.5,
+        1.8,
+        3.2
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "remove",
+      "id": "malt"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.displaying.title"
+  },
+  "items": [
+    "projectcookbook:tall_bottle",
+    "projectcookbook:flask",
+    "projectcookbook:jug",
+    "projectcookbook:drink_bottle"
+  ],
+  "order": 11,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:oak_slab[type=bottom]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:oak_slab[type=bottom]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:oak_slab[type=bottom]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        1.4,
+        1.5,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "sneak": true,
+      "item": "projectcookbook:drink_bottle"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "item",
+      "id": "b1",
+      "item": "projectcookbook:drink_bottle",
+      "at": [
+        1.4,
+        1.75,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.9,
+      "spin": false
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.displaying.1"
+      },
+      "ticks": 140,
+      "point": [
+        1.4,
+        1.75,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "item",
+      "id": "b2",
+      "item": "projectcookbook:drink_tall_bottle",
+      "at": [
+        2.1,
+        1.8,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.9,
+      "spin": false
+    },
+    {
+      "type": "item",
+      "id": "b3",
+      "item": "projectcookbook:drink_flask",
+      "at": [
+        2.8,
+        1.7,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.9,
+      "spin": false
+    },
+    {
+      "type": "item",
+      "id": "b4",
+      "item": "projectcookbook:drink_jug",
+      "at": [
+        3.5,
+        1.7,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.9,
+      "spin": false
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.displaying.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.displaying.3"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "remove",
+      "id": "b1"
+    },
+    {
+      "type": "remove",
+      "id": "b2"
+    },
+    {
+      "type": "remove",
+      "id": "b3"
+    },
+    {
+      "type": "remove",
+      "id": "b4"
+    }
+  ]
+}

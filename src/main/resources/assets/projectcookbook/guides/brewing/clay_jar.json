@@ -1,0 +1,179 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.clay_jar.title"
+  },
+  "items": [
+    "projectcookbook:clay_jar"
+  ],
+  "order": 7,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.clay_jar.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        [],
+        "minecraft:clay_ball",
+        [],
+        "minecraft:clay_ball",
+        [],
+        "minecraft:clay_ball",
+        "minecraft:clay_ball",
+        "minecraft:clay_ball",
+        "minecraft:clay_ball"
+      ],
+      "result": "projectcookbook:clay_jar",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:clay_jar[level=6]",
+      "ticks": 10,
+      "data": {
+        "stage": 4,
+        "volume": 2000,
+        "kind": "red_wine"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.clay_jar.2"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 6,
+        "volume": 2000,
+        "kind": "red_wine",
+        "sealed_at": 0
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.clay_jar.3"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 4,
+        "volume": 2000,
+        "kind": "red_wine"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.clay_jar.4"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.clay_jar.5"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    }
+  ]
+}

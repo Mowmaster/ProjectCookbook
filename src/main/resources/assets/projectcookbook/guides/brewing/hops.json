@@ -1,0 +1,252 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.hops.title"
+  },
+  "items": [
+    "projectcookbook:hops_rhizome",
+    "projectcookbook:hop_cones"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.hops.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:farmland[moisture=7]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.95,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:hops_rhizome"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:hops[age=0,ripe=false]",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.hops.2"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:hops_plant[ripe=false]"
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        3,
+        2
+      ],
+      "state": "projectcookbook:hops[age=1,ripe=false]",
+      "ticks": 8
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        3,
+        2
+      ],
+      "state": "projectcookbook:hops_plant[ripe=false]"
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        4,
+        2
+      ],
+      "state": "projectcookbook:hops[age=2,ripe=false]",
+      "ticks": 8
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        3,
+        2
+      ],
+      "state": "projectcookbook:hops_plant[ripe=true]"
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        4,
+        2
+      ],
+      "state": "projectcookbook:hops[age=2,ripe=true]"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.hops.3"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        3.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        3.5,
+        2.9
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        3,
+        2
+      ],
+      "state": "projectcookbook:hops_plant[ripe=false]"
+    },
+    {
+      "type": "item",
+      "id": "cones",
+      "item": {
+        "id": "projectcookbook:hop_cones",
+        "count": 2
+      },
+      "at": [
+        2.5,
+        3.6,
+        3.2
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        2.5,
+        3.5,
+        2.9
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "remove",
+      "id": "cones"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.hops.4"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.hops.5"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:hop_cones"
+      ],
+      "result": "projectcookbook:hops_rhizome",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    }
+  ]
+}

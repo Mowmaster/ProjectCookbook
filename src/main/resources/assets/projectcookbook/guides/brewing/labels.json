@@ -1,0 +1,130 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.labels.title"
+  },
+  "items": [
+    "projectcookbook:bottle_label",
+    "minecraft:honeycomb"
+  ],
+  "order": 10,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.labels.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:paper",
+        "minecraft:slime_ball"
+      ],
+      "result": {
+        "id": "projectcookbook:bottle_label",
+        "count": 4
+      },
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.labels.2"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.labels.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:drink_bottle",
+        {
+          "id": "projectcookbook:bottle_label",
+          "components": {
+            "components": {
+              "minecraft:dyed_color": 3364266
+            }
+          }
+        }
+      ],
+      "result": {
+        "id": "projectcookbook:drink_bottle",
+        "components": {
+          "components": {
+            "projectcookbook:bottle_label": {
+              "color": 3364266,
+              "text": "Founder's Reserve"
+            }
+          }
+        }
+      },
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.labels.4"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:drink_bottle",
+        "minecraft:honeycomb"
+      ],
+      "result": {
+        "id": "projectcookbook:drink_bottle",
+        "components": {
+          "components": {
+            "projectcookbook:waxed": {}
+          }
+        }
+      },
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.labels.5"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}
