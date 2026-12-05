@@ -93,6 +93,8 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     private @Nullable Identifier baseFruit;
     /** Must that went in on its skins (red and fruit wine): filtering it leaves pomace. */
     private int skins;
+    /** Sugar sources from different fruits or flowers went in: no one base to name it for. */
+    private boolean mixedBase;
     private long sealedAt;
 
     public FermentingJarBlockEntity(BlockPos pos, BlockState state) {
@@ -259,7 +261,18 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
 
     /** Adds a sugar source (honey, must, juice...): it decides what the brew is. False if it's a different brew. */
     public boolean addSugar(BrewSugar source, int quality, @Nullable Identifier item) {
+        return addSugar(source, quality, item, null);
+    }
+
+    /**
+     * As addSugar, with the flower a honey is from (Apiarist/FlowerHoney): a mead of one flower's honey is named for it
+     * and has its effect. Different flowers' honeys (or fruit musts) mixed make a plain one.
+     */
+    public boolean addSugar(BrewSugar source, int quality, @Nullable Identifier item, @Nullable Identifier flower) {
         if (kind != null && kind != source.kind()) return false;
+        Identifier base = flower != null ? flower : source.fruit().orElse(null);
+        if (sourceCount == 0) baseFruit = base;
+        else if (!java.util.Objects.equals(baseFruit, base)) mixedBase = true;
         if (sourceCount == 0) {
             this.source = item;
             sourceQuality = quality;
@@ -268,7 +281,6 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         }
         sourceCount++;
         if (source.kind().onSkins()) skins++;
-        if (baseFruit == null) baseFruit = source.fruit().orElse(null);
         kind = source.kind();
         volume += source.volume();
         sugar += source.sugar();
@@ -332,7 +344,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         if (player != null) quality = Math.min(quality, Skills.qualityCap(player, Skill.BREWING));
         quality = QualityTier.clampLevel(quality);
         Optional<FruitIntensity> intensity = fruit != null ? Optional.ofNullable(FruitIntensity.ofDays(fruitDays())) : Optional.empty();
-        Optional<Identifier> flavour = Optional.ofNullable(fruit != null ? fruit : baseFruit);
+        Optional<Identifier> flavour = Optional.ofNullable(fruit != null ? fruit : mixedBase ? null : baseFruit);
         drink = Drink.fresh(kind, abv(), sugarLeft(), flavour, intensity, quality, yeast, color(), Optional.ofNullable(beer));
         stage = Stage.FILTERED;
         int pomace = kind.onSkins() ? (skins + 1) / 2 : 0;
@@ -436,6 +448,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         sourceCount = 0;
         baseFruit = null;
         skins = 0;
+        mixedBase = false;
         sealedAt = 0;
         changed();
     }
@@ -550,6 +563,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         sourceCount = input.getIntOr("source_count", 0);
         baseFruit = input.read("base_fruit", Identifier.CODEC).orElse(null);
         skins = input.getIntOr("skins", 0);
+        mixedBase = input.getBooleanOr("mixed_base", false);
         sealedAt = input.getLongOr("sealed_at", 0L);
         if (level != null && level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
@@ -581,6 +595,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         output.putInt("source_count", sourceCount);
         output.storeNullable("base_fruit", Identifier.CODEC, baseFruit);
         output.putInt("skins", skins);
+        output.putBoolean("mixed_base", mixedBase);
         output.putLong("sealed_at", sealedAt);
     }
 

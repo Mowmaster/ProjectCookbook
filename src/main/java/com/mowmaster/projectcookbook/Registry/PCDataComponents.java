@@ -98,6 +98,14 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> WAXED = COMPONENTS.registerComponentType("waxed",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 
+    /** The flower a honey bottle's honey is from (Apiarist/FlowerHoney). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> HONEY_FLOWER = COMPONENTS.registerComponentType("honey_flower",
+            builder -> builder.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
+
+    /** Puffs of smoke left in a bee smoker (Apiarist/SmokerItem). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SMOKER_FUEL = COMPONENTS.registerComponentType("smoker_fuel",
+            builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

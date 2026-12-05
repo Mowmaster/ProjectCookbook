@@ -19,6 +19,7 @@ import net.minecraft.world.entity.LivingEntity;
  * <li>Depth 1: it lasts half as long again. Depth 2: Absorption too. Depth 3: Lifesteal too. Depth 4: its main effect and
  *     Lifesteal a level stronger.</li>
  * <li>Its fruit adds its own effect (projectcookbook:brew_fruits), longer the stronger the fruit's flavour.</li>
+ * <li>A mead of one flower's honey has the flower's effect, evolving with its depth (Apiarist/FlowerHoney).</li>
  * <li>Beer: bittering hops add Resistance, hop flavour a little food, hop aroma Luck (longer the more hops), and each
  *     spice its own effect (projectcookbook:brew_spices).</li>
  * </ul>
@@ -40,8 +41,15 @@ public final class DrinkEffects {
         if (aged.depth() >= 2) entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, ticks, 0));
         if (aged.depth() >= 3) entity.addEffect(new MobEffectInstance(PCMobEffects.LIFESTEAL, ticks, aged.depth() >= 4 ? 1 : 0));
 
-        drink.fruit().map(BuiltInRegistries.ITEM::getValue).map(item -> item.builtInRegistryHolder().getData(PCDataMaps.BREW_FRUITS))
-                .flatMap(BrewFruit::effect).ifPresent(effect -> entity.addEffect(new MobEffectInstance(effect, fruitTicks(aged, ticks), 0)));
+        drink.fruit().ifPresent(id -> {
+            BrewFruit fruit = BuiltInRegistries.ITEM.getValue(id).builtInRegistryHolder().getData(PCDataMaps.BREW_FRUITS);
+            if (fruit != null) {
+                fruit.effect().ifPresent(effect -> entity.addEffect(new MobEffectInstance(effect, fruitTicks(aged, ticks), 0)));
+            } else {
+                // A flower mead (from one flower's honey): the flower's effect, evolving as it ages
+                for (MobEffectInstance effect : com.mowmaster.projectcookbook.Apiarist.FlowerHoney.meadEffects(id, aged.depth(), ticks)) entity.addEffect(effect);
+            }
+        });
 
         // Beer: bittering hops toughen (Resistance), hop flavour feeds a little, aroma brings Luck; spices add their own effects
         drink.beer().ifPresent(beer -> {

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:leather",
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " S ",
+    "PLP",
+    "PPP"
+  ],
+  "result": {
+    "id": "projectcookbook:smoker_wooden"
+  }
+}

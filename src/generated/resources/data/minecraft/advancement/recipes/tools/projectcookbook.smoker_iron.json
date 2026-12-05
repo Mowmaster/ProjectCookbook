@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_smoker_copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "projectcookbook:smoker_copper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:projectcookbook.smoker_iron"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_smoker_copper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:projectcookbook.smoker_iron"
+    ]
+  }
+}

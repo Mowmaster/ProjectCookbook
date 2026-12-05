@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "projectcookbook:smoker_copper",
+    "M": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "MMM",
+    "MHM",
+    "MMM"
+  ],
+  "result": {
+    "id": "projectcookbook:smoker_iron"
+  }
+}

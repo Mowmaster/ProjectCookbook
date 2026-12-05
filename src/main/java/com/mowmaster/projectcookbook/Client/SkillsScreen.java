@@ -23,7 +23,7 @@ public class SkillsScreen extends Screen {
     private static final String KEY = "skill." + PCReferences.MODID + ".";
 
     private static final int WIDTH = 176;
-    private static final int HEIGHT = 166;
+    private static final int HEIGHT = Math.max(166, 26 + Skill.values().length * 20);
     private static final int ROW_Y = 20;
     private static final int ROW_HEIGHT = 20;
     private static final int BAR_X = 96;

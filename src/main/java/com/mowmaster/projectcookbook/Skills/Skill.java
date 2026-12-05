@@ -13,12 +13,13 @@ import net.minecraft.world.item.Items;
  * good equipment and practice.
  * <ul>
  * <li>Butchery: skinning and cutting carcasses (caps cut quality).</li>
- * <li>Ranching: looking after tagged animals, milking, honey (caps milk and honey).</li>
+ * <li>Ranching: looking after tagged animals, milking (caps milk).</li>
  * <li>Farming: harvesting grown crops.</li>
  * <li>Cooking: food from pans and pots on a stove (caps it).</li>
  * <li>Baking: food from ovens (caps it).</li>
  * <li>Arborist: felling trees.</li>
- * <li>Brewing: potions from the brewing stand.</li>
+ * <li>Brewing: fermenting and distilling.</li>
+ * <li>Apiarist: harvesting hives (caps honey and combs; higher levels harvest extra).</li>
  * </ul>
  */
 public enum Skill implements StringRepresentable {
@@ -28,7 +29,8 @@ public enum Skill implements StringRepresentable {
     COOKING("cooking", Items.COOKED_BEEF),
     BAKING("baking", Items.BREAD),
     ARBORIST("arborist", Items.IRON_AXE),
-    BREWING("brewing", Items.BREWING_STAND);
+    BREWING("brewing", Items.BREWING_STAND),
+    APIARIST("apiarist", Items.BEEHIVE);
 
     public static final Codec<Skill> CODEC = StringRepresentable.fromEnum(Skill::values);
 

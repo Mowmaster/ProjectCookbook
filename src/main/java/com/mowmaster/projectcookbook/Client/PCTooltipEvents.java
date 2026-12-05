@@ -205,6 +205,13 @@ public class PCTooltipEvents {
             lines.addAll(drink.describe(clientLevel != null ? com.mowmaster.projectcookbook.Brewing.Ageing.today(clientLevel) : 0L));
         }
 
+        Component honey = com.mowmaster.projectcookbook.Apiarist.FlowerHoney.describe(stack);
+        if (honey != null) lines.add(honey);
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Apiarist.SmokerItem smoker) {
+            lines.add(Component.translatable(PREFIX + "smoker_fuel", com.mowmaster.projectcookbook.Apiarist.SmokerItem.fuel(stack), smoker.tier().capacity()).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(PREFIX + "smoker_time", smoker.tier().smokeTicks() / 20).withStyle(ChatFormatting.DARK_GRAY));
+        }
+
         com.mowmaster.projectcookbook.Brewing.Wort wort = stack.get(PCDataComponents.WORT.get());
         if (wort != null) lines.addAll(wort.describe());
 

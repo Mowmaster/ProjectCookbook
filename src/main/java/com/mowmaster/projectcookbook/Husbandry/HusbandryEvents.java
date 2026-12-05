@@ -72,7 +72,6 @@ import java.util.WeakHashMap;
 public class HusbandryEvents {
     private static final long TICKS_PER_DAY = 24000L;
     private static final int CHECK_INTERVAL = 100;
-    private static final int FLOWER_RADIUS = 5;
     /** Monsters and predators this close stress an animal; within CLOSE_THREAT they do even out of sight. */
     private static final double THREAT_RADIUS = 12.0;
     private static final double CLOSE_THREAT = 5.0;
@@ -423,47 +422,5 @@ public class HusbandryEvents {
         }
     }
 
-    // ---- Honey ----
-
-    /**
-     * Bottling honey from a full hive, as vanilla does it, but the honey's quality comes from how many kinds of flower
-     * grow around the hive.
-     */
-    @SubscribeEvent
-    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        ItemStack stack = event.getItemStack();
-        if (!stack.is(Items.GLASS_BOTTLE)) return;
-        Level level = event.getLevel();
-        BlockPos pos = event.getPos();
-        BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof BeehiveBlock hive) || state.getValue(BeehiveBlock.HONEY_LEVEL) < BeehiveBlock.MAX_HONEY_LEVELS) return;
-
-        if (level instanceof ServerLevel serverLevel) {
-            Player player = event.getEntity();
-            ItemStack honey = Skills.cap(QualityHelper.withLevel(new ItemStack(Items.HONEY_BOTTLE), honeyQuality(serverLevel, pos)), player, Skill.RANCHING);
-            Skills.award(player, Skill.RANCHING, 2);
-            stack.consume(1, player);
-            if (!player.getInventory().add(honey)) Block.popResource(level, pos.above(), honey);
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
-            level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
-            // Like vanilla: smoke from a campfire below keeps the bees calm
-            if (CampfireBlock.isSmokeyPos(level, pos)) {
-                hive.resetHoneyLevel(level, state, pos);
-            } else {
-                hive.releaseBeesAndResetHoneyLevel(level, state, pos, player, BeehiveBlockEntity.BeeReleaseStatus.EMERGENCY);
-            }
-        }
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.SUCCESS);
-    }
-
-    /** One quality level per kind of flower within FLOWER_RADIUS blocks, up to AnimalCare.MAX_QUALITY. */
-    public static int honeyQuality(Level level, BlockPos hive) {
-        Set<Block> kinds = new HashSet<>();
-        for (BlockPos pos : BlockPos.betweenClosed(hive.offset(-FLOWER_RADIUS, -2, -FLOWER_RADIUS), hive.offset(FLOWER_RADIUS, 2, FLOWER_RADIUS))) {
-            BlockState state = level.getBlockState(pos);
-            if (state.is(BlockTags.FLOWERS)) kinds.add(state.getBlock());
-        }
-        return Math.min(Math.max(kinds.size() - 1, 0), AnimalCare.MAX_QUALITY);
-    }
+    // Honey from hives: Apiarist/ApiaristEvents.
 }

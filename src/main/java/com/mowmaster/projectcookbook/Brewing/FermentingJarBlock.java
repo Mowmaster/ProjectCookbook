@@ -121,7 +121,8 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         if (sugar != null) {
             if (!jar.canAddBase() || jar.room() < sugar.volume()) return InteractionResult.FAIL;
             if (server) {
-                if (!jar.addSugar(sugar, QualityHelper.getLevel(stack), net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()))) {
+                if (!jar.addSugar(sugar, QualityHelper.getLevel(stack), net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()),
+                        com.mowmaster.projectcookbook.Apiarist.FlowerHoney.flower(stack))) {
                     say(player, "wrong_brew");
                     return InteractionResult.FAIL;
                 }

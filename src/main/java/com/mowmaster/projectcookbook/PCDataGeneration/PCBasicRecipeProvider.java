@@ -449,6 +449,20 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(Items.GLASS).requires(ItemTags.WOODEN_SLABS)
                 .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
                 .save(output, PCReferences.MODID + ".fermenting_jar");
+        // Bee smokers: a stick nozzle on leather bellows in a wooden box, then each tier ringed with 8 of its material; netherite at a smithing table
+        shaped(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_WOODEN.get())
+                .pattern(" S ").pattern("PLP").pattern("PPP")
+                .define('S', Items.STICK).define('L', Items.LEATHER).define('P', ItemTags.PLANKS)
+                .unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
+                .save(output, PCReferences.MODID + ".smoker_wooden");
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_STONE.get(), com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_WOODEN.get(), Items.COBBLESTONE);
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_COPPER.get(), com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_STONE.get(), Items.COPPER_INGOT);
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_IRON.get(), com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_COPPER.get(), Items.IRON_INGOT);
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_GOLD.get(), com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_IRON.get(), Items.GOLD_INGOT);
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_GOLD.get()),
+                        tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCApiarist.SMOKER_NETHERITE.get())
+                .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                .save(output, PCReferences.MODID + ".smoker_netherite_smithing");
         // Bottles and labels
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE.get(), 1)
                 .requires(Items.GLASS_BOTTLE).requires(Items.GLASS)

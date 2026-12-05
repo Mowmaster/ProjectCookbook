@@ -150,6 +150,10 @@ public class PCBasicModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.ALCOHOL_STILL.get(), BlockModelGenerators.plainVariant(block("alcohol_still")))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCBrewing.ALCOHOL_STILL.get(), block("alcohol_still"));
+        // Apiarist: smokers, each drawn with its hand-made model (block/apiarist/smoker_<tier>)
+        for (var smoker : com.mowmaster.projectcookbook.Registry.PCApiarist.smokers()) {
+            itemModels.itemModelOutput.accept(smoker.get(), ItemModelUtils.plainModel(block("apiarist/" + smoker.getId().getPath())));
+        }
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);

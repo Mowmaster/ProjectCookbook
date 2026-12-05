@@ -33,6 +33,12 @@ public class PCAttachments {
                     .serialize(com.mowmaster.projectcookbook.Arborist.TreeRecords.ChunkTrees.CODEC.fieldOf("trees"))
                     .build());
 
+    /** Beehives' recent flowers and smoking (Apiarist/HiveRecords; server only, saved with the chunk). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Apiarist.HiveRecords.ChunkHives>> HIVES = ATTACHMENTS.register("hives",
+            () -> AttachmentType.builder(() -> new com.mowmaster.projectcookbook.Apiarist.HiveRecords.ChunkHives())
+                    .serialize(com.mowmaster.projectcookbook.Apiarist.HiveRecords.ChunkHives.CODEC.fieldOf("hives"))
+                    .build());
+
     /** A player's experience in each skill (Skills). */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<SkillData>> SKILLS = ATTACHMENTS.register("skills",
             () -> AttachmentType.builder(() -> new SkillData())

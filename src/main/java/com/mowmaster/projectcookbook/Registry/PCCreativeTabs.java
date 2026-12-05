@@ -213,6 +213,17 @@ public class PCCreativeTabs {
             })
             .build());
 
+    /** The Apiarist: smokers. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> APIARIST = TABS.register("apiarist", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".apiarist"))
+            .icon(() -> new ItemStack(PCApiarist.SMOKER_IRON.get()))
+            .withTabsBefore(BREWING.key())
+            .displayItems((parameters, output) -> {
+                for (var smoker : PCApiarist.smokers()) output.accept(smoker.get());
+                output.accept(net.minecraft.world.item.Items.BEEHIVE);
+            })
+            .build());
+
     public static void register(IEventBus eventBus) {
         TABS.register(eventBus);
     }

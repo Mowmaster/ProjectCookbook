@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "projectcookbook:smoker_gold",
+  "result": {
+    "id": "projectcookbook:smoker_netherite"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}
