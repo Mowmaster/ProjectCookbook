@@ -1,0 +1,22 @@
+{
+  "values": {
+    "minecraft:cocoa_beans": {
+      "effect": "minecraft:speed",
+      "note": "chocolate"
+    },
+    "minecraft:glow_lichen": {
+      "effect": "minecraft:night_vision",
+      "note": "earthy"
+    },
+    "minecraft:honeycomb": {
+      "effect": "minecraft:regeneration",
+      "note": "honey"
+    },
+    "minecraft:pumpkin_seeds": {
+      "note": "nutty"
+    },
+    "minecraft:sugar": {
+      "note": "caramel"
+    }
+  }
+}

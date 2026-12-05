@@ -76,6 +76,16 @@ public class PCDataMapProvider extends DataMapProvider {
         crushing.add(Items.APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_APPLES.get())), false);
         var pressing = builder(PCDataMaps.PRESSING);
         pressing.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_APPLES, new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.CIDER, 125, 14), false);
+        // Beer: wheat and malt crush into grain for the wort pot
+        crushing.add(Items.WHEAT.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GRAIN.get())), false);
+        crushing.add(com.mowmaster.projectcookbook.Registry.PCBrewing.MALT, new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get())), false);
+        // Spices boiled with a beer's wort: a flavour note, and an effect
+        var spices = builder(PCDataMaps.BREW_SPICES);
+        spices.add(Items.COCOA_BEANS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("chocolate", Optional.of(net.minecraft.world.effect.MobEffects.SPEED)), false);
+        spices.add(Items.SUGAR.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("caramel", Optional.empty()), false);
+        spices.add(Items.PUMPKIN_SEEDS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("nutty", Optional.empty()), false);
+        spices.add(Items.HONEYCOMB.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("honey", Optional.of(net.minecraft.world.effect.MobEffects.REGENERATION)), false);
+        spices.add(Items.GLOW_LICHEN.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("earthy", Optional.of(net.minecraft.world.effect.MobEffects.NIGHT_VISION)), false);
         // Fruit to flavour a brew after primary fermentation: volume, sugar, colour
         var fruits = builder(PCDataMaps.BREW_FRUITS);
         fruits.add(Items.SWEET_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 3, 0xA0223A, Optional.of(net.minecraft.world.effect.MobEffects.RESISTANCE)), false);
@@ -237,6 +247,10 @@ public class PCDataMapProvider extends DataMapProvider {
         pot.add(Items.RABBIT_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.COOKED_RABBIT), Ingredient.of(Items.CARROT),
                 Ingredient.of(Items.BAKED_POTATO), Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 40, 2), false);
 
+        // Wort for beer: 4 crushed malt or grain in a full pot of water (3 levels), a bucket each
+        Ingredient grain = Ingredient.of(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GRAIN.get());
+        pot.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET, new PotRecipe(List.of(grain, grain, grain, grain), 60, 1, PotRecipe.WATER, PotRecipe.MAX_LIQUID), false);
+
         // Pot liquids (water bottles are handled in code)
         var liquids = builder(PCDataMaps.POT_LIQUIDS);
         liquids.add(Items.WATER_BUCKET.builtInRegistryHolder(), new PotLiquidSource(PotRecipe.WATER, PotRecipe.MAX_LIQUID, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
@@ -372,6 +386,7 @@ public class PCDataMapProvider extends DataMapProvider {
         crops.add(Blocks.NETHER_WART.builtInRegistryHolder(), new CropNeeds(4, 6, 4, 0, 100, -1.0F, 3.0F, 2), false);
         crops.add(Blocks.KELP.builtInRegistryHolder(), new CropNeeds(4, 4, 4, 0, 100, -1.0F, 2.0F, 0), false);
         crops.add(Blocks.CAVE_VINES.builtInRegistryHolder(), new CropNeeds(4, 6, 6, 0, 100, -1.0F, 2.0F, 2), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS, new CropNeeds(8, 6, 8, 35, 85, -0.3F, 1.2F, 4), false);
 
         // Compost bin layers: nitrogen (wool, feathers, grass and leaves; meat, which composts four times slower),
         // phosphorus (seeds, bones and bone meal, fish), potassium (fruit, flowers, straw, kelp, sticks)

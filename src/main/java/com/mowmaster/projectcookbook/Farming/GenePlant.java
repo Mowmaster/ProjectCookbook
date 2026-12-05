@@ -1,8 +1,12 @@
 package com.mowmaster.projectcookbook.Farming;
 
 import net.minecraft.server.level.ServerLevel;
+import com.mowmaster.projectcookbook.Brewing.HopsBlock;
+import com.mowmaster.projectcookbook.Registry.PCBrewing;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -12,14 +16,16 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 /**
- * A plant that can have genes and grow in crop sticks: crops (wheat, carrots...), saplings, sweet berry bushes and
- * glow berry vines. Says how it ages, what it looks like at an age, whether it's ready to pick, and what's left after picking
+ * A plant that can have genes and grow in crop sticks: crops (wheat, carrots...), saplings, sweet berry bushes, and
+ * glow berry and hops vines. Says how it ages, what it looks like at an age, whether it's ready to pick, and what's left after picking
  * (crops are gone; bushes and vines stay and grow berries again).
  */
 public sealed interface GenePlant {
@@ -43,12 +49,13 @@ public sealed interface GenePlant {
     /** The age of a plant in the world, or -1 if it hasn't one. */
     int ageOf(BlockState state);
 
-    /** The plant a block is, or null if it can't have genes. Glow berry vine bodies count as the vine. */
+    /** The plant a block is, or null if it can't have genes. Vine bodies (glow berries, hops) count as the vine. */
     static @Nullable GenePlant of(Block block) {
         if (block instanceof CropBlock crop) return new Crop(crop);
         if (block instanceof SaplingBlock sapling) return new Sapling(sapling);
         if (block instanceof SweetBerryBushBlock) return Bush.INSTANCE;
-        if (block == Blocks.CAVE_VINES || block == Blocks.CAVE_VINES_PLANT) return Vine.INSTANCE;
+        Vine vine = Vine.of(block);
+        if (vine != null) return vine;
         return null;
     }
 
@@ -173,13 +180,54 @@ public sealed interface GenePlant {
         }
     }
 
-    /** Glow berries: in sticks, a vine that grows (ages 0 to 3) until it has berries, and is picked back to 1. */
+    /**
+     * Vines that grow fruit on their blocks, picked by right-click: glow berries (hanging from the block they're planted
+     * under) and hops (climbing up from the soil). In sticks, a vine grows (ages 0 to 3) until it has fruit, and is picked
+     * back to 1. Its genes stay with the block it was planted at (toRoot leads there from the rest of the vine).
+     */
     enum Vine implements GenePlant {
-        INSTANCE;
+        GLOW_BERRIES(() -> Blocks.CAVE_VINES, () -> Blocks.CAVE_VINES_PLANT, CaveVines.BERRIES, () -> Items.GLOW_BERRIES, Direction.UP),
+        HOPS(() -> PCBrewing.HOPS.get(), () -> PCBrewing.HOPS_PLANT.get(), HopsBlock.CONES, () -> PCBrewing.HOP_CONES.get(), Direction.DOWN);
+
+        private final Supplier<Block> head;
+        private final Supplier<Block> body;
+        private final BooleanProperty fruitProperty;
+        private final Supplier<Item> fruit;
+        private final Direction toRoot;
+
+        Vine(Supplier<Block> head, Supplier<Block> body, BooleanProperty fruitProperty, Supplier<Item> fruit, Direction toRoot) {
+            this.head = head;
+            this.body = body;
+            this.fruitProperty = fruitProperty;
+            this.fruit = fruit;
+            this.toRoot = toRoot;
+        }
+
+        /** The vine a block is part of, or null. */
+        public static @Nullable Vine of(Block block) {
+            for (Vine vine : values()) {
+                if (block == vine.head.get() || block == vine.body.get()) return vine;
+            }
+            return null;
+        }
 
         @Override
         public Block block() {
-            return Blocks.CAVE_VINES;
+            return head.get();
+        }
+
+        public Block body() {
+            return body.get();
+        }
+
+        /** The property for whether a block of it has fruit (glow berries, hop cones). */
+        public BooleanProperty fruitProperty() {
+            return fruitProperty;
+        }
+
+        /** Which way to go along the vine to the block it was planted at (glow berries: up; hops: down). */
+        public Direction toRoot() {
+            return toRoot;
         }
 
         @Override
@@ -189,7 +237,7 @@ public sealed interface GenePlant {
 
         @Override
         public BlockState stateAt(int age) {
-            return Blocks.CAVE_VINES.defaultBlockState().setValue(CaveVines.BERRIES, age >= maxAge());
+            return head.get().defaultBlockState().setValue(fruitProperty, age >= maxAge());
         }
 
         @Override
@@ -200,13 +248,13 @@ public sealed interface GenePlant {
         @Override
         public List<ItemStack> pick(ServerLevel level, BlockPos pos) {
             List<ItemStack> drops = new ArrayList<>();
-            drops.add(new ItemStack(Items.GLOW_BERRIES));
+            drops.add(new ItemStack(fruit.get(), this == HOPS ? 1 + level.getRandom().nextInt(2) : 1));
             return drops;
         }
 
         @Override
         public boolean isGrown(BlockState state) {
-            return CaveVines.hasGlowBerries(state);
+            return state.hasProperty(fruitProperty) && state.getValue(fruitProperty);
         }
 
         @Override

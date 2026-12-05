@@ -4,6 +4,16 @@
       "result": {
         "id": "projectcookbook:crushed_apples"
       }
+    },
+    "minecraft:wheat": {
+      "result": {
+        "id": "projectcookbook:crushed_grain"
+      }
+    },
+    "projectcookbook:malt": {
+      "result": {
+        "id": "projectcookbook:crushed_malt"
+      }
     }
   }
 }

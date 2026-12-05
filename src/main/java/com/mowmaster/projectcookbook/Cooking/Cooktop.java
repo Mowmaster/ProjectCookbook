@@ -2,6 +2,10 @@ package com.mowmaster.projectcookbook.Cooking;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mowmaster.projectcookbook.Brewing.BrewAddition;
+import com.mowmaster.projectcookbook.Brewing.Wort;
+import com.mowmaster.projectcookbook.Brewing.WortBucketItem;
+import com.mowmaster.projectcookbook.Registry.PCBrewing;
 import com.mowmaster.projectcookbook.Food.Freshness;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
@@ -75,7 +79,8 @@ public class Cooktop {
             Codec.FLOAT.optionalFieldOf("heat", 0.0F).forGetter(c -> c.heat),
             Codec.INT.optionalFieldOf("heated_ticks", 0).forGetter(c -> c.heatedTicks),
             Codec.LONG.optionalFieldOf("picked_up_at", -1L).forGetter(c -> c.pickedUpAt),
-            Codec.BOOL.optionalFieldOf("batch_seasoned", false).forGetter(c -> c.batchSeasoned)
+            Codec.BOOL.optionalFieldOf("batch_seasoned", false).forGetter(c -> c.batchSeasoned),
+            BrewAddition.CODEC.listOf().optionalFieldOf("brew_additions", List.of()).forGetter(c -> List.copyOf(c.brewAdditions))
     ).apply(instance, Cooktop::new));
 
     /** Chance stuck food doesn't come out on a try (it comes loose for the next one). */
@@ -103,14 +108,17 @@ public class Cooktop {
     private long pickedUpAt;
     /** Whether the batch cooking now went into a seasoned pan. */
     private boolean batchSeasoned;
+    /** Hops and spices in a pot of wort, and when they went in. */
+    private final List<BrewAddition> brewAdditions = new ArrayList<>();
 
     public Cooktop() {
-        this(Optional.empty(), Direction.EAST, List.of(), List.of(), Optional.empty(), 0, Optional.empty(), 0.0F, 0, 0, 1, 0.0F, 0, -1L, false);
+        this(Optional.empty(), Direction.EAST, List.of(), List.of(), Optional.empty(), 0, Optional.empty(), 0.0F, 0, 0, 1, 0.0F, 0, -1L, false, List.of());
     }
 
     private Cooktop(Optional<ItemStackTemplate> cookwareItem, Direction handle, List<CookingSlot> pan, List<ItemStackTemplate> potIngredients,
                     Optional<Identifier> potLiquid, int potLiquidLevels, Optional<ItemStackTemplate> potResult, float potProgress,
-                    int potCookTicks, int potServings, int potBatch, float heat, int heatedTicks, long pickedUpAt, boolean batchSeasoned) {
+                    int potCookTicks, int potServings, int potBatch, float heat, int heatedTicks, long pickedUpAt, boolean batchSeasoned,
+                    List<BrewAddition> brewAdditions) {
         this.cookwareItem = cookwareItem.orElse(null);
         this.handle = handle;
         this.pan.addAll(pan);
@@ -126,6 +134,7 @@ public class Cooktop {
         this.heatedTicks = heatedTicks;
         this.pickedUpAt = pickedUpAt;
         this.batchSeasoned = batchSeasoned;
+        this.brewAdditions.addAll(brewAdditions);
     }
 
     /** Copies another cooktop's contents into this one (loading). */
@@ -147,6 +156,8 @@ public class Cooktop {
         heatedTicks = other.heatedTicks;
         pickedUpAt = other.pickedUpAt;
         batchSeasoned = other.batchSeasoned;
+        brewAdditions.clear();
+        brewAdditions.addAll(other.brewAdditions);
     }
 
     // ---- Reading ----
@@ -319,6 +330,7 @@ public class Cooktop {
         potCookTicks = 0;
         potServings = 0;
         potBatch = 1;
+        brewAdditions.clear();
     }
 
     /** The block holding it is gone: the cookware and raw ingredients drop (cooked food is lost). */
@@ -619,6 +631,39 @@ public class Cooktop {
         return stack;
     }
 
+    // ---- Wort: hops and spices, by when they go in ----
+
+    private boolean isWort() {
+        return potResult != null && potResult.item().value() instanceof WortBucketItem;
+    }
+
+    public List<BrewAddition> brewAdditions() {
+        return brewAdditions;
+    }
+
+    /**
+     * When hops or a spice would go into this pot of wort now, or null if they can't: hops at the start of the boil
+     * (before 40% of it) bitter it, later in the boil give it flavour, and once it's done (while it cools, before it's
+     * served) aroma; spices go in any time during the boil.
+     */
+    public BrewAddition.@Nullable Timing additionTiming(ItemStack stack) {
+        if (!isPot() || !isWort() || stack.isEmpty() || brewAdditions.size() >= BrewAddition.MAX * potBatch) return null;
+        boolean hops = stack.is(PCBrewing.HOP_CONES.get());
+        boolean spice = !hops && stack.typeHolder().getData(PCDataMaps.BREW_SPICES) != null;
+        if (!hops && !spice) return null;
+        boolean boiling = potServings == 0 && potProgress < potCookTicks;
+        if (boiling) {
+            if (spice) return BrewAddition.Timing.SPICE;
+            return potProgress / potCookTicks < BrewAddition.BITTER_UNTIL ? BrewAddition.Timing.BITTER : BrewAddition.Timing.FLAVOUR;
+        }
+        return hops && isPotReady() && potDoneness() != Doneness.BURNT ? BrewAddition.Timing.AROMA : null;
+    }
+
+    public void addBrewAddition(ItemStack stack, BrewAddition.Timing timing) {
+        Identifier id = stack.typeHolder().unwrapKey().map(key -> key.identifier()).orElse(null);
+        if (id != null) brewAdditions.add(new BrewAddition(id, timing));
+    }
+
     private void rematchPot() {
         CookwareType type = type();
         int maxBatch = type != null ? type.maxBatch() : 1;
@@ -676,6 +721,13 @@ public class Cooktop {
         if (doneness == Doneness.BURNT) {
             served = new ItemStack(PCCooking.BURNT_FOOD.get());
             potServings = 0;
+        } else if (isWort()) {
+            // Wort: a bucket each, with its share of the sugar, hops and spices (no warmth or freshness: it's for brewing)
+            int sum = 0;
+            for (ItemStackTemplate ingredient : potIngredients) sum += QualityHelper.getLevel(ingredient.create());
+            int average = potIngredients.isEmpty() ? 0 : Math.round((float) sum / potIngredients.size());
+            served = WortBucketItem.of(Wort.brew(potIngredients, brewAdditions, potBatch), Math.max(0, average + doneness.qualityChange()));
+            potServings--;
         } else {
             int sum = 0;
             for (ItemStackTemplate ingredient : potIngredients) sum += QualityHelper.getLevel(ingredient.create());
@@ -697,6 +749,7 @@ public class Cooktop {
         for (CookingSlot slot : pan) stage = stage * 31 + slot.doneness().ordinal() + 1;
         Doneness pot = potDoneness();
         stage = stage * 31 + potIngredients.size();
+        stage = stage * 31 + brewAdditions.size();
         stage = stage * 31 + (pot == null ? 0 : pot.ordinal() + 1);
         return stage * 31 + potServings;
     }
@@ -724,6 +777,7 @@ public class Cooktop {
                 if (potBatch > 1) line.append(Component.literal(" x" + potBatch).withStyle(ChatFormatting.GRAY));
                 line.append(" ").append(progressBar(potProgress / potCookTicks, potDoneness()));
                 if (potServings > 0) line.append(Component.translatable(key + "servings", potServings).withStyle(ChatFormatting.WHITE));
+                if (isWort() && !brewAdditions.isEmpty()) line.append(Component.translatable(key + "hops", brewAdditions.size()).withStyle(ChatFormatting.GREEN));
             }
         }
         return line;

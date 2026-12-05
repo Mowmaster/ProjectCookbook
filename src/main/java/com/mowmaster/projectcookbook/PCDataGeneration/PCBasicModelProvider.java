@@ -122,6 +122,17 @@ public class PCBasicModelProvider extends ModelProvider {
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bucket"), ItemModelUtils.constantTint(-1), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BOTTLE.get(),
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/drink_bottle"), new net.minecraft.client.color.item.Dye(0xFFE3A93B)));
+        // Beer: hops (hand-made cross models in block/brewing, with and without cones: the top, and the vine under it), malt, wort
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS.get())
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.HopsBlock.CONES).generate(cones -> BlockModelGenerators.plainVariant(block(cones ? "brewing/hops_top_cones" : "brewing/hops_top")))));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_PLANT.get())
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.HopsBlock.CONES).generate(cones -> BlockModelGenerators.plainVariant(block(cones ? "brewing/hops_cones" : "brewing/hops")))));
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.MALT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GRAIN.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET.get(), ModelTemplates.FLAT_ITEM);
         // Our trees (hand-made models in block/trees: column logs, cube planks and leaves, cross saplings)
         for (com.mowmaster.projectcookbook.Registry.PCTrees.Tree tree : com.mowmaster.projectcookbook.Registry.PCTrees.TREES) {
             String name = tree.name();

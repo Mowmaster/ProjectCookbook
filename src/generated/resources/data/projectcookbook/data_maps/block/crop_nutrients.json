@@ -252,6 +252,16 @@
       "water_min": 30,
       "water_use": 10
     },
+    "projectcookbook:hops": {
+      "coldest": -0.3,
+      "hottest": 1.2,
+      "k": 8,
+      "n": 8,
+      "p": 6,
+      "water_max": 85,
+      "water_min": 35,
+      "water_use": 4
+    },
     "projectcookbook:juniper_sapling": {
       "hottest": 1.2,
       "k": 6,

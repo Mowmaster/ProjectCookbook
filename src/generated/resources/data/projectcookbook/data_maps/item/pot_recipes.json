@@ -34,6 +34,28 @@
       ],
       "seconds": 40,
       "servings": 2
+    },
+    "projectcookbook:wort_bucket": {
+      "ingredients": [
+        [
+          "projectcookbook:crushed_malt",
+          "projectcookbook:crushed_grain"
+        ],
+        [
+          "projectcookbook:crushed_malt",
+          "projectcookbook:crushed_grain"
+        ],
+        [
+          "projectcookbook:crushed_malt",
+          "projectcookbook:crushed_grain"
+        ],
+        [
+          "projectcookbook:crushed_malt",
+          "projectcookbook:crushed_grain"
+        ]
+      ],
+      "liquid_levels": 3,
+      "seconds": 60
     }
   }
 }

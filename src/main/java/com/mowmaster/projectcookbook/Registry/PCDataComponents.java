@@ -86,6 +86,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Brewing.Drink>> DRINK = COMPONENTS.registerComponentType("drink",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Brewing.Drink.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Brewing.Drink.STREAM_CODEC));
 
+    /** A bucket of wort's sugar and hops (Brewing/Wort). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Brewing.Wort>> WORT = COMPONENTS.registerComponentType("wort",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Brewing.Wort.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Brewing.Wort.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

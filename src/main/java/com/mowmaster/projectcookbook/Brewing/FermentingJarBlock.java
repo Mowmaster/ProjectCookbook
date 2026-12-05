@@ -33,7 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A fermenting jar (FermentingJarBlockEntity has the brew). Right-click with: a water bucket; honey (or another brew
- * sugar); yeast (a yeast log or a fermented spider eye) to start it fermenting; fruit after primary fermentation; a
+ * sugar), or a bucket of wort for beer; wheat in plain water to malt it (taken out empty-handed once sprouted); yeast (a yeast log or a fermented spider eye) to start it fermenting; fruit after primary fermentation; a
  * filter cloth to finish it; glass bottles to draw it off. Sneak empty-handed to pour it all away. A hydrometer reads
  * it. Its liquid is drawn in the brew's colour (MowLib tinting, tintindex 0) at its fill level (LEVEL).
  */
@@ -82,6 +82,29 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         if (!(level.getBlockEntity(pos) instanceof FermentingJarBlockEntity jar)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         boolean server = !level.isClientSide();
 
+        // Wort (beer)
+        if (stack.is(PCBrewing.WORT_BUCKET.get())) {
+            Wort wort = WortBucketItem.wort(stack);
+            if (wort == null || !jar.canAddBase() || jar.room() < FermentingJarBlockEntity.BUCKET) return InteractionResult.FAIL;
+            if (server) {
+                if (!jar.addWort(wort, QualityHelper.getLevel(stack))) {
+                    say(player, "wrong_brew");
+                    return InteractionResult.FAIL;
+                }
+                give(player, hand, stack, new ItemStack(Items.BUCKET));
+                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 0.9F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        // Wheat into plain water: malting
+        if (stack.is(Items.WHEAT) && jar.canAddGrain()) {
+            if (server) {
+                jar.addGrain(QualityHelper.getLevel(stack));
+                stack.consume(1, player);
+                level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.3F, 1.5F);
+            }
+            return InteractionResult.SUCCESS;
+        }
         // Water
         if (stack.is(Items.WATER_BUCKET)) {
             if (!jar.canAddBase() || jar.room() < FermentingJarBlockEntity.BUCKET) return InteractionResult.FAIL;
@@ -162,9 +185,22 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
-    /** Sneak empty-handed: pours the brew away. */
+    /** Empty-handed: takes sprouted malt out. Sneak empty-handed: pours the brew away. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof FermentingJarBlockEntity malting && malting.stage() == FermentingJarBlockEntity.Stage.MALTING) {
+            if (!level.isClientSide()) {
+                ItemStack malt = malting.takeMalt();
+                if (malt.isEmpty()) {
+                    say(player, "malt_not_ready");
+                    return InteractionResult.FAIL;
+                }
+                if (!player.getInventory().add(malt)) Block.popResource(level, pos, malt);
+                Skills.award(player, Skill.BREWING, 1);
+                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1.2F);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (!player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof FermentingJarBlockEntity jar) || jar.stage() == FermentingJarBlockEntity.Stage.EMPTY) {
             return InteractionResult.PASS;
         }

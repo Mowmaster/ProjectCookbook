@@ -150,6 +150,12 @@ public class PCDataMaps {
             .synced(com.mowmaster.projectcookbook.Brewing.BrewSugar.CODEC, false)
             .build();
 
+    /** Spices boiled with a beer's wort: the flavour and effect each gives (Brewing/BrewSpice). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Brewing.BrewSpice> BREW_SPICES = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "brew_spices"), Registries.ITEM, com.mowmaster.projectcookbook.Brewing.BrewSpice.CODEC)
+            .synced(com.mowmaster.projectcookbook.Brewing.BrewSpice.CODEC, false)
+            .build();
+
     public static void register(IEventBus eventBus) {
         eventBus.addListener(PCDataMaps::registerDataMaps);
     }
@@ -160,6 +166,7 @@ public class PCDataMaps {
         event.register(CRUSHING);
         event.register(PRESSING);
         event.register(BREW_FRUITS);
+        event.register(BREW_SPICES);
         event.register(QUALITY_TOOLS);
         event.register(DISHES);
         event.register(GARNISHES);

@@ -68,15 +68,15 @@ public final class PlantedGenes {
         return entry == null ? null : entry.genes();
     }
 
-    /** As get, and for glow berry vines, the genes of the vine they grew from (looking up the vine to where it was planted). */
+    /** As get, and for vines (glow berries, hops), the genes of the vine they grew from (along the vine to where it was planted). */
     public static @Nullable CropGenes find(Level level, BlockPos pos) {
         GenePlant plant = GenePlant.of(level.getBlockState(pos));
         if (plant == null) return null;
         BlockPos at = pos;
         for (int i = 0; i < 32 && plant.equals(GenePlant.of(level.getBlockState(at))); i++) {
             CropGenes genes = get(level, at);
-            if (genes != null || plant != GenePlant.Vine.INSTANCE) return genes;
-            at = at.above();
+            if (genes != null || !(plant instanceof GenePlant.Vine vine)) return genes;
+            at = at.relative(vine.toRoot());
         }
         return null;
     }

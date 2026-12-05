@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.NetherWartBlock;
-import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
@@ -304,7 +303,7 @@ public final class FarmingEvents {
     }
 
     /**
-     * Picking sweet or glow berries (right-click) from a plant with genes, or a bush on advanced soil: as vanilla, but
+     * Picking sweet or glow berries or hop cones (right-click) from a plant with genes, or a bush on advanced soil: as vanilla, but
      * the berries get more from yield genes and a quality from the soil, and a seed with the plant's genes comes too.
      * False (vanilla picks them) for plain plants.
      */
@@ -324,10 +323,12 @@ public final class FarmingEvents {
             drops = GenePlant.Bush.INSTANCE.pickAt(state.getValue(SweetBerryBushBlock.AGE), level.getRandom());
             after = state.setValue(SweetBerryBushBlock.AGE, 1);
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
-        } else {
+        } else if (plant instanceof GenePlant.Vine vine) {
             drops = plant.pick(level, pos);
-            after = state.setValue(CaveVines.BERRIES, false);
+            after = state.setValue(vine.fruitProperty(), false);
             level.playSound(null, pos, SoundEvents.CAVE_VINES_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
+        } else {
+            return false;
         }
         CropHarvest.apply(drops, plant.block(), genes, true, quality, level.getRandom());
         for (ItemStack drop : drops) Block.popResource(level, pos, drop);

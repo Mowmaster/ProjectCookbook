@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:hop_cones"
+  ],
+  "result": {
+    "id": "projectcookbook:hops_rhizome"
+  }
+}

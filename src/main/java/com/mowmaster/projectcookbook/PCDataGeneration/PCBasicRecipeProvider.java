@@ -480,6 +480,7 @@ public class PCBasicRecipeProvider extends RecipeProvider {
         seedFrom(PCFarming.POTATO_SEEDS.get(), Items.POTATO);
         seedFrom(PCFarming.SWEET_BERRY_SEEDS.get(), Items.SWEET_BERRIES);
         seedFrom(PCFarming.GLOW_BERRY_SEEDS.get(), Items.GLOW_BERRIES);
+        seedFrom(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get());
         seedFrom(Items.WHEAT_SEEDS, Items.WHEAT);
         seedFrom(Items.BEETROOT_SEEDS, Items.BEETROOT);
         // Crop sticks: 4 sticks around a Cookbook hoe; breeder sticks: 8. The hoe is given back (KeepHoeShapedRecipe)

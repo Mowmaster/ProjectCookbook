@@ -16,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Brewing: the fermenting jar, yeast (a yeast log is natural yeast; a fermented spider eye is regular yeast), the
+ * Brewing: hops, malt and wort for beer; the fermenting jar, yeast (a yeast log is natural yeast; a fermented spider eye is regular yeast), the
  * hydrometer, filter cloth, and bottled drinks.
  */
 public class PCBrewing {
@@ -38,6 +38,29 @@ public class PCBrewing {
     public static final DeferredItem<Item> CRUSHED_APPLES = ITEMS.registerSimpleItem("crushed_apples");
     /** What's left of pressed fruit: compost (and later, grappa). */
     public static final DeferredItem<Item> POMACE = ITEMS.registerSimpleItem("pomace");
+
+    // ---- Beer: hops, malt, wort ----
+
+    /** Hops: a vine climbing up from the soil (its growing top; HOPS_PLANT is the rest of it), ripening cones. */
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Brewing.HopsBlock> HOPS = BLOCKS.registerBlock("hops", com.mowmaster.projectcookbook.Brewing.HopsBlock::new,
+            properties -> properties.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CAVE_VINES)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Brewing.HopsPlantBlock> HOPS_PLANT = BLOCKS.registerBlock("hops_plant", com.mowmaster.projectcookbook.Brewing.HopsPlantBlock::new,
+            properties -> properties.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CAVE_VINES)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+    /** Plants hops (on farmland, a fertilizer block, or dirt). Found in grass. */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Farming.PlantSeedItem> HOPS_RHIZOME = ITEMS.registerItem("hops_rhizome",
+            properties -> new com.mowmaster.projectcookbook.Farming.PlantSeedItem(() -> HOPS.get(), false, properties));
+    public static final DeferredItem<Item> HOP_CONES = ITEMS.registerSimpleItem("hop_cones");
+    /** Wheat sprouted in a fermenting jar of water (2 days). */
+    public static final DeferredItem<Item> MALT = ITEMS.registerSimpleItem("malt");
+    /** Wheat from the crushing tub: brews a weaker wort than crushed malt. */
+    public static final DeferredItem<Item> CRUSHED_GRAIN = ITEMS.registerSimpleItem("crushed_grain");
+    public static final DeferredItem<Item> CRUSHED_MALT = ITEMS.registerSimpleItem("crushed_malt");
+    /** Boiled in a pot from crushed malt or grain (hops and spices go in during the boil), served into a bucket. */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.WortBucketItem> WORT_BUCKET = ITEMS.registerItem("wort_bucket", com.mowmaster.projectcookbook.Brewing.WortBucketItem::new,
+            properties -> properties.stacksTo(1)
+                    .component(DataComponents.USE_REMAINDER, new net.minecraft.world.item.component.UseRemainder(new net.minecraft.world.item.ItemStackTemplate(net.minecraft.world.item.Items.BUCKET))));
 
     /** Natural yeast: a log with mushrooms growing on it. */
     public static final DeferredItem<Item> YEAST_LOG = ITEMS.registerSimpleItem("yeast_log");

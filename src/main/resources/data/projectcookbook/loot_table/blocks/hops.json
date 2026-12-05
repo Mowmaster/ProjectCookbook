@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "projectcookbook:hops",
+        "state": {
+          "cones": "true"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "projectcookbook:hop_cones"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.25
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "projectcookbook:hops_rhizome"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "projectcookbook:blocks/hops"
+}

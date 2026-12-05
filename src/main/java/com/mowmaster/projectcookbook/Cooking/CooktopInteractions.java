@@ -116,6 +116,19 @@ public final class CooktopInteractions {
             return InteractionResult.SUCCESS;
         }
 
+        // Hops and spices into a pot of wort: when they go in decides what they give the beer
+        com.mowmaster.projectcookbook.Brewing.BrewAddition.Timing timing = cooktop.additionTiming(stack);
+        if (timing != null) {
+            if (!level.isClientSide()) {
+                cooktop.addBrewAddition(stack, timing);
+                stack.consume(1, player);
+                holder.changed();
+                message(player, "hops_" + timing.getSerializedName());
+                level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.3F, 1.2F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         // Add to the pot
         if (cooktop.canAddToPot(stack)) {
             if (!level.isClientSide()) {

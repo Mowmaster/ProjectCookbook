@@ -203,6 +203,14 @@ public class PCTooltipEvents {
             lines.addAll(drink.describe(clientLevel != null ? com.mowmaster.projectcookbook.Brewing.Ageing.today(clientLevel) : 0L));
         }
 
+        com.mowmaster.projectcookbook.Brewing.Wort wort = stack.get(PCDataComponents.WORT.get());
+        if (wort != null) lines.addAll(wort.describe());
+
+        com.mowmaster.projectcookbook.Brewing.BrewSpice spice = stack.typeHolder().getData(PCDataMaps.BREW_SPICES);
+        if (spice != null) {
+            lines.add(Component.translatable(PREFIX + "brew_spice", Component.translatable("flavor." + PCReferences.MODID + "." + spice.note())).withStyle(ChatFormatting.GOLD));
+        }
+
         if (stack.getItem() instanceof com.mowmaster.projectcookbook.Farming.CompostBagItem) {
             lines.add(com.mowmaster.projectcookbook.Farming.CompostBagItem.describe(stack, event.getEntity()));
             com.mowmaster.projectcookbook.Farming.CompostContents next = com.mowmaster.projectcookbook.Farming.CompostBagItem.next(stack);

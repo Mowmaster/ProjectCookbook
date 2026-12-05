@@ -13,12 +13,14 @@ import net.minecraft.world.entity.LivingEntity;
 /**
  * What drinking a drink does. Its alcohol sets how strong and long its effects are, its quality makes them last longer,
  * and its flavour depth (Ageing) turns a simple effect into a richer one. Its main effect is the drink's
- * (BrewKind.baseEffect: mead Regeneration, cider Haste):
+ * (BrewKind.baseEffect: mead Regeneration, cider Haste, beer Strength):
  * <ul>
  * <li>Its main effect (stronger from 16% alcohol).</li>
  * <li>Depth 1: it lasts half as long again. Depth 2: Absorption too. Depth 3: Lifesteal too. Depth 4: its main effect and
  *     Lifesteal a level stronger.</li>
  * <li>Its fruit adds its own effect (projectcookbook:brew_fruits), longer the stronger the fruit's flavour.</li>
+ * <li>Beer: bittering hops add Resistance, hop flavour a little food, hop aroma Luck (longer the more hops), and each
+ *     spice its own effect (projectcookbook:brew_spices).</li>
  * </ul>
  * Strong drinks (12% or more) make you dizzy for a moment; a drink that has turned makes you queasy and does little good.
  */
@@ -40,6 +42,17 @@ public final class DrinkEffects {
 
         drink.fruit().map(BuiltInRegistries.ITEM::getValue).map(item -> item.builtInRegistryHolder().getData(PCDataMaps.BREW_FRUITS))
                 .flatMap(BrewFruit::effect).ifPresent(effect -> entity.addEffect(new MobEffectInstance(effect, fruitTicks(aged, ticks), 0)));
+
+        // Beer: bittering hops toughen (Resistance), hop flavour feeds a little, aroma brings Luck; spices add their own effects
+        drink.beer().ifPresent(beer -> {
+            if (beer.bitterLevel() > 0) entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, ticks * beer.bitterLevel() / 3, 0));
+            if (beer.flavourLevel() > 0) entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, beer.flavourLevel(), 0));
+            if (beer.aromaLevel() > 0) entity.addEffect(new MobEffectInstance(MobEffects.LUCK, ticks * beer.aromaLevel() / 3, 0));
+            for (net.minecraft.resources.Identifier id : beer.spices()) {
+                BrewSpice spice = BrewSpice.of(id);
+                if (spice != null) spice.effect().ifPresent(effect -> entity.addEffect(new MobEffectInstance(effect, ticks / 2, 0)));
+            }
+        });
 
         if (aged.abv() >= 12.0F) entity.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
         if (aged.turned()) {

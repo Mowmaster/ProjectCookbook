@@ -2,7 +2,9 @@ package com.mowmaster.projectcookbook.Brewing;
 
 import com.mowmaster.mowlib.tint.ITintHolder;
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import com.mowmaster.projectcookbook.Quality.QualityTier;
+import com.mowmaster.projectcookbook.Registry.PCBrewing;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
 import com.mowmaster.projectcookbook.Skills.Skill;
 import com.mowmaster.projectcookbook.Skills.Skills;
@@ -19,6 +21,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -34,7 +37,8 @@ import java.util.Optional;
 /**
  * A fermenting jar's brew, through its stages:
  * <ol>
- * <li>Mixing: water and sugar (honey...) go in; a hydrometer reads its sugar %, and so the alcohol it could make.</li>
+ * <li>Malting (instead): wheat steeped in a bucket or more of plain water sprouts into malt in 2 days.</li>
+ * <li>Mixing: water and sugar (honey...), or wort for beer, go in; a hydrometer reads its sugar %, and so the alcohol it could make.</li>
  * <li>Primary fermentation, once yeast takes: over the brew's days (mead: 2 to 6) its sugar turns to alcohol, up to
  *     the yeast's tolerance. Time is the day clock, so sleeping through the night counts.</li>
  * <li>Fruit (optional), after primary's first days: a fruit's sugar ferments too, and the longer it's in (2 to 4 days)
@@ -52,7 +56,12 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     private static final float TICKS_PER_DAY = 24000.0F;
     private static final int WATER_COLOR = 0x3F76E4;
 
-    public enum Stage { EMPTY, MIXING, PRIMARY, FRUIT, FILTERED }
+    /** Malting (wheat steeping in water) is last only so older saves keep their stages. */
+    public enum Stage { EMPTY, MIXING, PRIMARY, FRUIT, FILTERED, MALTING }
+
+    /** Days wheat steeps in water to sprout into malt. */
+    public static final int MALT_DAYS = 2;
+    public static final int MAX_MALT = 16;
 
     private Stage stage = Stage.EMPTY;
     private @Nullable BrewKind kind;
@@ -69,6 +78,10 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     private long fruitStart;
     private int fruitColor;
     private @Nullable Drink drink;
+    /** A beer's hops and spices, from the wort that went in. */
+    private @Nullable BeerProfile beer;
+    private int maltGrain;
+    private long maltStart;
 
     public FermentingJarBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.FERMENTING_JAR.get(), pos, state);
@@ -156,6 +169,59 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         return stage == Stage.EMPTY || stage == Stage.MIXING;
     }
 
+    // ---- Malting: wheat in plain water sprouts into malt ----
+
+    /** Wheat can go into plain water (a bucket or more, nothing else in it), up to MAX_MALT. */
+    public boolean canAddGrain() {
+        if (stage == Stage.MALTING) return maltGrain < MAX_MALT;
+        return stage == Stage.MIXING && kind == null && sugar <= 0 && volume >= BUCKET;
+    }
+
+    public void addGrain(int quality) {
+        if (stage != Stage.MALTING) {
+            stage = Stage.MALTING;
+            maltStart = clock();
+        }
+        maltGrain++;
+        qualitySum += quality;
+        qualityCount++;
+        changed();
+    }
+
+    public float maltDays() {
+        return stage == Stage.MALTING ? (clock() - maltStart) / TICKS_PER_DAY : 0.0F;
+    }
+
+    public boolean maltReady() {
+        return stage == Stage.MALTING && maltDays() >= MALT_DAYS;
+    }
+
+    /** Takes the malt out (the water goes with it), once it has sprouted; else empty. */
+    public ItemStack takeMalt() {
+        if (!maltReady() || maltGrain <= 0) return ItemStack.EMPTY;
+        ItemStack malt = new ItemStack(PCBrewing.MALT.get(), maltGrain);
+        QualityHelper.withLevel(malt, qualityCount > 0 ? Math.round((float) qualitySum / qualityCount) : 0);
+        empty();
+        return malt;
+    }
+
+    // ---- Wort makes beer ----
+
+    /** Pours in a bucket of wort: its sugar, and its hops and spices (mixed with any wort already in). False if it's a different brew. */
+    public boolean addWort(Wort wort, int quality) {
+        if (kind != null && kind != BrewKind.BEER) return false;
+        float share = (float) BUCKET / (volume + BUCKET);
+        beer = beer == null ? wort.profile() : beer.blend(wort.profile(), share);
+        kind = BrewKind.BEER;
+        volume += BUCKET;
+        sugar += wort.sugar() * BUCKET / 100.0F;
+        qualitySum += quality;
+        qualityCount++;
+        stage = Stage.MIXING;
+        changed();
+        return true;
+    }
+
     public void addWater(int amount) {
         volume += amount;
         stage = Stage.MIXING;
@@ -218,7 +284,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         if (player != null) quality = Math.min(quality, Skills.qualityCap(player, Skill.BREWING));
         quality = QualityTier.clampLevel(quality);
         Optional<FruitIntensity> intensity = fruit != null ? Optional.ofNullable(FruitIntensity.ofDays(fruitDays())) : Optional.empty();
-        drink = Drink.fresh(kind, abv(), sugarLeft(), Optional.ofNullable(fruit), intensity, quality, yeast, color());
+        drink = Drink.fresh(kind, abv(), sugarLeft(), Optional.ofNullable(fruit), intensity, quality, yeast, color(), Optional.ofNullable(beer));
         stage = Stage.FILTERED;
         changed();
     }
@@ -246,6 +312,9 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         fruitCount = 0;
         fruitSugar = 0;
         drink = null;
+        beer = null;
+        maltGrain = 0;
+        maltStart = 0;
         changed();
     }
 
@@ -278,6 +347,11 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         lines.add(Component.translatable(key + "volume", volume, CAPACITY).withStyle(ChatFormatting.GRAY));
         if (kind != null) lines.add(kind.displayName().copy().withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable(key + "stage." + stage.name().toLowerCase()).withStyle(ChatFormatting.YELLOW));
+        if (stage == Stage.MALTING) {
+            lines.add(Component.translatable(key + "malting", maltGrain, String.format("%.1f", maltDays()), MALT_DAYS).withStyle(ChatFormatting.GRAY));
+            if (maltReady()) lines.add(Component.translatable(key + "malt_ready").withStyle(ChatFormatting.GREEN));
+            return lines;
+        }
         if (stage == Stage.FILTERED && drink != null) {
             lines.add(drink.name().copy().withStyle(ChatFormatting.UNDERLINE));
             lines.addAll(drink.describe(level != null ? Ageing.today(level) : 0L));
@@ -285,6 +359,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
             return lines;
         }
         lines.add(Component.translatable(key + "sugar", String.format("%.1f", sugarLeft())).withStyle(ChatFormatting.AQUA));
+        if (beer != null) lines.addAll(beer.describe());
         lines.add(Component.translatable(key + "potential", String.format("%.1f", potentialAbv())).withStyle(ChatFormatting.GRAY));
         if (stage == Stage.PRIMARY || stage == Stage.FRUIT) {
             lines.add(Component.translatable(key + "abv", String.format("%.1f", abv())).withStyle(ChatFormatting.GOLD));
@@ -337,6 +412,9 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         fruitStart = input.getLongOr("fruit_start", 0L);
         fruitColor = input.getIntOr("fruit_color", 0);
         drink = input.read("drink", Drink.CODEC).orElse(null);
+        beer = input.read("beer", BeerProfile.CODEC).orElse(null);
+        maltGrain = input.getIntOr("malt_grain", 0);
+        maltStart = input.getLongOr("malt_start", 0L);
         if (level != null && level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
@@ -358,6 +436,9 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         output.putLong("fruit_start", fruitStart);
         output.putInt("fruit_color", fruitColor);
         output.storeNullable("drink", Drink.CODEC, drink);
+        output.storeNullable("beer", BeerProfile.CODEC, beer);
+        output.putInt("malt_grain", maltGrain);
+        output.putLong("malt_start", maltStart);
     }
 
     @Override

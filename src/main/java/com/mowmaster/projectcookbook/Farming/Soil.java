@@ -73,19 +73,19 @@ public final class Soil {
 
     /**
      * The soil block (farmland or fertilizer) a position is, or that the plant there grows from: the block under it,
-     * following sugar cane, cactus, bamboo and kelp down to their base, or for glow berry vines, the block they hang from.
+     * following sugar cane, cactus, bamboo, kelp and hops down to their base, or for glow berry vines, the block they hang from.
      * Null if none.
      */
     public static @Nullable BlockPos rootSoil(Level level, BlockPos pos) {
         BlockState plant = level.getBlockState(pos);
         if (isSoil(plant)) return pos;
-        boolean vine = plant.is(Blocks.CAVE_VINES) || plant.is(Blocks.CAVE_VINES_PLANT);
+        GenePlant.Vine vine = GenePlant.Vine.of(plant.getBlock());
         BlockPos at = pos;
         for (int i = 0; i < 32; i++) {
-            BlockPos next = vine ? at.above() : at.below();
+            BlockPos next = vine != null ? at.relative(vine.toRoot()) : at.below();
             BlockState nextState = level.getBlockState(next);
             if (isSoil(nextState)) return next;
-            if (!(vine || FertilizerBlock.supports(plant)) || !sameStem(plant, nextState)) return null;
+            if (!(vine != null || FertilizerBlock.supports(plant)) || !sameStem(plant, nextState)) return null;
             at = next;
         }
         return null;
@@ -101,6 +101,7 @@ public final class Soil {
     public static Block plantOf(Block block) {
         if (block == Blocks.KELP_PLANT) return Blocks.KELP;
         if (block == Blocks.CAVE_VINES_PLANT) return Blocks.CAVE_VINES;
+        if (block == com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_PLANT.get()) return com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS.get();
         if (block == Blocks.BAMBOO_SAPLING) return Blocks.BAMBOO;
         if (block == Blocks.TWISTING_VINES_PLANT) return Blocks.TWISTING_VINES;
         if (block == Blocks.WEEPING_VINES_PLANT) return Blocks.WEEPING_VINES;

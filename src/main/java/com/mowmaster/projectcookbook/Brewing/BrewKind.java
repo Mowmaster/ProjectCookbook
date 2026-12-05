@@ -6,7 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringRepresentable;
 
 /**
- * What a brew is, from its sugar (BrewSugar): mead from honey (cider, beer and wine come later). Each ferments for its
+ * What a brew is, from its sugar (BrewSugar): mead from honey, cider from pressed apples, beer from wort (wine comes later). Each ferments for its
  * own time: primary fermentation is done enough to move on after primaryMinDays, and has turned all the sugar it can
  * into alcohol by primaryFullDays (stopping sooner leaves a sweeter, weaker drink). Ageing: the strongest a cask can
  * take it, how long it improves, and when it turns (Ageing).
@@ -14,7 +14,9 @@ import net.minecraft.util.StringRepresentable;
 public enum BrewKind implements StringRepresentable {
     MEAD("mead", 2, 6, 0xE3A93B, 20.0F, 48, 96),
     /** From pressed apple juice. A cask softens its fruit and turns it amber; bottles keep it fresh. */
-    CIDER("cider", 1, 4, 0xE8D58A, 12.0F, 36, 72);
+    CIDER("cider", 1, 4, 0xE8D58A, 12.0F, 36, 72),
+    /** From wort (boiled crushed malt or grain, with hops and spices): see BeerProfile. Barrel ageing suits it for 4 to 24 days. */
+    BEER("beer", 2, 5, 0xD9A441, 10.0F, 24, 40);
 
     public static final Codec<BrewKind> CODEC = StringRepresentable.fromEnum(BrewKind::values);
 
@@ -78,11 +80,12 @@ public enum BrewKind implements StringRepresentable {
         return this == CIDER;
     }
 
-    /** What drinking it mainly does (DrinkEffects): mead regenerates, cider quickens. */
+    /** What drinking it mainly does (DrinkEffects): mead regenerates, cider quickens, beer strengthens. */
     public net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> baseEffect() {
         return switch (this) {
             case MEAD -> net.minecraft.world.effect.MobEffects.REGENERATION;
             case CIDER -> net.minecraft.world.effect.MobEffects.HASTE;
+            case BEER -> net.minecraft.world.effect.MobEffects.STRENGTH;
         };
     }
 

@@ -48,6 +48,7 @@ public class HydrometerItem extends Item implements IReadableItem {
                 Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
                 Component.translatable(key + "mead"),
                 Component.translatable(key + "cider"),
+                Component.translatable(key + "beer"),
                 Component.translatable(key + "yeast"),
                 Component.translatable(key + "fruit"),
                 Component.translatable(key + "filter")));

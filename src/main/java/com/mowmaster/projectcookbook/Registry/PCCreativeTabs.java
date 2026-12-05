@@ -190,6 +190,12 @@ public class PCCreativeTabs {
                 output.accept(net.minecraft.world.item.Items.FERMENTED_SPIDER_EYE);
                 output.accept(PCBrewing.FILTER_CLOTH.get());
                 output.accept(net.minecraft.world.item.Items.HONEY_BOTTLE);
+                output.accept(PCBrewing.HOPS_RHIZOME.get());
+                output.accept(PCBrewing.HOP_CONES.get());
+                output.accept(PCBrewing.MALT.get());
+                output.accept(PCBrewing.CRUSHED_GRAIN.get());
+                output.accept(PCBrewing.CRUSHED_MALT.get());
+                output.accept(PCBrewing.WORT_BUCKET.get());
             })
             .build());
 
