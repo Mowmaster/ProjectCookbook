@@ -71,6 +71,11 @@ public class PCDataMapProvider extends DataMapProvider {
         // Brew bases: honey makes mead (4 bottles in a bucket of water: about 23% sugar)
         var sugars = builder(PCDataMaps.BREW_SUGARS);
         sugars.add(Items.HONEY_BOTTLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.MEAD, 100, 80), false);
+        // Cider: apples crush into crushed apples; each presses into 125 mB of juice at about 11% sugar (6% cider)
+        var crushing = builder(PCDataMaps.CRUSHING);
+        crushing.add(Items.APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewCrush(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_APPLES.get())), false);
+        var pressing = builder(PCDataMaps.PRESSING);
+        pressing.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_APPLES, new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.CIDER, 125, 14), false);
         // Fruit to flavour a brew after primary fermentation: volume, sugar, colour
         var fruits = builder(PCDataMaps.BREW_FRUITS);
         fruits.add(Items.SWEET_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 3, 0xA0223A, Optional.of(net.minecraft.world.effect.MobEffects.RESISTANCE)), false);
@@ -376,6 +381,7 @@ public class PCDataMapProvider extends DataMapProvider {
         Compostable phosphorus = new Compostable(CompostElement.PHOSPHORUS, false);
         Compostable potassium = new Compostable(CompostElement.POTASSIUM, false);
         compost.add(ItemTags.WOOL, nitrogen, false);
+        compost.add(com.mowmaster.projectcookbook.Registry.PCBrewing.POMACE, potassium, false);
         compost.add(ItemTags.LEAVES, nitrogen, false);
         for (Item item : List.of(Items.FEATHER, Items.SHORT_GRASS, Items.TALL_GRASS, Items.FERN, Items.LARGE_FERN, Items.LEAF_LITTER, Items.BUSH)) {
             compost.add(item.builtInRegistryHolder(), nitrogen, false);

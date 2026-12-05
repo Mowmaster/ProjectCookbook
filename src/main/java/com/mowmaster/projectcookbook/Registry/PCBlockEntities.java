@@ -58,6 +58,11 @@ public class PCBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Brewing.FermentingJarBlockEntity>> FERMENTING_JAR = BLOCK_ENTITIES.register("fermenting_jar",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Brewing.FermentingJarBlockEntity::new, Set.of(PCBrewing.FERMENTING_JAR.get())));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Brewing.CrushingTubBlockEntity>> CRUSHING_TUB = BLOCK_ENTITIES.register("crushing_tub",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Brewing.CrushingTubBlockEntity::new, Set.of(PCBrewing.CRUSHING_TUB.get())));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Brewing.FruitPressBlockEntity>> FRUIT_PRESS = BLOCK_ENTITIES.register("fruit_press",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Brewing.FruitPressBlockEntity::new, Set.of(PCBrewing.FRUIT_PRESS.get())));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }

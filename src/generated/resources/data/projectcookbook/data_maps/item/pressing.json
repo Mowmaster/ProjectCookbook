@@ -1,0 +1,9 @@
+{
+  "values": {
+    "projectcookbook:crushed_apples": {
+      "brew": "cider",
+      "sugar": 14,
+      "volume": 125
+    }
+  }
+}

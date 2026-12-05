@@ -67,6 +67,9 @@
     },
     "minecraft:tall_grass": {
       "element": "nitrogen"
+    },
+    "projectcookbook:pomace": {
+      "element": "potassium"
     }
   }
 }

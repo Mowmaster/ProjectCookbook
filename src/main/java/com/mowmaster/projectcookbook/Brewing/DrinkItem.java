@@ -37,7 +37,7 @@ public class DrinkItem extends Item {
         drink = drink.bottled(day);
         ItemStack stack = new ItemStack(PCBrewing.DRINK_BOTTLE.get());
         stack.set(PCDataComponents.DRINK.get(), drink);
-        stack.set(DataComponents.DYED_COLOR, new DyedItemColor(drink.color()));
+        stack.set(DataComponents.DYED_COLOR, new DyedItemColor(Ageing.of(drink, day).color()));
         return QualityHelper.withLevel(stack, drink.quality());
     }
 

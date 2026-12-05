@@ -1,0 +1,9 @@
+{
+  "values": {
+    "minecraft:apple": {
+      "result": {
+        "id": "projectcookbook:crushed_apples"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:planks",
+    "#minecraft:planks",
+    "#minecraft:planks",
+    "#minecraft:planks",
+    "#minecraft:wooden_slabs"
+  ],
+  "result": {
+    "id": "projectcookbook:crushing_tub"
+  }
+}

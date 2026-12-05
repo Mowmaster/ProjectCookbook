@@ -12,7 +12,9 @@ import net.minecraft.util.StringRepresentable;
  * take it, how long it improves, and when it turns (Ageing).
  */
 public enum BrewKind implements StringRepresentable {
-    MEAD("mead", 2, 6, 0xE3A93B, 20.0F, 48, 96);
+    MEAD("mead", 2, 6, 0xE3A93B, 20.0F, 48, 96),
+    /** From pressed apple juice. A cask softens its fruit and turns it amber; bottles keep it fresh. */
+    CIDER("cider", 1, 4, 0xE8D58A, 12.0F, 36, 72);
 
     public static final Codec<BrewKind> CODEC = StringRepresentable.fromEnum(BrewKind::values);
 
@@ -64,6 +66,24 @@ public enum BrewKind implements StringRepresentable {
 
     public int color() {
         return color;
+    }
+
+    /** The colour cask ageing takes it towards (over 24 days), or -1 if it keeps its own (BrewKind: cider ambers). */
+    public int caskColor() {
+        return this == CIDER ? 0xB8742A : -1;
+    }
+
+    /** Whether a cask softens its fruit flavour (a step every 12 days) where bottles keep it (cider). */
+    public boolean caskSoftensFruit() {
+        return this == CIDER;
+    }
+
+    /** What drinking it mainly does (DrinkEffects): mead regenerates, cider quickens. */
+    public net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> baseEffect() {
+        return switch (this) {
+            case MEAD -> net.minecraft.world.effect.MobEffects.REGENERATION;
+            case CIDER -> net.minecraft.world.effect.MobEffects.HASTE;
+        };
     }
 
     public Component displayName() {

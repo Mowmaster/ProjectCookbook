@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "projectcookbook:block/brewing/fruit_press"
+    }
+  }
+}

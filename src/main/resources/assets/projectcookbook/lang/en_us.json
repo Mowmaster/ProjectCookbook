@@ -874,5 +874,14 @@
   "drink.projectcookbook.past_peak": "Past its peak",
   "drink.projectcookbook.turned": "It has turned",
   "cask.projectcookbook.empty": "Empty: pour in bottles or buckets of a finished drink (similar drinks mix)",
-  "cask.projectcookbook.volume": "%s / %s mB"
+  "cask.projectcookbook.volume": "%s / %s mB",
+  "block.projectcookbook.crushing_tub": "Crushing Tub",
+  "block.projectcookbook.fruit_press": "Fruit Press",
+  "item.projectcookbook.crushed_apples": "Crushed Apples",
+  "item.projectcookbook.pomace": "Pomace",
+  "brew.projectcookbook.cider": "Cider",
+  "press.projectcookbook.needs_jar": "Set the press on a fermenting jar",
+  "press.projectcookbook.jar_full": "The jar below can't take more juice",
+  "press.projectcookbook.wrong_brew": "This juice doesn't go in that brew",
+  "hydrometer.projectcookbook.cider": "Cider: crush apples in a crushing tub (jump on it), press them into a fermenting jar below (16 apples: 2 buckets at about 11% sugar, 6% cider), add yeast; 1 to 4 days."
 }

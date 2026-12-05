@@ -125,7 +125,7 @@ public record Drink(BrewKind kind, float abv, float sugar, Optional<Identifier> 
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(key + "abv", String.format("%.1f", aged.abv())).withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable(key + "sweetness." + sweetness(sugar)).withStyle(ChatFormatting.GRAY));
-        intensity.ifPresent(level -> lines.add(Component.translatable(key + "fruit_flavour", level.displayName()).withStyle(ChatFormatting.LIGHT_PURPLE)));
+        aged.intensity().ifPresent(level -> lines.add(Component.translatable(key + "fruit_flavour", level.displayName()).withStyle(ChatFormatting.LIGHT_PURPLE)));
         if (aged.ageDays() > 0.0F) {
             lines.add(Component.translatable(key + "aged", String.format("%.0f", caskDays), String.format("%.0f", bottleDays(day))).withStyle(ChatFormatting.DARK_AQUA));
             lines.add(Component.translatable(key + "depth." + aged.depth()).withStyle(ChatFormatting.DARK_AQUA));

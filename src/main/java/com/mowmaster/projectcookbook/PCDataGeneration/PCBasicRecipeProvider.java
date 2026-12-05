@@ -461,6 +461,15 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.STRING).requires(Items.STRING).requires(Items.STRING)
                 .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
                 .save(output, PCReferences.MODID + ".filter_cloth");
+        // Crushing tub (planks and a slab) and fruit press (planks, sticks and a piston for the screw)
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHING_TUB_ITEM.get(), 1)
+                .requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_planks", has(ItemTags.PLANKS))
+                .save(output, PCReferences.MODID + ".crushing_tub");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.FRUIT_PRESS_ITEM.get(), 1)
+                .requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(Items.STICK).requires(Items.STICK).requires(Items.PISTON)
+                .unlockedBy(getHasName(Items.PISTON), has(Items.PISTON))
+                .save(output, PCReferences.MODID + ".fruit_press");
         // Chopping block: two logs and a flint (staves, lids and casks are special recipes in data/projectcookbook/recipe)
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCArborist.CHOPPING_BLOCK_ITEM.get(), 1)
                 .requires(ItemTags.LOGS).requires(ItemTags.LOGS).requires(Items.FLINT)

@@ -181,6 +181,10 @@ public class PCCreativeTabs {
             .withTabsBefore(DINING.key())
             .displayItems((parameters, output) -> {
                 output.accept(PCBrewing.FERMENTING_JAR_ITEM.get());
+                output.accept(PCBrewing.CRUSHING_TUB_ITEM.get());
+                output.accept(PCBrewing.FRUIT_PRESS_ITEM.get());
+                output.accept(PCBrewing.CRUSHED_APPLES.get());
+                output.accept(PCBrewing.POMACE.get());
                 output.accept(PCBrewing.HYDROMETER.get());
                 output.accept(PCBrewing.YEAST_LOG.get());
                 output.accept(net.minecraft.world.item.Items.FERMENTED_SPIDER_EYE);

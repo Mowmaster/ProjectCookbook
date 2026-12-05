@@ -12,10 +12,11 @@ import net.minecraft.world.entity.LivingEntity;
 
 /**
  * What drinking a drink does. Its alcohol sets how strong and long its effects are, its quality makes them last longer,
- * and its flavour depth (Ageing) turns a simple effect into a richer one. Mead:
+ * and its flavour depth (Ageing) turns a simple effect into a richer one. Its main effect is the drink's
+ * (BrewKind.baseEffect: mead Regeneration, cider Haste):
  * <ul>
- * <li>Regeneration (stronger from 16% alcohol).</li>
- * <li>Depth 1: it lasts half as long again. Depth 2: Absorption too. Depth 3: Lifesteal too. Depth 4: Regeneration and
+ * <li>Its main effect (stronger from 16% alcohol).</li>
+ * <li>Depth 1: it lasts half as long again. Depth 2: Absorption too. Depth 3: Lifesteal too. Depth 4: its main effect and
  *     Lifesteal a level stronger.</li>
  * <li>Its fruit adds its own effect (projectcookbook:brew_fruits), longer the stronger the fruit's flavour.</li>
  * </ul>
@@ -33,12 +34,12 @@ public final class DrinkEffects {
         int ticks = Math.round(seconds * 20.0F);
         int strength = (aged.abv() >= 16.0F ? 1 : 0) + (aged.depth() >= 4 ? 1 : 0);
 
-        entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, ticks, strength));
+        entity.addEffect(new MobEffectInstance(drink.kind().baseEffect(), ticks, strength));
         if (aged.depth() >= 2) entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, ticks, 0));
         if (aged.depth() >= 3) entity.addEffect(new MobEffectInstance(PCMobEffects.LIFESTEAL, ticks, aged.depth() >= 4 ? 1 : 0));
 
         drink.fruit().map(BuiltInRegistries.ITEM::getValue).map(item -> item.builtInRegistryHolder().getData(PCDataMaps.BREW_FRUITS))
-                .flatMap(BrewFruit::effect).ifPresent(effect -> entity.addEffect(new MobEffectInstance(effect, fruitTicks(drink, ticks), 0)));
+                .flatMap(BrewFruit::effect).ifPresent(effect -> entity.addEffect(new MobEffectInstance(effect, fruitTicks(aged, ticks), 0)));
 
         if (aged.abv() >= 12.0F) entity.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
         if (aged.turned()) {
@@ -48,8 +49,8 @@ public final class DrinkEffects {
     }
 
     /** The fruit's effect lasts from 60% (crisp) to 140% (intense) of the drink's own. */
-    private static int fruitTicks(Drink drink, int ticks) {
-        int step = drink.intensity().map(Enum::ordinal).orElse(0);
+    private static int fruitTicks(Ageing.Aged aged, int ticks) {
+        int step = aged.intensity().map(Enum::ordinal).orElse(0);
         return Math.round(ticks * (0.6F + 0.2F * step));
     }
 

@@ -17,6 +17,7 @@ import java.util.List;
  * <li>Flavour depth (0 to 4): a level per 6 days of ageing (cask days, plus bottle days over 4). Each level adds a
  *     quality star, and deeper drinks have richer effects (DrinkEffects).</li>
  * <li>Past its peak (BrewKind.peakDays) it loses a star every 12 days; past BrewKind.turnDays it has turned.</li>
+ * <li>Cider: a cask turns it amber (over 24 days) and softens its fruit (a step every 12 days); bottles keep it fresh.</li>
  * </ul>
  */
 public final class Ageing {
@@ -28,7 +29,8 @@ public final class Ageing {
     public static final int MAX_DEPTH = 4;
 
     /** A drink as it is now: its alcohol, flavour depth, quality, the cask notes it has, and whether it's past its best. */
-    public record Aged(float abv, float ageDays, int depth, int quality, List<String> notes, boolean pastPeak, boolean turned) {
+    public record Aged(float abv, float ageDays, int depth, int quality, List<String> notes, boolean pastPeak, boolean turned,
+                       int color, java.util.Optional<FruitIntensity> intensity) {
         public MutableComponent notesText() {
             MutableComponent text = Component.empty();
             for (int i = 0; i < notes.size(); i++) {
@@ -56,6 +58,21 @@ public final class Ageing {
         int quality = drink.quality() + depth;
         if (pastPeak) quality -= (int) ((age - drink.kind().peakDays()) / 12.0F);
         if (turned) quality -= 3;
-        return new Aged(abv, age, depth, QualityTier.clampLevel(quality), notes, pastPeak, turned);
+        // Cider: a cask ambers it and softens its fruit; bottles keep it as it was
+        int color = drink.color();
+        java.util.Optional<FruitIntensity> intensity = drink.intensity();
+        if (drink.kind().caskColor() >= 0) color = mix(color, drink.kind().caskColor(), Math.min(1.0F, cask / 24.0F));
+        if (drink.kind().caskSoftensFruit() && intensity.isPresent()) {
+            int softened = Math.max(0, intensity.get().ordinal() - (int) (cask / 12.0F));
+            intensity = java.util.Optional.of(FruitIntensity.values()[softened]);
+        }
+        return new Aged(abv, age, depth, QualityTier.clampLevel(quality), notes, pastPeak, turned, color, intensity);
+    }
+
+    private static int mix(int x, int y, float share) {
+        int r = Math.round((x >> 16 & 0xFF) * (1 - share) + (y >> 16 & 0xFF) * share);
+        int g = Math.round((x >> 8 & 0xFF) * (1 - share) + (y >> 8 & 0xFF) * share);
+        int b = Math.round((x & 0xFF) * (1 - share) + (y & 0xFF) * share);
+        return r << 16 | g << 8 | b;
     }
 }

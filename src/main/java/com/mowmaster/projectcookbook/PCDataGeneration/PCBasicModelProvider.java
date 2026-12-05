@@ -112,6 +112,10 @@ public class PCBasicModelProvider extends ModelProvider {
                 .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Brewing.FermentingJarBlock.LEVEL).generate(level -> BlockModelGenerators.plainVariant(block("brewing/fermenting_jar_" + level)))));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCBrewing.FERMENTING_JAR.get(), Identifier.fromNamespaceAndPath(PCReferences.MODID, "block/fermenting_jar"));
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.YEAST_LOG.get(), ModelTemplates.FLAT_ITEM);
+        customModelBlock(blockModels, com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHING_TUB.get(), "brewing/crushing_tub");
+        customModelBlock(blockModels, com.mowmaster.projectcookbook.Registry.PCBrewing.FRUIT_PRESS.get(), "brewing/fruit_press");
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_APPLES.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.POMACE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HYDROMETER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.FILTER_CLOTH.get(), ModelTemplates.FLAT_ITEM);
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.DRINK_BUCKET.get(),

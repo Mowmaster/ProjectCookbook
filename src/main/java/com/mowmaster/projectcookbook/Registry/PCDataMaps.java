@@ -138,6 +138,18 @@ public class PCDataMaps {
             .synced(com.mowmaster.projectcookbook.Brewing.BrewFruit.CODEC, false)
             .build();
 
+    /** Fruit for the crushing tub: what it crushes into (Brewing/BrewCrush). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Brewing.BrewCrush> CRUSHING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "crushing"), Registries.ITEM, com.mowmaster.projectcookbook.Brewing.BrewCrush.CODEC)
+            .synced(com.mowmaster.projectcookbook.Brewing.BrewCrush.CODEC, false)
+            .build();
+
+    /** Crushed fruit for the fruit press: the brew its juice makes, and the juice's volume and sugar (Brewing/BrewSugar). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Brewing.BrewSugar> PRESSING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "pressing"), Registries.ITEM, com.mowmaster.projectcookbook.Brewing.BrewSugar.CODEC)
+            .synced(com.mowmaster.projectcookbook.Brewing.BrewSugar.CODEC, false)
+            .build();
+
     public static void register(IEventBus eventBus) {
         eventBus.addListener(PCDataMaps::registerDataMaps);
     }
@@ -145,6 +157,8 @@ public class PCDataMaps {
     private static void registerDataMaps(RegisterDataMapTypesEvent event) {
         event.register(FOOD_GROUPS);
         event.register(BREW_SUGARS);
+        event.register(CRUSHING);
+        event.register(PRESSING);
         event.register(BREW_FRUITS);
         event.register(QUALITY_TOOLS);
         event.register(DISHES);

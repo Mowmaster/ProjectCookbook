@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:planks",
+    "#minecraft:planks",
+    "#minecraft:planks",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:piston"
+  ],
+  "result": {
+    "id": "projectcookbook:fruit_press"
+  }
+}

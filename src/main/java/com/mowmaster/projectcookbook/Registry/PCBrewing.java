@@ -27,6 +27,18 @@ public class PCBrewing {
             properties -> properties.mapColor(MapColor.NONE).strength(0.5F).sound(SoundType.GLASS).noOcclusion());
     public static final DeferredItem<BlockItem> FERMENTING_JAR_ITEM = ITEMS.registerSimpleBlockItem("fermenting_jar", FERMENTING_JAR);
 
+    /** Crushes fruit (jump on it, or click it) for the fruit press. */
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Brewing.CrushingTubBlock> CRUSHING_TUB = BLOCKS.registerBlock("crushing_tub", com.mowmaster.projectcookbook.Brewing.CrushingTubBlock::new,
+            properties -> properties.mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> CRUSHING_TUB_ITEM = ITEMS.registerSimpleBlockItem("crushing_tub", CRUSHING_TUB);
+    /** Presses crushed fruit into the fermenting jar below. */
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Brewing.FruitPressBlock> FRUIT_PRESS = BLOCKS.registerBlock("fruit_press", com.mowmaster.projectcookbook.Brewing.FruitPressBlock::new,
+            properties -> properties.mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> FRUIT_PRESS_ITEM = ITEMS.registerSimpleBlockItem("fruit_press", FRUIT_PRESS);
+    public static final DeferredItem<Item> CRUSHED_APPLES = ITEMS.registerSimpleItem("crushed_apples");
+    /** What's left of pressed fruit: compost (and later, grappa). */
+    public static final DeferredItem<Item> POMACE = ITEMS.registerSimpleItem("pomace");
+
     /** Natural yeast: a log with mushrooms growing on it. */
     public static final DeferredItem<Item> YEAST_LOG = ITEMS.registerSimpleItem("yeast_log");
     public static final DeferredItem<HydrometerItem> HYDROMETER = ITEMS.registerItem("hydrometer", HydrometerItem::new, properties -> properties.stacksTo(1));
