@@ -57,30 +57,47 @@ public final class HiveReadings {
         return player.getMainHandItem().getItem() instanceof SmokerItem || player.getOffhandItem().getItem() instanceof SmokerItem;
     }
 
-    /** The paper's lines for a hive, or an apiary (its honey, then its hive's). */
+    /**
+     * The paper's lines for a hive and the apiaries stacked under it, whichever of them is looked at: the hive first (its
+     * honey and how it's doing), then each apiary down the stack with its honey. The one being looked at is marked.
+     */
     public static List<Component> describe(Level level, BlockPos pos) {
         String key = "hive." + PCReferences.MODID + ".";
         List<Component> lines = new ArrayList<>();
         BlockState state = level.getBlockState(pos);
-        BlockPos hive = pos;
-        if (state.getBlock() instanceof ApiaryBlock) {
-            lines.add(Component.translatable("block." + PCReferences.MODID + ".apiary").withStyle(ChatFormatting.BOLD));
+        BlockPos hive = state.getBlock() instanceof ApiaryBlock ? ApiaryBlock.hiveAbove(level, pos) : pos;
+        if (hive == null) {
+            // An apiary under no hive
+            lines.add(name(Component.translatable("block." + PCReferences.MODID + ".apiary"), true));
             lines.add(Component.translatable(key + "apiary_honey", state.getValue(ApiaryBlock.HONEY), ApiaryBlock.MAX_HONEY).withStyle(ChatFormatting.GOLD));
-            hive = ApiaryBlock.hiveAbove(level, pos);
-            if (hive == null) {
-                lines.add(Component.translatable("apiary." + PCReferences.MODID + ".no_hive").withStyle(ChatFormatting.RED));
-                return lines;
-            }
+            lines.add(Component.translatable("apiary." + PCReferences.MODID + ".no_hive").withStyle(ChatFormatting.RED));
+            return lines;
         }
+        // The hive
         BlockState hiveState = level.getBlockState(hive);
-        lines.add(hiveState.getBlock().getName().withStyle(ChatFormatting.BOLD));
+        lines.add(name(hiveState.getBlock().getName(), hive.equals(pos)));
         lines.add(Component.translatable(key + "honey", hiveState.getValue(BeehiveBlock.HONEY_LEVEL), BeehiveBlock.MAX_HONEY_LEVELS).withStyle(ChatFormatting.GOLD));
         lines.addAll(HiveConditions.of(level, hive).describe());
         HiveRecords.Hive record = HiveRecords.get(level, hive);
         long smokeLeft = record != null ? record.smokedUntil() - level.getGameTime() : 0;
         if (smokeLeft > 0) lines.add(Component.translatable(key + "smoked", smokeLeft / 20).withStyle(ChatFormatting.AQUA));
         else if (!net.minecraft.world.level.block.CampfireBlock.isSmokeyPos(level, hive)) lines.add(Component.translatable(key + "not_smoked").withStyle(ChatFormatting.YELLOW));
+        // Its apiaries, top to bottom
+        BlockPos at = hive.below();
+        for (int i = 1; i <= ApiaryBlock.MAX_STACK; i++) {
+            BlockState apiary = level.getBlockState(at);
+            if (!(apiary.getBlock() instanceof ApiaryBlock)) break;
+            lines.add(name(Component.translatable(key + "apiary_n", i), at.equals(pos)).copy()
+                    .append(Component.translatable(key + "apiary_n_honey", apiary.getValue(ApiaryBlock.HONEY), ApiaryBlock.MAX_HONEY).withStyle(ChatFormatting.GOLD)));
+            at = at.below();
+        }
         return lines;
+    }
+
+    /** A block's name in the list: marked (yellow, with an arrow) if it's the one looked at. */
+    private static Component name(Component name, boolean lookedAt) {
+        return lookedAt ? Component.literal("\u25B6 ").append(name).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                : name.copy().withStyle(ChatFormatting.WHITE);
     }
 
     // ---- Payloads ----

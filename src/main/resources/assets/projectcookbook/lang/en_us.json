@@ -1078,5 +1078,7 @@
   "hive.projectcookbook.honey": "Honey: %s / %s",
   "hive.projectcookbook.apiary_honey": "Honey: %s / %s",
   "hive.projectcookbook.smoked": "Smoked: calm for %s more seconds",
-  "hive.projectcookbook.not_smoked": "Not smoked: harvesting will anger the bees"
+  "hive.projectcookbook.not_smoked": "Not smoked: harvesting will anger the bees",
+  "hive.projectcookbook.apiary_n": "Apiary %s",
+  "hive.projectcookbook.apiary_n_honey": ": honey %s / %s"
 }
