@@ -63,6 +63,8 @@ public class CuttingBoardBlock extends BaseEntityBlock {
                     // The knife counts as a quality tool for the pieces (QualityHelper.computeCraftedLevel)
                     int quality = QualityHelper.computeCraftedLevel(List.of(item, stack));
                     ItemStack pieces = recipe.result().create();
+                    // A cheese wheel already cut where it stood gives only the wedges left
+                    if (item.getItem() instanceof com.mowmaster.projectcookbook.Dairy.CheeseWheelItem) pieces.setCount(com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.wedgesLeft(item));
                     QualityHelper.withLevel(pieces, quality);
                     board.removeItem();
                     Block.popResource(level, pos.above(), pieces);

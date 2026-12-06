@@ -102,6 +102,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Dairy.MilkKind>> MILK_KIND = COMPONENTS.registerComponentType("milk_kind",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC)));
 
+    /** Wedges cut from a cheese wheel (Dairy/CheeseWheelItem.cutWedge); missing means whole. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHEESE_CUT = COMPONENTS.registerComponentType("cheese_cut",
+            builder -> builder.persistent(Codec.intRange(0, 16)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** A cheese wheel's making: its milk, the day it was pressed, salt, quality (Dairy/Cheese). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Dairy.Cheese>> CHEESE = COMPONENTS.registerComponentType("cheese",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Dairy.Cheese.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Dairy.Cheese.STREAM_CODEC));

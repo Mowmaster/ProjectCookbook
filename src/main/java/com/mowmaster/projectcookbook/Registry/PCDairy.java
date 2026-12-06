@@ -88,7 +88,8 @@ public class PCDairy {
     public static final DeferredItem<Item> AYRAN = bottle("ayran", 3, 0.4F);
 
     // Cheese
-    public static final DeferredItem<CheeseWheelItem> CHEESE_WHEEL = ITEMS.registerItem("cheese_wheel", CheeseWheelItem::new, properties -> properties.stacksTo(16));
+    public static final DeferredItem<CheeseWheelItem> CHEESE_WHEEL = ITEMS.registerItem("cheese_wheel", CheeseWheelItem::new, properties -> properties.stacksTo(16)
+            .component(net.minecraft.core.component.DataComponents.TOOLTIP_DISPLAY, net.minecraft.world.item.component.TooltipDisplay.DEFAULT.withHidden(net.minecraft.core.component.DataComponents.DYED_COLOR, true)));
     public static final DeferredItem<Item> CHEESE_WEDGE = ITEMS.registerSimpleItem("cheese_wedge", properties -> properties.food(nourishes(3, 0.6F), food()));
 
     /** Reads jars of milk or cream, the churn and the press (Dairy/DairyThermometerItem). */

@@ -271,7 +271,7 @@ public class PCDataMapProvider extends DataMapProvider {
         chopping.add(Items.BREAD.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
         chopping.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
         chopping.add(Items.MELON.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(Items.MELON_SLICE, 9), 3), false);
-        chopping.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE.get(), 8), 4), false);
+        chopping.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE.get(), com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.WEDGES), 4), false);
 
         // Cooking pot: more servings than crafting the same dish by hand
         var pot = builder(PCDataMaps.POT_RECIPES);

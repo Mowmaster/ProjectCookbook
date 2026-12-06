@@ -21,6 +21,10 @@ public class PCEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.mowmaster.projectcookbook.Brewing.BottleEntity>> BOTTLE = ENTITIES.registerEntityType("bottle", com.mowmaster.projectcookbook.Brewing.BottleEntity::new, MobCategory.MISC,
             builder -> builder.sized(0.35F, 0.6F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noLootTable().noSummon());
 
+    /** Cheese wheels set down in the world (Dairy/CheeseWheelEntity), like bottles: cake-sized. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.mowmaster.projectcookbook.Dairy.CheeseWheelEntity>> CHEESE_WHEEL = ENTITIES.registerEntityType("cheese_wheel", com.mowmaster.projectcookbook.Dairy.CheeseWheelEntity::new, MobCategory.MISC,
+            builder -> builder.sized(0.875F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noLootTable().noSummon());
+
     /** A butchered mob's body on the ground; picked up as a carcass. */
     public static final DeferredHolder<EntityType<?>, EntityType<CarcassEntity>> CARCASS = ENTITIES.registerEntityType("carcass", CarcassEntity::new, MobCategory.MISC,
             builder -> builder.sized(1.0F, 0.6F).clientTrackingRange(10).noLootTable().noSummon());

@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * A dairy thermometer. Held, it reads on MowLib's reading HUD a jar of milk or cream (how it's setting, what it'll be),
- * a butter churn or a cheese press. Not looking at one, it explains dairy.
+ * a butter churn, a cheese press, or a cheese wheel set down. Not looking at one, it explains dairy.
  */
 public class DairyThermometerItem extends Item implements IReadableItem {
     public DairyThermometerItem(Properties properties) {
@@ -34,6 +34,22 @@ public class DairyThermometerItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        // A cheese wheel set down (looked at): its age, salt, wax and quality
+        net.minecraft.world.phys.Vec3 eye = player.getEyePosition();
+        net.minecraft.world.phys.Vec3 look = player.getViewVector(1.0F);
+        double reach = player.entityInteractionRange();
+        net.minecraft.world.phys.EntityHitResult wheelHit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(player, eye, eye.add(look.scale(reach)),
+                player.getBoundingBox().expandTowards(look.scale(reach)).inflate(1.0), entity -> entity instanceof CheeseWheelEntity, reach * reach);
+        if (wheelHit != null && wheelHit.getEntity() instanceof CheeseWheelEntity wheel) {
+            ItemStack cheese = wheel.getWheel();
+            List<Component> lines = new java.util.ArrayList<>();
+            lines.add(cheese.getHoverName().copy().withStyle(ChatFormatting.BOLD));
+            long today = com.mowmaster.projectcookbook.Brewing.Ageing.today(level);
+            lines.addAll(CheeseWheelItem.describe(cheese, today));
+            Cheese made = CheeseWheelItem.cheese(cheese);
+            if (made != null) lines.add(com.mowmaster.projectcookbook.Quality.QualityTier.describe(made.qualityNow(today, CheeseWheelItem.isWaxed(cheese))));
+            return ReadingPaper.of(lines);
+        }
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
         if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
             BlockEntity at = level.getBlockEntity(blockHit.getBlockPos());

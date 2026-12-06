@@ -5,7 +5,8 @@
   "items": [
     "projectcookbook:cheese_wheel",
     "projectcookbook:cheese_wedge",
-    "minecraft:honeycomb"
+    "minecraft:honeycomb",
+    "projectcookbook:bottle_label"
   ],
   "order": 5,
   "plate": {
@@ -31,6 +32,17 @@
       "text": {
         "translate": "guide.projectcookbook.dairy.ageing_cheese.2"
       },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.ageing_cheese.3"
+      },
       "ticks": 110
     },
     {
@@ -40,9 +52,9 @@
     {
       "type": "text",
       "text": {
-        "translate": "guide.projectcookbook.dairy.ageing_cheese.3"
+        "translate": "guide.projectcookbook.dairy.ageing_cheese.4"
       },
-      "ticks": 130
+      "ticks": 150
     },
     {
       "type": "crafting",
@@ -52,11 +64,22 @@
       ],
       "result": "projectcookbook:cheese_wheel",
       "shapeless": true,
-      "ticks": 130
+      "ticks": 150
     },
     {
       "type": "idle",
-      "ticks": 130
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.ageing_cheese.5"
+      },
+      "ticks": 160
+    },
+    {
+      "type": "idle",
+      "ticks": 160
     },
     {
       "type": "show",
@@ -75,9 +98,9 @@
     {
       "type": "text",
       "text": {
-        "translate": "guide.projectcookbook.dairy.ageing_cheese.4"
+        "translate": "guide.projectcookbook.dairy.ageing_cheese.6"
       },
-      "ticks": 110,
+      "ticks": 140,
       "point": [
         2.5,
         1.2,
@@ -86,7 +109,7 @@
     },
     {
       "type": "idle",
-      "ticks": 110
+      "ticks": 140
     }
   ]
 }

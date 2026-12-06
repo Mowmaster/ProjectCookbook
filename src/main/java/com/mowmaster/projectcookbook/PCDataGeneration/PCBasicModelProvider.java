@@ -211,10 +211,11 @@ public class PCBasicModelProvider extends ModelProvider {
             itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         }
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCDairy.DAIRY_THERMOMETER.get(), ModelTemplates.FLAT_ITEM);
-        // Cheese wheels: hand-made item/cheese_wheel, and item/cheese_wheel_waxed once waxed
-        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL.get(), ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.WAXED.get()),
-                ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cheese_wheel_waxed")),
-                ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cheese_wheel"))));
+        // Cheese wheels: cake-sized 3D models (item/cheese/cheese_wheel_<cut>, labelled: _labeled), one per wedges cut
+        // (custom_model_data's first float); the rind tinted natural, or the wax's colour (beeswax, or dyed); the label in
+        // its colour (custom_model_data's first colour). Set-down wheels draw this same model (CheeseWheelEntityRenderer).
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL.get(), ItemModelUtils.conditional(
+                ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()), cheeseWheelByCut(true), cheeseWheelByCut(false)));
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN.get(), BlockModelGenerators.plainVariant(block("butter_churn")))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN.get(), block("butter_churn"));
@@ -308,6 +309,23 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()),
                 ItemModelUtils.conditional(isWaxed, labelledWaxed, labelled),
                 ItemModelUtils.conditional(isWaxed, waxed, plain)));
+    }
+
+    /** A cheese wheel's item model by wedges cut, waxed or not (Dairy/CheeseWheelItem.refreshLook). */
+    private static net.minecraft.client.renderer.item.ItemModel.Unbaked cheeseWheelByCut(boolean labeled) {
+        java.util.List<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> cuts = new java.util.ArrayList<>();
+        for (int cut = 1; cut < com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.WEDGES; cut++) {
+            cuts.add(ItemModelUtils.override(cheeseWheel(cut, labeled), cut));
+        }
+        return ItemModelUtils.rangeSelect(new net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty(0), cheeseWheel(0, labeled), cuts);
+    }
+
+    private static net.minecraft.client.renderer.item.ItemModel.Unbaked cheeseWheel(int cut, boolean labeled) {
+        Identifier model = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cheese/cheese_wheel_" + cut + (labeled ? "_labeled" : ""));
+        net.minecraft.client.color.item.CustomModelDataSource label = new net.minecraft.client.color.item.CustomModelDataSource(0, 0xFF000000 | com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER);
+        return ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.WAXED.get()),
+                ItemModelUtils.tintedModel(model, new net.minecraft.client.color.item.Dye(0xFF000000 | com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.BEESWAX), label),
+                ItemModelUtils.tintedModel(model, ItemModelUtils.constantTint(0xFF000000 | com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.NATURAL_RIND), label));
     }
 
     private static Identifier bottleModel(String model, String variant) {

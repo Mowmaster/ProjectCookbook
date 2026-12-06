@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * A bottle of a drink and a label (dyed, and named in an anvil if you like) crafted together: the bottle wears the label
+ * A bottle of a drink (or a cheese wheel) and a label (dyed, and named in an anvil if you like) crafted together: the bottle wears the label
  * (BottleLabel) in its colour, named for the label's text. A new label replaces an old one.
  */
 public class LabelBottleRecipe extends CustomRecipe {
@@ -36,7 +36,7 @@ public class LabelBottleRecipe extends CustomRecipe {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (stack.isEmpty()) continue;
-            if (BottleShape.isFilled(stack) && bottle.isEmpty()) bottle = stack;
+            if ((BottleShape.isFilled(stack) || stack.getItem() instanceof com.mowmaster.projectcookbook.Dairy.CheeseWheelItem) && bottle.isEmpty()) bottle = stack;
             else if (stack.is(PCBrewing.BOTTLE_LABEL.get()) && label.isEmpty()) label = stack;
             else return null;
         }
@@ -54,6 +54,11 @@ public class LabelBottleRecipe extends CustomRecipe {
         if (found == null) return ItemStack.EMPTY;
         ItemStack bottle = found[0].copyWithCount(1);
         ItemStack label = found[1];
+        // A cheese wheel: its label, and its look (cut wedges and the label's colour)
+        if (bottle.getItem() instanceof com.mowmaster.projectcookbook.Dairy.CheeseWheelItem) {
+            com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.label(bottle, label);
+            return bottle;
+        }
         DyedItemColor dyed = label.get(DataComponents.DYED_COLOR);
         int color = dyed != null ? dyed.rgb() : BottleLabel.PAPER;
         Component name = label.get(DataComponents.CUSTOM_NAME);
