@@ -252,6 +252,10 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_PELLETS.get(), ModelTemplates.FLAT_ITEM);
         for (var cut : com.mowmaster.projectcookbook.Registry.PCAquaculture.cuts()) itemModels.generateFlatItem(cut.get(), ModelTemplates.FLAT_ITEM);
+        for (var meat : com.mowmaster.projectcookbook.Registry.PCAquaculture.creatureMeats().entrySet()) {
+            itemModels.generateFlatItem(meat.getKey().get(), ModelTemplates.FLAT_ITEM);
+            itemModels.generateFlatItem(meat.getValue().get(), ModelTemplates.FLAT_ITEM);
+        }
         for (var item : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP)) {
             itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         }

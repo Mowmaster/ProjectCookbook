@@ -72,6 +72,9 @@
     "projectcookbook:amasi": {
       "dairy": 1.0
     },
+    "projectcookbook:axolotl_meat": {
+      "protein": 1.0
+    },
     "projectcookbook:ayran": {
       "dairy": 1.0
     },
@@ -121,6 +124,9 @@
     "projectcookbook:cod_tail": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_axolotl_meat": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_bacon": {
       "protein": 1.0
     },
@@ -139,7 +145,19 @@
     "projectcookbook:cooked_cod_tail": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_dolphin_meat": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_drumstick": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_frog_legs": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_glow_squid_mantle": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_glow_squid_tentacles": {
       "protein": 1.0
     },
     "projectcookbook:cooked_ham": {
@@ -149,6 +167,9 @@
       "protein": 1.0
     },
     "projectcookbook:cooked_mutton_chop": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_nautilus_meat": {
       "protein": 1.0
     },
     "projectcookbook:cooked_pork_loin": {
@@ -176,6 +197,12 @@
       "protein": 1.0
     },
     "projectcookbook:cooked_sirloin": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_squid_mantle": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_squid_tentacles": {
       "protein": 1.0
     },
     "projectcookbook:cooked_tropical_fish_belly": {
@@ -211,6 +238,9 @@
     "projectcookbook:curds": {
       "dairy": 1.0
     },
+    "projectcookbook:dolphin_meat": {
+      "protein": 1.0
+    },
     "projectcookbook:dough_sourdough": {
       "grain": 1.0
     },
@@ -237,6 +267,15 @@
       "grain": 1.0
     },
     "projectcookbook:fried_egg": {
+      "protein": 1.0
+    },
+    "projectcookbook:frog_legs": {
+      "protein": 1.0
+    },
+    "projectcookbook:glow_squid_mantle": {
+      "protein": 1.0
+    },
+    "projectcookbook:glow_squid_tentacles": {
       "protein": 1.0
     },
     "projectcookbook:jerky": {
@@ -272,6 +311,9 @@
       "protein": 1.0
     },
     "projectcookbook:mutton_chop": {
+      "protein": 1.0
+    },
+    "projectcookbook:nautilus_meat": {
       "protein": 1.0
     },
     "projectcookbook:pickled_beetroot": {
@@ -363,6 +405,12 @@
     },
     "projectcookbook:sourdough_starter": {
       "grain": 1.0
+    },
+    "projectcookbook:squid_mantle": {
+      "protein": 1.0
+    },
+    "projectcookbook:squid_tentacles": {
+      "protein": 1.0
     },
     "projectcookbook:surstromming": {
       "protein": 1.0

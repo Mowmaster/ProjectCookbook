@@ -54,6 +54,12 @@
       },
       "seconds": 22
     },
+    "projectcookbook:axolotl_meat": {
+      "result": {
+        "id": "projectcookbook:cooked_axolotl_meat"
+      },
+      "seconds": 30
+    },
     "projectcookbook:brisket": {
       "result": {
         "id": "projectcookbook:cooked_brisket"
@@ -84,6 +90,12 @@
       },
       "seconds": 20
     },
+    "projectcookbook:dolphin_meat": {
+      "result": {
+        "id": "projectcookbook:cooked_dolphin_meat"
+      },
+      "seconds": 30
+    },
     "projectcookbook:dough_sourdough": {
       "result": {
         "id": "projectcookbook:bread_sourdough"
@@ -95,6 +107,24 @@
         "id": "projectcookbook:cooked_drumstick"
       },
       "seconds": 35
+    },
+    "projectcookbook:frog_legs": {
+      "result": {
+        "id": "projectcookbook:cooked_frog_legs"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:glow_squid_mantle": {
+      "result": {
+        "id": "projectcookbook:cooked_glow_squid_mantle"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:glow_squid_tentacles": {
+      "result": {
+        "id": "projectcookbook:cooked_glow_squid_tentacles"
+      },
+      "seconds": 30
     },
     "projectcookbook:lamb_rack": {
       "result": {
@@ -125,6 +155,12 @@
         "id": "projectcookbook:cooked_mutton_chop"
       },
       "seconds": 45
+    },
+    "projectcookbook:nautilus_meat": {
+      "result": {
+        "id": "projectcookbook:cooked_nautilus_meat"
+      },
+      "seconds": 30
     },
     "projectcookbook:pork_loin": {
       "result": {
@@ -173,6 +209,18 @@
         "id": "projectcookbook:cooked_salmon_tail"
       },
       "seconds": 20
+    },
+    "projectcookbook:squid_mantle": {
+      "result": {
+        "id": "projectcookbook:cooked_squid_mantle"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:squid_tentacles": {
+      "result": {
+        "id": "projectcookbook:cooked_squid_tentacles"
+      },
+      "seconds": 30
     },
     "projectcookbook:tropical_fish_belly": {
       "result": {

@@ -80,6 +80,10 @@
       "seconds": 120,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_axolotl_meat": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
     "projectcookbook:cooked_bacon": {
       "seconds": 120,
       "temperature": "hot"
@@ -104,8 +108,24 @@
       "seconds": 120,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_dolphin_meat": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
     "projectcookbook:cooked_drumstick": {
       "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_frog_legs": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_glow_squid_mantle": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_glow_squid_tentacles": {
+      "seconds": 120,
       "temperature": "hot"
     },
     "projectcookbook:cooked_ham": {
@@ -118,6 +138,10 @@
     },
     "projectcookbook:cooked_mutton_chop": {
       "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_nautilus_meat": {
+      "seconds": 120,
       "temperature": "hot"
     },
     "projectcookbook:cooked_pork_loin": {
@@ -154,6 +178,14 @@
     },
     "projectcookbook:cooked_sirloin": {
       "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_squid_mantle": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_squid_tentacles": {
+      "seconds": 120,
       "temperature": "hot"
     },
     "projectcookbook:cooked_tropical_fish_belly": {

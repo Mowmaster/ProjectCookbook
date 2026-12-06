@@ -1,0 +1,463 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.aquaculture.creatures.title"
+  },
+  "items": [
+    "projectcookbook:squid_mantle",
+    "projectcookbook:glow_squid_mantle",
+    "projectcookbook:dolphin_meat",
+    "projectcookbook:frog_legs",
+    "projectcookbook:axolotl_meat",
+    "projectcookbook:nautilus_meat"
+  ],
+  "order": 6,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:sand",
+    "alt": "minecraft:gravel"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:squid",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.0
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:glow_squid",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.0
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.creatures.1"
+      },
+      "ticks": 180,
+      "point": [
+        3.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 180
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.creatures.2"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.creatures.3"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.creatures.4"
+      },
+      "ticks": 180
+    },
+    {
+      "type": "idle",
+      "ticks": 180
+    }
+  ]
+}

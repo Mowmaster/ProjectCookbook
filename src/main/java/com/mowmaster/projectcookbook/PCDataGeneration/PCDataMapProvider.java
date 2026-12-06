@@ -140,6 +140,10 @@ public class PCDataMapProvider extends DataMapProvider {
         // Aquaculture: fish cuts, soups, turtle meat
         for (var cut : com.mowmaster.projectcookbook.Registry.PCAquaculture.cuts()) groups.add(cut, FoodGroups.of(PROTEIN), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT, FoodGroups.of(PROTEIN), false);
+        for (var meat : com.mowmaster.projectcookbook.Registry.PCAquaculture.creatureMeats().entrySet()) {
+            groups.add(meat.getKey(), FoodGroups.of(PROTEIN), false);
+            groups.add(meat.getValue(), FoodGroups.of(PROTEIN), false);
+        }
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT, FoodGroups.of(PROTEIN), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, FoodGroups.of(PROTEIN, 0.7F, VEGETABLE, 0.3F), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, FoodGroups.of(PROTEIN, 0.7F, VEGETABLE, 0.3F), false);
@@ -243,6 +247,7 @@ public class PCDataMapProvider extends DataMapProvider {
             }
         }
         temps.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT, ServingTemperature.hot(150), false);
+        for (var meat : com.mowmaster.projectcookbook.Registry.PCAquaculture.creatureMeats().values()) temps.add(meat, ServingTemperature.hot(120), false);
         temps.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, ServingTemperature.hot(180), false);
         temps.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, ServingTemperature.hot(180), false);
         temps.add(PCButchery.COOKED_BACON, ServingTemperature.hot(120), false);
@@ -285,6 +290,7 @@ public class PCDataMapProvider extends DataMapProvider {
             }
         }
         fry(frying, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT.get(), 35);
+        for (var meat : com.mowmaster.projectcookbook.Registry.PCAquaculture.creatureMeats().entrySet()) fry(frying, meat.getKey().get(), meat.getValue().get(), 20);
         fry(frying, PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(), 15);
         fry(frying, PCButchery.BRISKET.get(), PCButchery.COOKED_BRISKET.get(), 40);
         fry(frying, PCButchery.RIBEYE.get(), PCButchery.COOKED_RIBEYE.get(), 35);
@@ -394,6 +400,7 @@ public class PCDataMapProvider extends DataMapProvider {
             }
         }
         bake(baking, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT.get(), 50);
+        for (var meat : com.mowmaster.projectcookbook.Registry.PCAquaculture.creatureMeats().entrySet()) bake(baking, meat.getKey().get(), meat.getValue().get(), 30);
         bake(baking, PCButchery.CHICKEN_BREAST.get(), PCButchery.COOKED_CHICKEN_BREAST.get(), 35);
         bake(baking, PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get(), 35);
     }
@@ -445,6 +452,29 @@ public class PCDataMapProvider extends DataMapProvider {
                 new CutRegion("flipper", 0.3F, 0.7F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get()), 2),
                 new CutRegion("body", 0.7F, 1.0F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get(), 2), 1)),
                 3, List.of(new ItemStackTemplate(Items.BONE, 1)), List.of(), 30, 3, 1, 0.9F), false);
+
+        // Squid and glow squid: mantle, ink sacs (by its kind) and tentacles; no bleeding
+        squid(carcasses, EntityTypes.SQUID, com.mowmaster.projectcookbook.Registry.PCAquaculture.SQUID_MANTLE.get(), Items.INK_SAC, com.mowmaster.projectcookbook.Registry.PCAquaculture.SQUID_TENTACLES.get());
+        squid(carcasses, EntityTypes.GLOW_SQUID, com.mowmaster.projectcookbook.Registry.PCAquaculture.GLOW_SQUID_MANTLE.get(), Items.GLOW_INK_SAC, com.mowmaster.projectcookbook.Registry.PCAquaculture.GLOW_SQUID_TENTACLES.get());
+        // Dolphins: head, body and tail meat
+        carcasses.add(EntityTypes.DOLPHIN.builtInRegistryHolder(), new CarcassData(List.of(), List.of(
+                new CutRegion("head", 0.0F, 0.25F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.DOLPHIN_MEAT.get()), 1),
+                new CutRegion("body", 0.25F, 0.75F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.DOLPHIN_MEAT.get(), 2), 2),
+                new CutRegion("tail", 0.75F, 1.0F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.DOLPHIN_MEAT.get()), 1)),
+                3, List.of(new ItemStackTemplate(Items.BONE, 2)), List.of(Items.COD.builtInRegistryHolder()), 45, 3, 2, 1.4F), false);
+        // Frogs: their legs
+        carcasses.add(EntityTypes.FROG.builtInRegistryHolder(), new CarcassData(List.of(), List.of(
+                new CutRegion("body", 0.0F, 0.5F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.FROG_LEGS.get()), 1),
+                new CutRegion("legs", 0.5F, 1.0F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.FROG_LEGS.get()), 2)),
+                2, List.of(), List.of(), 10, 1, 0, 0.5F), false);
+        // Axolotls
+        carcasses.add(EntityTypes.AXOLOTL.builtInRegistryHolder(), new CarcassData(List.of(), List.of(
+                new CutRegion("body", 0.0F, 1.0F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.AXOLOTL_MEAT.get()), 2)),
+                2, List.of(), List.of(), 10, 1, 0, 0.6F), false);
+        // Nautiluses: the shell when it's opened up, and the meat inside
+        carcasses.add(EntityTypes.NAUTILUS.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.NAUTILUS_SHELL, 1)), List.of(
+                new CutRegion("body", 0.0F, 1.0F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.NAUTILUS_MEAT.get()), 3)),
+                2, List.of(), List.of(Items.NAUTILUS_SHELL.builtInRegistryHolder()), 0, 2, 0, 0.9F), false);
 
         var babies = builder(PCDataMaps.BABY_CARCASSES);
         CarcassData calf = new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 1), new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.RENNET.get(), 1)), List.of(
@@ -574,13 +604,21 @@ public class PCDataMapProvider extends DataMapProvider {
         livestock.add(EntityTypes.TROPICAL_FISH.builtInRegistryHolder(), new LivestockData(12, 6), false);
         livestock.add(EntityTypes.PUFFERFISH.builtInRegistryHolder(), new LivestockData(4, 6), false);
         livestock.add(EntityTypes.TURTLE.builtInRegistryHolder(), new LivestockData(8, 8), false);
+        livestock.add(EntityTypes.TADPOLE.builtInRegistryHolder(), new LivestockData(16, 4), false);
+        livestock.add(EntityTypes.SQUID.builtInRegistryHolder(), new LivestockData(8, 8), false);
+        livestock.add(EntityTypes.GLOW_SQUID.builtInRegistryHolder(), new LivestockData(8, 8), false);
+        livestock.add(EntityTypes.DOLPHIN.builtInRegistryHolder(), new LivestockData(4, 12), false);
+        livestock.add(EntityTypes.FROG.builtInRegistryHolder(), new LivestockData(8, 6), false);
+        livestock.add(EntityTypes.AXOLOTL.builtInRegistryHolder(), new LivestockData(6, 6), false);
+        livestock.add(EntityTypes.NAUTILUS.builtInRegistryHolder(), new LivestockData(4, 8), false);
 
         var fattening = builder(PCDataMaps.FATTENING_FEEDS);
         fattening.add(PCHusbandry.FATTENING_GRAIN_MIX, new FatteningFeed(List.of(EntityTypes.COW, EntityTypes.MOOSHROOM, EntityTypes.SHEEP, EntityTypes.GOAT)), false);
         fattening.add(PCHusbandry.HOG_SLOP, new FatteningFeed(List.of(EntityTypes.PIG)), false);
         fattening.add(PCHusbandry.POULTRY_MASH, new FatteningFeed(List.of(EntityTypes.CHICKEN, EntityTypes.RABBIT)), false);
         fattening.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_PELLETS, new FatteningFeed(List.of(EntityTypes.COD, EntityTypes.SALMON, EntityTypes.TROPICAL_FISH,
-                EntityTypes.PUFFERFISH, EntityTypes.TURTLE)), false);
+                EntityTypes.PUFFERFISH, EntityTypes.TURTLE, EntityTypes.SQUID, EntityTypes.GLOW_SQUID, EntityTypes.DOLPHIN, EntityTypes.FROG,
+                EntityTypes.AXOLOTL, EntityTypes.NAUTILUS)), false);
     }
 
     private static final Identifier BLOOD = Identifier.fromNamespaceAndPath(PCReferences.MODID, "blood");
@@ -591,6 +629,16 @@ public class PCDataMapProvider extends DataMapProvider {
 
     private static void fry(Builder<FryingRecipe, Item> builder, Item raw, Item cooked, int seconds) {
         builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(cooked), seconds), false);
+    }
+
+    /** A squid's carcass: mantle, ink sacs and tentacles, 3 cuts; no bleeding (its ink replaces the ink sac it would drop). */
+    private static void squid(Builder<CarcassData, net.minecraft.world.entity.EntityType<?>> carcasses, net.minecraft.world.entity.EntityType<?> type,
+                              Item mantle, Item ink, Item tentacles) {
+        carcasses.add(type.builtInRegistryHolder(), new CarcassData(List.of(), List.of(
+                new CutRegion("mantle", 0.0F, 0.4F, new ItemStackTemplate(mantle), 2),
+                new CutRegion("ink", 0.4F, 0.6F, new ItemStackTemplate(ink), 2),
+                new CutRegion("tentacles", 0.6F, 1.0F, new ItemStackTemplate(tentacles), 2)),
+                3, List.of(), List.of(ink.builtInRegistryHolder()), 0, 1, 0, 1.0F), false);
     }
 
     /** A fish's carcass: head, belly, caviar, back (fillet) and tail; 2 cuts (fattening adds up to 3). */

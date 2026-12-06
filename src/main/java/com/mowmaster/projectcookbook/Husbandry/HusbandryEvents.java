@@ -132,7 +132,8 @@ public class HusbandryEvents {
     /** The skill looking after an animal trains: Apiarist for bees, Aquaculturist for fish and turtles, Ranching for the rest. */
     public static Skill skillFor(Entity animal) {
         if (animal instanceof Bee) return Skill.APIARIST;
-        if (animal instanceof net.minecraft.world.entity.animal.turtle.Turtle || animal instanceof net.minecraft.world.entity.animal.fish.AbstractFish) return Skill.AQUACULTURIST;
+        if (animal instanceof net.minecraft.world.entity.animal.fish.AbstractFish || animal instanceof net.minecraft.world.entity.animal.AgeableWaterCreature
+                || com.mowmaster.projectcookbook.Aquaculture.AquacultureEvents.isAquaticAnimal(animal)) return Skill.AQUACULTURIST;
         return Skill.RANCHING;
     }
 

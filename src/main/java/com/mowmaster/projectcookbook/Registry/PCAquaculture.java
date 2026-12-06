@@ -87,6 +87,48 @@ public class PCAquaculture {
     public static final DeferredItem<Item> TURTLE_SOUP = ITEMS.registerSimpleItem("turtle_soup", properties -> properties.stacksTo(16)
             .food(nourishes(9, 0.9F), food()).usingConvertsTo(net.minecraft.world.item.Items.BOWL).craftRemainder(net.minecraft.world.item.Items.BOWL));
 
+    // ---- Squid, glow squid, dolphins, frogs, axolotls, nautiluses ----
+
+    /** Glowing for eating glow squid: cooked brings it out for longer; quality lengthens it (QualityScaledEffects). */
+    private static net.minecraft.world.item.component.Consumable glowing(int seconds) {
+        return net.minecraft.world.item.component.Consumables.defaultFood().onConsume(com.mowmaster.projectcookbook.Food.QualityScaledEffects.of(
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, seconds * 20), 1.0F)).build();
+    }
+
+    public static final int GLOW_RAW_SECONDS = 20;
+    public static final int GLOW_COOKED_SECONDS = 60;
+
+    public static final DeferredItem<Item> SQUID_MANTLE = ITEMS.registerSimpleItem("squid_mantle", properties -> properties.food(nourishes(2, 0.2F), food()));
+    public static final DeferredItem<Item> COOKED_SQUID_MANTLE = ITEMS.registerSimpleItem("cooked_squid_mantle", properties -> properties.food(nourishes(6, 0.7F), food()));
+    public static final DeferredItem<Item> SQUID_TENTACLES = ITEMS.registerSimpleItem("squid_tentacles", properties -> properties.food(nourishes(1, 0.2F), food()));
+    public static final DeferredItem<Item> COOKED_SQUID_TENTACLES = ITEMS.registerSimpleItem("cooked_squid_tentacles", properties -> properties.food(nourishes(4, 0.6F), food()));
+    public static final DeferredItem<Item> GLOW_SQUID_MANTLE = ITEMS.registerSimpleItem("glow_squid_mantle", properties -> properties.food(nourishes(2, 0.2F), glowing(GLOW_RAW_SECONDS)));
+    public static final DeferredItem<Item> COOKED_GLOW_SQUID_MANTLE = ITEMS.registerSimpleItem("cooked_glow_squid_mantle", properties -> properties.food(nourishes(6, 0.7F), glowing(GLOW_COOKED_SECONDS)));
+    public static final DeferredItem<Item> GLOW_SQUID_TENTACLES = ITEMS.registerSimpleItem("glow_squid_tentacles", properties -> properties.food(nourishes(1, 0.2F), glowing(GLOW_RAW_SECONDS)));
+    public static final DeferredItem<Item> COOKED_GLOW_SQUID_TENTACLES = ITEMS.registerSimpleItem("cooked_glow_squid_tentacles", properties -> properties.food(nourishes(4, 0.6F), glowing(GLOW_COOKED_SECONDS)));
+    public static final DeferredItem<Item> DOLPHIN_MEAT = ITEMS.registerSimpleItem("dolphin_meat", properties -> properties.food(nourishes(3, 0.3F), food()));
+    public static final DeferredItem<Item> COOKED_DOLPHIN_MEAT = ITEMS.registerSimpleItem("cooked_dolphin_meat", properties -> properties.food(nourishes(8, 0.8F), food()));
+    public static final DeferredItem<Item> FROG_LEGS = ITEMS.registerSimpleItem("frog_legs", properties -> properties.food(nourishes(1, 0.2F), food()));
+    public static final DeferredItem<Item> COOKED_FROG_LEGS = ITEMS.registerSimpleItem("cooked_frog_legs", properties -> properties.food(nourishes(4, 0.7F), food()));
+    public static final DeferredItem<Item> AXOLOTL_MEAT = ITEMS.registerSimpleItem("axolotl_meat", properties -> properties.food(nourishes(2, 0.2F), food()));
+    public static final DeferredItem<Item> COOKED_AXOLOTL_MEAT = ITEMS.registerSimpleItem("cooked_axolotl_meat", properties -> properties.food(nourishes(5, 0.6F), food()));
+    public static final DeferredItem<Item> NAUTILUS_MEAT = ITEMS.registerSimpleItem("nautilus_meat", properties -> properties.food(nourishes(2, 0.3F), food()));
+    public static final DeferredItem<Item> COOKED_NAUTILUS_MEAT = ITEMS.registerSimpleItem("cooked_nautilus_meat", properties -> properties.food(nourishes(6, 0.7F), food()));
+
+    /** Each raw meat from the water's creatures and what it cooks into. */
+    public static java.util.Map<DeferredItem<Item>, DeferredItem<Item>> creatureMeats() {
+        java.util.Map<DeferredItem<Item>, DeferredItem<Item>> meats = new java.util.LinkedHashMap<>();
+        meats.put(SQUID_MANTLE, COOKED_SQUID_MANTLE);
+        meats.put(SQUID_TENTACLES, COOKED_SQUID_TENTACLES);
+        meats.put(GLOW_SQUID_MANTLE, COOKED_GLOW_SQUID_MANTLE);
+        meats.put(GLOW_SQUID_TENTACLES, COOKED_GLOW_SQUID_TENTACLES);
+        meats.put(DOLPHIN_MEAT, COOKED_DOLPHIN_MEAT);
+        meats.put(FROG_LEGS, COOKED_FROG_LEGS);
+        meats.put(AXOLOTL_MEAT, COOKED_AXOLOTL_MEAT);
+        meats.put(NAUTILUS_MEAT, COOKED_NAUTILUS_MEAT);
+        return meats;
+    }
+
     /** Every raw and cooked cut. */
     public static List<DeferredItem<Item>> cuts() {
         List<DeferredItem<Item>> all = new java.util.ArrayList<>();
@@ -101,6 +143,10 @@ public class PCAquaculture {
         List<DeferredItem<? extends Item>> all = new java.util.ArrayList<>(List.of(LANDING_NET, FISH_NET_ITEM, FISH_FOOD, FISH_PELLETS));
         all.addAll(cuts());
         all.addAll(List.of(FISH_HEAD_SOUP, TURTLE_MEAT, COOKED_TURTLE_MEAT, TURTLE_SOUP));
+        for (var meat : creatureMeats().entrySet()) {
+            all.add(meat.getKey());
+            all.add(meat.getValue());
+        }
         return all;
     }
 

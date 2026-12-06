@@ -176,12 +176,13 @@ public class LandingNetItem extends Item implements IReadableItem {
         if (inNet != null && inNet.entityType() != null) {
             lines.add(Component.translatable("aquaculture." + PCReferences.MODID + ".in_net", inNet.entityType().getDescription(), inNet.secondsOut(level.getGameTime()), DIES_AFTER_SECONDS).withStyle(ChatFormatting.GOLD));
         }
-        AbstractFish fish = AquacultureEvents.lookedAtFish(level, player);
+        net.minecraft.world.entity.Mob fish = AquacultureEvents.lookedAtFish(level, player);
         if (fish != null) {
             lines.addAll(AquaReadings.fish(fish));
             return ReadingPaper.of(lines);
         }
-        Animal turtle = GuideToAnimalHusbandryItem.lookedAtLivestock(level, player, found -> found instanceof Turtle);
+        // Turtles, frogs, axolotls and nautiluses: farm animals under Aquaculturist
+        Animal turtle = GuideToAnimalHusbandryItem.lookedAtLivestock(level, player, AquacultureEvents::isAquaticAnimal);
         if (turtle != null) {
             lines.addAll(GuideToAnimalHusbandryItem.describe(turtle));
             return ReadingPaper.of(lines);

@@ -1,5 +1,23 @@
 {
   "values": {
+    "minecraft:axolotl": {
+      "bleed_seconds": 10,
+      "blood_levels": 0,
+      "length": 0.6,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:axolotl_meat"
+          },
+          "from": 0.0,
+          "max_cuts": 2,
+          "name": "body",
+          "to": 1.0
+        }
+      ],
+      "skin_strokes": 1,
+      "total_cuts": 2
+    },
     "minecraft:chicken": {
       "bleed_seconds": 30,
       "length": 0.7,
@@ -165,6 +183,113 @@
       ],
       "total_cuts": 6
     },
+    "minecraft:dolphin": {
+      "bleed_seconds": 45,
+      "blood_levels": 2,
+      "leftovers": [
+        {
+          "count": 2,
+          "id": "minecraft:bone"
+        }
+      ],
+      "length": 1.4,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:dolphin_meat"
+          },
+          "from": 0.0,
+          "name": "head",
+          "to": 0.25
+        },
+        {
+          "cut": {
+            "count": 2,
+            "id": "projectcookbook:dolphin_meat"
+          },
+          "from": 0.25,
+          "max_cuts": 2,
+          "name": "body",
+          "to": 0.75
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:dolphin_meat"
+          },
+          "from": 0.75,
+          "name": "tail",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:cod"
+      ],
+      "total_cuts": 3
+    },
+    "minecraft:frog": {
+      "bleed_seconds": 10,
+      "blood_levels": 0,
+      "length": 0.5,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:frog_legs"
+          },
+          "from": 0.0,
+          "name": "body",
+          "to": 0.5
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:frog_legs"
+          },
+          "from": 0.5,
+          "max_cuts": 2,
+          "name": "legs",
+          "to": 1.0
+        }
+      ],
+      "skin_strokes": 1,
+      "total_cuts": 2
+    },
+    "minecraft:glow_squid": {
+      "bleed_seconds": 0,
+      "blood_levels": 0,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:glow_squid_mantle"
+          },
+          "from": 0.0,
+          "max_cuts": 2,
+          "name": "mantle",
+          "to": 0.4
+        },
+        {
+          "cut": {
+            "id": "minecraft:glow_ink_sac"
+          },
+          "from": 0.4,
+          "max_cuts": 2,
+          "name": "ink",
+          "to": 0.6
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:glow_squid_tentacles"
+          },
+          "from": 0.6,
+          "max_cuts": 2,
+          "name": "tentacles",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:glow_ink_sac"
+      ],
+      "skin_strokes": 1,
+      "total_cuts": 3
+    },
     "minecraft:mooshroom": {
       "blood_levels": 3,
       "leftovers": [
@@ -233,6 +358,32 @@
         }
       ],
       "total_cuts": 6
+    },
+    "minecraft:nautilus": {
+      "bleed_seconds": 0,
+      "blood_levels": 0,
+      "length": 0.9,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:nautilus_meat"
+          },
+          "from": 0.0,
+          "max_cuts": 3,
+          "name": "body",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:nautilus_shell"
+      ],
+      "skin_strokes": 2,
+      "skins": [
+        {
+          "id": "minecraft:nautilus_shell"
+        }
+      ],
+      "total_cuts": 2
     },
     "minecraft:pig": {
       "blood_levels": 3,
@@ -489,6 +640,44 @@
         }
       ],
       "total_cuts": 4
+    },
+    "minecraft:squid": {
+      "bleed_seconds": 0,
+      "blood_levels": 0,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:squid_mantle"
+          },
+          "from": 0.0,
+          "max_cuts": 2,
+          "name": "mantle",
+          "to": 0.4
+        },
+        {
+          "cut": {
+            "id": "minecraft:ink_sac"
+          },
+          "from": 0.4,
+          "max_cuts": 2,
+          "name": "ink",
+          "to": 0.6
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:squid_tentacles"
+          },
+          "from": 0.6,
+          "max_cuts": 2,
+          "name": "tentacles",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:ink_sac"
+      ],
+      "skin_strokes": 1,
+      "total_cuts": 3
     },
     "minecraft:tropical_fish": {
       "bleed_seconds": 0,

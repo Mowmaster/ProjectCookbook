@@ -14,7 +14,13 @@
         "minecraft:salmon",
         "minecraft:tropical_fish",
         "minecraft:pufferfish",
-        "minecraft:turtle"
+        "minecraft:turtle",
+        "minecraft:squid",
+        "minecraft:glow_squid",
+        "minecraft:dolphin",
+        "minecraft:frog",
+        "minecraft:axolotl",
+        "minecraft:nautilus"
       ]
     },
     "projectcookbook:hog_slop": {

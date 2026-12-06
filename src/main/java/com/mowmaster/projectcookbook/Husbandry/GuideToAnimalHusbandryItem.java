@@ -49,7 +49,7 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
         // Bees are read with a bee smoker (each skill has its own tool), not the guide
         // (and turtles with the landing net: Aquaculture)
         Animal animal = lookedAtLivestock(level, player, found -> !(found instanceof net.minecraft.world.entity.animal.bee.Bee)
-                && !(found instanceof net.minecraft.world.entity.animal.turtle.Turtle));
+                && !com.mowmaster.projectcookbook.Aquaculture.AquacultureEvents.isAquaticAnimal(found));
         if (animal == null) return ReadingPaper.of(howTo());
         return ReadingPaper.of(describe(animal));
     }

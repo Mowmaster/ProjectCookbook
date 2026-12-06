@@ -28,6 +28,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.AgeableWaterCreature;
 import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -49,8 +52,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Aquaculture: tagged fish (cod, salmon, tropical fish, pufferfish: projectcookbook:livestock) are looked after like
- * farm animals (AnimalCare), checked through the day:
+ * Aquaculture: tagged fish (cod, salmon, tropical fish, pufferfish, tadpoles), squid, glow squid and dolphins
+ * (projectcookbook:livestock) are looked after like farm animals (AnimalCare), checked through the day:
  * <ul>
  * <li>Fed once a day with fish food (fattening on fish pellets, alongside it, as other animals).</li>
  * <li>Water plants around them (corals, seagrass, kelp, sea pickles: projectcookbook:aquatic_plants) are what brushing
@@ -78,9 +81,24 @@ public final class AquacultureEvents {
     public static final TagKey<Block> AQUATIC_PLANTS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(PCReferences.MODID, "aquatic_plants"));
     public static final TagKey<EntityType<?>> FISH_PREDATORS = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(PCReferences.MODID, "fish_predators"));
 
-    /** A fish whose care can be tracked (projectcookbook:livestock). */
+    /**
+     * A water creature whose care is tracked here (projectcookbook:livestock): fish, and squid, glow squid and dolphins
+     * (which vanilla doesn't breed: they breed here, their young growing up as vanilla babies do).
+     */
     public static boolean isFarmFish(Entity entity) {
-        return entity instanceof AbstractFish && HusbandryEvents.livestock(entity) != null;
+        return (entity instanceof AbstractFish || entity instanceof AgeableWaterCreature) && HusbandryEvents.livestock(entity) != null;
+    }
+
+    /** Farm animals from the water, looked after by husbandry but trained (and read) under Aquaculturist. */
+    public static boolean isAquaticAnimal(Entity animal) {
+        return animal instanceof net.minecraft.world.entity.animal.turtle.Turtle || animal instanceof net.minecraft.world.entity.animal.frog.Frog
+                || animal instanceof net.minecraft.world.entity.animal.axolotl.Axolotl || animal instanceof net.minecraft.world.entity.animal.nautilus.AbstractNautilus;
+    }
+
+    /** Still growing: a young fish (FishLife), or a baby squid or dolphin. */
+    public static boolean isYoung(Entity creature) {
+        if (creature instanceof AgeableMob ageable) return ageable.isBaby();
+        return life(creature).young();
     }
 
     /** Water plants within PLANT_RADIUS of a spot. */
@@ -100,7 +118,7 @@ public final class AquacultureEvents {
 
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof AbstractFish fish) || fish.level().isClientSide()) return;
+        if (!(event.getEntity() instanceof Mob fish) || fish.level().isClientSide() || !isFarmFish(fish)) return;
         if ((fish.tickCount + fish.getId()) % CHECK_INTERVAL != 0) return;
         LivestockData data = HusbandryEvents.livestock(fish);
         AnimalCare care = HusbandryEvents.care(fish);
@@ -111,13 +129,15 @@ public final class AquacultureEvents {
         FishLife life = fish.getData(PCAttachments.FISH_LIFE);
         // Growing up (twice as fast for a while each day at full care, as other animals), and breeding
         int ticks = CHECK_INTERVAL;
-        if (life.young() && care.useGrowthBoost(CHECK_INTERVAL)) {
-            ticks *= 2;
+        if (isYoung(fish) && care.useGrowthBoost(CHECK_INTERVAL)) {
+            // (a squid or dolphin baby grows as vanilla's do: a boost ages it up)
+            if (fish instanceof AgeableMob ageable) ageable.ageUp(CHECK_INTERVAL / 20);
+            else ticks *= 2;
             if (level instanceof ServerLevel serverLevel) serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, fish.getX(), fish.getY() + fish.getBbHeight(), fish.getZ(), 2, 0.1, 0.1, 0.1, 0.0);
         }
         boolean wasYoung = life.young(), wasInLove = life.inLove(), wasCooling = life.cooldownLeft() > 0;
         life.age(ticks);
-        if (wasYoung) setScale(fish, life.scale());
+        if (wasYoung && fish instanceof AbstractFish young) setScale(young, life.scale());
         if (wasYoung || wasInLove != life.inLove() || wasCooling != life.cooldownLeft() > 0) fish.syncData(PCAttachments.FISH_LIFE);
         if (life.inLove() && level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.HEART, fish.getX(), fish.getY() + fish.getBbHeight(), fish.getZ(), 1, 0.1, 0.1, 0.1, 0.0);
@@ -130,7 +150,7 @@ public final class AquacultureEvents {
         int now = 0;
         // Hardy (large-bodied) breeds take half as many again before they feel crowded
         int crowdLimit = trait == AnimalTrait.HARDY ? data.crowdLimit() * 3 / 2 : data.crowdLimit();
-        if (level.getEntitiesOfClass(AbstractFish.class, fish.getBoundingBox().inflate(data.crowdRadius()), other -> other.getType() == fish.getType()).size() > crowdLimit) {
+        if (level.getEntitiesOfClass(Mob.class, fish.getBoundingBox().inflate(data.crowdRadius()), other -> other.getType() == fish.getType()).size() > crowdLimit) {
             now |= AnimalCare.NOW_CROWDED;
         }
         // Out of the water: frightening
@@ -167,7 +187,7 @@ public final class AquacultureEvents {
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getTarget() instanceof AbstractFish fish) || !isFarmFish(fish)) return;
+        if (!(event.getTarget() instanceof Mob fish) || !isFarmFish(fish)) return;
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         Level level = event.getLevel();
@@ -203,7 +223,8 @@ public final class AquacultureEvents {
         if (stack.is(PCAquaculture.FISH_FOOD.get())) {
             event.setCanceled(true);
             FishLife life = fish.getData(PCAttachments.FISH_LIFE);
-            boolean breeds = life.canBreed() && care.care() >= BREED_MIN_CARE;
+            // (tadpoles don't spawn: they grow into frogs, which breed as vanilla's do)
+            boolean breeds = life.canBreed() && !isYoung(fish) && !(fish instanceof net.minecraft.world.entity.animal.frog.Tadpole) && care.care() >= BREED_MIN_CARE;
             if (care.fedToday() && !breeds) {
                 if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(key + (life.inLove() ? "in_love" : "already_fed")));
                 event.setCancellationResult(InteractionResult.FAIL);
@@ -235,7 +256,7 @@ public final class AquacultureEvents {
         if (fattening != null && fattening.feeds(fish.getType())) {
             event.setCanceled(true);
             String hkey = "husbandry." + PCReferences.MODID + ".";
-            String problem = fish.getData(PCAttachments.FISH_LIFE).young() ? "too_young" : care.care() < AnimalCare.FATTEN_MIN_CARE ? "too_unhappy" : care.fattenedToday() ? "already_fattened" : null;
+            String problem = isYoung(fish) ? "too_young" : care.care() < AnimalCare.FATTEN_MIN_CARE ? "too_unhappy" : care.fattenedToday() ? "already_fattened" : null;
             if (problem != null) {
                 if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(hkey + problem, AnimalCare.FATTEN_MIN_CARE));
                 event.setCancellationResult(InteractionResult.FAIL);
@@ -259,13 +280,13 @@ public final class AquacultureEvents {
         }
 
         // A water bucket: as vanilla, but the bucket keeps its care
-        if (stack.is(Items.WATER_BUCKET) && fish.isAlive()) {
+        if (stack.is(Items.WATER_BUCKET) && fish.isAlive() && fish instanceof AbstractFish bucketable) {
             event.setCanceled(true);
             if (level instanceof ServerLevel server) {
-                ItemStack bucket = bucketOf(fish);
+                ItemStack bucket = bucketOf(bucketable);
                 stack.consume(1, player);
                 if (!player.getInventory().add(bucket)) player.spawnAtLocation(server, bucket);
-                server.playSound(null, fish.getX(), fish.getY(), fish.getZ(), fish.getPickupSound(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+                server.playSound(null, fish.getX(), fish.getY(), fish.getZ(), bucketable.getPickupSound(), SoundSource.NEUTRAL, 1.0F, 1.0F);
                 fish.discard();
             }
             event.setCancellationResult(InteractionResult.SUCCESS);
@@ -294,8 +315,8 @@ public final class AquacultureEvents {
     }
 
     /** A fish ready to spawn finds another of its kind that's ready too, close by: they have a young fish. */
-    private static void tryMate(ServerLevel level, AbstractFish fish, AnimalCare care, FishLife life) {
-        for (AbstractFish mate : level.getEntitiesOfClass(AbstractFish.class, fish.getBoundingBox().inflate(MATE_RANGE),
+    private static void tryMate(ServerLevel level, Mob fish, AnimalCare care, FishLife life) {
+        for (Mob mate : level.getEntitiesOfClass(Mob.class, fish.getBoundingBox().inflate(MATE_RANGE),
                 other -> other != fish && other.getType() == fish.getType() && other.isAlive() && life(other).inLove())) {
             AnimalCare mateCare = HusbandryEvents.care(mate);
             if (mateCare == null) continue;
@@ -308,9 +329,9 @@ public final class AquacultureEvents {
         }
     }
 
-    private static void spawnYoung(ServerLevel level, AbstractFish parentA, AnimalCare careA, AbstractFish parentB, AnimalCare careB) {
+    private static void spawnYoung(ServerLevel level, Mob parentA, AnimalCare careA, Mob parentB, AnimalCare careB) {
         Entity made = parentA.getType().create(level, net.minecraft.world.entity.EntitySpawnReason.BREEDING);
-        if (!(made instanceof AbstractFish young)) return;
+        if (!(made instanceof Mob young)) return;
         var random = level.getRandom();
         young.snapTo((parentA.getX() + parentB.getX()) / 2, (parentA.getY() + parentB.getY()) / 2, (parentA.getZ() + parentB.getZ()) / 2, random.nextFloat() * 360.0F, 0.0F);
         // A tropical fish takes one parent's pattern, and a colour from each (now and then swapped, or new)
@@ -330,8 +351,13 @@ public final class AquacultureEvents {
         var size = (random.nextBoolean() ? parentA : parentB).get(net.minecraft.core.component.DataComponents.SALMON_SIZE);
         if (size != null) young.setComponent(net.minecraft.core.component.DataComponents.SALMON_SIZE, size);
         HusbandryEvents.inherit(young, parentA, careA, parentB, careB);
-        life(young).hatch();
-        setScale(young, life(young).scale());
+        if (young instanceof AgeableMob ageable) {
+            // A squid or dolphin: a vanilla baby
+            ageable.setBaby(true);
+        } else if (young instanceof AbstractFish fishYoung) {
+            life(young).hatch();
+            setScale(fishYoung, life(young).scale());
+        }
         young.setPersistenceRequired();
         level.addFreshEntity(young);
         young.syncData(PCAttachments.ANIMAL_CARE);
@@ -411,13 +437,29 @@ public final class AquacultureEvents {
         }
     }
 
-    /** The farm fish (tagged or not) a player's looking at, for the landing net. */
-    public static @Nullable AbstractFish lookedAtFish(Level level, Player player) {
+    // ---- A tagged tadpole grows into a frog: its care comes with it ----
+
+    @SubscribeEvent
+    public static void onConvert(net.neoforged.neoforge.event.entity.living.LivingConversionEvent.Post event) {
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.animal.frog.Tadpole tadpole) || tadpole.level().isClientSide()) return;
+        AnimalCare care = HusbandryEvents.care(tadpole);
+        if (care == null) return;
+        Entity frog = event.getOutcome();
+        AnimalCare.CODEC.codec().encodeStart(NbtOps.INSTANCE, care).result()
+                .flatMap(tag -> AnimalCare.CODEC.codec().parse(NbtOps.INSTANCE, tag).result())
+                .ifPresent(copy -> {
+                    frog.setData(PCAttachments.ANIMAL_CARE, copy);
+                    frog.syncData(PCAttachments.ANIMAL_CARE);
+                });
+    }
+
+    /** The farm fish, squid or dolphin (tagged or not) a player's looking at, for the landing net. */
+    public static @Nullable Mob lookedAtFish(Level level, Player player) {
         double reach = player.entityInteractionRange();
         var eye = player.getEyePosition();
         var end = eye.add(player.getViewVector(1.0F).scale(reach));
         var area = player.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1.0);
         var hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(player, eye, end, area, entity -> isFarmFish(entity), reach * reach);
-        return hit != null && hit.getEntity() instanceof AbstractFish fish ? fish : null;
+        return hit != null && hit.getEntity() instanceof Mob fish ? fish : null;
     }
 }

@@ -28,7 +28,7 @@ public final class AquaReadings {
         return Component.translatable(HKEY + key, args);
     }
 
-    public static List<Component> fish(AbstractFish fish) {
+    public static List<Component> fish(net.minecraft.world.entity.Mob fish) {
         List<Component> lines = new ArrayList<>();
         lines.add(fish.getName().copy().withStyle(ChatFormatting.BOLD));
         AnimalCare care = HusbandryEvents.care(fish);
@@ -67,8 +67,8 @@ public final class AquaReadings {
         // Growing up, or fattening
         FishLife life = AquacultureEvents.life(fish);
         lines.add(Component.empty());
-        if (life.young()) {
-            int seconds = life.growLeft() / 20;
+        if (AquacultureEvents.isYoung(fish)) {
+            int seconds = fish instanceof net.minecraft.world.entity.AgeableMob ageable ? -ageable.getAge() / 20 : life.growLeft() / 20;
             lines.add(line("young", String.format("%d:%02d", seconds / 60, seconds % 60)).withStyle(ChatFormatting.DARK_GREEN));
         } else {
             lines.add(hline("fatness", HangingCarcassEntity.fatnessDots(care.fatness())).withStyle(ChatFormatting.GOLD));
@@ -82,7 +82,7 @@ public final class AquaReadings {
         lines.add(Component.empty());
         if (life.inLove()) lines.add(line("ready_to_spawn").withStyle(ChatFormatting.LIGHT_PURPLE));
         else if (life.cooldownLeft() > 0) lines.add(line("spawned", life.cooldownLeft() / 20).withStyle(ChatFormatting.GRAY));
-        else if (!life.young()) lines.add(care.care() >= AquacultureEvents.BREED_MIN_CARE
+        else if (!AquacultureEvents.isYoung(fish)) lines.add(care.care() >= AquacultureEvents.BREED_MIN_CARE
                 ? line("can_spawn").withStyle(ChatFormatting.GRAY)
                 : line("spawn_needs_care", AquacultureEvents.BREED_MIN_CARE).withStyle(ChatFormatting.GRAY));
         var pattern = fish.get(net.minecraft.core.component.DataComponents.TROPICAL_FISH_PATTERN);
@@ -112,7 +112,7 @@ public final class AquaReadings {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("item." + PCReferences.MODID + ".landing_net").withStyle(ChatFormatting.BOLD));
         lines.add(line("look").withStyle(ChatFormatting.GRAY));
-        for (String topic : new String[] {"tag", "feed", "plants", "stress", "nets", "breed", "tropical", "net", "butcher", "turtles"}) {
+        for (String topic : new String[] {"tag", "feed", "plants", "stress", "nets", "breed", "tropical", "net", "butcher", "turtles", "creatures"}) {
             lines.add(line("how." + topic));
         }
         return lines;

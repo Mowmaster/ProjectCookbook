@@ -1,5 +1,9 @@
 {
   "values": {
+    "minecraft:axolotl": {
+      "crowd_limit": 6,
+      "crowd_radius": 6
+    },
     "minecraft:bee": {
       "crowd_limit": 24
     },
@@ -12,10 +16,21 @@
       "crowd_radius": 6
     },
     "minecraft:cow": {},
+    "minecraft:dolphin": {
+      "crowd_limit": 4,
+      "crowd_radius": 12
+    },
+    "minecraft:frog": {
+      "crowd_radius": 6
+    },
+    "minecraft:glow_squid": {},
     "minecraft:goat": {
       "crowd_limit": 6
     },
     "minecraft:mooshroom": {},
+    "minecraft:nautilus": {
+      "crowd_limit": 4
+    },
     "minecraft:pig": {},
     "minecraft:pufferfish": {
       "crowd_limit": 4,
@@ -30,6 +45,11 @@
     },
     "minecraft:sheep": {
       "crowd_limit": 10
+    },
+    "minecraft:squid": {},
+    "minecraft:tadpole": {
+      "crowd_limit": 16,
+      "crowd_radius": 4
     },
     "minecraft:tropical_fish": {
       "crowd_limit": 12,
