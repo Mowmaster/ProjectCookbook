@@ -456,11 +456,11 @@
       "text": {
         "translate": "guide.projectcookbook.aquaculture.fishing.5"
       },
-      "ticks": 200
+      "ticks": 220
     },
     {
       "type": "idle",
-      "ticks": 200
+      "ticks": 220
     },
     {
       "type": "show",

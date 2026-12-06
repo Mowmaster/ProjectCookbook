@@ -6,32 +6,31 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * How a hooked fish fights (FishFight): how hard it pulls (aggression, 0 to 1) and in what pattern. While it pulls,
- * reeling builds tension faster and brings it in slower; with the line slack, a pulling fish swims off with it.
+ * How a hooked fish moves up and down the bar in the reeling minigame (FishFight): it always slides toward where it's
+ * heading, never jumps, but how far it goes, how fast, and how often it changes its mind differ by fish.
  */
 public enum FishProfile {
-    /** Cod: a steady, even pull that swells and eases. */
-    COD(0.35F, Pattern.STEADY),
-    /** Salmon: strong runs now and then, calm between. */
-    SALMON(0.6F, Pattern.SURGES),
-    /** Tropical fish: darts every which way. */
-    TROPICAL(0.45F, Pattern.ERRATIC),
-    /** Pufferfish: sudden hard bursts. */
-    PUFFER(0.75F, Pattern.BURSTS),
+    /** Cod: drifts gently, a short way at a time. */
+    COD(Pattern.STEADY, 0.006F),
+    /** Salmon: calm, then strong runs right across the bar. */
+    SALMON(Pattern.SURGES, 0.006F),
+    /** Tropical fish: darts every which way, often. */
+    TROPICAL(Pattern.ERRATIC, 0.011F),
+    /** Pufferfish: sits nearly still, then bursts away fast. */
+    PUFFER(Pattern.BURSTS, 0.003F),
     /** Anything else that bites (other mods' fish). */
-    OTHER(0.4F, Pattern.STEADY);
+    OTHER(Pattern.STEADY, 0.007F);
 
     public enum Pattern { STEADY, SURGES, ERRATIC, BURSTS }
 
-    private final float aggression;
     private final Pattern pattern;
+    private final float cruise;
 
-    FishProfile(float aggression, Pattern pattern) {
-        this.aggression = aggression;
+    FishProfile(Pattern pattern, float cruise) {
         this.pattern = pattern;
+        this.cruise = cruise;
     }
 
-    public float aggression() { return aggression; }
     public Pattern pattern() { return pattern; }
 
     public static FishProfile of(ItemStack caught) {
@@ -42,13 +41,27 @@ public enum FishProfile {
         return OTHER;
     }
 
-    /** How hard it pulls this tick (0 to 1), from the last pull and the fight's tick count. */
-    public float pull(float last, int tick, RandomSource random) {
+    /** Where it heads next, and how fast it'll slide there (a share of the bar a tick). */
+    public float[] nextMove(float pos, RandomSource random) {
         return switch (pattern) {
-            case STEADY -> aggression * (0.6F + 0.4F * Mth.sin(tick / 20.0F));
-            case SURGES -> (tick % 80) < 25 ? aggression : aggression * 0.3F;
-            case ERRATIC -> Mth.clamp(last + (random.nextFloat() - 0.5F) * 0.3F, 0.05F, aggression);
-            case BURSTS -> last > aggression * 0.5F && random.nextFloat() < 0.88F ? last : random.nextFloat() < 0.04F ? 1.0F : aggression * 0.2F;
+            case STEADY -> new float[] {Mth.clamp(pos + (random.nextFloat() - 0.5F) * 0.5F, 0.0F, 1.0F), cruise};
+            case SURGES -> random.nextFloat() < 0.35F
+                    ? new float[] {pos < 0.5F ? 0.75F + random.nextFloat() * 0.25F : random.nextFloat() * 0.25F, cruise * 3.0F}
+                    : new float[] {Mth.clamp(pos + (random.nextFloat() - 0.5F) * 0.3F, 0.0F, 1.0F), cruise};
+            case ERRATIC -> new float[] {random.nextFloat(), cruise * (0.7F + random.nextFloat() * 0.8F)};
+            case BURSTS -> random.nextFloat() < 0.3F
+                    ? new float[] {pos < 0.5F ? 0.7F + random.nextFloat() * 0.3F : random.nextFloat() * 0.3F, cruise * 9.0F}
+                    : new float[] {Mth.clamp(pos + (random.nextFloat() - 0.5F) * 0.1F, 0.0F, 1.0F), cruise};
+        };
+    }
+
+    /** Ticks before it changes its mind (if it hasn't got there yet). */
+    public int restlessness(RandomSource random) {
+        return switch (pattern) {
+            case STEADY -> 40 + random.nextInt(40);
+            case SURGES -> 30 + random.nextInt(50);
+            case ERRATIC -> 10 + random.nextInt(15);
+            case BURSTS -> 20 + random.nextInt(40);
         };
     }
 }

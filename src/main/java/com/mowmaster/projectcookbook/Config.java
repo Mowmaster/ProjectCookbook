@@ -34,6 +34,13 @@ public class Config {
             .comment("A list of items to log on common setup.")
             .defineListAllowEmpty("items", List.of("minecraft:iron_ingot"), () -> "", Config::validateItemName);
 
+    public enum HudSide { LEFT, RIGHT }
+
+    /** Which side of the crosshair the fishing minigame's bars sit (Client/FishingHud). */
+    public static final ModConfigSpec.EnumValue<HudSide> FISHING_HUD_SIDE = BUILDER
+            .comment("Which side of the crosshair the fishing minigame's bars are drawn: LEFT or RIGHT")
+            .defineEnum("fishingHudSide", HudSide.RIGHT);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

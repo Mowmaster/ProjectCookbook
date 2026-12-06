@@ -27,10 +27,10 @@ import org.jspecify.annotations.Nullable;
  * Fishing with our rods (TieredRodItem):
  * <ul>
  * <li>Bait: one used per cast, from a tackle box first, then the off hand, then the inventory.</li>
- * <li>A fish that bites isn't handed over: it's fought in (FishFight). Hold right-click to reel (tension builds,
- *     faster while it pulls); let go to give it line (tension eases, but it swims off with some). Too much tension and
- *     the line snaps; slack too long, or let it get all the way back out, and it's gone. Landed, it's alive, flopping
- *     at your feet: kill it for its carcass (with a butcher's knife) or bucket it.</li>
+ * <li>A fish that bites isn't handed over: it's fought in (FishFight). Keep it in the catch zone: hold right-click
+ *     to lift the zone, let go to let it sink. In the zone the catch meter fills; out of it, it drains, and empty, the
+ *     fish is gone. Haul the zone against the top too long and the line snaps. Landed, it's alive, flopping at your
+ *     feet: kill it for its carcass (with a butcher's knife) or bucket it.</li>
  * <li>Treasure and junk come up as vanilla's do. Higher Aquaculturist levels make fights easier.</li>
  * </ul>
  */
@@ -83,7 +83,10 @@ public final class FishingEvents {
             if (fishFor(caught) == null) continue;
             event.setCanceled(true);
             FishFight fight = player.getData(PCAttachments.FISH_FIGHT);
-            fight.start(BuiltInRegistries.ITEM.getKey(caught.getItem()), FishProfile.of(caught), event.getHookEntity().position());
+            ItemStack rodStack = player.getMainHandItem().getItem() instanceof TieredRodItem ? player.getMainHandItem() : player.getOffhandItem();
+            RodTier tier = ((TieredRodItem) rodStack.getItem()).tier();
+            float skill = Math.min(1.0F, (float) Skills.level(player, Skill.AQUACULTURIST) / Skills.MAX_LEVEL);
+            fight.start(BuiltInRegistries.ITEM.getKey(caught.getItem()), FishProfile.of(caught), event.getHookEntity().position(), tier, skill);
             player.syncData(PCAttachments.FISH_FIGHT);
             player.sendOverlayMessage(Component.translatable(KEY + "hooked"));
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_SPLASH, SoundSource.NEUTRAL, 1.0F, 1.0F);
@@ -124,8 +127,8 @@ public final class FishingEvents {
             Skills.award(player, Skill.AQUACULTURIST, 3);
             end(player, fight, "landed");
         } else {
-            if (fight.tick() % 2 == 0) player.syncData(PCAttachments.FISH_FIGHT);
-            if (reeling && fight.tick() % 6 == 0) level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 0.3F, 1.5F + fight.tension() * 0.5F);
+            player.syncData(PCAttachments.FISH_FIGHT);
+            if (reeling && fight.tick() % 6 == 0) level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 0.3F, 1.2F + fight.strain() * 0.8F);
         }
     }
 
