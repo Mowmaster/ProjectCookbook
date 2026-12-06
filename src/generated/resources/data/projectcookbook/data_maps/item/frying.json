@@ -222,6 +222,12 @@
       },
       "seconds": 15
     },
+    "projectcookbook:shark_meat": {
+      "result": {
+        "id": "projectcookbook:cooked_shark_meat"
+      },
+      "seconds": 20
+    },
     "projectcookbook:sirloin": {
       "result": {
         "id": "projectcookbook:cooked_sirloin"

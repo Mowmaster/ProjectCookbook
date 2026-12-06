@@ -57,6 +57,18 @@
       "seconds": 40,
       "servings": 3
     },
+    "projectcookbook:shark_fin_soup": {
+      "ingredients": [
+        "projectcookbook:shark_fin",
+        "projectcookbook:shark_fin",
+        [
+          "minecraft:brown_mushroom",
+          "minecraft:red_mushroom"
+        ]
+      ],
+      "seconds": 50,
+      "servings": 3
+    },
     "projectcookbook:tarhana_soup": {
       "ingredients": [
         "projectcookbook:tarhana",

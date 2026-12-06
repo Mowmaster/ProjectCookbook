@@ -21,6 +21,10 @@ public class PCEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.mowmaster.projectcookbook.Brewing.BottleEntity>> BOTTLE = ENTITIES.registerEntityType("bottle", com.mowmaster.projectcookbook.Brewing.BottleEntity::new, MobCategory.MISC,
             builder -> builder.sized(0.35F, 0.6F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noLootTable().noSummon());
 
+    /** Sharks: ocean hunters (Aquaculture/Shark), on the dolphin's body. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.mowmaster.projectcookbook.Aquaculture.Shark>> SHARK = ENTITIES.registerEntityType("shark", com.mowmaster.projectcookbook.Aquaculture.Shark::new, MobCategory.WATER_CREATURE,
+            builder -> builder.sized(1.2F, 0.7F).clientTrackingRange(10));
+
     /** Cheese wheels set down in the world (Dairy/CheeseWheelEntity), like bottles: cake-sized. */
     public static final DeferredHolder<EntityType<?>, EntityType<com.mowmaster.projectcookbook.Dairy.CheeseWheelEntity>> CHEESE_WHEEL = ENTITIES.registerEntityType("cheese_wheel", com.mowmaster.projectcookbook.Dairy.CheeseWheelEntity::new, MobCategory.MISC,
             builder -> builder.sized(0.875F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).noLootTable().noSummon());

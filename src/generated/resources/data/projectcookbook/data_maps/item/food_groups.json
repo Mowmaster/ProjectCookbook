@@ -196,6 +196,9 @@
     "projectcookbook:cooked_salmon_tail": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_shark_meat": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_sirloin": {
       "protein": 1.0
     },
@@ -402,6 +405,13 @@
     },
     "projectcookbook:seaweed_snacks": {
       "vegetable": 1.0
+    },
+    "projectcookbook:shark_fin_soup": {
+      "protein": 0.7,
+      "vegetable": 0.3
+    },
+    "projectcookbook:shark_meat": {
+      "protein": 1.0
     },
     "projectcookbook:sirloin": {
       "protein": 1.0

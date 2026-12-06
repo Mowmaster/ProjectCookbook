@@ -176,6 +176,10 @@
       "seconds": 120,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_shark_meat": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
     "projectcookbook:cooked_sirloin": {
       "seconds": 150,
       "temperature": "hot"
@@ -230,6 +234,10 @@
     },
     "projectcookbook:roast_leg_of_mutton": {
       "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:shark_fin_soup": {
+      "seconds": 180,
       "temperature": "hot"
     },
     "projectcookbook:turtle_soup": {

@@ -144,6 +144,17 @@ public class PCAquaculture {
     /** Sea pickles pickled in vinegar (yes, really). */
     public static final DeferredItem<Item> PICKLED_SEA_PICKLES = ITEMS.registerSimpleItem("pickled_sea_pickles", properties -> properties.food(nourishes(3, 0.4F), food()));
 
+    // ---- Sharks ----
+
+    public static final DeferredItem<Item> SHARK_MEAT = ITEMS.registerSimpleItem("shark_meat", properties -> properties.food(nourishes(3, 0.3F), food()));
+    public static final DeferredItem<Item> COOKED_SHARK_MEAT = ITEMS.registerSimpleItem("cooked_shark_meat", properties -> properties.food(nourishes(8, 0.8F), food()));
+    /** For shark fin soup. */
+    public static final DeferredItem<Item> SHARK_FIN = ITEMS.registerSimpleItem("shark_fin");
+    public static final DeferredItem<Item> SHARK_FIN_SOUP = ITEMS.registerSimpleItem("shark_fin_soup", properties -> properties.stacksTo(16)
+            .food(nourishes(10, 1.0F), food()).usingConvertsTo(net.minecraft.world.item.Items.BOWL).craftRemainder(net.minecraft.world.item.Items.BOWL));
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> SHARK_SPAWN_EGG = ITEMS.registerItem("shark_spawn_egg", net.minecraft.world.item.SpawnEggItem::new,
+            properties -> properties.spawnEgg(PCEntities.SHARK.get()));
+
     /** Each raw meat from the water's creatures and what it cooks into. */
     public static java.util.Map<DeferredItem<Item>, DeferredItem<Item>> creatureMeats() {
         java.util.Map<DeferredItem<Item>, DeferredItem<Item>> meats = new java.util.LinkedHashMap<>();
@@ -155,6 +166,7 @@ public class PCAquaculture {
         meats.put(FROG_LEGS, COOKED_FROG_LEGS);
         meats.put(AXOLOTL_MEAT, COOKED_AXOLOTL_MEAT);
         meats.put(NAUTILUS_MEAT, COOKED_NAUTILUS_MEAT);
+        meats.put(SHARK_MEAT, COOKED_SHARK_MEAT);
         return meats;
     }
 
@@ -178,7 +190,7 @@ public class PCAquaculture {
             all.add(meat.getKey());
             all.add(meat.getValue());
         }
-        all.addAll(List.of(KELP_SALAD, SEAWEED_SNACKS, PICKLED_SEA_PICKLES));
+        all.addAll(List.of(KELP_SALAD, SEAWEED_SNACKS, PICKLED_SEA_PICKLES, SHARK_FIN, SHARK_FIN_SOUP, SHARK_SPAWN_EGG));
         return all;
     }
 

@@ -148,6 +148,7 @@ public class PCDataMapProvider extends DataMapProvider {
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, FoodGroups.of(PROTEIN, 0.7F, VEGETABLE, 0.3F), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, FoodGroups.of(PROTEIN, 0.7F, VEGETABLE, 0.3F), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.KELP_SALAD, FoodGroups.of(VEGETABLE), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN_SOUP, FoodGroups.of(PROTEIN, 0.7F, VEGETABLE, 0.3F), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SEAWEED_SNACKS, FoodGroups.of(VEGETABLE), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.PICKLED_SEA_PICKLES, FoodGroups.of(VEGETABLE), false);
         for (var meat : List.of(PCButchery.RAW_BACON, PCButchery.COOKED_BACON, PCButchery.JERKY, PCButchery.SALT_PORK, PCButchery.DRIED_FISH,
@@ -253,6 +254,7 @@ public class PCDataMapProvider extends DataMapProvider {
         for (var meat : com.mowmaster.projectcookbook.Registry.PCAquaculture.creatureMeats().values()) temps.add(meat, ServingTemperature.hot(120), false);
         temps.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, ServingTemperature.hot(180), false);
         temps.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, ServingTemperature.hot(180), false);
+        temps.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN_SOUP, ServingTemperature.hot(180), false);
         temps.add(PCButchery.COOKED_BACON, ServingTemperature.hot(120), false);
         for (var cooked : List.of(PCButchery.COOKED_BRISKET, PCButchery.COOKED_RIBEYE, PCButchery.COOKED_SIRLOIN, PCButchery.COOKED_PORK_LOIN, PCButchery.COOKED_HAM,
                 PCButchery.COOKED_LAMB_RACK, PCButchery.ROAST_LEG_OF_LAMB, PCButchery.COOKED_CHICKEN_BREAST, PCButchery.COOKED_DRUMSTICK,
@@ -359,6 +361,8 @@ public class PCDataMapProvider extends DataMapProvider {
         for (var kind : com.mowmaster.projectcookbook.Aquaculture.FishKind.values()) heads.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, com.mowmaster.projectcookbook.Aquaculture.FishCut.HEAD).get());
         pot.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, new PotRecipe(List.of(Ingredient.of(heads.toArray(net.minecraft.world.level.ItemLike[]::new)),
                 Ingredient.of(heads.toArray(net.minecraft.world.level.ItemLike[]::new)), Ingredient.of(Items.KELP, Items.DRIED_KELP)), 40, 3), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN_SOUP, new PotRecipe(List.of(Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get()), Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get()),
+                Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 50, 3), false);
         pot.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, new PotRecipe(List.of(Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get()), Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get()),
                 Ingredient.of(Items.SEAGRASS)), 45, 3), false);
 
@@ -458,6 +462,14 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Young animals (projectcookbook:baby_carcasses): half the cuts, smaller and quicker to bleed and skin, and rennet
         // from the stomach (grown animals don't give it). Calves give veal, lambs lamb.
+        // Sharks: sharkskin (leather), head and body meat, and fins (dorsal, side and tail)
+        carcasses.add(com.mowmaster.projectcookbook.Registry.PCEntities.SHARK.get().builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 1)), List.of(
+                new CutRegion("head", 0.0F, 0.2F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_MEAT.get()), 1),
+                new CutRegion("fins", 0.2F, 0.5F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get()), 3),
+                new CutRegion("body", 0.5F, 0.85F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_MEAT.get(), 2), 2),
+                new CutRegion("tail", 0.85F, 1.0F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get()), 1)),
+                4, List.of(new ItemStackTemplate(Items.BONE_MEAL, 1)), List.<net.minecraft.core.Holder<Item>>of(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN), 30, 2, 2, 1.6F), false);
+
         // Fish: no bleeding or skinning to speak of (a stroke to scale it); 2 cuts, and up to 3 more from fattening.
         // Head at the bottom (0), tail at the top (1): head, belly, caviar, back (fillet), tail.
         fish(carcasses, EntityTypes.COD, com.mowmaster.projectcookbook.Aquaculture.FishKind.COD, Items.COD, Items.COOKED_COD, 0.7F);

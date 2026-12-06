@@ -783,6 +783,64 @@
         }
       ],
       "total_cuts": 3
+    },
+    "projectcookbook:shark": {
+      "bleed_seconds": 30,
+      "blood_levels": 2,
+      "leftovers": [
+        {
+          "id": "minecraft:bone_meal"
+        }
+      ],
+      "length": 1.6,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:shark_meat"
+          },
+          "from": 0.0,
+          "name": "head",
+          "to": 0.2
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:shark_fin"
+          },
+          "from": 0.2,
+          "max_cuts": 3,
+          "name": "fins",
+          "to": 0.5
+        },
+        {
+          "cut": {
+            "count": 2,
+            "id": "projectcookbook:shark_meat"
+          },
+          "from": 0.5,
+          "max_cuts": 2,
+          "name": "body",
+          "to": 0.85
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:shark_fin"
+          },
+          "from": 0.85,
+          "name": "tail",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "projectcookbook:shark_meat",
+        "projectcookbook:shark_fin"
+      ],
+      "skin_strokes": 2,
+      "skins": [
+        {
+          "id": "minecraft:leather"
+        }
+      ],
+      "total_cuts": 4
     }
   }
 }

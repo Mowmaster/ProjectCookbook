@@ -210,6 +210,12 @@
       },
       "seconds": 20
     },
+    "projectcookbook:shark_meat": {
+      "result": {
+        "id": "projectcookbook:cooked_shark_meat"
+      },
+      "seconds": 30
+    },
     "projectcookbook:squid_mantle": {
       "result": {
         "id": "projectcookbook:cooked_squid_mantle"

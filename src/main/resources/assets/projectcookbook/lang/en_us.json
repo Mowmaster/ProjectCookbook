@@ -1556,6 +1556,14 @@
   "item.projectcookbook.seaweed_snacks": "Seaweed Snacks",
   "item.projectcookbook.pickled_sea_pickles": "Pickled Sea Pickles",
   "aquaculture.projectcookbook.how.aquaponics": "Fed fish feed the water plants around them: kelp, seagrass and sea pickles grow as if bone-mealed now and then",
+  "entity.projectcookbook.shark": "Shark",
+  "item.projectcookbook.shark_meat": "Raw Shark Meat",
+  "item.projectcookbook.cooked_shark_meat": "Cooked Shark Meat",
+  "item.projectcookbook.shark_fin": "Shark Fin",
+  "item.projectcookbook.shark_fin_soup": "Shark Fin Soup",
+  "item.projectcookbook.shark_spawn_egg": "Shark Spawn Egg",
+  "cut.projectcookbook.fins": "Fins",
+  "aquaculture.projectcookbook.how.sharks": "Sharks hunt the oceans: fish, squid, and anyone swimming. They raid fish farms; nets keep them out. Butchered, they give shark fins and meat",
   "guide.projectcookbook.aquaculture.nets.title": "Fish Nets",
   "guide.projectcookbook.aquaculture.nets.1": "Fish nets: 6 string make 8.",
   "guide.projectcookbook.aquaculture.nets.2": "Fish nets hang like glass panes, joining up with each other, and sit happily in water. Water flows through; fish don't.",
@@ -1599,5 +1607,9 @@
   "guide.projectcookbook.aquaculture.sea_farming.1": "Aquaponics: a fish fed today feeds the plants around it. Now and then kelp grows taller, seagrass spreads and sea pickles multiply nearby, as if bone-mealed, and the plants keep the fish happy in turn.",
   "guide.projectcookbook.aquaculture.sea_farming.2": "Kelp salad: two kelp dressed with any vinegar, in a bowl.",
   "guide.projectcookbook.aquaculture.sea_farming.3": "Seaweed snacks: three dried kelp, salt and cooking oil make 4.",
-  "guide.projectcookbook.aquaculture.sea_farming.4": "Sea pickles pickle in vinegar (in a jar, as other pickles); kelp ferments in brine."
+  "guide.projectcookbook.aquaculture.sea_farming.4": "Sea pickles pickle in vinegar (in a jar, as other pickles); kelp ferments in brine.",
+  "guide.projectcookbook.aquaculture.sharks.title": "Sharks",
+  "guide.projectcookbook.aquaculture.sharks.1": "Sharks hunt the oceans: fish, squid, and anyone swimming nearby (not those on land or in a boat). They breathe water, and never come up for air.",
+  "guide.projectcookbook.aquaculture.sharks.2": "A shark near your fish farm frightens your fish, and hunts them: fish nets keep sharks out as well as fish in.",
+  "guide.projectcookbook.aquaculture.sharks.3": "Kill one with a butcher's knife for its carcass: sharkskin (leather), shark meat from its head and body, and shark fins (its back, sides and tail). Two fins and a mushroom in a pot make shark fin soup."
 }

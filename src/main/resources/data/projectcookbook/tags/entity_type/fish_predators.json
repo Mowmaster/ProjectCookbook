@@ -16,6 +16,7 @@
     "minecraft:polar_bear",
     "minecraft:drowned",
     "minecraft:guardian",
-    "minecraft:elder_guardian"
+    "minecraft:elder_guardian",
+    "projectcookbook:shark"
   ]
 }
