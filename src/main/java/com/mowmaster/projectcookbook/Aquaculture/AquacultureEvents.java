@@ -107,13 +107,30 @@ public final class AquacultureEvents {
         if (data == null || care == null) return;
 
         Level level = fish.level();
-        AnimalTrait trait = AnimalTrait.NONE;
+        AnimalTrait trait = HusbandryEvents.trait(fish);
+        FishLife life = fish.getData(PCAttachments.FISH_LIFE);
+        // Growing up (twice as fast for a while each day at full care, as other animals), and breeding
+        int ticks = CHECK_INTERVAL;
+        if (life.young() && care.useGrowthBoost(CHECK_INTERVAL)) {
+            ticks *= 2;
+            if (level instanceof ServerLevel serverLevel) serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, fish.getX(), fish.getY() + fish.getBbHeight(), fish.getZ(), 2, 0.1, 0.1, 0.1, 0.0);
+        }
+        boolean wasYoung = life.young(), wasInLove = life.inLove(), wasCooling = life.cooldownLeft() > 0;
+        life.age(ticks);
+        if (wasYoung) setScale(fish, life.scale());
+        if (wasYoung || wasInLove != life.inLove() || wasCooling != life.cooldownLeft() > 0) fish.syncData(PCAttachments.FISH_LIFE);
+        if (life.inLove() && level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.HEART, fish.getX(), fish.getY() + fish.getBbHeight(), fish.getZ(), 1, 0.1, 0.1, 0.1, 0.0);
+            tryMate(serverLevel, fish, care, life);
+        }
         long day = level.getOverworldClockTime() / TICKS_PER_DAY;
         boolean changed = care.rollGenetics(fish.getRandom());
         int stressBefore = care.stress();
 
         int now = 0;
-        if (level.getEntitiesOfClass(AbstractFish.class, fish.getBoundingBox().inflate(data.crowdRadius()), other -> other.getType() == fish.getType()).size() > data.crowdLimit()) {
+        // Hardy (large-bodied) breeds take half as many again before they feel crowded
+        int crowdLimit = trait == AnimalTrait.HARDY ? data.crowdLimit() * 3 / 2 : data.crowdLimit();
+        if (level.getEntitiesOfClass(AbstractFish.class, fish.getBoundingBox().inflate(data.crowdRadius()), other -> other.getType() == fish.getType()).size() > crowdLimit) {
             now |= AnimalCare.NOW_CROWDED;
         }
         // Out of the water: frightening
@@ -125,7 +142,7 @@ public final class AquacultureEvents {
                 other -> isThreat(other) && (other.distanceToSqr(fish) < CLOSE_THREAT * CLOSE_THREAT || fish.hasLineOfSight(other))).isEmpty();
         if (threat) {
             now |= AnimalCare.NOW_THREATENED;
-            care.addStress(THREAT_STRESS);
+            care.addStress(trait == AnimalTrait.CALM ? THREAT_STRESS / 2 : THREAT_STRESS);
         }
         // Plants about make its day (as brushing does a cow's)
         if (!care.brushedToday() && fish.isInWater() && plantsAround(level, fish.blockPosition()) >= PLANTS_HAPPY) {
@@ -182,18 +199,28 @@ public final class AquacultureEvents {
         }
         if (care == null) return;
 
-        // Fish food: once a day
+        // Fish food: its daily feed; a grown, happy fish that's fed is ready to spawn (BREED_MIN_CARE), as other animals
         if (stack.is(PCAquaculture.FISH_FOOD.get())) {
             event.setCanceled(true);
-            if (care.fedToday()) {
-                if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(key + "already_fed"));
+            FishLife life = fish.getData(PCAttachments.FISH_LIFE);
+            boolean breeds = life.canBreed() && care.care() >= BREED_MIN_CARE;
+            if (care.fedToday() && !breeds) {
+                if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(key + (life.inLove() ? "in_love" : "already_fed")));
                 event.setCancellationResult(InteractionResult.FAIL);
                 return;
             }
             if (level instanceof ServerLevel server) {
-                care.feed(QualityHelper.getLevel(stack));
+                if (!care.fedToday()) {
+                    care.feed(QualityHelper.getLevel(stack));
+                    Skills.award(player, Skill.AQUACULTURIST, 2);
+                }
+                if (breeds) {
+                    life.fallInLove();
+                    fish.syncData(PCAttachments.FISH_LIFE);
+                    BREEDER.put(fish.getUUID(), player.getUUID());
+                    server.sendParticles(ParticleTypes.HEART, fish.getX(), fish.getY() + fish.getBbHeight(), fish.getZ(), 3, 0.2, 0.2, 0.2, 0.0);
+                }
                 fish.syncData(PCAttachments.ANIMAL_CARE);
-                Skills.award(player, Skill.AQUACULTURIST, 2);
                 stack.consume(1, player);
                 server.playSound(null, fish.getX(), fish.getY(), fish.getZ(), SoundEvents.FISH_SWIM, SoundSource.NEUTRAL, 1.0F, 1.2F);
                 server.sendParticles(ParticleTypes.HAPPY_VILLAGER, fish.getX(), fish.getY() + fish.getBbHeight(), fish.getZ(), 4, 0.2, 0.2, 0.2, 0.0);
@@ -208,7 +235,7 @@ public final class AquacultureEvents {
         if (fattening != null && fattening.feeds(fish.getType())) {
             event.setCanceled(true);
             String hkey = "husbandry." + PCReferences.MODID + ".";
-            String problem = care.care() < AnimalCare.FATTEN_MIN_CARE ? "too_unhappy" : care.fattenedToday() ? "already_fattened" : null;
+            String problem = fish.getData(PCAttachments.FISH_LIFE).young() ? "too_young" : care.care() < AnimalCare.FATTEN_MIN_CARE ? "too_unhappy" : care.fattenedToday() ? "already_fattened" : null;
             if (problem != null) {
                 if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(hkey + problem, AnimalCare.FATTEN_MIN_CARE));
                 event.setCancellationResult(InteractionResult.FAIL);
@@ -245,26 +272,110 @@ public final class AquacultureEvents {
         }
     }
 
-    /** A bucket of this fish (as vanilla makes it), keeping its care if it's tagged. */
+    // ---- Breeding and growing ----
+
+    /** Care a fish needs to spawn when fed. */
+    public static final int BREED_MIN_CARE = 40;
+    /** How close two fish ready to spawn have to be. */
+    private static final double MATE_RANGE = 4.0;
+    /** Chance a baby tropical fish's colour comes out as neither parent's (a mutation). */
+    private static final float COLOR_MUTATION = 0.05F;
+    /** Who fed a fish ready to spawn (for the skill), by fish (server only; not saved). */
+    private static final Map<UUID, UUID> BREEDER = new HashMap<>();
+
+    public static FishLife life(Entity fish) {
+        return fish.getData(PCAttachments.FISH_LIFE);
+    }
+
+    /** Young fish swim small (the scale attribute), growing to full size. */
+    public static void setScale(AbstractFish fish, float scale) {
+        var attribute = fish.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE);
+        if (attribute != null) attribute.setBaseValue(scale);
+    }
+
+    /** A fish ready to spawn finds another of its kind that's ready too, close by: they have a young fish. */
+    private static void tryMate(ServerLevel level, AbstractFish fish, AnimalCare care, FishLife life) {
+        for (AbstractFish mate : level.getEntitiesOfClass(AbstractFish.class, fish.getBoundingBox().inflate(MATE_RANGE),
+                other -> other != fish && other.getType() == fish.getType() && other.isAlive() && life(other).inLove())) {
+            AnimalCare mateCare = HusbandryEvents.care(mate);
+            if (mateCare == null) continue;
+            spawnYoung(level, fish, care, mate, mateCare);
+            life.bred();
+            life(mate).bred();
+            fish.syncData(PCAttachments.FISH_LIFE);
+            mate.syncData(PCAttachments.FISH_LIFE);
+            return;
+        }
+    }
+
+    private static void spawnYoung(ServerLevel level, AbstractFish parentA, AnimalCare careA, AbstractFish parentB, AnimalCare careB) {
+        Entity made = parentA.getType().create(level, net.minecraft.world.entity.EntitySpawnReason.BREEDING);
+        if (!(made instanceof AbstractFish young)) return;
+        var random = level.getRandom();
+        young.snapTo((parentA.getX() + parentB.getX()) / 2, (parentA.getY() + parentB.getY()) / 2, (parentA.getZ() + parentB.getZ()) / 2, random.nextFloat() * 360.0F, 0.0F);
+        // A tropical fish takes one parent's pattern, and a colour from each (now and then swapped, or new)
+        if (young instanceof net.minecraft.world.entity.animal.fish.TropicalFish) {
+            var pattern = (random.nextBoolean() ? parentA : parentB).get(net.minecraft.core.component.DataComponents.TROPICAL_FISH_PATTERN);
+            var baseA = parentA.get(net.minecraft.core.component.DataComponents.TROPICAL_FISH_BASE_COLOR);
+            var colorB = parentB.get(net.minecraft.core.component.DataComponents.TROPICAL_FISH_PATTERN_COLOR);
+            var base = random.nextFloat() < 0.15F ? colorB : baseA;
+            var color = random.nextFloat() < 0.15F ? baseA : colorB;
+            if (random.nextFloat() < COLOR_MUTATION) base = net.minecraft.world.item.DyeColor.byId(random.nextInt(16));
+            if (random.nextFloat() < COLOR_MUTATION) color = net.minecraft.world.item.DyeColor.byId(random.nextInt(16));
+            if (pattern != null) young.setComponent(net.minecraft.core.component.DataComponents.TROPICAL_FISH_PATTERN, pattern);
+            if (base != null) young.setComponent(net.minecraft.core.component.DataComponents.TROPICAL_FISH_BASE_COLOR, base);
+            if (color != null) young.setComponent(net.minecraft.core.component.DataComponents.TROPICAL_FISH_PATTERN_COLOR, color);
+        }
+        // A salmon takes a parent's size
+        var size = (random.nextBoolean() ? parentA : parentB).get(net.minecraft.core.component.DataComponents.SALMON_SIZE);
+        if (size != null) young.setComponent(net.minecraft.core.component.DataComponents.SALMON_SIZE, size);
+        HusbandryEvents.inherit(young, parentA, careA, parentB, careB);
+        life(young).hatch();
+        setScale(young, life(young).scale());
+        young.setPersistenceRequired();
+        level.addFreshEntity(young);
+        young.syncData(PCAttachments.ANIMAL_CARE);
+        young.syncData(PCAttachments.FISH_LIFE);
+        level.sendParticles(ParticleTypes.HEART, young.getX(), young.getY(), young.getZ(), 5, 0.3, 0.3, 0.3, 0.0);
+        level.playSound(null, young.getX(), young.getY(), young.getZ(), SoundEvents.FISH_SWIM, SoundSource.NEUTRAL, 1.0F, 1.5F);
+        UUID breeder = BREEDER.remove(parentA.getUUID());
+        if (breeder == null) breeder = BREEDER.remove(parentB.getUUID());
+        else BREEDER.remove(parentB.getUUID());
+        Player player = breeder != null ? level.getPlayerByUUID(breeder) : null;
+        if (player != null) Skills.award(player, Skill.AQUACULTURIST, 5);
+    }
+
+    /** A bucket of this fish (as vanilla makes it), keeping its care (and, if it's young, its growing) if it's tagged. */
     public static ItemStack bucketOf(AbstractFish fish) {
         ItemStack bucket = fish.getBucketItemStack();
         fish.saveToBucketTag(bucket);
         AnimalCare care = HusbandryEvents.care(fish);
         if (care != null) {
-            AnimalCare.CODEC.codec().encodeStart(NbtOps.INSTANCE, care).result()
-                    .ifPresent(tag -> bucket.set(PCDataComponents.FISH_CARE.get(), (CompoundTag) tag));
+            CompoundTag saved = new CompoundTag();
+            AnimalCare.CODEC.codec().encodeStart(NbtOps.INSTANCE, care).result().ifPresent(tag -> saved.put("care", tag));
+            FishLife.CODEC.encodeStart(NbtOps.INSTANCE, life(fish)).result().ifPresent(tag -> saved.put("life", tag));
+            bucket.set(PCDataComponents.FISH_CARE.get(), saved);
         }
         return bucket;
     }
 
-    /** A care saved on a bucket, back to a fish. */
+    /** A care (and growing) saved on a bucket, back to a fish. */
     public static void restoreCare(Entity fish, CompoundTag saved) {
-        Optional<AnimalCare> care = AnimalCare.CODEC.codec().parse(NbtOps.INSTANCE, saved).result();
+        // (buckets from before growing was saved hold the care alone)
+        var careTag = saved.contains("care") ? saved.get("care") : saved;
+        Optional<AnimalCare> care = AnimalCare.CODEC.codec().parse(NbtOps.INSTANCE, careTag).result();
         care.ifPresent(found -> {
             fish.setData(PCAttachments.ANIMAL_CARE, found);
             fish.syncData(PCAttachments.ANIMAL_CARE);
             if (fish instanceof AbstractFish farmed) farmed.setPersistenceRequired();
         });
+        if (saved.contains("life")) {
+            FishLife.CODEC.parse(NbtOps.INSTANCE, saved.get("life")).result().ifPresent(found -> {
+                fish.setData(PCAttachments.FISH_LIFE, found);
+                fish.syncData(PCAttachments.FISH_LIFE);
+                if (fish instanceof AbstractFish farmed) setScale(farmed, found.scale());
+            });
+        }
     }
 
     // ---- Letting a tagged fish out of a bucket: its care comes with it ----

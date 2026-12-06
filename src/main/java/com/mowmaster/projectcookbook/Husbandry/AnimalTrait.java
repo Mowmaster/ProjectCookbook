@@ -31,6 +31,9 @@ public enum AnimalTrait {
             case "white", "white_splotched" -> HARDY;
             case "gold" -> CALM;
             case "brown", "black", "salt" -> THRIFTY;
+            // Tropical fish: small-bodied patterns are calm, large-bodied ones hardy (crowding bothers them less)
+            case "kob", "sunstreak", "snooper", "dasher", "brinely", "spotty" -> CALM;
+            case "flopper", "stripey", "glitter", "blockfish", "betty", "clayfish" -> HARDY;
             default -> NONE;
         };
     }

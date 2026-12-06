@@ -1434,7 +1434,7 @@
   "item.projectcookbook.landing_net": "Landing Net",
   "item.projectcookbook.fish_food": "Fish Food",
   "item.projectcookbook.fish_pellets": "Fish Pellets",
-  "aquaculture.projectcookbook.already_fed": "It's been fed today",
+  "aquaculture.projectcookbook.already_fed": "It's been fed today (and isn't ready to spawn)",
   "aquaculture.projectcookbook.net_full": "There's already a fish in the net",
   "aquaculture.projectcookbook.fish_died": "The fish in your net died out of the water",
   "aquaculture.projectcookbook.in_net": "In the net: %s, out of water %s s (dies at %s s)",
@@ -1455,5 +1455,16 @@
   "aquaculture.projectcookbook.how.stress": "Crowding, predators (cats, dolphins, axolotls, nautiluses, foxes, drowned, guardians) and being out of water stress them",
   "aquaculture.projectcookbook.how.nets": "Fish nets hang like panes: water passes, fish don't. Pen your fish in, with room to swim",
   "aquaculture.projectcookbook.how.net": "Right-click a fish with this net to scoop it up alive; with a bucket on you it goes into the bucket (keeping its care). Right-click a block to let a netted fish out",
-  "aquaculture.projectcookbook.how.turtles": "Turtles are looked after like other farm animals (seagrass, brushing)"
+  "aquaculture.projectcookbook.how.turtles": "Turtles are looked after like other farm animals (seagrass, brushing)",
+  "aquaculture.projectcookbook.in_love": "It's ready to spawn: bring another of its kind close",
+  "aquaculture.projectcookbook.young": "Young: grown up in %s",
+  "aquaculture.projectcookbook.ready_to_spawn": "Ready to spawn: another of its kind, ready too, close by",
+  "aquaculture.projectcookbook.spawned": "Spawned recently: ready again in %s s",
+  "aquaculture.projectcookbook.can_spawn": "Fish food makes it ready to spawn",
+  "aquaculture.projectcookbook.spawn_needs_care": "Needs care %s to spawn",
+  "aquaculture.projectcookbook.pattern": "%s: %s with %s",
+  "aquaculture.projectcookbook.trait.calm": "predators stress it half as much",
+  "aquaculture.projectcookbook.trait.hardy": "takes more company before it feels crowded",
+  "aquaculture.projectcookbook.how.breed": "Fish food makes a grown, tagged fish with care 40+ ready to spawn; two of a kind ready close together have a young fish, which grows from half size",
+  "aquaculture.projectcookbook.how.tropical": "Tropical fish: a young one takes a parent's pattern and a colour from each (now and then swapped or new). Different patterns crossbreed; small patterns are calm, large ones hardy"
 }

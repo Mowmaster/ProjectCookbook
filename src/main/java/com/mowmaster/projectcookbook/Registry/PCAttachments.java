@@ -73,6 +73,13 @@ public class PCAttachments {
                     .serialize(com.mojang.serialization.Codec.LONG.fieldOf("day"))
                     .build());
 
+    /** A farmed fish's growth and breeding (Aquaculture/FishLife). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Aquaculture.FishLife>> FISH_LIFE = ATTACHMENTS.register("fish_life",
+            () -> AttachmentType.builder(() -> new com.mowmaster.projectcookbook.Aquaculture.FishLife())
+                    .serialize(com.mowmaster.projectcookbook.Aquaculture.FishLife.CODEC.fieldOf("life"))
+                    .sync(com.mowmaster.projectcookbook.Aquaculture.FishLife.STREAM_CODEC)
+                    .build());
+
     public static void register(IEventBus eventBus) {
         ATTACHMENTS.register(eventBus);
     }

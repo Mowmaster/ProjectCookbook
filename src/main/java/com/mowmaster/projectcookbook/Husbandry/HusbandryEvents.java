@@ -112,6 +112,9 @@ public class HusbandryEvents {
         if (mooshroom != null) return mooshroom.getSerializedName();
         DyeColor sheep = animal.get(DataComponents.SHEEP_COLOR);
         if (sheep != null) return sheep.getName();
+        // A tropical fish's pattern (Aquaculture)
+        net.minecraft.world.entity.animal.fish.TropicalFish.Pattern pattern = animal.get(DataComponents.TROPICAL_FISH_PATTERN);
+        if (pattern != null) return pattern.getSerializedName();
         return null;
     }
 
@@ -383,9 +386,18 @@ public class HusbandryEvents {
         // Only a tagged pair has a tagged baby
         AnimalCare careA = care(parentA), careB = care(parentB);
         if (careA == null || careB == null) return;
+        if (event.getCausedByPlayer() != null) Skills.award(event.getCausedByPlayer(), skillFor(child), 5);
+        inherit(child, parentA, careA, parentB, careB);
+    }
+
+    /**
+     * A tagged baby's care from its tagged parents (also bred fish: Aquaculture): tagged, starting halfway between the
+     * default and its parents' care, its genetics their average give or take, lowered by inbreeding, raised by
+     * crossbreeding different breeds.
+     */
+    public static void inherit(Entity child, Mob parentA, AnimalCare careA, Mob parentB, AnimalCare careB) {
         AnimalCare baby = child.getData(PCAttachments.ANIMAL_CARE);
         baby.tag();
-        if (event.getCausedByPlayer() != null) Skills.award(event.getCausedByPlayer(), skillFor(child), 5);
         baby.setCare((AnimalCare.START + (careA.care() + careB.care()) / 2) / 2);
 
         careA.rollGenetics(parentA.getRandom());
