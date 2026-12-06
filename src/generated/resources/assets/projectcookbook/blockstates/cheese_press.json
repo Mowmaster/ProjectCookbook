@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "projectcookbook:block/cheese_press",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "projectcookbook:block/cheese_press"
+    },
+    "facing=south": {
+      "model": "projectcookbook:block/cheese_press",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectcookbook:block/cheese_press",
+      "y": 270
+    }
+  }
+}

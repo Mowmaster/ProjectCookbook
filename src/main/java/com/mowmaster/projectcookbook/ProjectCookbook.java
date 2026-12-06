@@ -60,6 +60,7 @@ public class ProjectCookbook {
         com.mowmaster.projectcookbook.Registry.PCTrees.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCBrewing.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCApiarist.register(modEventBus);
+        com.mowmaster.projectcookbook.Registry.PCDairy.register(modEventBus);
         modEventBus.addListener(SoilReadings::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Brewing.LabelItem::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Apiarist.HiveReadings::register);
@@ -84,6 +85,8 @@ public class ProjectCookbook {
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Brewing.HydrometerItem::isHeld);
         // So does holding a bee smoker (its paper shows the hive being looked at)
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Apiarist.HiveReadings::isHeld);
+        // So does holding a dairy thermometer (its paper reads a jar of milk or cream, the churn or the press)
+        ReadingSight.addCondition(com.mowmaster.projectcookbook.Dairy.DairyThermometerItem::isHeld);
         // Dispensers harvest hives and apiaries with their honey kind and some quality
         event.enqueueWork(com.mowmaster.projectcookbook.Apiarist.HiveDispensing::register);
 

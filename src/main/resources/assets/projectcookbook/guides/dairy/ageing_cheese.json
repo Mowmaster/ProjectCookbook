@@ -1,0 +1,92 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.dairy.ageing_cheese.title"
+  },
+  "items": [
+    "projectcookbook:cheese_wheel",
+    "projectcookbook:cheese_wedge",
+    "minecraft:honeycomb"
+  ],
+  "order": 5,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:spruce_planks",
+    "alt": "minecraft:oak_planks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.ageing_cheese.1"
+      },
+      "ticks": 160
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.ageing_cheese.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.ageing_cheese.3"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:cheese_wheel",
+        "minecraft:honeycomb"
+      ],
+      "result": "projectcookbook:cheese_wheel",
+      "shapeless": true,
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:cutting_board",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.ageing_cheese.4"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    }
+  ]
+}

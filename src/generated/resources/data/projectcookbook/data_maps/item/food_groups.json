@@ -69,11 +69,29 @@
     "minecraft:wheat": {
       "grain": 1.0
     },
+    "projectcookbook:amasi": {
+      "dairy": 1.0
+    },
+    "projectcookbook:ayran": {
+      "dairy": 1.0
+    },
     "projectcookbook:bread_sourdough": {
       "grain": 1.0
     },
     "projectcookbook:brisket": {
       "protein": 1.0
+    },
+    "projectcookbook:butter": {
+      "dairy": 1.0
+    },
+    "projectcookbook:buttermilk": {
+      "dairy": 1.0
+    },
+    "projectcookbook:cheese_wedge": {
+      "dairy": 1.0
+    },
+    "projectcookbook:cheese_wheel": {
+      "dairy": 1.0
     },
     "projectcookbook:chicken_breast": {
       "protein": 1.0
@@ -105,6 +123,21 @@
     "projectcookbook:cooked_sirloin": {
       "protein": 1.0
     },
+    "projectcookbook:cottage_cheese": {
+      "dairy": 1.0
+    },
+    "projectcookbook:cream": {
+      "dairy": 1.0
+    },
+    "projectcookbook:creme_fraiche": {
+      "dairy": 1.0
+    },
+    "projectcookbook:cultured_butter": {
+      "dairy": 1.0
+    },
+    "projectcookbook:curds": {
+      "dairy": 1.0
+    },
     "projectcookbook:dough_sourdough": {
       "grain": 1.0
     },
@@ -113,6 +146,9 @@
     },
     "projectcookbook:drumstick": {
       "protein": 1.0
+    },
+    "projectcookbook:filmjolk": {
+      "dairy": 1.0
     },
     "projectcookbook:flour_wheat_whole": {
       "grain": 1.0
@@ -123,8 +159,21 @@
     "projectcookbook:jerky": {
       "protein": 1.0
     },
+    "projectcookbook:kefir": {
+      "dairy": 1.0
+    },
+    "projectcookbook:kumis": {
+      "dairy": 1.0
+    },
+    "projectcookbook:labneh": {
+      "dairy": 1.0
+    },
     "projectcookbook:lamb_rack": {
       "protein": 1.0
+    },
+    "projectcookbook:lassi": {
+      "dairy": 0.7,
+      "sugar": 0.3
     },
     "projectcookbook:leg_of_lamb": {
       "protein": 1.0
@@ -134,6 +183,9 @@
     },
     "projectcookbook:pork_loin": {
       "protein": 1.0
+    },
+    "projectcookbook:quark": {
+      "dairy": 1.0
     },
     "projectcookbook:raw_bacon": {
       "protein": 1.0
@@ -153,8 +205,17 @@
     "projectcookbook:sirloin": {
       "protein": 1.0
     },
+    "projectcookbook:skyr": {
+      "dairy": 1.0
+    },
+    "projectcookbook:sour_cream": {
+      "dairy": 1.0
+    },
     "projectcookbook:sourdough_starter": {
       "grain": 1.0
+    },
+    "projectcookbook:yogurt": {
+      "dairy": 1.0
     }
   }
 }

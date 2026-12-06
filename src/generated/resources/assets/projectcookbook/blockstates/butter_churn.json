@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "projectcookbook:block/butter_churn",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "projectcookbook:block/butter_churn"
+    },
+    "facing=south": {
+      "model": "projectcookbook:block/butter_churn",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectcookbook:block/butter_churn",
+      "y": 270
+    }
+  }
+}

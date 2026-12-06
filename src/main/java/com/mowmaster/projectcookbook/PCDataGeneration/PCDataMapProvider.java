@@ -163,6 +163,20 @@ public class PCDataMapProvider extends DataMapProvider {
         add(groups, Items.HONEY_BOTTLE, FoodGroups.of(SUGAR));
         add(groups, Items.EGG, FoodGroups.of(PROTEIN));
         add(groups, Items.MILK_BUCKET, FoodGroups.of(DAIRY));
+        // Dairy
+        for (var dairy : List.of(com.mowmaster.projectcookbook.Registry.PCDairy.CREAM, com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT,
+                com.mowmaster.projectcookbook.Registry.PCDairy.SOUR_CREAM, com.mowmaster.projectcookbook.Registry.PCDairy.CREME_FRAICHE,
+                com.mowmaster.projectcookbook.Registry.PCDairy.KEFIR, com.mowmaster.projectcookbook.Registry.PCDairy.FILMJOLK,
+                com.mowmaster.projectcookbook.Registry.PCDairy.AMASI, com.mowmaster.projectcookbook.Registry.PCDairy.KUMIS,
+                com.mowmaster.projectcookbook.Registry.PCDairy.SKYR, com.mowmaster.projectcookbook.Registry.PCDairy.LABNEH,
+                com.mowmaster.projectcookbook.Registry.PCDairy.QUARK, com.mowmaster.projectcookbook.Registry.PCDairy.COTTAGE_CHEESE,
+                com.mowmaster.projectcookbook.Registry.PCDairy.CURDS, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER,
+                com.mowmaster.projectcookbook.Registry.PCDairy.CULTURED_BUTTER, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTERMILK,
+                com.mowmaster.projectcookbook.Registry.PCDairy.AYRAN, com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE)) {
+            groups.add(dairy, FoodGroups.of(DAIRY), false);
+        }
+        groups.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, FoodGroups.of(DAIRY), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCDairy.LASSI, FoodGroups.of(DAIRY, 0.7F, SUGAR, 0.3F), false);
         add(groups, Items.CAKE, FoodGroups.of(GRAIN, 0.4F, DAIRY, 0.3F, SUGAR, 0.3F));
         add(groups, Items.PUMPKIN_PIE, FoodGroups.of(VEGETABLE, 0.5F, GRAIN, 0.25F, SUGAR, 0.25F));
         add(groups, Items.MUSHROOM_STEW, FoodGroups.of(VEGETABLE));
@@ -249,6 +263,7 @@ public class PCDataMapProvider extends DataMapProvider {
         chopping.add(Items.BREAD.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
         chopping.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
         chopping.add(Items.MELON.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(Items.MELON_SLICE, 9), 3), false);
+        chopping.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE.get(), 8), 4), false);
 
         // Cooking pot: more servings than crafting the same dish by hand
         var pot = builder(PCDataMaps.POT_RECIPES);
@@ -307,7 +322,7 @@ public class PCDataMapProvider extends DataMapProvider {
         // Carcasses. Regions run from the head end (0, bottom when hanging) to the hind end (1, top); each can be cut
         // max_cuts times, but a carcass gives only total_cuts in all, so players choose.
         var carcasses = builder(PCDataMaps.CARCASSES);
-        CarcassData cow = new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 2)), List.of(
+        CarcassData cow = new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 2), new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.RENNET.get(), 1)), List.of(
                 new CutRegion("chuck", 0.0F, 0.2F, new ItemStackTemplate(Items.BEEF, 2), 2),
                 new CutRegion("brisket", 0.2F, 0.4F, new ItemStackTemplate(PCButchery.BRISKET.get()), 1),
                 new CutRegion("ribeye", 0.4F, 0.6F, new ItemStackTemplate(PCButchery.RIBEYE.get()), 2),
@@ -322,7 +337,7 @@ public class PCDataMapProvider extends DataMapProvider {
                 new CutRegion("loin", 0.55F, 0.75F, new ItemStackTemplate(PCButchery.PORK_LOIN.get()), 2),
                 new CutRegion("ham", 0.75F, 1.0F, new ItemStackTemplate(PCButchery.RAW_HAM.get()), 1)),
                 5, List.of(new ItemStackTemplate(Items.BONE, 1)), List.of(Items.COOKED_PORKCHOP.builtInRegistryHolder()), 60, 2, 3, 1.0F), false);
-        carcasses.add(EntityTypes.SHEEP.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 1)), List.of(
+        carcasses.add(EntityTypes.SHEEP.builtInRegistryHolder(), new CarcassData(List.of(new ItemStackTemplate(Items.LEATHER, 1), new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.RENNET.get(), 1)), List.of(
                 new CutRegion("shoulder", 0.0F, 0.35F, new ItemStackTemplate(Items.MUTTON, 1), 2),
                 new CutRegion("rack", 0.35F, 0.65F, new ItemStackTemplate(PCButchery.LAMB_RACK.get()), 1),
                 new CutRegion("leg", 0.65F, 1.0F, new ItemStackTemplate(PCButchery.LEG_OF_LAMB.get()), 2)),

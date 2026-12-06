@@ -334,6 +334,7 @@ public class HusbandryEvents {
         if (stack.is(Items.BUCKET) && !animal.isBaby() && (animal instanceof Cow || animal instanceof Goat)) {
             if (level instanceof ServerLevel serverLevel) {
                 ItemStack milk = Skills.cap(QualityHelper.withLevel(new ItemStack(Items.MILK_BUCKET), care.qualityLevel()), player, Skill.RANCHING);
+                if (animal instanceof Goat) milk.set(PCDataComponents.MILK_KIND.get(), com.mowmaster.projectcookbook.Dairy.MilkKind.GOAT);
                 Skills.award(player, skillFor(animal), 1);
                 stack.consume(1, player);
                 if (!player.getInventory().add(milk)) player.spawnAtLocation(serverLevel, milk);

@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "projectcookbook:item/dairy/bottle_filled",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -987428
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

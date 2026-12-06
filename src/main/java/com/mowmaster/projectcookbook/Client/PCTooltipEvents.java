@@ -216,6 +216,13 @@ public class PCTooltipEvents {
         if (stack.getItem() instanceof com.mowmaster.projectcookbook.Brewing.GlassItem && drink == null) {
             lines.addAll(com.mowmaster.projectcookbook.Brewing.GlassItem.describe(stack, 0L));
         }
+        // Dairy: whose milk, and a cheese wheel's age
+        com.mowmaster.projectcookbook.Dairy.MilkKind milkKind = stack.get(PCDataComponents.MILK_KIND.get());
+        if (milkKind != null) lines.add(Component.translatable(PREFIX + "milk_kind", milkKind.displayName()).withStyle(ChatFormatting.GRAY));
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Dairy.CheeseWheelItem) {
+            Level dairyLevel = net.minecraft.client.Minecraft.getInstance().level;
+            lines.addAll(com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.describe(stack, dairyLevel != null ? com.mowmaster.projectcookbook.Brewing.Ageing.today(dairyLevel) : 0L));
+        }
         Component honey = com.mowmaster.projectcookbook.Apiarist.FlowerHoney.describe(stack);
         if (honey != null) lines.add(honey);
         Integer hiveCapacity = stack.get(PCDataComponents.HIVE_CAPACITY.get());

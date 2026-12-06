@@ -67,6 +67,12 @@ public class PCAttachments {
                     .sync(AnimalCare.STREAM_CODEC)
                     .build());
 
+    /** The day a horse was last milked (Dairy/DairyEvents: once a day). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> MILKED_DAY = ATTACHMENTS.register("milked_day",
+            () -> AttachmentType.builder(() -> -1L)
+                    .serialize(com.mojang.serialization.Codec.LONG.fieldOf("day"))
+                    .build());
+
     public static void register(IEventBus eventBus) {
         ATTACHMENTS.register(eventBus);
     }

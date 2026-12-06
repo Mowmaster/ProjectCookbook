@@ -98,6 +98,14 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> WAXED = COMPONENTS.registerComponentType("waxed",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 
+    /** Whose milk a milk bucket, cream or curds are (Dairy/MilkKind; none is cow's). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Dairy.MilkKind>> MILK_KIND = COMPONENTS.registerComponentType("milk_kind",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC)));
+
+    /** A cheese wheel's making: its milk, the day it was pressed, salt, quality (Dairy/Cheese). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Dairy.Cheese>> CHEESE = COMPONENTS.registerComponentType("cheese",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Dairy.Cheese.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Dairy.Cheese.STREAM_CODEC));
+
     /** The flower a honey bottle's honey is from (Apiarist/FlowerHoney). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> HONEY_FLOWER = COMPONENTS.registerComponentType("honey_flower",
             builder -> builder.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));

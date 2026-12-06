@@ -1,0 +1,159 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.dairy.culturing.title"
+  },
+  "items": [
+    "projectcookbook:yogurt",
+    "projectcookbook:kefir",
+    "projectcookbook:kefir_grains",
+    "projectcookbook:filmjolk",
+    "projectcookbook:amasi",
+    "projectcookbook:kumis",
+    "projectcookbook:sour_cream",
+    "projectcookbook:creme_fraiche"
+  ],
+  "order": 1,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:spruce_planks",
+    "alt": "minecraft:oak_planks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=3]",
+      "ticks": 10,
+      "data": {
+        "stage": 7,
+        "volume": 1500,
+        "dairy": {
+          "volume": 1500,
+          "quality_sum": 3,
+          "quality_count": 1,
+          "buckets": 2
+        }
+      }
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:clay_jar[level=3]",
+      "ticks": 10,
+      "data": {
+        "stage": 7,
+        "volume": 1500,
+        "dairy": {
+          "volume": 1500,
+          "quality_sum": 3,
+          "quality_count": 1,
+          "buckets": 2
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.culturing.1"
+      },
+      "ticks": 140,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:yogurt"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.culturing.2"
+      },
+      "ticks": 180,
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 180
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.culturing.3"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.culturing.4"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.culturing.5"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.culturing.6"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    }
+  ]
+}

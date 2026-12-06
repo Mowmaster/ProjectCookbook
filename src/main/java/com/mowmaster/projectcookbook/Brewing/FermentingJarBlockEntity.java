@@ -59,7 +59,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     private static final int WATER_COLOR = 0x3F76E4;
 
     /** Malting (wheat steeping in water) and sealed (a wine resting in a clay jar) are last only so older saves keep their stages. */
-    public enum Stage { EMPTY, MIXING, PRIMARY, FRUIT, FILTERED, MALTING, SEALED }
+    public enum Stage { EMPTY, MIXING, PRIMARY, FRUIT, FILTERED, MALTING, SEALED, DAIRY }
 
     /** Days wheat steeps in water to sprout into malt. */
     public static final int MALT_DAYS = 2;
@@ -96,6 +96,8 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     /** Sugar sources from different fruits or flowers went in: no one base to name it for. */
     private boolean mixedBase;
     private long sealedAt;
+    /** Milk or cream culturing in it (Dairy/DairyBatch), instead of a brew. */
+    private com.mowmaster.projectcookbook.Dairy.@Nullable DairyBatch dairy;
 
     public FermentingJarBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.FERMENTING_JAR.get(), pos, state);
@@ -123,6 +125,43 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
 
     public int fruitCount() {
         return fruitCount;
+    }
+
+    // ---- Dairy (Dairy/DairyBatch): milk or cream culturing ----
+
+    public com.mowmaster.projectcookbook.Dairy.@Nullable DairyBatch dairy() {
+        return dairy;
+    }
+
+    /** The day clock (for dairy setting times). */
+    public long now() {
+        return clock();
+    }
+
+    /** Milk or cream can go into an empty jar, or one already holding the same, not yet cultured. */
+    public boolean canAddDairy(ItemStack stack) {
+        if (stage == Stage.EMPTY) return com.mowmaster.projectcookbook.Dairy.DairyBatch.isBase(stack);
+        return stage == Stage.DAIRY && dairy != null && dairy.canAdd(stack, room());
+    }
+
+    public void addDairy(ItemStack stack, int quality) {
+        if (dairy == null) {
+            dairy = com.mowmaster.projectcookbook.Dairy.DairyBatch.of(com.mowmaster.projectcookbook.Dairy.MilkKind.of(stack), stack.is(com.mowmaster.projectcookbook.Registry.PCDairy.CREAM.get()), clock());
+            stage = Stage.DAIRY;
+        }
+        dairy.add(stack, quality);
+        dairyChanged();
+    }
+
+    /** After changing the dairy batch: its volume shown (and an emptied batch ends). */
+    public void dairyChanged() {
+        if (dairy == null) return;
+        if (dairy.volume() <= 0) {
+            empty();
+            return;
+        }
+        volume = dairy.volume();
+        changed();
     }
 
     /** A clay jar (ClayJarBlock): rougher wine when it ferments in it, but it can seal a wine to rest. */
@@ -180,6 +219,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     }
 
     public int color() {
+        if (dairy != null) return dairy.color(clock(), isClay());
         if (drink != null) return drink.color();
         int base = kind != null ? kind.color() : WATER_COLOR;
         return fruit != null ? mix(base, fruitColor) : base;
@@ -450,6 +490,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         skins = 0;
         mixedBase = false;
         sealedAt = 0;
+        dairy = null;
         changed();
     }
 
@@ -469,7 +510,14 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         }
     }
 
-    // ---- The hydrometer's reading ----
+    // ---- The hydrometer's reading (the dairy thermometer's, for milk or cream) ----
+
+    public List<Component> dairyReadings() {
+        List<Component> lines = new ArrayList<>();
+        lines.add(getBlockState().getBlock().getName().withStyle(ChatFormatting.BOLD));
+        if (dairy != null) lines.addAll(dairy.readings(clock(), isClay()));
+        return lines;
+    }
 
     public List<Component> readings() {
         String key = "jar." + PCReferences.MODID + ".";
@@ -482,6 +530,10 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         lines.add(Component.translatable(key + "volume", volume, CAPACITY).withStyle(ChatFormatting.GRAY));
         if (kind != null) lines.add(kind.displayName().copy().withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable(key + "stage." + stage.name().toLowerCase()).withStyle(ChatFormatting.YELLOW));
+        if (stage == Stage.DAIRY && dairy != null) {
+            lines.add(Component.translatable(key + "use_thermometer").withStyle(ChatFormatting.DARK_GRAY));
+            return lines;
+        }
         if (stage == Stage.MALTING) {
             lines.add(Component.translatable(key + "malting", maltGrain, String.format("%.1f", maltDays()), MALT_DAYS).withStyle(ChatFormatting.GRAY));
             if (maltReady()) lines.add(Component.translatable(key + "malt_ready").withStyle(ChatFormatting.GREEN));
@@ -565,6 +617,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         skins = input.getIntOr("skins", 0);
         mixedBase = input.getBooleanOr("mixed_base", false);
         sealedAt = input.getLongOr("sealed_at", 0L);
+        dairy = input.read("dairy", com.mowmaster.projectcookbook.Dairy.DairyBatch.CODEC).orElse(null);
         if (level != null && level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
@@ -597,6 +650,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         output.putInt("skins", skins);
         output.putBoolean("mixed_base", mixedBase);
         output.putLong("sealed_at", sealedAt);
+        output.storeNullable("dairy", com.mowmaster.projectcookbook.Dairy.DairyBatch.CODEC, dairy);
     }
 
     @Override

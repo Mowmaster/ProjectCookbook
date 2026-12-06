@@ -47,6 +47,8 @@ public class PCRecipeSerializers {
     /** A bottle of a drink and a honeycomb: sealed with wax, it stops ageing (Recipes/WaxBottleRecipe). */
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe>> WAX_BOTTLE = SERIALIZERS.register("wax_bottle",
             () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe.STREAM_CODEC));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WaxCheeseRecipe>> WAX_CHEESE = SERIALIZERS.register("wax_cheese",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WaxCheeseRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WaxCheeseRecipe.STREAM_CODEC));
 
     /** A rocks or highball glass and a snowball: iced (Recipes/IceGlassRecipe). */
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.IceGlassRecipe>> ICE_GLASS = SERIALIZERS.register("ice_glass",

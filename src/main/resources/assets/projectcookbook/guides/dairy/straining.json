@@ -1,0 +1,126 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.dairy.straining.title"
+  },
+  "items": [
+    "projectcookbook:filter_cloth",
+    "projectcookbook:skyr",
+    "projectcookbook:labneh",
+    "projectcookbook:quark",
+    "projectcookbook:cottage_cheese",
+    "projectcookbook:curds"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:spruce_planks",
+    "alt": "minecraft:oak_planks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=3]",
+      "ticks": 10,
+      "data": {
+        "stage": 7,
+        "volume": 1500,
+        "dairy": {
+          "volume": 1500,
+          "quality_sum": 3,
+          "quality_count": 1,
+          "buckets": 2,
+          "culture": "yogurt"
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.straining.1"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:filter_cloth"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=2]",
+      "data": {
+        "stage": 7,
+        "volume": 750,
+        "dairy": {
+          "volume": 750,
+          "quality_sum": 3,
+          "quality_count": 1,
+          "buckets": 2,
+          "culture": "yogurt",
+          "strained": "skyr"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.straining.2"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.straining.3"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    }
+  ]
+}

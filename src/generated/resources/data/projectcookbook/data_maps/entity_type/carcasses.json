@@ -99,6 +99,9 @@
         {
           "count": 2,
           "id": "minecraft:leather"
+        },
+        {
+          "id": "projectcookbook:rennet"
         }
       ],
       "total_cuts": 6
@@ -168,6 +171,9 @@
         {
           "count": 2,
           "id": "minecraft:leather"
+        },
+        {
+          "id": "projectcookbook:rennet"
         }
       ],
       "total_cuts": 6
@@ -299,6 +305,9 @@
       "skins": [
         {
           "id": "minecraft:leather"
+        },
+        {
+          "id": "projectcookbook:rennet"
         }
       ],
       "total_cuts": 4

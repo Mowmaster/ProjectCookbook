@@ -177,6 +177,49 @@ public class PCBasicModelProvider extends ModelProvider {
                         BlockModelGenerators.plainVariant(block(honey == 0 ? "apiary" : "apiary_honey_" + honey))))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCApiarist.APIARY.get(), block("apiary"));
+        // Dairy: bowls (item/dairy/bowl_filled, the filling tinted) and bottles (item/dairy/bottle_filled, the liquid tinted)
+        // in each one's colour; flat items; the churn and press (block/butter_churn, block/cheese_press) facing the placer
+        Identifier bowlFilled = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bowl_filled");
+        Identifier bottleFilled = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bottle_filled");
+        Map<DeferredItem<Item>, Integer> bowls = new java.util.LinkedHashMap<>();
+        bowls.put(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT, 0xF4F1E8);
+        bowls.put(com.mowmaster.projectcookbook.Registry.PCDairy.SOUR_CREAM, 0xF7F2DC);
+        bowls.put(com.mowmaster.projectcookbook.Registry.PCDairy.CREME_FRAICHE, 0xF3E3B4);
+        bowls.put(com.mowmaster.projectcookbook.Registry.PCDairy.SKYR, 0xF2F4F6);
+        bowls.put(com.mowmaster.projectcookbook.Registry.PCDairy.LABNEH, 0xEDE2C6);
+        bowls.put(com.mowmaster.projectcookbook.Registry.PCDairy.QUARK, 0xF1EAD2);
+        bowls.put(com.mowmaster.projectcookbook.Registry.PCDairy.COTTAGE_CHEESE, 0xEFE6CB);
+        for (var bowl : bowls.entrySet()) {
+            itemModels.itemModelOutput.accept(bowl.getKey().get(), ItemModelUtils.tintedModel(bowlFilled, ItemModelUtils.constantTint(-1), new net.minecraft.client.color.item.Dye(0xFF000000 | bowl.getValue())));
+        }
+        Map<DeferredItem<Item>, Integer> bottles = new java.util.LinkedHashMap<>();
+        bottles.put(com.mowmaster.projectcookbook.Registry.PCDairy.CREAM, 0xFBF3D5);
+        bottles.put(com.mowmaster.projectcookbook.Registry.PCDairy.KEFIR, 0xEEF1F2);
+        bottles.put(com.mowmaster.projectcookbook.Registry.PCDairy.FILMJOLK, 0xF1ECDD);
+        bottles.put(com.mowmaster.projectcookbook.Registry.PCDairy.AMASI, 0xE8E0C8);
+        bottles.put(com.mowmaster.projectcookbook.Registry.PCDairy.KUMIS, 0xE9EBE0);
+        bottles.put(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTERMILK, 0xF0EEDC);
+        bottles.put(com.mowmaster.projectcookbook.Registry.PCDairy.LASSI, 0xF5E7B0);
+        bottles.put(com.mowmaster.projectcookbook.Registry.PCDairy.AYRAN, 0xF6F7F2);
+        for (var bottle : bottles.entrySet()) {
+            itemModels.itemModelOutput.accept(bottle.getKey().get(), ItemModelUtils.tintedModel(bottleFilled, new net.minecraft.client.color.item.Dye(0xFF000000 | bottle.getValue()), ItemModelUtils.constantTint(-1)));
+        }
+        for (var item : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS, com.mowmaster.projectcookbook.Registry.PCDairy.KEFIR_GRAINS,
+                com.mowmaster.projectcookbook.Registry.PCDairy.RENNET, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER, com.mowmaster.projectcookbook.Registry.PCDairy.CULTURED_BUTTER,
+                com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE)) {
+            itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
+        }
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCDairy.DAIRY_THERMOMETER.get(), ModelTemplates.FLAT_ITEM);
+        // Cheese wheels: hand-made item/cheese_wheel, and item/cheese_wheel_waxed once waxed
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL.get(), ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.WAXED.get()),
+                ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cheese_wheel_waxed")),
+                ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cheese_wheel"))));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN.get(), BlockModelGenerators.plainVariant(block("butter_churn")))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN.get(), block("butter_churn"));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS.get(), BlockModelGenerators.plainVariant(block("cheese_press")))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS.get(), block("cheese_press"));
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);

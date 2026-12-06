@@ -1,0 +1,62 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.dairy.drinks.title"
+  },
+  "items": [
+    "projectcookbook:lassi",
+    "projectcookbook:ayran"
+  ],
+  "order": 6,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:spruce_planks",
+    "alt": "minecraft:oak_planks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.drinks.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:yogurt",
+        "minecraft:sugar",
+        "minecraft:glass_bottle"
+      ],
+      "result": "projectcookbook:lassi",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.drinks.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:yogurt",
+        "projectcookbook:basic_salt",
+        "minecraft:glass_bottle"
+      ],
+      "result": "projectcookbook:ayran",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    }
+  ]
+}

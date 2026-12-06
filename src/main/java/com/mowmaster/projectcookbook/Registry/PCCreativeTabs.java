@@ -226,6 +226,16 @@ public class PCCreativeTabs {
             })
             .build());
 
+    /** Dairy: cultured milks and creams, butter, cheese, the churn and the press. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DAIRY = TABS.register("dairy", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".dairy"))
+            .icon(() -> new ItemStack(PCDairy.CHEESE_WEDGE.get()))
+            .withTabsBefore(APIARIST.key())
+            .displayItems((parameters, output) -> {
+                for (var item : PCDairy.all()) output.accept(item.get());
+            })
+            .build());
+
     public static void register(IEventBus eventBus) {
         TABS.register(eventBus);
     }

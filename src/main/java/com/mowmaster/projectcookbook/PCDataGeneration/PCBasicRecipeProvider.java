@@ -468,6 +468,31 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS).define('H', Items.HONEYCOMB)
                 .unlockedBy(getHasName(Items.HONEYCOMB), has(Items.HONEYCOMB))
                 .save(output, PCReferences.MODID + ".apiary");
+        // Dairy: the churn (planks and a stick dasher), the press (planks, sticks and a piston for the screw), the dairy
+        // thermometer; lassi (yogurt and sugar) and ayran (yogurt and salt), each with a glass bottle (wheels are waxed by
+        // a special recipe in data/projectcookbook/recipe)
+        shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN_ITEM.get())
+                .pattern(" S ").pattern("P P").pattern("PPP")
+                .define('S', Items.STICK).define('P', ItemTags.PLANKS)
+                .unlockedBy(getHasName(Items.MILK_BUCKET), has(Items.MILK_BUCKET))
+                .save(output, PCReferences.MODID + ".butter_churn");
+        shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS_ITEM.get())
+                .pattern("SXS").pattern("S S").pattern("PPP")
+                .define('S', Items.STICK).define('X', Items.PISTON).define('P', ItemTags.PLANKS)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS.get()), has(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS.get()))
+                .save(output, PCReferences.MODID + ".cheese_press");
+        shapeless(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCDairy.DAIRY_THERMOMETER.get(), 1)
+                .requires(Items.GLASS_PANE).requires(Items.REDSTONE).requires(Items.IRON_NUGGET)
+                .unlockedBy(getHasName(Items.MILK_BUCKET), has(Items.MILK_BUCKET))
+                .save(output, PCReferences.MODID + ".dairy_thermometer");
+        shapeless(RecipeCategory.FOOD, com.mowmaster.projectcookbook.Registry.PCDairy.LASSI.get(), 1)
+                .requires(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()).requires(Items.SUGAR).requires(Items.GLASS_BOTTLE)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()), has(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()))
+                .save(output, PCReferences.MODID + ".lassi");
+        shapeless(RecipeCategory.FOOD, com.mowmaster.projectcookbook.Registry.PCDairy.AYRAN.get(), 1)
+                .requires(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()).requires(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get()).requires(Items.GLASS_BOTTLE)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()), has(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()))
+                .save(output, PCReferences.MODID + ".ayran");
         // Bottles and labels
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE.get(), 1)
                 .requires(Items.GLASS_BOTTLE).requires(Items.GLASS)

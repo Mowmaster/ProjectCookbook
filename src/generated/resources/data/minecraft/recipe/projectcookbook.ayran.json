@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:yogurt",
+    "projectcookbook:basic_salt",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "projectcookbook:ayran"
+  }
+}

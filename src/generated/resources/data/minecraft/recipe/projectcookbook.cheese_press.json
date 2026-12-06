@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick",
+    "X": "minecraft:piston"
+  },
+  "pattern": [
+    "SXS",
+    "S S",
+    "PPP"
+  ],
+  "result": {
+    "id": "projectcookbook:cheese_press"
+  }
+}

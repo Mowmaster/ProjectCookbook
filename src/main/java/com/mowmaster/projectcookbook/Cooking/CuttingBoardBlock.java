@@ -58,6 +58,8 @@ public class CuttingBoardBlock extends BaseEntityBlock {
                 serverLevel.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8F, 1.3F + level.getRandom().nextFloat() * 0.3F);
                 ChoppingRecipe recipe = board.recipe();
                 if (board.chop()) {
+                    // A cheese wheel's quality follows its age (it may have sat in a chest)
+                    com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.refresh(item, com.mowmaster.projectcookbook.Brewing.Ageing.today(level));
                     // The knife counts as a quality tool for the pieces (QualityHelper.computeCraftedLevel)
                     int quality = QualityHelper.computeCraftedLevel(List.of(item, stack));
                     ItemStack pieces = recipe.result().create();

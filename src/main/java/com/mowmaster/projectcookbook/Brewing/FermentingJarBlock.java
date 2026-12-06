@@ -83,6 +83,9 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         if (!(level.getBlockEntity(pos) instanceof FermentingJarBlockEntity jar)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         boolean server = !level.isClientSide();
 
+        // Dairy: milk or cream in, cultures, salt, straining, skimming and serving (Dairy/DairyBatch)
+        InteractionResult dairy = com.mowmaster.projectcookbook.Dairy.DairyJar.use(jar, stack, level, pos, player, hand);
+        if (dairy != null) return dairy;
         // Wort (beer)
         if (stack.is(PCBrewing.WORT_BUCKET.get())) {
             Wort wort = WortBucketItem.wort(stack);

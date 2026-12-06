@@ -13,7 +13,7 @@ import net.minecraft.world.item.Items;
  * good equipment and practice.
  * <ul>
  * <li>Butchery: skinning and cutting carcasses (caps cut quality).</li>
- * <li>Ranching: looking after tagged animals, milking (caps milk).</li>
+ * <li>Ranching: looking after tagged animals, milking (caps milk), churning butter and pressing cheese (caps them).</li>
  * <li>Farming: harvesting grown crops.</li>
  * <li>Cooking: food from pans and pots on a stove (caps it).</li>
  * <li>Baking: food from ovens (caps it).</li>
