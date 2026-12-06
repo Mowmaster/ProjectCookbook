@@ -1,0 +1,176 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.brewing.glasses.title"
+  },
+  "items": [
+    "projectcookbook:glass_wine_white",
+    "projectcookbook:glass_wine_red",
+    "projectcookbook:glass_rocks",
+    "projectcookbook:glass_highball"
+  ],
+  "order": 12,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.glasses.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:glass_pane",
+        [],
+        "minecraft:glass_pane",
+        "minecraft:glass_pane",
+        "minecraft:glass_pane",
+        "minecraft:glass_pane",
+        [],
+        [],
+        []
+      ],
+      "result": {
+        "id": "projectcookbook:glass_rocks",
+        "count": 2
+      },
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=1]",
+      "ticks": 10,
+      "data": {
+        "stage": 4,
+        "volume": 120,
+        "kind": "red_wine"
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:glass_wine_red"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "item",
+      "id": "g",
+      "item": {
+        "id": "projectcookbook:glass_wine_red",
+        "components": {
+          "components": {
+            "projectcookbook:drink": {
+              "kind": "red_wine",
+              "abv": 13.0,
+              "sugar": 0.5,
+              "yeast": "regular",
+              "color": 8003116
+            },
+            "projectcookbook:drink_amount": 50,
+            "minecraft:dyed_color": 8003116
+          }
+        }
+      },
+      "at": [
+        2.5,
+        1.9,
+        3.2
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.8,
+      "spin": false,
+      "from": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 15
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.glasses.2"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        1.9,
+        3.2
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "remove",
+      "id": "g"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.glasses.3"
+      },
+      "ticks": 160
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.glasses.4"
+      },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.brewing.glasses.5"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    }
+  ]
+}

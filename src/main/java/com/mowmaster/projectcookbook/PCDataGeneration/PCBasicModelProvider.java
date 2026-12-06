@@ -165,12 +165,13 @@ public class PCBasicModelProvider extends ModelProvider {
         for (var smoker : com.mowmaster.projectcookbook.Registry.PCApiarist.smokers()) {
             itemModels.itemModelOutput.accept(smoker.get(), ItemModelUtils.plainModel(block("apiarist/" + smoker.getId().getPath())));
         }
-        // Expanded hives look like beehives (vanilla's models); apiaries by honey (block/apiary, block/apiary_honey_<1-5>), front to the north
+        // Apiaries by honey (block/apiary, block/apiary_honey_<1-5>), front to the north
+        // Expanded hives: a beehive with a metal top for its tier (block/expanded_hive_<tier>_<empty|honey>)
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCApiarist.EXPANDED_HIVE.get())
-                .with(PropertyDispatch.initial(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL).generate(level ->
-                        BlockModelGenerators.plainVariant(Identifier.withDefaultNamespace(level >= 5 ? "block/beehive_honey" : "block/beehive_empty"))))
+                .with(PropertyDispatch.initial(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL, com.mowmaster.projectcookbook.Apiarist.ExpandedHiveBlock.TIER).generate((level, tier) ->
+                        BlockModelGenerators.plainVariant(block("expanded_hive_" + tier + (level >= 5 ? "_honey" : "_empty")))))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCApiarist.EXPANDED_HIVE_ITEM.get(), ItemModelUtils.plainModel(Identifier.withDefaultNamespace("block/beehive_empty")));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCApiarist.EXPANDED_HIVE_ITEM.get(), ItemModelUtils.plainModel(block("expanded_hive_1_empty")));
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCApiarist.APIARY.get())
                 .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Apiarist.ApiaryBlock.HONEY).generate(honey ->
                         BlockModelGenerators.plainVariant(block(honey == 0 ? "apiary" : "apiary_honey_" + honey))))

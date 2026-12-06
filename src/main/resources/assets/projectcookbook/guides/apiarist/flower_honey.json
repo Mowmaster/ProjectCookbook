@@ -211,6 +211,7 @@
         "id": "minecraft:honey_bottle",
         "components": {
           "projectcookbook:honey_flower": "minecraft:dandelion",
+          "minecraft:dyed_color": 15511858,
           "minecraft:item_name": {
             "translate": "item.projectcookbook.flower_honey",
             "with": [
@@ -245,7 +246,7 @@
       "text": {
         "translate": "guide.projectcookbook.apiarist.flower_honey.2"
       },
-      "ticks": 150,
+      "ticks": 160,
       "point": [
         3.5,
         2.6,
@@ -254,7 +255,7 @@
     },
     {
       "type": "idle",
-      "ticks": 150
+      "ticks": 160
     },
     {
       "type": "remove",

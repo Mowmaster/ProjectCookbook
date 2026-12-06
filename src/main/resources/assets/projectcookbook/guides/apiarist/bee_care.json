@@ -41,6 +41,28 @@
       "text": {
         "translate": "guide.projectcookbook.apiarist.bee_care.3"
       },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.bee_care.4"
+      },
+      "ticks": 160
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.bee_care.5"
+      },
       "ticks": 120
     },
     {
@@ -50,7 +72,7 @@
     {
       "type": "text",
       "text": {
-        "translate": "guide.projectcookbook.apiarist.bee_care.4"
+        "translate": "guide.projectcookbook.apiarist.bee_care.6"
       },
       "ticks": 110
     },

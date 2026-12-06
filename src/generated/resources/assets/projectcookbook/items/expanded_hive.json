@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:block/beehive_empty"
+    "model": "projectcookbook:block/expanded_hive_1_empty"
   }
 }

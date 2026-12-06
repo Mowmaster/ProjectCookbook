@@ -27,11 +27,36 @@ import org.jspecify.annotations.Nullable;
  * An expanded beehive: a beehive that houses more bees (ExpandedHiveBlockEntity). You don't craft one: smoke a beehive
  * with a smoker better than wooden, if your Apiarist level is high enough for it, and it becomes one (bees, honey and
  * all), housing 3 bees plus one per smoker tier above wooden (up to 8 with netherite). Smoking it later with a better
- * smoker expands it again.
+ * smoker expands it again. Its top shows how far: stone, copper, iron, gold or netherite (TIER).
  */
 public class ExpandedHiveBlock extends BeehiveBlock {
+    /** How expanded it is (1 stone to 5 netherite: one more bee each), shown as a metal top. */
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty TIER = net.minecraft.world.level.block.state.properties.IntegerProperty.create("tier", 1, 5);
+
     public ExpandedHiveBlock(Properties properties) {
         super(properties);
+        registerDefaultState(defaultBlockState().setValue(TIER, 1));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(TIER);
+    }
+
+    /** The tier a hive housing this many bees shows. */
+    public static int tierFor(int capacity) {
+        return Math.max(1, Math.min(5, capacity - ExpandedHiveBlockEntity.BASE_CAPACITY));
+    }
+
+    /** Placed from an item: its top shows the size it kept. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.@Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.getBlockEntity(pos) instanceof ExpandedHiveBlockEntity hive) {
+            int tier = tierFor(hive.capacity());
+            if (state.getValue(TIER) != tier) level.setBlock(pos, state.setValue(TIER, tier), Block.UPDATE_ALL);
+        }
     }
 
     @Override
@@ -77,13 +102,15 @@ public class ExpandedHiveBlock extends BeehiveBlock {
             // Swap the vanilla hive for an expanded one, carrying its bees (and saved flower) across as components
             DataComponentMap components = vanilla.collectComponents();
             BlockState expandedState = PCApiarist.EXPANDED_HIVE.get().defaultBlockState()
-                    .setValue(FACING, state.getValue(FACING)).setValue(HONEY_LEVEL, state.getValue(HONEY_LEVEL));
+                    .setValue(FACING, state.getValue(FACING)).setValue(HONEY_LEVEL, state.getValue(HONEY_LEVEL)).setValue(TIER, tierFor(target));
             level.removeBlockEntity(pos);
             level.setBlock(pos, expandedState, Block.UPDATE_ALL);
             if (level.getBlockEntity(pos) instanceof ExpandedHiveBlockEntity expanded) expanded.applyComponents(components, DataComponentPatch.EMPTY);
         }
         if (level.getBlockEntity(pos) instanceof ExpandedHiveBlockEntity expanded) {
             expanded.setCapacity(target);
+            BlockState now = level.getBlockState(pos);
+            if (now.hasProperty(TIER) && now.getValue(TIER) != tierFor(target)) level.setBlock(pos, now.setValue(TIER, tierFor(target)), Block.UPDATE_ALL);
             player.sendOverlayMessage(Component.translatable(key + "expanded", target));
         }
     }

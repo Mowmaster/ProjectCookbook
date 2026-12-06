@@ -70,7 +70,7 @@
         1,
         2
       ],
-      "state": "projectcookbook:expanded_hive[facing=south,honey_level=2]"
+      "state": "projectcookbook:expanded_hive[facing=south,honey_level=2,tier=3]"
     },
     {
       "type": "text",
@@ -92,6 +92,87 @@
       "type": "text",
       "text": {
         "translate": "guide.projectcookbook.apiarist.expanded_hives.3"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        2.1,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:expanded_hive[facing=south,honey_level=2,tier=1]"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:expanded_hive[facing=south,honey_level=2,tier=2]"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:expanded_hive[facing=south,honey_level=2,tier=3]"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:expanded_hive[facing=south,honey_level=2,tier=4]"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:expanded_hive[facing=south,honey_level=2,tier=5]"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.apiarist.expanded_hives.4"
       },
       "ticks": 110
     },

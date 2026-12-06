@@ -47,6 +47,7 @@
         "id": "minecraft:honey_bottle",
         "components": {
           "projectcookbook:honey_flower": "minecraft:poppy",
+          "minecraft:dyed_color": 14710829,
           "minecraft:item_name": {
             "translate": "item.projectcookbook.flower_honey",
             "with": [

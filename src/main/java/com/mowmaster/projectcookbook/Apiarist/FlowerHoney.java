@@ -44,7 +44,34 @@ public final class FlowerHoney {
     public static ItemStack withFlower(ItemStack honey, Identifier flower) {
         honey.set(PCDataComponents.HONEY_FLOWER.get(), flower);
         honey.set(DataComponents.ITEM_NAME, Component.translatable("item." + PCReferences.MODID + ".flower_honey", flowerName(flower)));
+        // A shade of its flower in the bottle (assets/minecraft/items/honey_bottle: flower honey's model is tinted by this)
+        honey.set(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(color(flower)));
+        honey.set(DataComponents.TOOLTIP_DISPLAY, net.minecraft.world.item.component.TooltipDisplay.DEFAULT.withHidden(DataComponents.DYED_COLOR, true));
         return honey;
+    }
+
+    /** Honey's colour, a little of the way towards its flower's (the flower's map colour). */
+    public static final int HONEY_COLOR = 0xE79F2E;
+    private static final float FLOWER_SHARE = 0.35F;
+
+    /** The vanilla flowers' petal colours (most share one map colour, so they're listed); other flowers use their map colour. */
+    private static final Map<String, Integer> PETALS = Map.ofEntries(
+            Map.entry("minecraft:dandelion", 0xF5D33A), Map.entry("minecraft:poppy", 0xD3302C), Map.entry("minecraft:blue_orchid", 0x2FA6D8),
+            Map.entry("minecraft:allium", 0xB46BD8), Map.entry("minecraft:azure_bluet", 0xDDE3E8), Map.entry("minecraft:red_tulip", 0xD6392B),
+            Map.entry("minecraft:orange_tulip", 0xE8862D), Map.entry("minecraft:white_tulip", 0xE6E6E6), Map.entry("minecraft:pink_tulip", 0xE8A8C8),
+            Map.entry("minecraft:oxeye_daisy", 0xEEEEDD), Map.entry("minecraft:cornflower", 0x4664C8), Map.entry("minecraft:lily_of_the_valley", 0xF0F0F0),
+            Map.entry("minecraft:wither_rose", 0x2A2A2A), Map.entry("minecraft:torchflower", 0xE8783A), Map.entry("minecraft:pitcher_plant", 0x5A8FC8),
+            Map.entry("minecraft:sunflower", 0xF2C531), Map.entry("minecraft:lilac", 0xC891D0), Map.entry("minecraft:rose_bush", 0xC8283C),
+            Map.entry("minecraft:peony", 0xE8B0D8), Map.entry("minecraft:pink_petals", 0xF0A8C8), Map.entry("minecraft:open_eyeblossom", 0xF08A2A),
+            Map.entry("minecraft:closed_eyeblossom", 0x8A8A9A), Map.entry("minecraft:cactus_flower", 0xE87CA0), Map.entry("minecraft:wildflowers", 0xF0E060));
+
+    public static int color(Identifier flower) {
+        Integer petals = PETALS.get(flower.toString());
+        int tint = petals != null ? petals : BuiltInRegistries.BLOCK.getValue(flower).defaultMapColor().col;
+        int r = Math.round((HONEY_COLOR >> 16 & 0xFF) * (1 - FLOWER_SHARE) + (tint >> 16 & 0xFF) * FLOWER_SHARE);
+        int g = Math.round((HONEY_COLOR >> 8 & 0xFF) * (1 - FLOWER_SHARE) + (tint >> 8 & 0xFF) * FLOWER_SHARE);
+        int b = Math.round((HONEY_COLOR & 0xFF) * (1 - FLOWER_SHARE) + (tint & 0xFF) * FLOWER_SHARE);
+        return r << 16 | g << 8 | b;
     }
 
     public static Component flowerName(Identifier flower) {
