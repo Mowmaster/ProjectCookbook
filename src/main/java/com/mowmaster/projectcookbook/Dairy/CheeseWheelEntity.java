@@ -40,6 +40,7 @@ import org.jspecify.annotations.Nullable;
  * <li>nothing: picks it up (cut or not);</li>
  * <li>a kitchen knife: cuts off a wedge (its quality the wheel's today), like eating a cake; the last wedge takes it;</li>
  * <li>a honeycomb: waxes it (not once it's mouldy); a dye: colours a waxed wheel's wax;</li>
+ * <li>blue mould: rubs it into a whole, fresh or young, unwaxed wheel; then a stick or iron nugget pierces it: blue cheese;</li>
  * <li>a bottle label: labels it (named for the label, in its colour).</li>
  * </ul>
  * Hit it to knock it off. It falls if what it stands on goes.
@@ -148,6 +149,24 @@ public class CheeseWheelEntity extends BlockAttachedEntity {
                 held.hurtAndBreak(1, player, hand);
                 if (CheeseWheelItem.wedgesLeft(wheel) <= 0) discard();
                 else setWheel(wheel);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (held.is(com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_MOULD.get())) {
+            if (!CheeseWheelItem.canInoculate(wheel, today)) return InteractionResult.FAIL;
+            if (server) {
+                CheeseWheelItem.inoculate(wheel);
+                setWheel(wheel);
+                held.consume(1, player);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 0.8F, 1.2F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (CheeseWheelItem.isPiercer(held) && CheeseWheelItem.isInoculated(wheel)) {
+            if (server) {
+                CheeseWheelItem.pierce(wheel);
+                setWheel(wheel);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.PLAYERS, 0.8F, 1.4F);
             }
             return InteractionResult.SUCCESS;
         }

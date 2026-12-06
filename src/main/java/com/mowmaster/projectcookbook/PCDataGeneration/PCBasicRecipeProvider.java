@@ -485,6 +485,16 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS_PANE).requires(Items.REDSTONE).requires(Items.IRON_NUGGET)
                 .unlockedBy(getHasName(Items.MILK_BUCKET), has(Items.MILK_BUCKET))
                 .save(output, PCReferences.MODID + ".dairy_thermometer");
+        // Blue mould: bread and a brown mushroom (left to mould), or crumbled blue cheese (a wheel is made blue by a special
+        // recipe in data/projectcookbook/recipe, or on the set-down wheel)
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_MOULD.get(), 1)
+                .requires(Items.BREAD).requires(Items.BROWN_MUSHROOM)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS.get()), has(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS.get()))
+                .save(output, PCReferences.MODID + ".blue_mould");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_MOULD.get(), 2)
+                .requires(com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE.get())
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE.get()), has(com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE.get()))
+                .save(output, PCReferences.MODID + ".blue_mould_from_cheese");
         shapeless(RecipeCategory.FOOD, com.mowmaster.projectcookbook.Registry.PCDairy.LASSI.get(), 1)
                 .requires(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()).requires(Items.SUGAR).requires(Items.GLASS_BOTTLE)
                 .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()), has(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()))

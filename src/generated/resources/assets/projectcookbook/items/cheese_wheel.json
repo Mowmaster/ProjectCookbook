@@ -1,14 +1,782 @@
 {
   "model": {
     "type": "minecraft:condition",
-    "component": "projectcookbook:waxed",
+    "component": "projectcookbook:bottle_label",
     "on_false": {
-      "type": "minecraft:model",
-      "model": "projectcookbook:item/cheese_wheel"
+      "type": "minecraft:range_dispatch",
+      "entries": [
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_1",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_1",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_1_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 1.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_2",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_2",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_2_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 2.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_3",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_3",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_3_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 3.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_4",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_4",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_4_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 4.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_5",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_5",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_5_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 5.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_6",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_6",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_6_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 6.0
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:condition",
+        "component": "projectcookbook:blue_veined",
+        "on_false": {
+          "type": "minecraft:condition",
+          "component": "projectcookbook:waxed",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "projectcookbook:item/cheese/cheese_wheel_0",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -2510225
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": -857127
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "projectcookbook:item/cheese/cheese_wheel_0",
+            "tints": [
+              {
+                "type": "minecraft:dye",
+                "default": -1197750
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": -857127
+              }
+            ]
+          },
+          "property": "minecraft:has_component"
+        },
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cheese/cheese_wheel_0_blue",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3159112
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -857127
+            }
+          ]
+        },
+        "property": "minecraft:has_component"
+      },
+      "property": "minecraft:custom_model_data"
     },
     "on_true": {
-      "type": "minecraft:model",
-      "model": "projectcookbook:item/cheese_wheel_waxed"
+      "type": "minecraft:range_dispatch",
+      "entries": [
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_1_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_1_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_1_labeled_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 1.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_2_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_2_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_2_labeled_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 2.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_3_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_3_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_3_labeled_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 3.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_4_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_4_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_4_labeled_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 4.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_5_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_5_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_5_labeled_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 5.0
+        },
+        {
+          "model": {
+            "type": "minecraft:condition",
+            "component": "projectcookbook:blue_veined",
+            "on_false": {
+              "type": "minecraft:condition",
+              "component": "projectcookbook:waxed",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_6_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -2510225
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "projectcookbook:item/cheese/cheese_wheel_6_labeled",
+                "tints": [
+                  {
+                    "type": "minecraft:dye",
+                    "default": -1197750
+                  },
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "default": -857127
+                  }
+                ]
+              },
+              "property": "minecraft:has_component"
+            },
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "projectcookbook:item/cheese/cheese_wheel_6_labeled_blue",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3159112
+                },
+                {
+                  "type": "minecraft:custom_model_data",
+                  "default": -857127
+                }
+              ]
+            },
+            "property": "minecraft:has_component"
+          },
+          "threshold": 6.0
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:condition",
+        "component": "projectcookbook:blue_veined",
+        "on_false": {
+          "type": "minecraft:condition",
+          "component": "projectcookbook:waxed",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "projectcookbook:item/cheese/cheese_wheel_0_labeled",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -2510225
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": -857127
+              }
+            ]
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "projectcookbook:item/cheese/cheese_wheel_0_labeled",
+            "tints": [
+              {
+                "type": "minecraft:dye",
+                "default": -1197750
+              },
+              {
+                "type": "minecraft:custom_model_data",
+                "default": -857127
+              }
+            ]
+          },
+          "property": "minecraft:has_component"
+        },
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cheese/cheese_wheel_0_labeled_blue",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3159112
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -857127
+            }
+          ]
+        },
+        "property": "minecraft:has_component"
+      },
+      "property": "minecraft:custom_model_data"
     },
     "property": "minecraft:has_component"
   }

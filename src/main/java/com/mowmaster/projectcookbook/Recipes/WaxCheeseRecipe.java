@@ -32,7 +32,7 @@ public class WaxCheeseRecipe extends CustomRecipe {
             else if (stack.is(Items.HONEYCOMB) && !wax) wax = true;
             else return ItemStack.EMPTY;
         }
-        return wax && !wheel.isEmpty() && CheeseWheelItem.cheese(wheel) != null && !CheeseWheelItem.isWaxed(wheel) ? wheel : ItemStack.EMPTY;
+        return wax && !wheel.isEmpty() && CheeseWheelItem.cheese(wheel) != null && !CheeseWheelItem.isWaxed(wheel) && !CheeseWheelItem.isBlue(wheel) && !CheeseWheelItem.isInoculated(wheel) ? wheel : ItemStack.EMPTY;
     }
 
     @Override

@@ -142,7 +142,7 @@ public final class DairyBatch {
     }
 
     private boolean isNaturallySet(long now) {
-        return culture == null && !cream && now - pouredAt >= NATURAL_DAYS * TICKS_PER_DAY;
+        return culture == null && now - pouredAt >= NATURAL_DAYS * TICKS_PER_DAY;
     }
 
     /** The culture setting it: the one added, or natural souring once milk has stood long enough. */

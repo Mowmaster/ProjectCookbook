@@ -102,6 +102,14 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Dairy.MilkKind>> MILK_KIND = COMPONENTS.registerComponentType("milk_kind",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC)));
 
+    /** Blue mould spores rubbed into a young cheese wheel, not yet pierced (Dairy/CheeseWheelItem.inoculate). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> CHEESE_INOCULATED = COMPONENTS.registerComponentType("cheese_inoculated",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
+    /** A blue cheese wheel: inoculated and pierced so the mould veins it (Dairy/CheeseWheelItem.pierce); never goes mouldy. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> BLUE_VEINED = COMPONENTS.registerComponentType("blue_veined",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
     /** Wedges cut from a cheese wheel (Dairy/CheeseWheelItem.cutWedge); missing means whole. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHEESE_CUT = COMPONENTS.registerComponentType("cheese_cut",
             builder -> builder.persistent(Codec.intRange(0, 16)).networkSynchronized(ByteBufCodecs.VAR_INT));

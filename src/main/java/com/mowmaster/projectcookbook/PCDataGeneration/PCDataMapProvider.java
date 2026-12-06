@@ -173,7 +173,8 @@ public class PCDataMapProvider extends DataMapProvider {
                 com.mowmaster.projectcookbook.Registry.PCDairy.QUARK, com.mowmaster.projectcookbook.Registry.PCDairy.COTTAGE_CHEESE,
                 com.mowmaster.projectcookbook.Registry.PCDairy.CURDS, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER,
                 com.mowmaster.projectcookbook.Registry.PCDairy.CULTURED_BUTTER, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTERMILK,
-                com.mowmaster.projectcookbook.Registry.PCDairy.AYRAN, com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE)) {
+                com.mowmaster.projectcookbook.Registry.PCDairy.AYRAN, com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE,
+                com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE)) {
             groups.add(dairy, FoodGroups.of(DAIRY), false);
         }
         groups.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, FoodGroups.of(DAIRY), false);

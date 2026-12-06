@@ -64,7 +64,10 @@ public class CuttingBoardBlock extends BaseEntityBlock {
                     int quality = QualityHelper.computeCraftedLevel(List.of(item, stack));
                     ItemStack pieces = recipe.result().create();
                     // A cheese wheel already cut where it stood gives only the wedges left
-                    if (item.getItem() instanceof com.mowmaster.projectcookbook.Dairy.CheeseWheelItem) pieces.setCount(com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.wedgesLeft(item));
+                    // (blue cheese wedges from a blue cheese)
+                    if (item.getItem() instanceof com.mowmaster.projectcookbook.Dairy.CheeseWheelItem) {
+                        pieces = new ItemStack(com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.wedgeItem(item), com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.wedgesLeft(item));
+                    }
                     QualityHelper.withLevel(pieces, quality);
                     board.removeItem();
                     Block.popResource(level, pos.above(), pieces);

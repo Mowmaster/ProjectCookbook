@@ -207,7 +207,8 @@ public class PCBasicModelProvider extends ModelProvider {
         }
         for (var item : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS, com.mowmaster.projectcookbook.Registry.PCDairy.KEFIR_GRAINS,
                 com.mowmaster.projectcookbook.Registry.PCDairy.RENNET, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER, com.mowmaster.projectcookbook.Registry.PCDairy.CULTURED_BUTTER,
-                com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE)) {
+                com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE, com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE,
+                com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_MOULD)) {
             itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         }
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCDairy.DAIRY_THERMOMETER.get(), ModelTemplates.FLAT_ITEM);
@@ -323,9 +324,12 @@ public class PCBasicModelProvider extends ModelProvider {
     private static net.minecraft.client.renderer.item.ItemModel.Unbaked cheeseWheel(int cut, boolean labeled) {
         Identifier model = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cheese/cheese_wheel_" + cut + (labeled ? "_labeled" : ""));
         net.minecraft.client.color.item.CustomModelDataSource label = new net.minecraft.client.color.item.CustomModelDataSource(0, 0xFF000000 | com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER);
-        return ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.WAXED.get()),
-                ItemModelUtils.tintedModel(model, new net.minecraft.client.color.item.Dye(0xFF000000 | com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.BEESWAX), label),
-                ItemModelUtils.tintedModel(model, ItemModelUtils.constantTint(0xFF000000 | com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.NATURAL_RIND), label));
+        Identifier blue = Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cheese/cheese_wheel_" + cut + (labeled ? "_labeled" : "") + "_blue");
+        return ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BLUE_VEINED.get()),
+                ItemModelUtils.tintedModel(blue, ItemModelUtils.constantTint(0xFF000000 | com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.BLUE_RIND), label),
+                ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.WAXED.get()),
+                        ItemModelUtils.tintedModel(model, new net.minecraft.client.color.item.Dye(0xFF000000 | com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.BEESWAX), label),
+                        ItemModelUtils.tintedModel(model, ItemModelUtils.constantTint(0xFF000000 | com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.NATURAL_RIND), label)));
     }
 
     private static Identifier bottleModel(String model, String variant) {

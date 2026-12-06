@@ -38,6 +38,21 @@ public class CheeseWheelItem extends Item {
         return stack.has(PCDataComponents.WAXED.get());
     }
 
+    /** Blue cheese: inoculated with blue mould and pierced. */
+    public static boolean isBlue(ItemStack stack) {
+        return stack.has(PCDataComponents.BLUE_VEINED.get());
+    }
+
+    /** Blue mould rubbed in, not yet pierced. */
+    public static boolean isInoculated(ItemStack stack) {
+        return stack.has(PCDataComponents.CHEESE_INOCULATED.get());
+    }
+
+    /** Wax keeps mould out; a blue cheese's mould is meant to be there, so it never "goes mouldy" either. */
+    public static boolean safeFromMould(ItemStack stack) {
+        return isWaxed(stack) || isBlue(stack);
+    }
+
     /** A wheel pressed today. */
     public static ItemStack of(Cheese cheese) {
         ItemStack wheel = new ItemStack(PCDairy.CHEESE_WHEEL.get());
@@ -52,7 +67,7 @@ public class CheeseWheelItem extends Item {
         if (label != null && label.text().isPresent()) return Component.literal(label.text().get());
         Cheese cheese = cheese(stack);
         if (cheese == null) return super.getName(stack);
-        return Component.translatable("item." + PCReferences.MODID + ".cheese_wheel.named", cheese.kind().displayName());
+        return Component.translatable("item." + PCReferences.MODID + ".cheese_wheel.named" + (isBlue(stack) ? "_blue" : ""), cheese.kind().displayName());
     }
 
     // ---- Placing, cutting, waxing, dyeing and labelling ----
@@ -62,6 +77,8 @@ public class CheeseWheelItem extends Item {
     /** The rind's colour unwaxed, and wax's colour undyed (beeswax). */
     public static final int NATURAL_RIND = 0xD9B26F;
     public static final int BEESWAX = 0xEDB94A;
+    /** A blue cheese's rind: pale, dusted with mould. */
+    public static final int BLUE_RIND = 0xCFCBB8;
 
     /** Right-click the top of a block: sets the wheel down there (CheeseWheelEntity), on a shelf or anything else. */
     @Override
@@ -85,16 +102,43 @@ public class CheeseWheelItem extends Item {
      */
     public static ItemStack cutWedge(ItemStack wheel, long today) {
         refresh(wheel, today);
-        ItemStack wedge = QualityHelper.withLevel(new ItemStack(PCDairy.CHEESE_WEDGE.get()), QualityHelper.getLevel(wheel));
+        ItemStack wedge = QualityHelper.withLevel(new ItemStack(wedgeItem(wheel)), QualityHelper.getLevel(wheel));
         wheel.set(PCDataComponents.CHEESE_CUT.get(), cut(wheel) + 1);
         refreshLook(wheel);
         return wedge;
     }
 
-    /** Whether a honeycomb can wax it: not waxed yet, and not gone mouldy. */
+    /** The wedges it cuts into: blue cheese wedges from a blue cheese. */
+    public static Item wedgeItem(ItemStack wheel) {
+        return isBlue(wheel) ? PCDairy.BLUE_CHEESE_WEDGE.get() : PCDairy.CHEESE_WEDGE.get();
+    }
+
+    /** Whether a honeycomb can wax it: not waxed yet, not gone mouldy, and not blue (blue cheese needs air). */
     public static boolean canWax(ItemStack wheel, long today) {
         Cheese cheese = cheese(wheel);
-        return !isWaxed(wheel) && (cheese == null || !cheese.mouldy(today, false));
+        return !isWaxed(wheel) && !isBlue(wheel) && !isInoculated(wheel) && (cheese == null || !cheese.mouldy(today, false));
+    }
+
+    /** Whether blue mould can be rubbed into it: a whole, unwaxed wheel, still fresh or young, and not mouldy. */
+    public static boolean canInoculate(ItemStack wheel, long today) {
+        Cheese cheese = cheese(wheel);
+        return cheese != null && !isWaxed(wheel) && !isBlue(wheel) && !isInoculated(wheel) && cut(wheel) == 0
+                && cheese.stage(today).ordinal() <= Cheese.Stage.YOUNG.ordinal() && !cheese.mouldy(today, false);
+    }
+
+    public static void inoculate(ItemStack wheel) {
+        wheel.set(PCDataComponents.CHEESE_INOCULATED.get(), net.minecraft.util.Unit.INSTANCE);
+    }
+
+    /** What pierces an inoculated wheel so the mould can breathe and vein it: a stick or an iron nugget (kept). */
+    public static boolean isPiercer(ItemStack stack) {
+        return stack.is(net.minecraft.world.item.Items.STICK) || stack.is(net.minecraft.world.item.Items.IRON_NUGGET);
+    }
+
+    /** Pierces an inoculated wheel: it's blue cheese now. */
+    public static void pierce(ItemStack wheel) {
+        wheel.remove(PCDataComponents.CHEESE_INOCULATED.get());
+        wheel.set(PCDataComponents.BLUE_VEINED.get(), net.minecraft.util.Unit.INSTANCE);
     }
 
     public static void wax(ItemStack wheel) {
@@ -130,20 +174,17 @@ public class CheeseWheelItem extends Item {
                 List.of((float) cut), List.of(), List.of(), label != null ? List.of(0xFF000000 | label.color()) : List.of()));
     }
 
-    /** The colour a vanilla dye gives (by item, so it works the same on every version), or -1 if it isn't one. */
+    /**
+     * The colour a vanilla dye gives, or -1 if it isn't one. Matched by id (minecraft:<colour>_dye), since 26.3 keeps the
+     * dye items in a colour collection (Items.DYE) where 26.1.2 has a field for each.
+     */
     public static int dyeColor(ItemStack stack) {
-        Item[] dyes = {net.minecraft.world.item.Items.WHITE_DYE, net.minecraft.world.item.Items.ORANGE_DYE, net.minecraft.world.item.Items.MAGENTA_DYE,
-                net.minecraft.world.item.Items.LIGHT_BLUE_DYE, net.minecraft.world.item.Items.YELLOW_DYE, net.minecraft.world.item.Items.LIME_DYE, net.minecraft.world.item.Items.PINK_DYE,
-                net.minecraft.world.item.Items.GRAY_DYE, net.minecraft.world.item.Items.LIGHT_GRAY_DYE, net.minecraft.world.item.Items.CYAN_DYE, net.minecraft.world.item.Items.PURPLE_DYE,
-                net.minecraft.world.item.Items.BLUE_DYE, net.minecraft.world.item.Items.BROWN_DYE, net.minecraft.world.item.Items.GREEN_DYE, net.minecraft.world.item.Items.RED_DYE,
-                net.minecraft.world.item.Items.BLACK_DYE};
-        net.minecraft.world.item.DyeColor[] colors = {net.minecraft.world.item.DyeColor.WHITE, net.minecraft.world.item.DyeColor.ORANGE, net.minecraft.world.item.DyeColor.MAGENTA,
-                net.minecraft.world.item.DyeColor.LIGHT_BLUE, net.minecraft.world.item.DyeColor.YELLOW, net.minecraft.world.item.DyeColor.LIME, net.minecraft.world.item.DyeColor.PINK,
-                net.minecraft.world.item.DyeColor.GRAY, net.minecraft.world.item.DyeColor.LIGHT_GRAY, net.minecraft.world.item.DyeColor.CYAN, net.minecraft.world.item.DyeColor.PURPLE,
-                net.minecraft.world.item.DyeColor.BLUE, net.minecraft.world.item.DyeColor.BROWN, net.minecraft.world.item.DyeColor.GREEN, net.minecraft.world.item.DyeColor.RED,
-                net.minecraft.world.item.DyeColor.BLACK};
-        for (int i = 0; i < dyes.length; i++) {
-            if (stack.is(dyes[i])) return colors[i].getTextureDiffuseColor() & 0xFFFFFF;
+        if (stack.isEmpty()) return -1;
+        net.minecraft.resources.Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!"minecraft".equals(id.getNamespace()) || !id.getPath().endsWith("_dye")) return -1;
+        String name = id.getPath().substring(0, id.getPath().length() - "_dye".length());
+        for (net.minecraft.world.item.DyeColor color : net.minecraft.world.item.DyeColor.values()) {
+            if (color.getName().equals(name)) return color.getTextureDiffuseColor() & 0xFFFFFF;
         }
         return -1;
     }
@@ -159,7 +200,7 @@ public class CheeseWheelItem extends Item {
     public static void refresh(ItemStack stack, long today) {
         Cheese cheese = cheese(stack);
         if (cheese == null) return;
-        int quality = cheese.qualityNow(today, isWaxed(stack));
+        int quality = cheese.qualityNow(today, safeFromMould(stack));
         if (QualityHelper.getLevel(stack) != quality) QualityHelper.withLevel(stack, quality);
     }
 
@@ -170,16 +211,19 @@ public class CheeseWheelItem extends Item {
         if (cheese == null) return lines;
         String key = "cheese." + PCReferences.MODID + ".";
         boolean waxed = isWaxed(stack);
-        Component stage = cheese.mouldy(day, waxed) ? Component.translatable(key + "mouldy") : cheese.stage(day).displayName();
+        boolean safe = safeFromMould(stack);
+        Component stage = cheese.mouldy(day, safe) ? Component.translatable(key + "mouldy") : cheese.stage(day).displayName();
         lines.add(Component.translatable(key + "age", stage, cheese.age(day)).withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable(key + (cheese.salted() ? "salted" : "unsalted")).withStyle(ChatFormatting.GRAY));
         if (cut(stack) > 0) lines.add(Component.translatable(key + "wedges_left", wedgesLeft(stack), WEDGES).withStyle(ChatFormatting.GRAY));
-        if (waxed) lines.add(Component.translatable(key + "waxed").withStyle(ChatFormatting.AQUA));
+        if (isBlue(stack)) lines.add(Component.translatable(key + "blue").withStyle(ChatFormatting.BLUE));
+        else if (waxed) lines.add(Component.translatable(key + "waxed").withStyle(ChatFormatting.AQUA));
         else if (cheese.mouldy(day, false)) lines.add(Component.translatable(key + "gone_mouldy").withStyle(ChatFormatting.RED));
         else {
             long keeps = (cheese.salted() ? Cheese.KEEPS_SALTED : Cheese.KEEPS_UNSALTED) - cheese.age(day);
             lines.add(Component.translatable(key + "keeps", keeps).withStyle(ChatFormatting.DARK_GRAY));
         }
+        if (isInoculated(stack)) lines.add(Component.translatable(key + "inoculated").withStyle(ChatFormatting.BLUE));
         return lines;
     }
 }

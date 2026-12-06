@@ -47,7 +47,7 @@ public class DairyThermometerItem extends Item implements IReadableItem {
             long today = com.mowmaster.projectcookbook.Brewing.Ageing.today(level);
             lines.addAll(CheeseWheelItem.describe(cheese, today));
             Cheese made = CheeseWheelItem.cheese(cheese);
-            if (made != null) lines.add(com.mowmaster.projectcookbook.Quality.QualityTier.describe(made.qualityNow(today, CheeseWheelItem.isWaxed(cheese))));
+            if (made != null) lines.add(com.mowmaster.projectcookbook.Quality.QualityTier.describe(made.qualityNow(today, CheeseWheelItem.safeFromMould(cheese))));
             return ReadingPaper.of(lines);
         }
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);

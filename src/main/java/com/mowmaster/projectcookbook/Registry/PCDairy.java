@@ -91,6 +91,10 @@ public class PCDairy {
     public static final DeferredItem<CheeseWheelItem> CHEESE_WHEEL = ITEMS.registerItem("cheese_wheel", CheeseWheelItem::new, properties -> properties.stacksTo(16)
             .component(net.minecraft.core.component.DataComponents.TOOLTIP_DISPLAY, net.minecraft.world.item.component.TooltipDisplay.DEFAULT.withHidden(net.minecraft.core.component.DataComponents.DYED_COLOR, true)));
     public static final DeferredItem<Item> CHEESE_WEDGE = ITEMS.registerSimpleItem("cheese_wedge", properties -> properties.food(nourishes(3, 0.6F), food()));
+    /** From a blue cheese wheel. */
+    public static final DeferredItem<Item> BLUE_CHEESE_WEDGE = ITEMS.registerSimpleItem("blue_cheese_wedge", properties -> properties.food(nourishes(3, 0.7F), food()));
+    /** Blue mould spores (from bread and a brown mushroom, or crumbled blue cheese): rubbed into a young wheel, then pierced, makes blue cheese. */
+    public static final DeferredItem<Item> BLUE_MOULD = ITEMS.registerSimpleItem("blue_mould");
 
     /** Reads jars of milk or cream, the churn and the press (Dairy/DairyThermometerItem). */
     public static final DeferredItem<com.mowmaster.projectcookbook.Dairy.DairyThermometerItem> DAIRY_THERMOMETER = ITEMS.registerItem("dairy_thermometer",
@@ -107,7 +111,7 @@ public class PCDairy {
     /** Every dairy item, for the creative tab. */
     public static List<DeferredItem<? extends Item>> all() {
         return List.of(DAIRY_THERMOMETER, BUTTER_CHURN_ITEM, CHEESE_PRESS_ITEM, CREAM, KEFIR_GRAINS, RENNET, YOGURT, SKYR, LABNEH, SOUR_CREAM, CREME_FRAICHE, QUARK, COTTAGE_CHEESE,
-                KEFIR, FILMJOLK, AMASI, KUMIS, BUTTERMILK, LASSI, AYRAN, BUTTER, CULTURED_BUTTER, CURDS, CHEESE_WHEEL, CHEESE_WEDGE);
+                KEFIR, FILMJOLK, AMASI, KUMIS, BUTTERMILK, LASSI, AYRAN, BUTTER, CULTURED_BUTTER, CURDS, CHEESE_WHEEL, CHEESE_WEDGE, BLUE_MOULD, BLUE_CHEESE_WEDGE);
     }
 
     public static void register(IEventBus eventBus) {
