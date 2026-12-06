@@ -264,6 +264,7 @@ public class PCCreativeTabs {
                 output.accept(PCFermenting.TARHANA_DOUGH.get());
                 output.accept(PCFermenting.TARHANA.get());
                 output.accept(PCFermenting.TARHANA_SOUP.get());
+                for (var pickle : PCFermenting.pickles()) output.accept(pickle.get());
             })
             .build());
 

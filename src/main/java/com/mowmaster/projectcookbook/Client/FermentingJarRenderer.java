@@ -67,6 +67,13 @@ public class FermentingJarRenderer implements BlockEntityRenderer<FermentingJarB
                 int count = (int) Math.ceil(entry.getValue() * left);
                 state.pile.add(itemModelResolver, new ItemStack(BuiltInRegistries.ITEM.getValue(entry.getKey())), count, 0.5F + 0.5F * left, LAYOUT, surface, jar.getLevel(), seed);
             }
+        } else if (jar.stage() == FermentingJarBlockEntity.Stage.PICKLE && jar.pickles() != null) {
+            // Vegetables in vinegar or brine, until they're taken out
+            java.util.Map<net.minecraft.resources.Identifier, Integer> counts = new java.util.LinkedHashMap<>();
+            for (net.minecraft.resources.Identifier id : jar.pickles().left()) counts.merge(id, 1, Integer::sum);
+            for (var entry : counts.entrySet()) {
+                state.pile.add(itemModelResolver, new ItemStack(BuiltInRegistries.ITEM.getValue(entry.getKey())), entry.getValue(), 1.0F, LAYOUT, surface, jar.getLevel(), seed);
+            }
         } else if (jar.stage() == FermentingJarBlockEntity.Stage.FRUIT && jar.fruitItem() != null) {
             // Fruit giving itself up to the brew
             float gone = Mth.clamp(jar.fruitDays() / FruitIntensity.FULL_DAYS, 0.0F, 1.0F);

@@ -1,0 +1,26 @@
+{
+  "values": {
+    "minecraft:beetroot": {
+      "pickled": "projectcookbook:pickled_beetroot"
+    },
+    "minecraft:brown_mushroom": {
+      "pickled": "projectcookbook:pickled_mushrooms"
+    },
+    "minecraft:carrot": {
+      "fermented": "projectcookbook:fermented_carrots",
+      "pickled": "projectcookbook:pickled_carrots"
+    },
+    "minecraft:egg": {
+      "pickled": "projectcookbook:pickled_egg"
+    },
+    "minecraft:kelp": {
+      "fermented": "projectcookbook:fermented_kelp"
+    },
+    "minecraft:melon_slice": {
+      "pickled": "projectcookbook:pickled_melon_rind"
+    },
+    "minecraft:red_mushroom": {
+      "pickled": "projectcookbook:pickled_mushrooms"
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.fermenting.pickles.title"
+  },
+  "items": [
+    "projectcookbook:pickled_beetroot",
+    "projectcookbook:pickled_carrots",
+    "projectcookbook:fermented_carrots",
+    "projectcookbook:pickled_egg",
+    "projectcookbook:pickled_mushrooms",
+    "projectcookbook:pickled_melon_rind",
+    "projectcookbook:fermented_kelp"
+  ],
+  "order": 3,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=0]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=3]",
+      "ticks": 10,
+      "data": {
+        "stage": 1,
+        "volume": 1000
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "projectcookbook:vinegar",
+        "count": 2,
+        "components": {
+          "projectcookbook:vinegar_kind": "cider",
+          "minecraft:dyed_color": 14267482
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 11,
+        "volume": 500,
+        "pickles": {
+          "vinegar": true,
+          "liquid": 500,
+          "liquid_quality": 6,
+          "salt": 0,
+          "items": [],
+          "quality_sum": 0,
+          "last_added": 0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.pickles.1"
+      },
+      "ticks": 120,
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:beetroot",
+        "count": 4
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 11,
+        "volume": 500,
+        "pickles": {
+          "vinegar": true,
+          "liquid": 500,
+          "liquid_quality": 6,
+          "salt": 0,
+          "items": [
+            "minecraft:beetroot",
+            "minecraft:beetroot",
+            "minecraft:beetroot",
+            "minecraft:beetroot"
+          ],
+          "quality_sum": 12,
+          "last_added": 0
+        }
+      }
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:egg",
+        "count": 4
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 11,
+        "volume": 500,
+        "pickles": {
+          "vinegar": true,
+          "liquid": 500,
+          "liquid_quality": 6,
+          "salt": 0,
+          "items": [
+            "minecraft:beetroot",
+            "minecraft:beetroot",
+            "minecraft:beetroot",
+            "minecraft:beetroot",
+            "minecraft:egg",
+            "minecraft:egg",
+            "minecraft:egg",
+            "minecraft:egg"
+          ],
+          "quality_sum": 24,
+          "last_added": 0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.pickles.2"
+      },
+      "ticks": 150,
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:basic_salt"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 11,
+        "volume": 1000,
+        "pickles": {
+          "vinegar": false,
+          "liquid": 1000,
+          "liquid_quality": 12,
+          "salt": 1,
+          "items": [],
+          "quality_sum": 0,
+          "last_added": 0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.pickles.3"
+      },
+      "ticks": 100,
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:carrot",
+        "count": 6
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 11,
+        "volume": 1000,
+        "pickles": {
+          "vinegar": false,
+          "liquid": 1000,
+          "liquid_quality": 12,
+          "salt": 1,
+          "items": [
+            "minecraft:carrot",
+            "minecraft:carrot",
+            "minecraft:carrot",
+            "minecraft:carrot",
+            "minecraft:carrot",
+            "minecraft:carrot"
+          ],
+          "quality_sum": 18,
+          "last_added": 0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.pickles.4"
+      },
+      "ticks": 160,
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "item",
+      "id": "p",
+      "item": "projectcookbook:fermented_carrots",
+      "at": [
+        3.5,
+        2.4,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false,
+      "from": [
+        3.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.pickles.5"
+      },
+      "ticks": 130,
+      "point": [
+        3.5,
+        2.4,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "remove",
+      "id": "p"
+    }
+  ]
+}

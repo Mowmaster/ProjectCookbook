@@ -18,7 +18,7 @@ import java.util.List;
 /**
  * Fermented foods (Fermenting/): vinegars soured from finished brews in the jars (VinegarBatch), and the mother of
  * vinegar that starts them; fish sauce and brined fish (FishBatch); kvass, boza and tarhana (GrainBatch).
- * (Fermented vegetables to come.)
+ * Pickled and fermented vegetables, eggs and mushrooms (PickleBatch, by projectcookbook:pickling).
  */
 public class PCFermenting {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PCReferences.MODID);
@@ -62,6 +62,20 @@ public class PCFermenting {
     public static final DeferredItem<Item> TARHANA = ITEMS.registerSimpleItem("tarhana");
     public static final DeferredItem<Item> TARHANA_SOUP = ITEMS.registerSimpleItem("tarhana_soup", properties -> properties.stacksTo(16)
             .food(nourishes(7, 0.7F), food()).usingConvertsTo(Items.BOWL).craftRemainder(Items.BOWL));
+
+    // Pickles (PickleBatch): pickled in vinegar, or fermented in brine
+    public static final DeferredItem<Item> PICKLED_BEETROOT = ITEMS.registerSimpleItem("pickled_beetroot", properties -> properties.food(nourishes(3, 0.5F), food()));
+    public static final DeferredItem<Item> PICKLED_CARROTS = ITEMS.registerSimpleItem("pickled_carrots", properties -> properties.food(nourishes(3, 0.5F), food()));
+    public static final DeferredItem<Item> FERMENTED_CARROTS = ITEMS.registerSimpleItem("fermented_carrots", properties -> properties.food(nourishes(4, 0.6F), food()));
+    public static final DeferredItem<Item> PICKLED_EGG = ITEMS.registerSimpleItem("pickled_egg", properties -> properties.food(nourishes(4, 0.6F), food()));
+    public static final DeferredItem<Item> PICKLED_MUSHROOMS = ITEMS.registerSimpleItem("pickled_mushrooms", properties -> properties.food(nourishes(2, 0.4F), food()));
+    public static final DeferredItem<Item> PICKLED_MELON_RIND = ITEMS.registerSimpleItem("pickled_melon_rind", properties -> properties.food(nourishes(2, 0.4F), food()));
+    public static final DeferredItem<Item> FERMENTED_KELP = ITEMS.registerSimpleItem("fermented_kelp", properties -> properties.food(nourishes(2, 0.5F), food()));
+
+    /** Every pickle, for the creative tab and data. */
+    public static List<DeferredItem<Item>> pickles() {
+        return List.of(PICKLED_BEETROOT, PICKLED_CARROTS, FERMENTED_CARROTS, PICKLED_EGG, PICKLED_MUSHROOMS, PICKLED_MELON_RIND, FERMENTED_KELP);
+    }
 
     /** Every fermenting item, for the creative tab. */
     public static List<DeferredItem<? extends Item>> all() {

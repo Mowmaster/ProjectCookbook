@@ -243,6 +243,7 @@ public class PCBasicModelProvider extends ModelProvider {
                 Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bowl_filled"), ItemModelUtils.constantTint(-1), ItemModelUtils.constantTint(0xFFD9733A)));
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_DOUGH.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get(), ModelTemplates.FLAT_ITEM);
+        for (var pickle : com.mowmaster.projectcookbook.Registry.PCFermenting.pickles()) itemModels.generateFlatItem(pickle.get(), ModelTemplates.FLAT_ITEM);
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);

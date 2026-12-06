@@ -96,6 +96,11 @@ public class PCDataMaps {
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "baby_carcasses"), Registries.ENTITY_TYPE, CarcassData.CODEC)
             .build();
 
+    /** Keyed by item: what it becomes pickled in vinegar and/or fermented in brine in a jar (Fermenting/Pickling). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Fermenting.Pickling> PICKLING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "pickling"), Registries.ITEM, com.mowmaster.projectcookbook.Fermenting.Pickling.CODEC)
+            .build();
+
     /** Keyed by entity type: farm animals whose care is tracked (Husbandry), and their crowding limits. */
     public static final DataMapType<EntityType<?>, LivestockData> LIVESTOCK = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "livestock"), Registries.ENTITY_TYPE, LivestockData.CODEC)
@@ -184,6 +189,7 @@ public class PCDataMaps {
         event.register(POT_LIQUIDS);
         event.register(CARCASSES);
         event.register(BABY_CARCASSES);
+        event.register(PICKLING);
         event.register(CURING);
         event.register(LIVESTOCK);
         event.register(CROP_NUTRIENTS);

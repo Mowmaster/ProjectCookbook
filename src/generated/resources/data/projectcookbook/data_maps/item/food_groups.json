@@ -166,6 +166,12 @@
     "projectcookbook:drumstick": {
       "protein": 1.0
     },
+    "projectcookbook:fermented_carrots": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:fermented_kelp": {
+      "vegetable": 1.0
+    },
     "projectcookbook:filmjolk": {
       "dairy": 1.0
     },
@@ -209,6 +215,21 @@
     },
     "projectcookbook:mutton_chop": {
       "protein": 1.0
+    },
+    "projectcookbook:pickled_beetroot": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:pickled_carrots": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:pickled_egg": {
+      "protein": 1.0
+    },
+    "projectcookbook:pickled_melon_rind": {
+      "fruit": 1.0
+    },
+    "projectcookbook:pickled_mushrooms": {
+      "vegetable": 1.0
     },
     "projectcookbook:plate_trencher": {
       "grain": 1.0

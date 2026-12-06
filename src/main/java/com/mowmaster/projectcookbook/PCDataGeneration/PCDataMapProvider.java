@@ -185,6 +185,14 @@ public class PCDataMapProvider extends DataMapProvider {
         groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.KVASS, FoodGroups.of(GRAIN, 0.7F, SUGAR, 0.3F), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.BOZA, FoodGroups.of(GRAIN, 0.7F, SUGAR, 0.3F), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP, FoodGroups.of(GRAIN, 0.6F, DAIRY, 0.4F), false);
+        // Pickles
+        for (var vegetable : List.of(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_BEETROOT, com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_CARROTS,
+                com.mowmaster.projectcookbook.Registry.PCFermenting.FERMENTED_CARROTS, com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MUSHROOMS,
+                com.mowmaster.projectcookbook.Registry.PCFermenting.FERMENTED_KELP)) {
+            groups.add(vegetable, FoodGroups.of(VEGETABLE), false);
+        }
+        groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MELON_RIND, FoodGroups.of(FRUIT), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_EGG, FoodGroups.of(PROTEIN), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCDairy.LASSI, FoodGroups.of(DAIRY, 0.7F, SUGAR, 0.3F), false);
         add(groups, Items.CAKE, FoodGroups.of(GRAIN, 0.4F, DAIRY, 0.3F, SUGAR, 0.3F));
         add(groups, Items.PUMPKIN_PIE, FoodGroups.of(VEGETABLE, 0.5F, GRAIN, 0.25F, SUGAR, 0.25F));
@@ -289,6 +297,16 @@ public class PCDataMapProvider extends DataMapProvider {
                 Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT)), 30, 3), false);
         pot.add(Items.RABBIT_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.COOKED_RABBIT), Ingredient.of(Items.CARROT),
                 Ingredient.of(Items.BAKED_POTATO), Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 40, 2), false);
+
+        // Pickling in a jar: in vinegar (pickled) and/or in brine (fermented)
+        var pickling = builder(PCDataMaps.PICKLING);
+        pickling.add(Items.BEETROOT.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_BEETROOT), false);
+        pickling.add(Items.CARROT.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.both(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_CARROTS, com.mowmaster.projectcookbook.Registry.PCFermenting.FERMENTED_CARROTS), false);
+        pickling.add(Items.EGG.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_EGG), false);
+        pickling.add(Items.BROWN_MUSHROOM.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MUSHROOMS), false);
+        pickling.add(Items.RED_MUSHROOM.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MUSHROOMS), false);
+        pickling.add(Items.MELON_SLICE.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MELON_RIND), false);
+        pickling.add(Items.KELP.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.fermented(com.mowmaster.projectcookbook.Registry.PCFermenting.FERMENTED_KELP), false);
 
         // Tarhana soup: dried tarhana simmered in water
         pot.add(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP, new PotRecipe(List.of(Ingredient.of(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get()),

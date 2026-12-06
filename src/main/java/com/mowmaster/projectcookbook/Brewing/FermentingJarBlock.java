@@ -95,6 +95,9 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         // Grain: kvass, boza and tarhana (Fermenting/GrainBatch)
         InteractionResult grain = com.mowmaster.projectcookbook.Fermenting.GrainJar.use(jar, stack, level, pos, player, hand);
         if (grain != null) return grain;
+        // Pickles: vinegar or a brine, then vegetables (Fermenting/PickleBatch)
+        InteractionResult pickles = com.mowmaster.projectcookbook.Fermenting.PickleJar.use(jar, stack, level, pos, player, hand);
+        if (pickles != null) return pickles;
         // Wort (beer)
         if (stack.is(PCBrewing.WORT_BUCKET.get())) {
             Wort wort = WortBucketItem.wort(stack);
@@ -246,6 +249,8 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
             if (fish != null) return fish;
             InteractionResult grain = com.mowmaster.projectcookbook.Fermenting.GrainJar.useEmpty(fishJar, level, pos, player);
             if (grain != null) return grain;
+            InteractionResult pickles = com.mowmaster.projectcookbook.Fermenting.PickleJar.useEmpty(fishJar, level, pos, player);
+            if (pickles != null) return pickles;
         }
         if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof FermentingJarBlockEntity sealed && sealed.stage() == FermentingJarBlockEntity.Stage.SEALED) {
             if (!level.isClientSide()) {
