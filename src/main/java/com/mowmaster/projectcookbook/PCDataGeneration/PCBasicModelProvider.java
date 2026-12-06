@@ -229,6 +229,11 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCFermenting.VINEGAR.get(), ItemModelUtils.tintedModel(
                 Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bottle_filled"), new net.minecraft.client.color.item.Dye(0xFFD9B45A), ItemModelUtils.constantTint(-1)));
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.MOTHER_OF_VINEGAR.get(), ModelTemplates.FLAT_ITEM);
+        // Fish sauce (the dairy bottle model, amber), rakfisk and surströmming
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCFermenting.FISH_SAUCE.get(), ItemModelUtils.tintedModel(
+                Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bottle_filled"), ItemModelUtils.constantTint(0xFF9A5A1E), ItemModelUtils.constantTint(-1)));
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.RAKFISK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.SURSTROMMING.get(), ModelTemplates.FLAT_ITEM);
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);

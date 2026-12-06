@@ -1,0 +1,313 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.fermenting.fish.title"
+  },
+  "items": [
+    "projectcookbook:fish_sauce",
+    "projectcookbook:rakfisk",
+    "projectcookbook:surstromming"
+  ],
+  "order": 1,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=0]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=3]",
+      "ticks": 10,
+      "data": {
+        "stage": 1,
+        "volume": 1000
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.fish.1"
+      },
+      "ticks": 100
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:cod",
+        "count": 6
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 9,
+        "volume": 750,
+        "fish": {
+          "water": 0,
+          "fish": {
+            "minecraft:cod": 6
+          },
+          "quality_sum": 18,
+          "salt": 0,
+          "started_at": -1
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.fish.2"
+      },
+      "ticks": 110,
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "projectcookbook:basic_salt",
+        "count": 2
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 9,
+        "volume": 750,
+        "fish": {
+          "water": 0,
+          "fish": {
+            "minecraft:cod": 6
+          },
+          "quality_sum": 18,
+          "salt": 2,
+          "started_at": 0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.fish.3"
+      },
+      "ticks": 170,
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:salmon",
+        "count": 4
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 9,
+        "volume": 1500,
+        "fish": {
+          "water": 1000,
+          "fish": {
+            "minecraft:salmon": 4
+          },
+          "quality_sum": 12,
+          "salt": 0,
+          "started_at": -1
+        }
+      }
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:basic_salt"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 9,
+        "volume": 1500,
+        "fish": {
+          "water": 1000,
+          "fish": {
+            "minecraft:salmon": 4
+          },
+          "quality_sum": 12,
+          "salt": 1,
+          "started_at": 0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.fish.4"
+      },
+      "ticks": 170,
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "item",
+      "id": "r",
+      "item": "projectcookbook:rakfisk",
+      "at": [
+        3.5,
+        2.4,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false,
+      "from": [
+        3.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.fish.5"
+      },
+      "ticks": 110,
+      "point": [
+        3.5,
+        2.4,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "remove",
+      "id": "r"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.fish.6"
+      },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    }
+  ]
+}

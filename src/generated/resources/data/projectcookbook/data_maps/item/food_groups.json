@@ -211,6 +211,9 @@
     "projectcookbook:quark": {
       "dairy": 1.0
     },
+    "projectcookbook:rakfisk": {
+      "protein": 1.0
+    },
     "projectcookbook:raw_bacon": {
       "protein": 1.0
     },
@@ -243,6 +246,9 @@
     },
     "projectcookbook:sourdough_starter": {
       "grain": 1.0
+    },
+    "projectcookbook:surstromming": {
+      "protein": 1.0
     },
     "projectcookbook:veal_chop": {
       "protein": 1.0

@@ -178,6 +178,9 @@ public class PCDataMapProvider extends DataMapProvider {
             groups.add(dairy, FoodGroups.of(DAIRY), false);
         }
         groups.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, FoodGroups.of(DAIRY), false);
+        // Fermented fish
+        groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.RAKFISK, FoodGroups.of(PROTEIN), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.SURSTROMMING, FoodGroups.of(PROTEIN), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCDairy.LASSI, FoodGroups.of(DAIRY, 0.7F, SUGAR, 0.3F), false);
         add(groups, Items.CAKE, FoodGroups.of(GRAIN, 0.4F, DAIRY, 0.3F, SUGAR, 0.3F));
         add(groups, Items.PUMPKIN_PIE, FoodGroups.of(VEGETABLE, 0.5F, GRAIN, 0.25F, SUGAR, 0.25F));

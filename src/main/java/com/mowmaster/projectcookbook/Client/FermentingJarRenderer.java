@@ -58,6 +58,15 @@ public class FermentingJarRenderer implements BlockEntityRenderer<FermentingJarB
             int malt = Math.round(grain * sprouted);
             state.pile.add(itemModelResolver, new ItemStack(PCBrewing.MALT.get()), malt, 1.0F, LAYOUT, surface, jar.getLevel(), seed);
             state.pile.add(itemModelResolver, new ItemStack(net.minecraft.world.item.Items.WHEAT), grain - malt, 1.0F, LAYOUT, surface, jar.getLevel(), seed);
+        } else if (jar.stage() == FermentingJarBlockEntity.Stage.FISH && jar.fish() != null) {
+            // Fish: whole in brine (until taken out), or giving itself up into sauce
+            com.mowmaster.projectcookbook.Fermenting.FishBatch fish = jar.fish();
+            long now = jar.now();
+            float left = fish.fishLeft(now);
+            for (var entry : fish.fish().entrySet()) {
+                int count = (int) Math.ceil(entry.getValue() * left);
+                state.pile.add(itemModelResolver, new ItemStack(BuiltInRegistries.ITEM.getValue(entry.getKey())), count, 0.5F + 0.5F * left, LAYOUT, surface, jar.getLevel(), seed);
+            }
         } else if (jar.stage() == FermentingJarBlockEntity.Stage.FRUIT && jar.fruitItem() != null) {
             // Fruit giving itself up to the brew
             float gone = Mth.clamp(jar.fruitDays() / FruitIntensity.FULL_DAYS, 0.0F, 1.0F);

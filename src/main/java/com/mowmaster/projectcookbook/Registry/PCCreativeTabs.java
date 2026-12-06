@@ -256,6 +256,9 @@ public class PCCreativeTabs {
             .displayItems((parameters, output) -> {
                 output.accept(PCFermenting.MOTHER_OF_VINEGAR.get());
                 for (var kind : com.mowmaster.projectcookbook.Fermenting.VinegarKind.values()) output.accept(com.mowmaster.projectcookbook.Fermenting.VinegarItem.of(kind, 0));
+                output.accept(PCFermenting.FISH_SAUCE.get());
+                output.accept(PCFermenting.RAKFISK.get());
+                output.accept(PCFermenting.SURSTROMMING.get());
             })
             .build());
 

@@ -89,6 +89,9 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         // Vinegar: a finished brew souring (a mother of vinegar, or paper over it), turned drinks, drawing it off (Fermenting/VinegarBatch)
         InteractionResult vinegar = com.mowmaster.projectcookbook.Fermenting.VinegarJar.use(jar, stack, level, pos, player, hand);
         if (vinegar != null) return vinegar;
+        // Fish: fish sauce or brined fish, salt, drawing the sauce off (Fermenting/FishBatch)
+        InteractionResult fish = com.mowmaster.projectcookbook.Fermenting.FishJar.use(jar, stack, level, pos, player, hand);
+        if (fish != null) return fish;
         // Wort (beer)
         if (stack.is(PCBrewing.WORT_BUCKET.get())) {
             Wort wort = WortBucketItem.wort(stack);
@@ -234,6 +237,11 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
     /** Empty-handed: opens a sealed clay jar, or takes sprouted malt out. Sneak empty-handed: pours the brew away. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        // Brined fish out, once it's done
+        if (level.getBlockEntity(pos) instanceof FermentingJarBlockEntity fishJar) {
+            InteractionResult fish = com.mowmaster.projectcookbook.Fermenting.FishJar.useEmpty(fishJar, level, pos, player);
+            if (fish != null) return fish;
+        }
         if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof FermentingJarBlockEntity sealed && sealed.stage() == FermentingJarBlockEntity.Stage.SEALED) {
             if (!level.isClientSide()) {
                 sealed.unseal();
