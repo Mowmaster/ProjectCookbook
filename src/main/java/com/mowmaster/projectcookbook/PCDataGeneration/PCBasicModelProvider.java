@@ -129,6 +129,17 @@ public class PCBasicModelProvider extends ModelProvider {
         for (var empty : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE, com.mowmaster.projectcookbook.Registry.PCBrewing.FLASK, com.mowmaster.projectcookbook.Registry.PCBrewing.JUG)) {
             itemModels.itemModelOutput.accept(empty.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + empty.getId().getPath())));
         }
+        // Glasses (item/brewing/glass_<type>, iced: _on; holding a drink: _filled, its drink tinted at tintindex 0)
+        for (var glass : com.mowmaster.projectcookbook.Registry.PCBrewing.glasses()) {
+            String name = glass.getId().getPath();
+            var hasDrink = ItemModelUtils.hasComponent(PCDataComponents.DRINK.get());
+            var plain = glassModel(name, hasDrink);
+            if (glass.get().type().iceable()) {
+                itemModels.itemModelOutput.accept(glass.get(), ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.ICED.get()), glassModel(name + "_on", hasDrink), plain));
+            } else {
+                itemModels.itemModelOutput.accept(glass.get(), plain);
+            }
+        }
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCBrewing.BOTTLE_LABEL.get(),
                 ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/bottle_label"), new net.minecraft.client.color.item.Dye(0xFF000000 | com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER)));
         // Climbing vines: hand-made cross models in block/ for the top and the vine under it, with and without fruit
@@ -234,6 +245,13 @@ public class PCBasicModelProvider extends ModelProvider {
     }
 
     /** A drink bottle: plain or labelled, each with a wax-tipped cork if sealed (item/brewing/<model>[_labeled][_waxed]). */
+    /** A glass: empty (item/brewing/<model>), or holding a drink (<model>_filled, the drink in its colour). */
+    private static net.minecraft.client.renderer.item.ItemModel.Unbaked glassModel(String model, net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty hasDrink) {
+        return ItemModelUtils.conditional(hasDrink,
+                ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + model + "_filled"), new net.minecraft.client.color.item.Dye(0xFFE3A93B)),
+                ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/brewing/" + model)));
+    }
+
     private static void drinkBottle(ItemModelGenerators itemModels, Item item, String model) {
         net.minecraft.client.color.item.Dye liquid = new net.minecraft.client.color.item.Dye(0xFFE3A93B);
         net.minecraft.client.color.item.CustomModelDataSource label = new net.minecraft.client.color.item.CustomModelDataSource(0, 0xFF000000 | com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER);

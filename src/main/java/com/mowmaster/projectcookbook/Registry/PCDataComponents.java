@@ -110,6 +110,14 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HIVE_CAPACITY = COMPONENTS.registerComponentType("hive_capacity",
             builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** How much drink (mB) is in a bottle (without it: full, 250) or a glass (Brewing/DrinkContainers). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> DRINK_AMOUNT = COMPONENTS.registerComponentType("drink_amount",
+            builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** A glass with ice in it (just for looks: Brewing/GlassItem). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> ICED = COMPONENTS.registerComponentType("iced",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

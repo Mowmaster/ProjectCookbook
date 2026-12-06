@@ -19,6 +19,9 @@ public class PCMobEffects {
     /** From deep, well aged drinks: hits heal you (Brewing/LifestealEffect). */
     public static final DeferredHolder<MobEffect, com.mowmaster.projectcookbook.Brewing.LifestealEffect> LIFESTEAL = EFFECTS.register("lifesteal", com.mowmaster.projectcookbook.Brewing.LifestealEffect::new);
 
+    /** From drinking more than you can handle (Brewing/Tipsy). */
+    public static final DeferredHolder<MobEffect, com.mowmaster.projectcookbook.Brewing.TipsyEffect> TIPSY = EFFECTS.register("tipsy", com.mowmaster.projectcookbook.Brewing.TipsyEffect::new);
+
     public static void register(IEventBus eventBus) {
         EFFECTS.register(eventBus);
     }

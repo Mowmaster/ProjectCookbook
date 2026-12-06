@@ -40,7 +40,8 @@ public class BottleEntityRenderer extends EntityRenderer<BottleEntity, BottleEnt
         super.extractRenderState(entity, state, partialTick);
         state.yRot = entity.getYRot();
         net.minecraft.world.item.Item item = entity.getBottle().getItem();
-        state.modelled = item instanceof com.mowmaster.projectcookbook.Brewing.DrinkItem || item instanceof com.mowmaster.projectcookbook.Brewing.EmptyBottleItem;
+        state.modelled = item instanceof com.mowmaster.projectcookbook.Brewing.DrinkItem || item instanceof com.mowmaster.projectcookbook.Brewing.EmptyBottleItem
+                || item instanceof com.mowmaster.projectcookbook.Brewing.GlassItem;
         itemModelResolver.updateForNonLiving(state.bottle, entity.getBottle(), state.modelled ? ItemDisplayContext.NONE : ItemDisplayContext.GROUND, entity);
     }
 

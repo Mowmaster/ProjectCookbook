@@ -1,0 +1,21 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "component": "projectcookbook:drink",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:item/brewing/glass_wine_white"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:item/brewing/glass_wine_white_filled",
+      "tints": [
+        {
+          "type": "minecraft:dye",
+          "default": -1857221
+        }
+      ]
+    },
+    "property": "minecraft:has_component"
+  }
+}

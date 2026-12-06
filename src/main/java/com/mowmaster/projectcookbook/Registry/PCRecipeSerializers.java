@@ -48,6 +48,10 @@ public class PCRecipeSerializers {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe>> WAX_BOTTLE = SERIALIZERS.register("wax_bottle",
             () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WaxBottleRecipe.STREAM_CODEC));
 
+    /** A rocks or highball glass and a snowball: iced (Recipes/IceGlassRecipe). */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.IceGlassRecipe>> ICE_GLASS = SERIALIZERS.register("ice_glass",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.IceGlassRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.IceGlassRecipe.STREAM_CODEC));
+
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);
     }

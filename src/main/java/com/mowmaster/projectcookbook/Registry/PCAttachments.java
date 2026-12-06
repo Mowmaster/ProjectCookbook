@@ -39,6 +39,12 @@ public class PCAttachments {
                     .serialize(com.mowmaster.projectcookbook.Apiarist.HiveRecords.ChunkHives.CODEC.fieldOf("hives"))
                     .build());
 
+    /** The alcohol a player has had, towards getting tipsy (Brewing/Tipsy; server only, saved). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Brewing.Tipsy.AlcoholData>> ALCOHOL = ATTACHMENTS.register("alcohol",
+            () -> AttachmentType.builder(() -> new com.mowmaster.projectcookbook.Brewing.Tipsy.AlcoholData())
+                    .serialize(com.mowmaster.projectcookbook.Brewing.Tipsy.AlcoholData.CODEC.fieldOf("alcohol"))
+                    .build());
+
     /** A player's experience in each skill (Skills). */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<SkillData>> SKILLS = ATTACHMENTS.register("skills",
             () -> AttachmentType.builder(() -> new SkillData())

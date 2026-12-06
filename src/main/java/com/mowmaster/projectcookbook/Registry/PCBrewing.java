@@ -117,6 +117,21 @@ public class PCBrewing {
                 properties -> properties.stacksTo(16).component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.DYED_COLOR, true)));
     }
 
+    /** Drinking glasses (Brewing/GlassItem): wine glasses and a rocks glass hold 50 mB, a highball 100. */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.GlassItem> GLASS_WINE_WHITE = glass(com.mowmaster.projectcookbook.Brewing.GlassType.WINE_WHITE);
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.GlassItem> GLASS_WINE_RED = glass(com.mowmaster.projectcookbook.Brewing.GlassType.WINE_RED);
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.GlassItem> GLASS_ROCKS = glass(com.mowmaster.projectcookbook.Brewing.GlassType.ROCKS);
+    public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.GlassItem> GLASS_HIGHBALL = glass(com.mowmaster.projectcookbook.Brewing.GlassType.HIGHBALL);
+
+    private static DeferredItem<com.mowmaster.projectcookbook.Brewing.GlassItem> glass(com.mowmaster.projectcookbook.Brewing.GlassType type) {
+        return ITEMS.registerItem(type.getName(), properties -> new com.mowmaster.projectcookbook.Brewing.GlassItem(type, properties),
+                properties -> properties.stacksTo(16).component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.DYED_COLOR, true)));
+    }
+
+    public static java.util.List<DeferredItem<com.mowmaster.projectcookbook.Brewing.GlassItem>> glasses() {
+        return java.util.List.of(GLASS_WINE_WHITE, GLASS_WINE_RED, GLASS_ROCKS, GLASS_HIGHBALL);
+    }
+
     /** Empty bottles to draw drinks into, besides the plain glass bottle. */
     public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.EmptyBottleItem> TALL_BOTTLE = ITEMS.registerItem("tall_bottle", com.mowmaster.projectcookbook.Brewing.EmptyBottleItem::new);
     public static final DeferredItem<com.mowmaster.projectcookbook.Brewing.EmptyBottleItem> FLASK = ITEMS.registerItem("flask", com.mowmaster.projectcookbook.Brewing.EmptyBottleItem::new);

@@ -1122,5 +1122,16 @@
   "guide.projectcookbook.apiarist.flower_mead.title": "Flower Meads",
   "guide.projectcookbook.apiarist.flower_mead.1": "Mead brewed from one flower's honey is named for it (Poppy Mead) and has the flower's effect. Mixing different flowers' honeys makes a plain mead.",
   "guide.projectcookbook.apiarist.flower_mead.2": "Ageing evolves it: it lasts longer at every depth; at depth 2 a harmful effect mellows into a good one (poison into regeneration, weakness into strength, blindness into night vision...).",
-  "guide.projectcookbook.apiarist.flower_mead.3": "At depth 3 it's a level stronger, and at depth 4 a good effect gains a companion (saturation brings absorption, speed haste, jump boost slow falling...)."
+  "guide.projectcookbook.apiarist.flower_mead.3": "At depth 3 it's a level stronger, and at depth 4 a good effect gains a companion (saturation brings absorption, speed haste, jump boost slow falling...).",
+  "item.projectcookbook.glass_wine_white": "White Wine Glass",
+  "item.projectcookbook.glass_wine_red": "Red Wine Glass",
+  "item.projectcookbook.glass_rocks": "Rocks Glass",
+  "item.projectcookbook.glass_highball": "Highball Glass",
+  "item.projectcookbook.glass_of": "Glass of %s",
+  "glass.projectcookbook.empty": "Holds %s mB",
+  "glass.projectcookbook.holds": "%s / %s mB, %s%% alcohol",
+  "glass.projectcookbook.aged": "Aged %s days",
+  "glass.projectcookbook.effects": "Drinking it: %s",
+  "tooltip.projectcookbook.bottle_amount": "%s / %s mB left",
+  "effect.projectcookbook.tipsy": "Tipsy"
 }

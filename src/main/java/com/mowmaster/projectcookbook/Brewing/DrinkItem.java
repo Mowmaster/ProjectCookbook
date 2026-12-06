@@ -47,9 +47,15 @@ public class DrinkItem extends Item {
 
     /** A bottle of this shape of this drink, bottled on this day. */
     public static ItemStack of(BottleShape shape, Drink drink, long day) {
+        return of(shape, drink, day, DrinkContainers.BOTTLE);
+    }
+
+    /** A bottle holding this much of a drink (less than a full bottle's 250 mB: the last of a jar, or after pouring glasses). */
+    public static ItemStack of(BottleShape shape, Drink drink, long day, int amount) {
         drink = drink.bottled(day);
         ItemStack stack = new ItemStack(shape.filled());
         stack.set(PCDataComponents.DRINK.get(), drink);
+        if (amount < DrinkContainers.BOTTLE) stack.set(PCDataComponents.DRINK_AMOUNT.get(), Math.max(1, amount));
         stack.set(DataComponents.DYED_COLOR, new DyedItemColor(Ageing.of(drink, day).color()));
         return QualityHelper.withLevel(stack, drink.quality());
     }
@@ -91,8 +97,37 @@ public class DrinkItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        // An empty glass in the other hand: pour it a glass instead of drinking
+        InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        ItemStack glass = player.getItemInHand(other);
+        if (glass.getItem() instanceof GlassItem && !GlassItem.hasDrink(glass)) {
+            if (!level.isClientSide()) pourGlass(level, player, hand, other);
+            return InteractionResult.SUCCESS;
+        }
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
+    }
+
+    /** Pours as much as the glass holds (or what's left) from the bottle in one hand into a glass in the other. */
+    private static void pourGlass(Level level, Player player, InteractionHand bottleHand, InteractionHand glassHand) {
+        ItemStack bottle = player.getItemInHand(bottleHand);
+        ItemStack glass = player.getItemInHand(glassHand);
+        Drink drink = drink(bottle);
+        if (drink == null) return;
+        long day = Ageing.today(level);
+        int amount = Math.min(DrinkContainers.capacity(glass), DrinkContainers.amount(bottle));
+        ItemStack filled = GlassItem.filled(glass, drink, amount, day);
+        glass.shrink(1);
+        if (glass.isEmpty()) player.setItemInHand(glassHand, filled);
+        else if (!player.getInventory().add(filled)) net.minecraft.world.level.block.Block.popResource(level, player.blockPosition(), filled);
+        // What's left in the bottle (an empty bottle if that was the last of it)
+        int left = DrinkContainers.amount(bottle) - amount;
+        ItemStack rest = left > 0 ? bottle.copyWithCount(1) : DrinkContainers.emptied(bottle);
+        if (left > 0) rest.set(PCDataComponents.DRINK_AMOUNT.get(), left);
+        bottle.shrink(1);
+        if (bottle.isEmpty()) player.setItemInHand(bottleHand, rest);
+        else if (!player.getInventory().add(rest)) net.minecraft.world.level.block.Block.popResource(level, player.blockPosition(), rest);
+        level.playSound(null, player.blockPosition(), SoundEvents.BOTTLE_EMPTY, net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.3F);
     }
 
     @Override
@@ -108,7 +143,12 @@ public class DrinkItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         Drink drink = drink(stack);
-        if (drink != null && level instanceof ServerLevel) DrinkEffects.apply(entity, drink, Ageing.today(level));
+        int amount = DrinkContainers.amount(stack);
+        if (drink != null && level instanceof ServerLevel) {
+            // A full bottle gives the full effects; what's left after pouring glasses, its share
+            DrinkEffects.apply(entity, drink, Ageing.today(level), amount / (float) DrinkContainers.BOTTLE, true);
+            Tipsy.drink(entity, drink, amount);
+        }
         entity.playSound(SoundEvents.GENERIC_DRINK.value(), 1.0F, 1.0F);
         if (entity instanceof Player player && player.getAbilities().instabuild) return stack;
         stack.shrink(1);

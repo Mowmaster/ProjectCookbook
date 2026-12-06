@@ -78,27 +78,28 @@ public class CaskBlock extends BaseEntityBlock implements IColorableBlock {
         if (!(level.getBlockEntity(pos) instanceof CaskBlockEntity cask)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         boolean server = !level.isClientSide();
         // Pour a drink in
-        Drink poured = com.mowmaster.projectcookbook.Brewing.BottleShape.isFilled(stack) ? DrinkItem.drink(stack) : stack.is(PCBrewing.DRINK_BUCKET.get()) ? DrinkBucketItem.drink(stack) : null;
+        Drink poured = com.mowmaster.projectcookbook.Brewing.DrinkContainers.isPourable(stack) ? stack.get(com.mowmaster.projectcookbook.Registry.PCDataComponents.DRINK.get()) : stack.is(PCBrewing.DRINK_BUCKET.get()) ? DrinkBucketItem.drink(stack) : null;
         if (poured != null) {
             boolean bucket = stack.is(PCBrewing.DRINK_BUCKET.get());
-            int amount = bucket ? BUCKET : BOTTLE;
+            int amount = bucket ? BUCKET : com.mowmaster.projectcookbook.Brewing.DrinkContainers.amount(stack);
             if (!cask.canAdd(poured, amount)) return InteractionResult.FAIL;
             if (server) {
                 cask.add(poured, amount);
-                give(player, hand, stack, new ItemStack(bucket ? Items.BUCKET : com.mowmaster.projectcookbook.Brewing.BottleShape.emptyOf(stack)));
+                give(player, hand, stack, bucket ? new ItemStack(Items.BUCKET) : com.mowmaster.projectcookbook.Brewing.DrinkContainers.emptied(stack));
                 level.playSound(null, pos, bucket ? SoundEvents.BUCKET_EMPTY : SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 0.9F);
             }
             return InteractionResult.SUCCESS;
         }
         // Draw it out
-        com.mowmaster.projectcookbook.Brewing.BottleShape shape = com.mowmaster.projectcookbook.Brewing.BottleShape.ofEmpty(stack);
-        if (shape != null || stack.is(Items.BUCKET)) {
+        if (com.mowmaster.projectcookbook.Brewing.DrinkContainers.isEmpty(stack) || stack.is(Items.BUCKET)) {
             boolean bucket = stack.is(Items.BUCKET);
-            if (cask.volume() < (bucket ? BUCKET : BOTTLE)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+            // A bottle or glass takes what's left if it won't fill it
+            int amount = bucket ? BUCKET : Math.min(com.mowmaster.projectcookbook.Brewing.DrinkContainers.capacity(stack), cask.volume());
+            if (amount <= 0 || cask.volume() < amount) return InteractionResult.TRY_WITH_EMPTY_HAND;
             if (server) {
-                Drink drawn = cask.draw(bucket ? BUCKET : BOTTLE);
+                Drink drawn = cask.draw(amount);
                 if (drawn == null) return InteractionResult.FAIL;
-                give(player, hand, stack, bucket ? DrinkBucketItem.of(drawn) : DrinkItem.of(shape, drawn, Ageing.today(level)));
+                give(player, hand, stack, bucket ? DrinkBucketItem.of(drawn) : com.mowmaster.projectcookbook.Brewing.DrinkContainers.fill(stack, drawn, amount, Ageing.today(level)));
                 level.playSound(null, pos, bucket ? SoundEvents.BUCKET_FILL : SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 0.9F);
             }
             return InteractionResult.SUCCESS;

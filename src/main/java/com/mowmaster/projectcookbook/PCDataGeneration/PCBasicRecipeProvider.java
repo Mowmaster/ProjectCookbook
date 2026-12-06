@@ -481,6 +481,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS_BOTTLE).requires(Items.GLASS).requires(Items.GLASS)
                 .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(Items.GLASS_BOTTLE))
                 .save(output, PCReferences.MODID + ".jug");
+        // Glasses, from glass panes: two each
+        glassRecipe(com.mowmaster.projectcookbook.Registry.PCBrewing.GLASS_ROCKS.get(), "P P", "PPP");
+        glassRecipe(com.mowmaster.projectcookbook.Registry.PCBrewing.GLASS_HIGHBALL.get(), "P P", "P P", "PPP");
+        glassRecipe(com.mowmaster.projectcookbook.Registry.PCBrewing.GLASS_WINE_WHITE.get(), "P P", " P ", " P ");
+        glassRecipe(com.mowmaster.projectcookbook.Registry.PCBrewing.GLASS_WINE_RED.get(), "P P", "P P", " P ");
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.BOTTLE_LABEL.get(), 4)
                 .requires(Items.PAPER).requires(Items.SLIME_BALL)
                 .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
@@ -600,6 +605,13 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(crop)
                 .unlockedBy(getHasName(crop), has(crop))
                 .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(seed).getPath() + "_from_" + BuiltInRegistries.ITEM.getKey(crop).getPath());
+    }
+
+    private void glassRecipe(Item glass, String... rows) {
+        var recipe = shaped(RecipeCategory.MISC, glass, 2).define('P', Items.GLASS_PANE);
+        for (String row : rows) recipe = recipe.pattern(row);
+        recipe.unlockedBy(getHasName(Items.GLASS_PANE), has(Items.GLASS_PANE))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(glass).getPath());
     }
 
     private void ringedHoe(Item hoe, Item previous, Item material) {

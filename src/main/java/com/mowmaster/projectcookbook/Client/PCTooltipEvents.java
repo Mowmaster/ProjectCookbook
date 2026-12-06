@@ -200,11 +200,22 @@ public class PCTooltipEvents {
         com.mowmaster.projectcookbook.Brewing.Drink drink = stack.get(PCDataComponents.DRINK.get());
         if (drink != null) {
             Level clientLevel = net.minecraft.client.Minecraft.getInstance().level;
-            com.mowmaster.projectcookbook.Brewing.BottleLabel label = stack.get(PCDataComponents.BOTTLE_LABEL.get());
-            if (label != null && label.text().isPresent()) lines.add(drink.name().copy().withStyle(ChatFormatting.WHITE));
-            lines.addAll(drink.describe(clientLevel != null ? com.mowmaster.projectcookbook.Brewing.Ageing.today(clientLevel) : 0L));
+            long today = clientLevel != null ? com.mowmaster.projectcookbook.Brewing.Ageing.today(clientLevel) : 0L;
+            if (stack.getItem() instanceof com.mowmaster.projectcookbook.Brewing.GlassItem) {
+                // A glass: just what it is, how long it aged, and what it does
+                lines.addAll(com.mowmaster.projectcookbook.Brewing.GlassItem.describe(stack, today));
+            } else {
+                com.mowmaster.projectcookbook.Brewing.BottleLabel label = stack.get(PCDataComponents.BOTTLE_LABEL.get());
+                if (label != null && label.text().isPresent()) lines.add(drink.name().copy().withStyle(ChatFormatting.WHITE));
+                lines.addAll(drink.describe(today));
+                Integer amount = stack.get(PCDataComponents.DRINK_AMOUNT.get());
+                if (amount != null) lines.add(Component.translatable(PREFIX + "bottle_amount", amount, com.mowmaster.projectcookbook.Brewing.DrinkContainers.BOTTLE).withStyle(ChatFormatting.GRAY));
+            }
         }
 
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Brewing.GlassItem && drink == null) {
+            lines.addAll(com.mowmaster.projectcookbook.Brewing.GlassItem.describe(stack, 0L));
+        }
         Component honey = com.mowmaster.projectcookbook.Apiarist.FlowerHoney.describe(stack);
         if (honey != null) lines.add(honey);
         Integer hiveCapacity = stack.get(PCDataComponents.HIVE_CAPACITY.get());

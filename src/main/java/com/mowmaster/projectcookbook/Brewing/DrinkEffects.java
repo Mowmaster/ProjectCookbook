@@ -29,44 +29,73 @@ public final class DrinkEffects {
     private DrinkEffects() {}
 
     public static void apply(LivingEntity entity, Drink drink, long day) {
+        apply(entity, drink, day, 1.0F, true);
+    }
+
+    /**
+     * Drinking some of a drink: a full bottle is 1 (a glass less, its share of a bottle), its effects that much as long.
+     * Glasses are sipped: no dizziness from strong drinks (nausea false).
+     */
+    public static void apply(LivingEntity entity, Drink drink, long day, float share, boolean nausea) {
+        for (MobEffectInstance effect : effects(drink, day, share, nausea)) entity.addEffect(effect);
+    }
+
+    /** What drinking this share of a bottle of it does (see apply). */
+    public static java.util.List<MobEffectInstance> effects(Drink drink, long day, float share, boolean nausea) {
+        java.util.List<MobEffectInstance> out = new java.util.ArrayList<>();
         Ageing.Aged aged = Ageing.of(drink, day);
         int tier = QualityTier.fromLevel(aged.quality()).ordinal();
         float seconds = (10.0F + aged.abv() * 2.0F) * (1.0F + 0.25F * tier);
         if (aged.depth() >= 1) seconds *= 1.5F;
         if (aged.turned()) seconds *= 0.25F;
-        int ticks = Math.round(seconds * 20.0F);
+        int ticks = Math.max(20, Math.round(seconds * 20.0F * share));
         int strength = (aged.abv() >= 16.0F ? 1 : 0) + (aged.depth() >= 4 ? 1 : 0);
 
-        entity.addEffect(new MobEffectInstance(drink.kind().baseEffect(), ticks, strength));
-        if (aged.depth() >= 2) entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, ticks, 0));
-        if (aged.depth() >= 3) entity.addEffect(new MobEffectInstance(PCMobEffects.LIFESTEAL, ticks, aged.depth() >= 4 ? 1 : 0));
+        out.add(new MobEffectInstance(drink.kind().baseEffect(), ticks, strength));
+        if (aged.depth() >= 2) out.add(new MobEffectInstance(MobEffects.ABSORPTION, ticks, 0));
+        if (aged.depth() >= 3) out.add(new MobEffectInstance(PCMobEffects.LIFESTEAL, ticks, aged.depth() >= 4 ? 1 : 0));
 
         drink.fruit().ifPresent(id -> {
             BrewFruit fruit = BuiltInRegistries.ITEM.getValue(id).builtInRegistryHolder().getData(PCDataMaps.BREW_FRUITS);
             if (fruit != null) {
-                fruit.effect().ifPresent(effect -> entity.addEffect(new MobEffectInstance(effect, fruitTicks(aged, ticks), 0)));
+                fruit.effect().ifPresent(effect -> out.add(new MobEffectInstance(effect, fruitTicks(aged, ticks), 0)));
             } else {
                 // A flower mead (from one flower's honey): the flower's effect, evolving as it ages
-                for (MobEffectInstance effect : com.mowmaster.projectcookbook.Apiarist.FlowerHoney.meadEffects(id, aged.depth(), ticks)) entity.addEffect(effect);
+                out.addAll(com.mowmaster.projectcookbook.Apiarist.FlowerHoney.meadEffects(id, aged.depth(), ticks));
             }
         });
 
         // Beer: bittering hops toughen (Resistance), hop flavour feeds a little, aroma brings Luck; spices add their own effects
         drink.beer().ifPresent(beer -> {
-            if (beer.bitterLevel() > 0) entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, ticks * beer.bitterLevel() / 3, 0));
-            if (beer.flavourLevel() > 0) entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, beer.flavourLevel(), 0));
-            if (beer.aromaLevel() > 0) entity.addEffect(new MobEffectInstance(MobEffects.LUCK, ticks * beer.aromaLevel() / 3, 0));
+            if (beer.bitterLevel() > 0) out.add(new MobEffectInstance(MobEffects.RESISTANCE, ticks * beer.bitterLevel() / 3, 0));
+            if (beer.flavourLevel() > 0) out.add(new MobEffectInstance(MobEffects.SATURATION, Math.max(1, Math.round(beer.flavourLevel() * share)), 0));
+            if (beer.aromaLevel() > 0) out.add(new MobEffectInstance(MobEffects.LUCK, ticks * beer.aromaLevel() / 3, 0));
             for (net.minecraft.resources.Identifier id : beer.spices()) {
                 BrewSpice spice = BrewSpice.of(id);
-                if (spice != null) spice.effect().ifPresent(effect -> entity.addEffect(new MobEffectInstance(effect, ticks / 2, 0)));
+                if (spice != null) spice.effect().ifPresent(effect -> out.add(new MobEffectInstance(effect, ticks / 2, 0)));
             }
         });
 
-        if (aged.abv() >= 12.0F) entity.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
+        if (nausea && aged.abv() >= 12.0F) out.add(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
         if (aged.turned()) {
-            entity.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
-            entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 300, 0));
+            out.add(new MobEffectInstance(MobEffects.NAUSEA, Math.round(200 * share), 0));
+            out.add(new MobEffectInstance(MobEffects.HUNGER, Math.round(300 * share), 0));
         }
+        return out;
+    }
+
+    /** Tooltip: "Strength II (0:45), Absorption (0:45)". */
+    public static net.minecraft.network.chat.MutableComponent describe(java.util.List<MobEffectInstance> effects) {
+        net.minecraft.network.chat.MutableComponent text = net.minecraft.network.chat.Component.empty();
+        for (int i = 0; i < effects.size(); i++) {
+            MobEffectInstance effect = effects.get(i);
+            if (i > 0) text.append(", ");
+            text.append(effect.getEffect().value().getDisplayName());
+            if (effect.getAmplifier() > 0) text.append(" ").append(net.minecraft.network.chat.Component.translatable("enchantment.level." + (effect.getAmplifier() + 1)));
+            int seconds = effect.getDuration() / 20;
+            text.append(String.format(" (%d:%02d)", seconds / 60, seconds % 60));
+        }
+        return text;
     }
 
     /** The fruit's effect lasts from 60% (crisp) to 140% (intense) of the drink's own. */

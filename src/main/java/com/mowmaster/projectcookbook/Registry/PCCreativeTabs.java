@@ -202,6 +202,7 @@ public class PCCreativeTabs {
                 output.accept(PCBrewing.FLASK.get());
                 output.accept(PCBrewing.JUG.get());
                 output.accept(PCBrewing.BOTTLE_LABEL.get());
+                for (var glass : PCBrewing.glasses()) output.accept(glass.get());
                 output.accept(PCBrewing.RED_GRAPE_CUTTING.get());
                 output.accept(PCBrewing.WHITE_GRAPE_CUTTING.get());
                 output.accept(PCBrewing.RED_GRAPES.get());

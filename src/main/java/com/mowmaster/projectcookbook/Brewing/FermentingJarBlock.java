@@ -171,16 +171,16 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         }
         // Pour a finished drink in (to move or mix it)
         Drink poured = stack.get(com.mowmaster.projectcookbook.Registry.PCDataComponents.DRINK.get());
-        if (poured != null && (stack.is(PCBrewing.DRINK_BUCKET.get()) || BottleShape.isFilled(stack))) {
+        if (poured != null && (stack.is(PCBrewing.DRINK_BUCKET.get()) || DrinkContainers.isPourable(stack))) {
             boolean bucket = stack.is(PCBrewing.DRINK_BUCKET.get());
-            int amount = bucket ? FermentingJarBlockEntity.BUCKET : FermentingJarBlockEntity.BOTTLE;
+            int amount = bucket ? FermentingJarBlockEntity.BUCKET : DrinkContainers.amount(stack);
             if (!jar.canPourIn(poured, amount)) {
                 if (server) say(player, "cant_pour");
                 return InteractionResult.FAIL;
             }
             if (server) {
                 jar.pourIn(poured, amount, Ageing.today(level));
-                give(player, hand, stack, new ItemStack(bucket ? Items.BUCKET : BottleShape.emptyOf(stack)));
+                give(player, hand, stack, bucket ? new ItemStack(Items.BUCKET) : DrinkContainers.emptied(stack));
                 level.playSound(null, pos, bucket ? SoundEvents.BUCKET_EMPTY : SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
@@ -210,14 +210,14 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
             }
             return InteractionResult.SUCCESS;
         }
-        // Bottle it, or take a bucket of it (to fill a cask)
-        BottleShape shape = BottleShape.ofEmpty(stack);
-        if ((shape != null || stack.is(Items.BUCKET)) && jar.stage() == FermentingJarBlockEntity.Stage.FILTERED) {
+        // Bottle it (or pour a glass: the last of it too, if it won't fill a bottle), or take a bucket of it (to fill a cask)
+        if ((DrinkContainers.isEmpty(stack) || stack.is(Items.BUCKET)) && jar.stage() == FermentingJarBlockEntity.Stage.FILTERED) {
             boolean bucket = stack.is(Items.BUCKET);
+            int amount = bucket ? FermentingJarBlockEntity.BUCKET : Math.min(DrinkContainers.capacity(stack), jar.volume());
             if (server) {
-                Drink drink = jar.draw(bucket ? FermentingJarBlockEntity.BUCKET : FermentingJarBlockEntity.BOTTLE);
+                Drink drink = amount > 0 ? jar.draw(amount) : null;
                 if (drink == null) return InteractionResult.FAIL;
-                give(player, hand, stack, bucket ? DrinkBucketItem.of(drink) : DrinkItem.of(shape, drink, Ageing.today(level)));
+                give(player, hand, stack, bucket ? DrinkBucketItem.of(drink) : DrinkContainers.fill(stack, drink, amount, Ageing.today(level)));
                 level.playSound(null, pos, bucket ? SoundEvents.BUCKET_FILL : SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
