@@ -66,6 +66,24 @@
       },
       "seconds": 35
     },
+    "projectcookbook:cod_belly": {
+      "result": {
+        "id": "projectcookbook:cooked_cod_belly"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:cod_fillet": {
+      "result": {
+        "id": "projectcookbook:cooked_cod_fillet"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:cod_tail": {
+      "result": {
+        "id": "projectcookbook:cooked_cod_tail"
+      },
+      "seconds": 20
+    },
     "projectcookbook:dough_sourdough": {
       "result": {
         "id": "projectcookbook:bread_sourdough"
@@ -114,11 +132,71 @@
       },
       "seconds": 50
     },
+    "projectcookbook:pufferfish_belly": {
+      "result": {
+        "id": "projectcookbook:cooked_pufferfish_belly"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:pufferfish_fillet": {
+      "result": {
+        "id": "projectcookbook:cooked_pufferfish_fillet"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:pufferfish_tail": {
+      "result": {
+        "id": "projectcookbook:cooked_pufferfish_tail"
+      },
+      "seconds": 20
+    },
     "projectcookbook:raw_ham": {
       "result": {
         "id": "projectcookbook:cooked_ham"
       },
       "seconds": 60
+    },
+    "projectcookbook:salmon_belly": {
+      "result": {
+        "id": "projectcookbook:cooked_salmon_belly"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:salmon_fillet": {
+      "result": {
+        "id": "projectcookbook:cooked_salmon_fillet"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:salmon_tail": {
+      "result": {
+        "id": "projectcookbook:cooked_salmon_tail"
+      },
+      "seconds": 20
+    },
+    "projectcookbook:tropical_fish_belly": {
+      "result": {
+        "id": "projectcookbook:cooked_tropical_fish_belly"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:tropical_fish_fillet": {
+      "result": {
+        "id": "projectcookbook:cooked_tropical_fish_fillet"
+      },
+      "seconds": 30
+    },
+    "projectcookbook:tropical_fish_tail": {
+      "result": {
+        "id": "projectcookbook:cooked_tropical_fish_tail"
+      },
+      "seconds": 20
+    },
+    "projectcookbook:turtle_meat": {
+      "result": {
+        "id": "projectcookbook:cooked_turtle_meat"
+      },
+      "seconds": 50
     },
     "projectcookbook:veal_chop": {
       "result": {

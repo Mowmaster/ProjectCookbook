@@ -1,0 +1,80 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.aquaculture.turtles.title"
+  },
+  "items": [
+    "projectcookbook:turtle_meat",
+    "projectcookbook:turtle_soup",
+    "minecraft:turtle_egg"
+  ],
+  "order": 5,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:sand",
+    "alt": "minecraft:gravel"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:turtle",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.0
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.turtles.1"
+      },
+      "ticks": 140,
+      "point": [
+        3.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.turtles.2"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.turtles.3"
+      },
+      "ticks": 90
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

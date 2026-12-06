@@ -92,6 +92,18 @@
       "seconds": 150,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_cod_belly": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_cod_fillet": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_cod_tail": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
     "projectcookbook:cooked_drumstick": {
       "seconds": 150,
       "temperature": "hot"
@@ -112,11 +124,51 @@
       "seconds": 150,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_pufferfish_belly": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_pufferfish_fillet": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_pufferfish_tail": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
     "projectcookbook:cooked_ribeye": {
       "seconds": 150,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_salmon_belly": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_salmon_fillet": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_salmon_tail": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
     "projectcookbook:cooked_sirloin": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_tropical_fish_belly": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_tropical_fish_fillet": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_tropical_fish_tail": {
+      "seconds": 120,
+      "temperature": "hot"
+    },
+    "projectcookbook:cooked_turtle_meat": {
       "seconds": 150,
       "temperature": "hot"
     },
@@ -126,6 +178,10 @@
     },
     "projectcookbook:cooked_veal_cutlet": {
       "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:fish_head_soup": {
+      "seconds": 180,
       "temperature": "hot"
     },
     "projectcookbook:fried_egg": {
@@ -142,6 +198,10 @@
     },
     "projectcookbook:roast_leg_of_mutton": {
       "seconds": 150,
+      "temperature": "hot"
+    },
+    "projectcookbook:turtle_soup": {
+      "seconds": 180,
       "temperature": "hot"
     }
   }

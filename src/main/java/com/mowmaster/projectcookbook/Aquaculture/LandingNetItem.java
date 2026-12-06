@@ -41,7 +41,8 @@ import java.util.List;
  * A landing net: the Aquaculturist's tool. Held, it reads the fish or turtle being looked at on MowLib's reading HUD
  * (its care, feeding, plants, stress, genes); not looking at one, how aquaculture works.
  * <ul>
- * <li>Right-click a fish to scoop it up alive (not killed). With an empty bucket or a water bucket on you, it goes
+ * <li>Right-click a fish to scoop it up alive (not killed), with the other hand empty (it takes both hands). With an
+ *     empty bucket or a water bucket on you, it goes
  *     straight into a bucket of it (which keeps its care); otherwise it waits in the net.</li>
  * <li>Out of the water in the net it gets more stressed the longer it's kept (STRESS_PER_SECONDS); after
  *     DIES_AFTER_SECONDS it dies. The net buckets it as soon as you have a bucket.</li>
@@ -71,6 +72,12 @@ public class LandingNetItem extends Item implements IReadableItem {
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof AbstractFish fish) || !fish.isAlive()) return InteractionResult.PASS;
+        // Both hands on the net: the other hand has to be empty
+        InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        if (!player.getItemInHand(other).isEmpty()) {
+            if (!player.level().isClientSide()) player.sendOverlayMessage(Component.translatable("aquaculture." + PCReferences.MODID + ".net_both_hands"));
+            return InteractionResult.FAIL;
+        }
         if (netted(stack) != null) {
             if (!player.level().isClientSide()) player.sendOverlayMessage(Component.translatable("aquaculture." + PCReferences.MODID + ".net_full"));
             return InteractionResult.FAIL;

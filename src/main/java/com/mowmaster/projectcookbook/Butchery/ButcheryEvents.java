@@ -30,6 +30,8 @@ public class ButcheryEvents {
         if (mob.level().isClientSide()) return;
         if (!(event.getSource().getEntity() instanceof Player player) || !ItemButchersKnife.isKnife(player.getMainHandItem())) return;
 
+        // A young farmed fish is too small to butcher (Aquaculture)
+        if (mob instanceof net.minecraft.world.entity.animal.fish.AbstractFish && com.mowmaster.projectcookbook.Aquaculture.AquacultureEvents.life(mob).young()) return;
         boolean baby = mob.isBaby();
         CarcassData data = CarcassMob.butchering(mob.getType(), baby);
         if (data == null) return;

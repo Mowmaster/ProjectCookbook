@@ -34,6 +34,68 @@
       ],
       "total_cuts": 3
     },
+    "minecraft:cod": {
+      "bleed_seconds": 0,
+      "blood_levels": 0,
+      "leftovers": [
+        {
+          "id": "minecraft:bone_meal"
+        }
+      ],
+      "length": 0.7,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:cod_head"
+          },
+          "from": 0.0,
+          "name": "head",
+          "to": 0.15
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:cod_belly"
+          },
+          "from": 0.15,
+          "max_cuts": 2,
+          "name": "belly",
+          "to": 0.4
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:cod_caviar"
+          },
+          "from": 0.4,
+          "name": "caviar",
+          "to": 0.5
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:cod_fillet"
+          },
+          "from": 0.5,
+          "max_cuts": 2,
+          "name": "back",
+          "to": 0.75
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:cod_tail"
+          },
+          "from": 0.75,
+          "max_cuts": 2,
+          "name": "tail",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:cod",
+        "minecraft:cooked_cod",
+        "minecraft:bone_meal"
+      ],
+      "skin_strokes": 1,
+      "total_cuts": 2
+    },
     "minecraft:cow": {
       "blood_levels": 3,
       "leftovers": [
@@ -224,6 +286,68 @@
       "skin_strokes": 2,
       "total_cuts": 5
     },
+    "minecraft:pufferfish": {
+      "bleed_seconds": 0,
+      "blood_levels": 0,
+      "leftovers": [
+        {
+          "id": "minecraft:bone_meal"
+        }
+      ],
+      "length": 0.5,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:pufferfish_head"
+          },
+          "from": 0.0,
+          "name": "head",
+          "to": 0.15
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:pufferfish_belly"
+          },
+          "from": 0.15,
+          "max_cuts": 2,
+          "name": "belly",
+          "to": 0.4
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:pufferfish_caviar"
+          },
+          "from": 0.4,
+          "name": "caviar",
+          "to": 0.5
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:pufferfish_fillet"
+          },
+          "from": 0.5,
+          "max_cuts": 2,
+          "name": "back",
+          "to": 0.75
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:pufferfish_tail"
+          },
+          "from": 0.75,
+          "max_cuts": 2,
+          "name": "tail",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:pufferfish",
+        "minecraft:pufferfish",
+        "minecraft:bone_meal"
+      ],
+      "skin_strokes": 1,
+      "total_cuts": 2
+    },
     "minecraft:rabbit": {
       "bleed_seconds": 30,
       "length": 0.5,
@@ -254,6 +378,68 @@
           "id": "minecraft:rabbit_hide"
         }
       ],
+      "total_cuts": 2
+    },
+    "minecraft:salmon": {
+      "bleed_seconds": 0,
+      "blood_levels": 0,
+      "leftovers": [
+        {
+          "id": "minecraft:bone_meal"
+        }
+      ],
+      "length": 0.9,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:salmon_head"
+          },
+          "from": 0.0,
+          "name": "head",
+          "to": 0.15
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:salmon_belly"
+          },
+          "from": 0.15,
+          "max_cuts": 2,
+          "name": "belly",
+          "to": 0.4
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:salmon_caviar"
+          },
+          "from": 0.4,
+          "name": "caviar",
+          "to": 0.5
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:salmon_fillet"
+          },
+          "from": 0.5,
+          "max_cuts": 2,
+          "name": "back",
+          "to": 0.75
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:salmon_tail"
+          },
+          "from": 0.75,
+          "max_cuts": 2,
+          "name": "tail",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:salmon",
+        "minecraft:cooked_salmon",
+        "minecraft:bone_meal"
+      ],
+      "skin_strokes": 1,
       "total_cuts": 2
     },
     "minecraft:sheep": {
@@ -303,6 +489,111 @@
         }
       ],
       "total_cuts": 4
+    },
+    "minecraft:tropical_fish": {
+      "bleed_seconds": 0,
+      "blood_levels": 0,
+      "leftovers": [
+        {
+          "id": "minecraft:bone_meal"
+        }
+      ],
+      "length": 0.5,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:tropical_fish_head"
+          },
+          "from": 0.0,
+          "name": "head",
+          "to": 0.15
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:tropical_fish_belly"
+          },
+          "from": 0.15,
+          "max_cuts": 2,
+          "name": "belly",
+          "to": 0.4
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:tropical_fish_caviar"
+          },
+          "from": 0.4,
+          "name": "caviar",
+          "to": 0.5
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:tropical_fish_fillet"
+          },
+          "from": 0.5,
+          "max_cuts": 2,
+          "name": "back",
+          "to": 0.75
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:tropical_fish_tail"
+          },
+          "from": 0.75,
+          "max_cuts": 2,
+          "name": "tail",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:tropical_fish",
+        "minecraft:tropical_fish",
+        "minecraft:bone_meal"
+      ],
+      "skin_strokes": 1,
+      "total_cuts": 2
+    },
+    "minecraft:turtle": {
+      "bleed_seconds": 30,
+      "leftovers": [
+        {
+          "id": "minecraft:bone"
+        }
+      ],
+      "length": 0.9,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:turtle_meat"
+          },
+          "from": 0.0,
+          "name": "neck",
+          "to": 0.3
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:turtle_meat"
+          },
+          "from": 0.3,
+          "max_cuts": 2,
+          "name": "flipper",
+          "to": 0.7
+        },
+        {
+          "cut": {
+            "count": 2,
+            "id": "projectcookbook:turtle_meat"
+          },
+          "from": 0.7,
+          "name": "body",
+          "to": 1.0
+        }
+      ],
+      "skins": [
+        {
+          "id": "minecraft:turtle_scute"
+        }
+      ],
+      "total_cuts": 3
     }
   }
 }

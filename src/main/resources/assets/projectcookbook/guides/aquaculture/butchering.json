@@ -1,0 +1,74 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.aquaculture.butchering.title"
+  },
+  "items": [
+    "projectcookbook:butcher_knife_iron",
+    "projectcookbook:cod_belly",
+    "projectcookbook:cod_fillet",
+    "projectcookbook:cod_tail",
+    "projectcookbook:cod_head",
+    "projectcookbook:cod_caviar"
+  ],
+  "order": 4,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:sand",
+    "alt": "minecraft:gravel"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        3,
+        3,
+        2
+      ],
+      "state": "projectcookbook:meat_hook",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.butchering.1"
+      },
+      "ticks": 150,
+      "point": [
+        3.5,
+        3.0,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.butchering.2"
+      },
+      "ticks": 160
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.butchering.3"
+      },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    }
+  ]
+}

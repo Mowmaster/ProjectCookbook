@@ -106,6 +106,21 @@
     "projectcookbook:chicken_breast": {
       "protein": 1.0
     },
+    "projectcookbook:cod_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:cod_caviar": {
+      "protein": 1.0
+    },
+    "projectcookbook:cod_fillet": {
+      "protein": 1.0
+    },
+    "projectcookbook:cod_head": {
+      "protein": 1.0
+    },
+    "projectcookbook:cod_tail": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_bacon": {
       "protein": 1.0
     },
@@ -113,6 +128,15 @@
       "protein": 1.0
     },
     "projectcookbook:cooked_chicken_breast": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_cod_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_cod_fillet": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_cod_tail": {
       "protein": 1.0
     },
     "projectcookbook:cooked_drumstick": {
@@ -130,10 +154,40 @@
     "projectcookbook:cooked_pork_loin": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_pufferfish_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_pufferfish_fillet": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_pufferfish_tail": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_ribeye": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_salmon_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_salmon_fillet": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_salmon_tail": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_sirloin": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_tropical_fish_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_tropical_fish_fillet": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_tropical_fish_tail": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_turtle_meat": {
       "protein": 1.0
     },
     "projectcookbook:cooked_veal_chop": {
@@ -174,6 +228,10 @@
     },
     "projectcookbook:filmjolk": {
       "dairy": 1.0
+    },
+    "projectcookbook:fish_head_soup": {
+      "protein": 0.7,
+      "vegetable": 0.3
     },
     "projectcookbook:flour_wheat_whole": {
       "grain": 1.0
@@ -237,6 +295,21 @@
     "projectcookbook:pork_loin": {
       "protein": 1.0
     },
+    "projectcookbook:pufferfish_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:pufferfish_caviar": {
+      "protein": 1.0
+    },
+    "projectcookbook:pufferfish_fillet": {
+      "protein": 1.0
+    },
+    "projectcookbook:pufferfish_head": {
+      "protein": 1.0
+    },
+    "projectcookbook:pufferfish_tail": {
+      "protein": 1.0
+    },
     "projectcookbook:quark": {
       "dairy": 1.0
     },
@@ -261,6 +334,21 @@
     "projectcookbook:roast_leg_of_mutton": {
       "protein": 1.0
     },
+    "projectcookbook:salmon_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:salmon_caviar": {
+      "protein": 1.0
+    },
+    "projectcookbook:salmon_fillet": {
+      "protein": 1.0
+    },
+    "projectcookbook:salmon_head": {
+      "protein": 1.0
+    },
+    "projectcookbook:salmon_tail": {
+      "protein": 1.0
+    },
     "projectcookbook:salt_pork": {
       "protein": 1.0
     },
@@ -282,6 +370,28 @@
     "projectcookbook:tarhana_soup": {
       "dairy": 0.4,
       "grain": 0.6
+    },
+    "projectcookbook:tropical_fish_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:tropical_fish_caviar": {
+      "protein": 1.0
+    },
+    "projectcookbook:tropical_fish_fillet": {
+      "protein": 1.0
+    },
+    "projectcookbook:tropical_fish_head": {
+      "protein": 1.0
+    },
+    "projectcookbook:tropical_fish_tail": {
+      "protein": 1.0
+    },
+    "projectcookbook:turtle_meat": {
+      "protein": 1.0
+    },
+    "projectcookbook:turtle_soup": {
+      "protein": 0.7,
+      "vegetable": 0.3
     },
     "projectcookbook:veal_chop": {
       "protein": 1.0
