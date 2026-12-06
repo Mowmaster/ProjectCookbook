@@ -29,6 +29,12 @@
         "id": "projectcookbook:dried_fish"
       },
       "seconds": 180
+    },
+    "projectcookbook:tarhana_dough": {
+      "result": {
+        "id": "projectcookbook:tarhana"
+      },
+      "seconds": 240
     }
   }
 }

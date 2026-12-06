@@ -259,6 +259,11 @@ public class PCCreativeTabs {
                 output.accept(PCFermenting.FISH_SAUCE.get());
                 output.accept(PCFermenting.RAKFISK.get());
                 output.accept(PCFermenting.SURSTROMMING.get());
+                output.accept(PCFermenting.KVASS.get());
+                output.accept(PCFermenting.BOZA.get());
+                output.accept(PCFermenting.TARHANA_DOUGH.get());
+                output.accept(PCFermenting.TARHANA.get());
+                output.accept(PCFermenting.TARHANA_SOUP.get());
             })
             .build());
 

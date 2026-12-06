@@ -78,6 +78,10 @@
     "projectcookbook:blue_cheese_wedge": {
       "dairy": 1.0
     },
+    "projectcookbook:boza": {
+      "grain": 0.7,
+      "sugar": 0.3
+    },
     "projectcookbook:braised_veal_shank": {
       "protein": 1.0
     },
@@ -180,6 +184,10 @@
     "projectcookbook:kumis": {
       "dairy": 1.0
     },
+    "projectcookbook:kvass": {
+      "grain": 0.7,
+      "sugar": 0.3
+    },
     "projectcookbook:labneh": {
       "dairy": 1.0
     },
@@ -249,6 +257,10 @@
     },
     "projectcookbook:surstromming": {
       "protein": 1.0
+    },
+    "projectcookbook:tarhana_soup": {
+      "dairy": 0.4,
+      "grain": 0.6
     },
     "projectcookbook:veal_chop": {
       "protein": 1.0

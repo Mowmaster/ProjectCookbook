@@ -1,0 +1,308 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.fermenting.grain.title"
+  },
+  "items": [
+    "projectcookbook:kvass",
+    "projectcookbook:boza",
+    "projectcookbook:tarhana_dough",
+    "projectcookbook:tarhana",
+    "projectcookbook:tarhana_soup"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=3]",
+      "ticks": 10,
+      "data": {
+        "stage": 1,
+        "volume": 1000
+      }
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:fermenting_jar[level=0]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "minecraft:bread",
+        "count": 2
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 10,
+        "volume": 1000,
+        "grain": {
+          "kind": "kvass",
+          "water": 1000,
+          "grain": 2,
+          "helper": 0,
+          "quality_sum": 6,
+          "quality_count": 2,
+          "starter": false,
+          "started_at": -1
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.grain.1"
+      },
+      "ticks": 100,
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 10,
+        "volume": 1000,
+        "grain": {
+          "kind": "kvass",
+          "water": 1000,
+          "grain": 2,
+          "helper": 1,
+          "quality_sum": 9,
+          "quality_count": 3,
+          "starter": false,
+          "started_at": 0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.grain.2"
+      },
+      "ticks": 170,
+      "point": [
+        1.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "projectcookbook:flour_wheat_whole",
+        "count": 8
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 10,
+        "volume": 1000,
+        "grain": {
+          "kind": "tarhana",
+          "water": 0,
+          "grain": 8,
+          "helper": 0,
+          "quality_sum": 24,
+          "quality_count": 8,
+          "starter": false,
+          "started_at": -1
+        }
+      }
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "projectcookbook:yogurt",
+        "count": 2
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "data": {
+        "stage": 10,
+        "volume": 1000,
+        "grain": {
+          "kind": "tarhana",
+          "water": 0,
+          "grain": 8,
+          "helper": 2,
+          "quality_sum": 30,
+          "quality_count": 10,
+          "starter": false,
+          "started_at": 0
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.grain.3"
+      },
+      "ticks": 150,
+      "point": [
+        3.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "item",
+      "id": "d",
+      "item": "projectcookbook:tarhana_dough",
+      "at": [
+        3.5,
+        2.4,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.7,
+      "spin": false,
+      "from": [
+        3.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.grain.4"
+      },
+      "ticks": 140,
+      "point": [
+        3.5,
+        2.4,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "remove",
+      "id": "d"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.fermenting.grain.5"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    }
+  ]
+}

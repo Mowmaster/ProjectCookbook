@@ -17,7 +17,8 @@ import java.util.List;
 
 /**
  * Fermented foods (Fermenting/): vinegars soured from finished brews in the jars (VinegarBatch), and the mother of
- * vinegar that starts them; fish sauce and brined fish (FishBatch). (Fermented grains and vegetables to come.)
+ * vinegar that starts them; fish sauce and brined fish (FishBatch); kvass, boza and tarhana (GrainBatch).
+ * (Fermented vegetables to come.)
  */
 public class PCFermenting {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PCReferences.MODID);
@@ -39,9 +40,32 @@ public class PCFermenting {
             com.mowmaster.projectcookbook.Fermenting.SurstrommingItem::new, properties -> properties.food(
                     new FoodProperties.Builder().nutrition(6).saturationModifier(0.8F).build(), Consumables.defaultFood().onConsume(QualityScaledEffects.saturationOnly()).build()));
 
+    // Fermented grain (GrainBatch)
+    private static net.minecraft.world.item.component.Consumable food() {
+        return Consumables.defaultFood().onConsume(QualityScaledEffects.saturationOnly()).build();
+    }
+
+    private static FoodProperties nourishes(int nutrition, float saturation) {
+        return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
+    }
+
+    /** Bread fermented in sweetened water (Russia): a tangy drink. */
+    public static final DeferredItem<Item> KVASS = ITEMS.registerSimpleItem("kvass", properties -> properties.stacksTo(16)
+            .food(nourishes(3, 0.4F), Consumables.defaultDrink().onConsume(QualityScaledEffects.saturationOnly()).build())
+            .usingConvertsTo(Items.GLASS_BOTTLE).craftRemainder(Items.GLASS_BOTTLE));
+    /** Crushed grain fermented thick (the Balkans, Turkey): a bowl of it. */
+    public static final DeferredItem<Item> BOZA = ITEMS.registerSimpleItem("boza", properties -> properties.stacksTo(16)
+            .food(nourishes(5, 0.5F), food()).usingConvertsTo(Items.BOWL).craftRemainder(Items.BOWL));
+    /** Flour and yogurt fermented together (Turkey): dried on a curing rack into tarhana. */
+    public static final DeferredItem<Item> TARHANA_DOUGH = ITEMS.registerSimpleItem("tarhana_dough");
+    /** Dried tarhana: keeps a long time; cooked in a pot into soup. */
+    public static final DeferredItem<Item> TARHANA = ITEMS.registerSimpleItem("tarhana");
+    public static final DeferredItem<Item> TARHANA_SOUP = ITEMS.registerSimpleItem("tarhana_soup", properties -> properties.stacksTo(16)
+            .food(nourishes(7, 0.7F), food()).usingConvertsTo(Items.BOWL).craftRemainder(Items.BOWL));
+
     /** Every fermenting item, for the creative tab. */
     public static List<DeferredItem<? extends Item>> all() {
-        return List.of(MOTHER_OF_VINEGAR, VINEGAR, FISH_SAUCE, RAKFISK, SURSTROMMING);
+        return List.of(MOTHER_OF_VINEGAR, VINEGAR, FISH_SAUCE, RAKFISK, SURSTROMMING, KVASS, BOZA, TARHANA_DOUGH, TARHANA, TARHANA_SOUP);
     }
 
     public static void register(IEventBus eventBus) {

@@ -59,7 +59,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     private static final int WATER_COLOR = 0x3F76E4;
 
     /** Malting (wheat steeping in water) and sealed (a wine resting in a clay jar) are last only so older saves keep their stages. */
-    public enum Stage { EMPTY, MIXING, PRIMARY, FRUIT, FILTERED, MALTING, SEALED, DAIRY, VINEGAR, FISH }
+    public enum Stage { EMPTY, MIXING, PRIMARY, FRUIT, FILTERED, MALTING, SEALED, DAIRY, VINEGAR, FISH, GRAIN }
 
     /** Days wheat steeps in water to sprout into malt. */
     public static final int MALT_DAYS = 2;
@@ -102,6 +102,8 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     private com.mowmaster.projectcookbook.Fermenting.@Nullable VinegarBatch vinegar;
     /** Fish fermenting in it with salt (Fermenting/FishBatch). */
     private com.mowmaster.projectcookbook.Fermenting.@Nullable FishBatch fishBatch;
+    /** Grain fermenting in it: kvass, boza or tarhana (Fermenting/GrainBatch). */
+    private com.mowmaster.projectcookbook.Fermenting.@Nullable GrainBatch grainBatch;
 
     public FermentingJarBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.FERMENTING_JAR.get(), pos, state);
@@ -252,6 +254,29 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         changed();
     }
 
+    // ---- Grain (Fermenting/GrainBatch): kvass, boza, tarhana ----
+
+    public com.mowmaster.projectcookbook.Fermenting.@Nullable GrainBatch grain() {
+        return grainBatch;
+    }
+
+    /** Starts a grain batch: in its plain water (kvass, boza), or in an empty jar (tarhana). */
+    public void startGrain(com.mowmaster.projectcookbook.Fermenting.GrainBatch.Kind kind) {
+        grainBatch = com.mowmaster.projectcookbook.Fermenting.GrainBatch.start(kind, isPlainWater() ? volume : 0);
+        stage = Stage.GRAIN;
+    }
+
+    /** After changing the grain batch: its volume shown (and a finished one ends). */
+    public void grainChanged() {
+        if (grainBatch == null) return;
+        if (grainBatch.finished()) {
+            empty();
+            return;
+        }
+        volume = Math.min(CAPACITY, grainBatch.volume());
+        changed();
+    }
+
     /** A clay jar (ClayJarBlock): rougher wine when it ferments in it, but it can seal a wine to rest. */
     public boolean isClay() {
         return getBlockState().getBlock() instanceof ClayJarBlock;
@@ -310,6 +335,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         if (dairy != null) return dairy.color(clock(), isClay());
         if (vinegar != null) return vinegar.color(clock(), isClay());
         if (fishBatch != null) return fishBatch.color(clock());
+        if (grainBatch != null) return grainBatch.color();
         if (drink != null) return drink.color();
         int base = kind != null ? kind.color() : WATER_COLOR;
         return fruit != null ? mix(base, fruitColor) : base;
@@ -583,6 +609,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         dairy = null;
         vinegar = null;
         fishBatch = null;
+        grainBatch = null;
         changed();
     }
 
@@ -622,6 +649,10 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         lines.add(Component.translatable(key + "volume", volume, CAPACITY).withStyle(ChatFormatting.GRAY));
         if (kind != null) lines.add(kind.displayName().copy().withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable(key + "stage." + stage.name().toLowerCase()).withStyle(ChatFormatting.YELLOW));
+        if (stage == Stage.GRAIN && grainBatch != null) {
+            lines.addAll(grainBatch.readings(clock()));
+            return lines;
+        }
         if (stage == Stage.FISH && fishBatch != null) {
             lines.addAll(fishBatch.readings(clock()));
             return lines;
@@ -720,6 +751,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         dairy = input.read("dairy", com.mowmaster.projectcookbook.Dairy.DairyBatch.CODEC).orElse(null);
         vinegar = input.read("vinegar", com.mowmaster.projectcookbook.Fermenting.VinegarBatch.CODEC).orElse(null);
         fishBatch = input.read("fish", com.mowmaster.projectcookbook.Fermenting.FishBatch.CODEC).orElse(null);
+        grainBatch = input.read("grain", com.mowmaster.projectcookbook.Fermenting.GrainBatch.CODEC).orElse(null);
         if (level != null && level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
@@ -755,6 +787,7 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         output.storeNullable("dairy", com.mowmaster.projectcookbook.Dairy.DairyBatch.CODEC, dairy);
         output.storeNullable("vinegar", com.mowmaster.projectcookbook.Fermenting.VinegarBatch.CODEC, vinegar);
         output.storeNullable("fish", com.mowmaster.projectcookbook.Fermenting.FishBatch.CODEC, fishBatch);
+        output.storeNullable("grain", com.mowmaster.projectcookbook.Fermenting.GrainBatch.CODEC, grainBatch);
     }
 
     @Override

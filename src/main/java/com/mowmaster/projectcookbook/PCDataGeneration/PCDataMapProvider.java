@@ -181,6 +181,10 @@ public class PCDataMapProvider extends DataMapProvider {
         // Fermented fish
         groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.RAKFISK, FoodGroups.of(PROTEIN), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.SURSTROMMING, FoodGroups.of(PROTEIN), false);
+        // Fermented grain
+        groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.KVASS, FoodGroups.of(GRAIN, 0.7F, SUGAR, 0.3F), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.BOZA, FoodGroups.of(GRAIN, 0.7F, SUGAR, 0.3F), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP, FoodGroups.of(GRAIN, 0.6F, DAIRY, 0.4F), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCDairy.LASSI, FoodGroups.of(DAIRY, 0.7F, SUGAR, 0.3F), false);
         add(groups, Items.CAKE, FoodGroups.of(GRAIN, 0.4F, DAIRY, 0.3F, SUGAR, 0.3F));
         add(groups, Items.PUMPKIN_PIE, FoodGroups.of(VEGETABLE, 0.5F, GRAIN, 0.25F, SUGAR, 0.25F));
@@ -285,6 +289,10 @@ public class PCDataMapProvider extends DataMapProvider {
                 Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT)), 30, 3), false);
         pot.add(Items.RABBIT_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.COOKED_RABBIT), Ingredient.of(Items.CARROT),
                 Ingredient.of(Items.BAKED_POTATO), Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 40, 2), false);
+
+        // Tarhana soup: dried tarhana simmered in water
+        pot.add(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP, new PotRecipe(List.of(Ingredient.of(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get()),
+                Ingredient.of(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get())), 30, 3), false);
 
         // Wort for beer: 4 crushed malt or grain in a full pot of water (3 levels), a bucket each
         Ingredient grain = Ingredient.of(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GRAIN.get());
@@ -396,6 +404,7 @@ public class PCDataMapProvider extends DataMapProvider {
         curing.add(Items.MUTTON.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.JERKY.get()), 240), false);
         curing.add(Items.PORKCHOP.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.SALT_PORK.get()), 300), false);
         curing.add(Items.COD.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
+        curing.add(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_DOUGH, new CuringRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get()), 240), false);
         curing.add(Items.SALMON.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.DRIED_FISH.get()), 180), false);
     }
 

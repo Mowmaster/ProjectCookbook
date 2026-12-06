@@ -234,6 +234,15 @@ public class PCBasicModelProvider extends ModelProvider {
                 Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bottle_filled"), ItemModelUtils.constantTint(0xFF9A5A1E), ItemModelUtils.constantTint(-1)));
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.RAKFISK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.SURSTROMMING.get(), ModelTemplates.FLAT_ITEM);
+        // Kvass (the dairy bottle, brown), boza and tarhana soup (the dairy bowl, tinted), tarhana dough and tarhana
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCFermenting.KVASS.get(), ItemModelUtils.tintedModel(
+                Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bottle_filled"), ItemModelUtils.constantTint(0xFF8A5A2A), ItemModelUtils.constantTint(-1)));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCFermenting.BOZA.get(), ItemModelUtils.tintedModel(
+                Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bowl_filled"), ItemModelUtils.constantTint(-1), ItemModelUtils.constantTint(0xFFD9C08A)));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP.get(), ItemModelUtils.tintedModel(
+                Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bowl_filled"), ItemModelUtils.constantTint(-1), ItemModelUtils.constantTint(0xFFD9733A)));
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_DOUGH.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get(), ModelTemplates.FLAT_ITEM);
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);
