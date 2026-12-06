@@ -57,7 +57,8 @@ public class HydrometerItem extends Item implements IReadableItem {
                 Component.translatable(key + "still"),
                 Component.translatable(key + "yeast"),
                 Component.translatable(key + "fruit"),
-                Component.translatable(key + "filter")));
+                Component.translatable(key + "filter"),
+                Component.translatable(key + "vinegar")));
     }
 
     @Override

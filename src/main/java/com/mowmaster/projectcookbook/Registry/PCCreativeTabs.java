@@ -248,6 +248,17 @@ public class PCCreativeTabs {
             })
             .build());
 
+    /** Fermenting: vinegars (and fermented fish, grains and vegetables to come). */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FERMENTING = TABS.register("fermenting", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".fermenting"))
+            .icon(() -> com.mowmaster.projectcookbook.Fermenting.VinegarItem.of(com.mowmaster.projectcookbook.Fermenting.VinegarKind.CIDER, 0))
+            .withTabsBefore(DAIRY.key())
+            .displayItems((parameters, output) -> {
+                output.accept(PCFermenting.MOTHER_OF_VINEGAR.get());
+                for (var kind : com.mowmaster.projectcookbook.Fermenting.VinegarKind.values()) output.accept(com.mowmaster.projectcookbook.Fermenting.VinegarItem.of(kind, 0));
+            })
+            .build());
+
     public static void register(IEventBus eventBus) {
         TABS.register(eventBus);
     }

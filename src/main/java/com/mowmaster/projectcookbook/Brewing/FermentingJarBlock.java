@@ -86,6 +86,9 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         // Dairy: milk or cream in, cultures, salt, straining, skimming and serving (Dairy/DairyBatch)
         InteractionResult dairy = com.mowmaster.projectcookbook.Dairy.DairyJar.use(jar, stack, level, pos, player, hand);
         if (dairy != null) return dairy;
+        // Vinegar: a finished brew souring (a mother of vinegar, or paper over it), turned drinks, drawing it off (Fermenting/VinegarBatch)
+        InteractionResult vinegar = com.mowmaster.projectcookbook.Fermenting.VinegarJar.use(jar, stack, level, pos, player, hand);
+        if (vinegar != null) return vinegar;
         // Wort (beer)
         if (stack.is(PCBrewing.WORT_BUCKET.get())) {
             Wort wort = WortBucketItem.wort(stack);

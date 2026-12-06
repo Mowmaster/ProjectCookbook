@@ -61,6 +61,7 @@ public class ProjectCookbook {
         com.mowmaster.projectcookbook.Registry.PCBrewing.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCApiarist.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCDairy.register(modEventBus);
+        com.mowmaster.projectcookbook.Registry.PCFermenting.register(modEventBus);
         modEventBus.addListener(SoilReadings::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Brewing.LabelItem::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Apiarist.HiveReadings::register);

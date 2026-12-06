@@ -225,6 +225,10 @@ public class PCBasicModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS.get(), BlockModelGenerators.plainVariant(block("cheese_press")))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS.get(), block("cheese_press"));
+        // Fermenting: vinegar (the dairy bottle model, its liquid in the vinegar's colour: minecraft:dyed_color), mother of vinegar
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCFermenting.VINEGAR.get(), ItemModelUtils.tintedModel(
+                Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/dairy/bottle_filled"), new net.minecraft.client.color.item.Dye(0xFFD9B45A), ItemModelUtils.constantTint(-1)));
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.MOTHER_OF_VINEGAR.get(), ModelTemplates.FLAT_ITEM);
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);
