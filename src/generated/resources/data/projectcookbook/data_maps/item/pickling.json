@@ -22,6 +22,9 @@
     "minecraft:red_mushroom": {
       "pickled": "projectcookbook:pickled_mushrooms"
     },
+    "minecraft:sea_pickle": {
+      "pickled": "projectcookbook:pickled_sea_pickles"
+    },
     "minecraft:turtle_egg": {
       "pickled": "projectcookbook:pickled_egg"
     }

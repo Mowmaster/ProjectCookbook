@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:kelp",
+    "minecraft:kelp",
+    "projectcookbook:vinegar",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "projectcookbook:kelp_salad"
+  }
+}

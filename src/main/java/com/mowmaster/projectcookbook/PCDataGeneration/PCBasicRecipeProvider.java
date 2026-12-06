@@ -544,6 +544,16 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS).define('I', Items.IRON_INGOT).define('C', Items.CHEST)
                 .unlockedBy(getHasName(Items.FISHING_ROD), has(Items.FISHING_ROD))
                 .save(output, PCReferences.MODID + ".tackle_box");
+        // From the sea: kelp salad (kelp dressed with any vinegar, in a bowl), seaweed snacks (dried kelp, salt and oil)
+        shapeless(RecipeCategory.FOOD, com.mowmaster.projectcookbook.Registry.PCAquaculture.KELP_SALAD.get(), 1)
+                .requires(Items.KELP).requires(Items.KELP).requires(com.mowmaster.projectcookbook.Registry.PCFermenting.VINEGAR.get()).requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.KELP), has(Items.KELP))
+                .save(output, PCReferences.MODID + ".kelp_salad");
+        shapeless(RecipeCategory.FOOD, com.mowmaster.projectcookbook.Registry.PCAquaculture.SEAWEED_SNACKS.get(), 4)
+                .requires(Items.DRIED_KELP).requires(Items.DRIED_KELP).requires(Items.DRIED_KELP)
+                .requires(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get()).requires(PCCooking.COOKING_OIL.get())
+                .unlockedBy(getHasName(Items.DRIED_KELP), has(Items.DRIED_KELP))
+                .save(output, PCReferences.MODID + ".seaweed_snacks");
         // Bottles and labels
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE.get(), 1)
                 .requires(Items.GLASS_BOTTLE).requires(Items.GLASS)

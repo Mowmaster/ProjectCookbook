@@ -1,0 +1,508 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.aquaculture.sea_farming.title"
+  },
+  "items": [
+    "projectcookbook:kelp_salad",
+    "projectcookbook:seaweed_snacks",
+    "projectcookbook:pickled_sea_pickles",
+    "minecraft:kelp",
+    "minecraft:sea_pickle"
+  ],
+  "order": 8,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:sand",
+    "alt": "minecraft:gravel"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "state": "minecraft:kelp",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        1
+      ],
+      "state": "minecraft:seagrass",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        3
+      ],
+      "state": "minecraft:sea_pickle[pickles=1,waterlogged=true]",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        3
+      ],
+      "state": "minecraft:kelp",
+      "ticks": 6
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cod",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.0
+        },
+        "tagged": true
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.sea_farming.1"
+      },
+      "ticks": 180,
+      "point": [
+        3.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 180
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.sea_farming.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:kelp",
+        "minecraft:kelp",
+        "projectcookbook:vinegar",
+        "minecraft:bowl"
+      ],
+      "result": "projectcookbook:kelp_salad",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.sea_farming.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:dried_kelp",
+        "minecraft:dried_kelp",
+        "minecraft:dried_kelp",
+        "projectcookbook:basic_salt",
+        "projectcookbook:cooking_oil"
+      ],
+      "result": "projectcookbook:seaweed_snacks",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.sea_farming.4"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    }
+  ]
+}

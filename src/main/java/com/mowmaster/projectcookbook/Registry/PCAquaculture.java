@@ -134,6 +134,16 @@ public class PCAquaculture {
     public static final DeferredItem<Item> NAUTILUS_MEAT = ITEMS.registerSimpleItem("nautilus_meat", properties -> properties.food(nourishes(2, 0.3F), food()));
     public static final DeferredItem<Item> COOKED_NAUTILUS_MEAT = ITEMS.registerSimpleItem("cooked_nautilus_meat", properties -> properties.food(nourishes(6, 0.7F), food()));
 
+    // ---- From the sea: kelp and sea pickles ----
+
+    /** Kelp dressed with vinegar. */
+    public static final DeferredItem<Item> KELP_SALAD = ITEMS.registerSimpleItem("kelp_salad", properties -> properties.stacksTo(16)
+            .food(nourishes(5, 0.6F), food()).usingConvertsTo(net.minecraft.world.item.Items.BOWL).craftRemainder(net.minecraft.world.item.Items.BOWL));
+    /** Dried kelp crisped in oil with salt. */
+    public static final DeferredItem<Item> SEAWEED_SNACKS = ITEMS.registerSimpleItem("seaweed_snacks", properties -> properties.food(nourishes(2, 0.3F), food()));
+    /** Sea pickles pickled in vinegar (yes, really). */
+    public static final DeferredItem<Item> PICKLED_SEA_PICKLES = ITEMS.registerSimpleItem("pickled_sea_pickles", properties -> properties.food(nourishes(3, 0.4F), food()));
+
     /** Each raw meat from the water's creatures and what it cooks into. */
     public static java.util.Map<DeferredItem<Item>, DeferredItem<Item>> creatureMeats() {
         java.util.Map<DeferredItem<Item>, DeferredItem<Item>> meats = new java.util.LinkedHashMap<>();
@@ -168,6 +178,7 @@ public class PCAquaculture {
             all.add(meat.getKey());
             all.add(meat.getValue());
         }
+        all.addAll(List.of(KELP_SALAD, SEAWEED_SNACKS, PICKLED_SEA_PICKLES));
         return all;
     }
 

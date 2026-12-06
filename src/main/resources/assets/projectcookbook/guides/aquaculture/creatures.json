@@ -453,11 +453,11 @@
       "text": {
         "translate": "guide.projectcookbook.aquaculture.creatures.4"
       },
-      "ticks": 180
+      "ticks": 190
     },
     {
       "type": "idle",
-      "ticks": 180
+      "ticks": 190
     }
   ]
 }

@@ -77,6 +77,8 @@ public final class AquacultureEvents {
     private static final int DRY_STRESS = 6;
     public static final int PLANT_RADIUS = 4;
     public static final int PLANTS_HAPPY = 4;
+    /** Chance a check (every 5 seconds) that a fed fish feeds a plant near it, as bone meal would (aquaponics). */
+    public static final float APONICS_CHANCE = 0.05F;
 
     public static final TagKey<Block> AQUATIC_PLANTS = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(PCReferences.MODID, "aquatic_plants"));
     public static final TagKey<EntityType<?>> FISH_PREDATORS = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(PCReferences.MODID, "fish_predators"));
@@ -163,6 +165,14 @@ public final class AquacultureEvents {
         if (threat) {
             now |= AnimalCare.NOW_THREATENED;
             care.addStress(trait == AnimalTrait.CALM ? THREAT_STRESS / 2 : THREAT_STRESS);
+        }
+        // Aquaponics: a fed fish feeds the plants around it now and then
+        if (care.fedToday() && fish.isInWater() && level instanceof ServerLevel serverLevel && fish.getRandom().nextFloat() < APONICS_CHANCE) {
+            BlockPos at = fish.blockPosition().offset(fish.getRandom().nextInt(PLANT_RADIUS * 2 + 1) - PLANT_RADIUS,
+                    fish.getRandom().nextInt(PLANT_RADIUS * 2 + 1) - PLANT_RADIUS, fish.getRandom().nextInt(PLANT_RADIUS * 2 + 1) - PLANT_RADIUS);
+            if (level.getBlockState(at).is(AQUATIC_PLANTS) && net.minecraft.world.item.BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, at)) {
+                serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.0);
+            }
         }
         // Plants about make its day (as brushing does a cow's)
         if (!care.brushedToday() && fish.isInWater() && plantsAround(level, fish.blockPosition()) >= PLANTS_HAPPY) {
@@ -372,14 +382,15 @@ public final class AquacultureEvents {
     }
 
     /** A bucket of this fish (as vanilla makes it), keeping its care (and, if it's young, its growing) if it's tagged. */
-    public static ItemStack bucketOf(AbstractFish fish) {
-        ItemStack bucket = fish.getBucketItemStack();
-        fish.saveToBucketTag(bucket);
+    public static ItemStack bucketOf(Mob fish) {
+        net.minecraft.world.entity.Bucketable bucketable = (net.minecraft.world.entity.Bucketable) fish;
+        ItemStack bucket = bucketable.getBucketItemStack();
+        bucketable.saveToBucketTag(bucket);
         AnimalCare care = HusbandryEvents.care(fish);
         if (care != null) {
             CompoundTag saved = new CompoundTag();
             AnimalCare.CODEC.codec().encodeStart(NbtOps.INSTANCE, care).result().ifPresent(tag -> saved.put("care", tag));
-            FishLife.CODEC.encodeStart(NbtOps.INSTANCE, life(fish)).result().ifPresent(tag -> saved.put("life", tag));
+            if (fish instanceof AbstractFish) FishLife.CODEC.encodeStart(NbtOps.INSTANCE, life(fish)).result().ifPresent(tag -> saved.put("life", tag));
             bucket.set(PCDataComponents.FISH_CARE.get(), saved);
         }
         return bucket;
@@ -393,7 +404,7 @@ public final class AquacultureEvents {
         care.ifPresent(found -> {
             fish.setData(PCAttachments.ANIMAL_CARE, found);
             fish.syncData(PCAttachments.ANIMAL_CARE);
-            if (fish instanceof AbstractFish farmed) farmed.setPersistenceRequired();
+            if (fish instanceof Mob farmed) farmed.setPersistenceRequired();
         });
         if (saved.contains("life")) {
             FishLife.CODEC.parse(NbtOps.INSTANCE, saved.get("life")).result().ifPresent(found -> {
@@ -420,7 +431,8 @@ public final class AquacultureEvents {
 
     @SubscribeEvent
     public static void onFishJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || event.loadedFromDisk() || !(event.getEntity() instanceof AbstractFish fish) || PENDING.isEmpty()) return;
+        if (event.getLevel().isClientSide() || event.loadedFromDisk() || !(event.getEntity() instanceof Mob fish)
+                || !(fish instanceof net.minecraft.world.entity.Bucketable) || PENDING.isEmpty()) return;
         long tick = event.getLevel().getGameTime();
         var it = PENDING.entrySet().iterator();
         while (it.hasNext()) {
@@ -434,6 +446,68 @@ public final class AquacultureEvents {
                 it.remove();
                 return;
             }
+        }
+    }
+
+    // ---- A tagged axolotl in a water bucket keeps its care (as fish do) ----
+
+    @SubscribeEvent
+    public static void onAxolotlBucket(PlayerInteractEvent.EntityInteract event) {
+        if (!(event.getTarget() instanceof net.minecraft.world.entity.animal.axolotl.Axolotl axolotl) || !axolotl.isAlive()) return;
+        if (!event.getItemStack().is(Items.WATER_BUCKET) || HusbandryEvents.care(axolotl) == null) return;
+        event.setCanceled(true);
+        if (event.getLevel() instanceof ServerLevel server) {
+            Player player = event.getEntity();
+            ItemStack bucket = bucketOf(axolotl);
+            event.getItemStack().consume(1, player);
+            if (!player.getInventory().add(bucket)) player.spawnAtLocation(server, bucket);
+            server.playSound(null, axolotl.getX(), axolotl.getY(), axolotl.getZ(), axolotl.getPickupSound(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+            axolotl.discard();
+        }
+        event.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    // ---- A tagged frog's frogspawn hatches tagged tadpoles ----
+
+    /** Frogspawn laid by a tagged frog: where, when, and the mother's care (server only; not saved). */
+    private record Spawn(net.minecraft.resources.ResourceKey<Level> level, BlockPos at, long tick, UUID mother, AnimalCare care) {}
+
+    private static final java.util.List<Spawn> SPAWNS = new java.util.ArrayList<>();
+    private static final Map<UUID, Boolean> PREGNANT = new HashMap<>();
+    /** How long a laying stays remembered (frogspawn hatches within 10 minutes). */
+    private static final long SPAWN_MEMORY = 24000L;
+
+    @SubscribeEvent
+    public static void onFrogTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.animal.frog.Frog frog) || frog.level().isClientSide() || frog.tickCount % 20 != 0) return;
+        AnimalCare care = HusbandryEvents.care(frog);
+        if (care == null) return;
+        boolean pregnant = frog.getBrain().hasMemoryValue(net.minecraft.world.entity.ai.memory.MemoryModuleType.IS_PREGNANT);
+        Boolean was = PREGNANT.put(frog.getUUID(), pregnant);
+        if (Boolean.TRUE.equals(was) && !pregnant) {
+            // Just laid its frogspawn, close by
+            SPAWNS.add(new Spawn(frog.level().dimension(), frog.blockPosition(), frog.level().getGameTime(), frog.getUUID(), care));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onTadpoleHatch(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || event.loadedFromDisk() || !(event.getEntity() instanceof net.minecraft.world.entity.animal.frog.Tadpole tadpole) || SPAWNS.isEmpty()) return;
+        long now = event.getLevel().getGameTime();
+        SPAWNS.removeIf(spawn -> now - spawn.tick() > SPAWN_MEMORY);
+        for (Spawn spawn : SPAWNS) {
+            if (spawn.level() != event.getLevel().dimension() || spawn.at().distSqr(tadpole.blockPosition()) > 64) continue;
+            AnimalCare young = tadpole.getData(PCAttachments.ANIMAL_CARE);
+            young.tag();
+            young.setCare((AnimalCare.START + spawn.care().care()) / 2);
+            int genes = spawn.care().genetics() == AnimalCare.GENES_UNSET ? 50 : spawn.care().genetics();
+            young.setGenetics(genes + tadpole.getRandom().nextInt(7) - 3);
+            java.util.List<UUID> lineage = new java.util.ArrayList<>(java.util.List.of(spawn.mother(), spawn.mother()));
+            lineage.addAll(spawn.care().parents());
+            young.setLineage(lineage);
+            tadpole.setPersistenceRequired();
+            tadpole.syncData(PCAttachments.ANIMAL_CARE);
+            return;
         }
     }
 

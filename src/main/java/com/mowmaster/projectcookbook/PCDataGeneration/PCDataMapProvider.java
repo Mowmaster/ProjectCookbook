@@ -147,6 +147,9 @@ public class PCDataMapProvider extends DataMapProvider {
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT, FoodGroups.of(PROTEIN), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, FoodGroups.of(PROTEIN, 0.7F, VEGETABLE, 0.3F), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, FoodGroups.of(PROTEIN, 0.7F, VEGETABLE, 0.3F), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.KELP_SALAD, FoodGroups.of(VEGETABLE), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SEAWEED_SNACKS, FoodGroups.of(VEGETABLE), false);
+        groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.PICKLED_SEA_PICKLES, FoodGroups.of(VEGETABLE), false);
         for (var meat : List.of(PCButchery.RAW_BACON, PCButchery.COOKED_BACON, PCButchery.JERKY, PCButchery.SALT_PORK, PCButchery.DRIED_FISH,
                 PCButchery.BRISKET, PCButchery.COOKED_BRISKET, PCButchery.RIBEYE, PCButchery.COOKED_RIBEYE, PCButchery.SIRLOIN, PCButchery.COOKED_SIRLOIN,
                 PCButchery.PORK_LOIN, PCButchery.COOKED_PORK_LOIN, PCButchery.RAW_HAM, PCButchery.COOKED_HAM, PCButchery.LAMB_RACK, PCButchery.COOKED_LAMB_RACK,
@@ -349,6 +352,7 @@ public class PCDataMapProvider extends DataMapProvider {
         pickling.add(Items.RED_MUSHROOM.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MUSHROOMS), false);
         pickling.add(Items.MELON_SLICE.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MELON_RIND), false);
         pickling.add(Items.KELP.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.fermented(com.mowmaster.projectcookbook.Registry.PCFermenting.FERMENTED_KELP), false);
+        pickling.add(Items.SEA_PICKLE.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCAquaculture.PICKLED_SEA_PICKLES), false);
 
         // Fish head soup (any fish's heads, with kelp) and turtle soup (with seagrass)
         List<net.minecraft.world.level.ItemLike> heads = new java.util.ArrayList<>();

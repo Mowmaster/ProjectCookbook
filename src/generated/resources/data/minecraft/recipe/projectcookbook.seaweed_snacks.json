@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:dried_kelp",
+    "minecraft:dried_kelp",
+    "minecraft:dried_kelp",
+    "projectcookbook:basic_salt",
+    "projectcookbook:cooking_oil"
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:seaweed_snacks"
+  }
+}

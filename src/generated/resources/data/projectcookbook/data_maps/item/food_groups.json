@@ -284,6 +284,9 @@
     "projectcookbook:kefir": {
       "dairy": 1.0
     },
+    "projectcookbook:kelp_salad": {
+      "vegetable": 1.0
+    },
     "projectcookbook:kumis": {
       "dairy": 1.0
     },
@@ -329,6 +332,9 @@
       "fruit": 1.0
     },
     "projectcookbook:pickled_mushrooms": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:pickled_sea_pickles": {
       "vegetable": 1.0
     },
     "projectcookbook:plate_trencher": {
@@ -393,6 +399,9 @@
     },
     "projectcookbook:salt_pork": {
       "protein": 1.0
+    },
+    "projectcookbook:seaweed_snacks": {
+      "vegetable": 1.0
     },
     "projectcookbook:sirloin": {
       "protein": 1.0

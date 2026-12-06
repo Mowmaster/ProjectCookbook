@@ -264,7 +264,8 @@ public class PCBasicModelProvider extends ModelProvider {
             itemModels.generateFlatItem(meat.getKey().get(), ModelTemplates.FLAT_ITEM);
             itemModels.generateFlatItem(meat.getValue().get(), ModelTemplates.FLAT_ITEM);
         }
-        for (var item : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP)) {
+        for (var item : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP,
+                com.mowmaster.projectcookbook.Registry.PCAquaculture.KELP_SALAD, com.mowmaster.projectcookbook.Registry.PCAquaculture.SEAWEED_SNACKS, com.mowmaster.projectcookbook.Registry.PCAquaculture.PICKLED_SEA_PICKLES)) {
             itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         }
         // Beer: malt, wort
