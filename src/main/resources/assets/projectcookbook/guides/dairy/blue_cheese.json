@@ -1,0 +1,94 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.dairy.blue_cheese.title"
+  },
+  "items": [
+    "projectcookbook:blue_mould",
+    "projectcookbook:blue_cheese_wedge"
+  ],
+  "order": 6,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:spruce_planks",
+    "alt": "minecraft:oak_planks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.blue_cheese.1"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:bread",
+        "minecraft:brown_mushroom"
+      ],
+      "result": "projectcookbook:blue_mould",
+      "shapeless": true,
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.blue_cheese.2"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.blue_cheese.3"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.blue_cheese.4"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:cheese_wheel",
+        "projectcookbook:blue_mould",
+        "minecraft:stick"
+      ],
+      "result": "projectcookbook:cheese_wheel",
+      "shapeless": true,
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.dairy.blue_cheese.5"
+      },
+      "ticks": 100
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    }
+  ]
+}

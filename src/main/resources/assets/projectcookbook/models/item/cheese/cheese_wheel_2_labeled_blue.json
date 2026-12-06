@@ -1,0 +1,149 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "projectcookbook:item/cheese/rind_side",
+    "side": "projectcookbook:item/cheese/rind_side",
+    "top": "projectcookbook:item/cheese/rind_top",
+    "inside": "projectcookbook:item/cheese/inside_blue",
+    "label": "projectcookbook:item/cheese/label"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        8,
+        15
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5,
+            1,
+            15,
+            15
+          ],
+          "texture": "#top",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            1,
+            15,
+            15
+          ],
+          "texture": "#top",
+          "tintindex": 0
+        },
+        "north": {
+          "uv": [
+            1,
+            8,
+            11,
+            16
+          ],
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            5,
+            8,
+            15,
+            16
+          ],
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ],
+          "texture": "#inside"
+        },
+        "east": {
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ],
+          "texture": "#side",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        2,
+        4.5
+      ],
+      "to": [
+        15.1,
+        6.5,
+        11.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#label",
+          "tintindex": 1
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "texture": "#label",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "texture": "#label",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "texture": "#label",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "texture": "#label",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}
