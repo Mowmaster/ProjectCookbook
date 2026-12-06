@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#projectcookbook:fish_food/protein",
+    "#projectcookbook:fish_food/vegetable",
+    "#projectcookbook:fish_food/grain"
+  ],
+  "result": {
+    "count": 8,
+    "id": "projectcookbook:fish_food"
+  }
+}

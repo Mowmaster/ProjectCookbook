@@ -7,18 +7,34 @@
       "crowd_limit": 12,
       "crowd_radius": 6
     },
+    "minecraft:cod": {
+      "crowd_limit": 10,
+      "crowd_radius": 6
+    },
     "minecraft:cow": {},
     "minecraft:goat": {
       "crowd_limit": 6
     },
     "minecraft:mooshroom": {},
     "minecraft:pig": {},
+    "minecraft:pufferfish": {
+      "crowd_limit": 4,
+      "crowd_radius": 6
+    },
     "minecraft:rabbit": {
       "crowd_limit": 12,
       "crowd_radius": 6
     },
+    "minecraft:salmon": {
+      "crowd_radius": 6
+    },
     "minecraft:sheep": {
       "crowd_limit": 10
-    }
+    },
+    "minecraft:tropical_fish": {
+      "crowd_limit": 12,
+      "crowd_radius": 6
+    },
+    "minecraft:turtle": {}
   }
 }

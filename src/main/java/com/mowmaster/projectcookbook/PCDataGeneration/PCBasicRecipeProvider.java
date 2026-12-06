@@ -503,6 +503,28 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()).requires(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get()).requires(Items.GLASS_BOTTLE)
                 .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()), has(com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get()))
                 .save(output, PCReferences.MODID + ".ayran");
+        // Aquaculture: fish nets (string), the landing net, fish food (a protein, a vegetable and a grain: item tags
+        // projectcookbook:fish_food/*), fish pellets
+        shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET_ITEM.get(), 8)
+                .pattern("SSS").pattern("SSS")
+                .define('S', Items.STRING)
+                .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+                .save(output, PCReferences.MODID + ".fish_net");
+        shaped(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCAquaculture.LANDING_NET.get())
+                .pattern(" NN").pattern(" NN").pattern("S  ")
+                .define('N', com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET_ITEM.get()).define('S', Items.STICK)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET_ITEM.get()), has(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET_ITEM.get()))
+                .save(output, PCReferences.MODID + ".landing_net");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get(), 8)
+                .requires(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(PCReferences.MODID, "fish_food/protein")))
+                .requires(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(PCReferences.MODID, "fish_food/vegetable")))
+                .requires(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(PCReferences.MODID, "fish_food/grain")))
+                .unlockedBy(getHasName(Items.COD), has(Items.COD))
+                .save(output, PCReferences.MODID + ".fish_food");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_PELLETS.get(), 4)
+                .requires(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get(), 4).requires(Items.BONE_MEAL)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get()), has(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get()))
+                .save(output, PCReferences.MODID + ".fish_pellets");
         // Bottles and labels
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE.get(), 1)
                 .requires(Items.GLASS_BOTTLE).requires(Items.GLASS)

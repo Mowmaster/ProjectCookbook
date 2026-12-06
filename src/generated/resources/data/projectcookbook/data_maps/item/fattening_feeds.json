@@ -8,6 +8,15 @@
         "minecraft:goat"
       ]
     },
+    "projectcookbook:fish_pellets": {
+      "animals": [
+        "minecraft:cod",
+        "minecraft:salmon",
+        "minecraft:tropical_fish",
+        "minecraft:pufferfish",
+        "minecraft:turtle"
+      ]
+    },
     "projectcookbook:hog_slop": {
       "animals": [
         "minecraft:pig"

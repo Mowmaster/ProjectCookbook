@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_bars_post_ends",
+  "render_type": "cutout",
+  "textures": {
+    "bars": "projectcookbook:block/fish_net",
+    "edge": "projectcookbook:block/fish_net",
+    "particle": "projectcookbook:block/fish_net"
+  }
+}

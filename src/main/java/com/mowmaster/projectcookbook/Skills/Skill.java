@@ -20,6 +20,7 @@ import net.minecraft.world.item.Items;
  * <li>Arborist: felling trees.</li>
  * <li>Brewing: fermenting and distilling.</li>
  * <li>Apiarist: harvesting hives (caps honey and combs; higher levels harvest extra).</li>
+ * <li>Aquaculturist: looking after tagged fish and turtles (Aquaculture), fishing, and food from the water.</li>
  * </ul>
  */
 public enum Skill implements StringRepresentable {
@@ -30,7 +31,8 @@ public enum Skill implements StringRepresentable {
     BAKING("baking", Items.BREAD),
     ARBORIST("arborist", Items.IRON_AXE),
     BREWING("brewing", Items.BREWING_STAND),
-    APIARIST("apiarist", Items.BEEHIVE);
+    APIARIST("apiarist", Items.BEEHIVE),
+    AQUACULTURIST("aquaculturist", Items.FISHING_ROD);
 
     public static final Codec<Skill> CODEC = StringRepresentable.fromEnum(Skill::values);
 

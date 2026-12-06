@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:fish_food",
+    "projectcookbook:fish_food",
+    "projectcookbook:fish_food",
+    "projectcookbook:fish_food",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "count": 4,
+    "id": "projectcookbook:fish_pellets"
+  }
+}

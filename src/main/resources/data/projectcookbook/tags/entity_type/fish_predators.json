@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "minecraft:dolphin",
+    "minecraft:axolotl",
+    {
+      "id": "minecraft:nautilus",
+      "required": false
+    },
+    {
+      "id": "minecraft:zombie_nautilus",
+      "required": false
+    },
+    "minecraft:fox",
+    "minecraft:polar_bear",
+    "minecraft:drowned",
+    "minecraft:guardian",
+    "minecraft:elder_guardian"
+  ]
+}

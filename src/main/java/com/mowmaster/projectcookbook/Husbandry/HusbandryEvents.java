@@ -126,9 +126,11 @@ public class HusbandryEvents {
         return care != null && care.tagged() ? care : null;
     }
 
-    /** The skill looking after an animal trains: Apiarist for bees, Ranching for the rest. */
+    /** The skill looking after an animal trains: Apiarist for bees, Aquaculturist for fish and turtles, Ranching for the rest. */
     public static Skill skillFor(Entity animal) {
-        return animal instanceof Bee ? Skill.APIARIST : Skill.RANCHING;
+        if (animal instanceof Bee) return Skill.APIARIST;
+        if (animal instanceof net.minecraft.world.entity.animal.turtle.Turtle || animal instanceof net.minecraft.world.entity.animal.fish.AbstractFish) return Skill.AQUACULTURIST;
+        return Skill.RANCHING;
     }
 
     /** The quality a tagged animal's products have now (0 for animals whose care isn't tracked). */

@@ -1,0 +1,18 @@
+{
+  "values": [
+    "minecraft:wheat",
+    "minecraft:bread",
+    {
+      "id": "projectcookbook:flour_wheat_whole",
+      "required": false
+    },
+    {
+      "id": "projectcookbook:crushed_grain",
+      "required": false
+    },
+    {
+      "id": "projectcookbook:malt",
+      "required": false
+    }
+  ]
+}

@@ -268,6 +268,16 @@ public class PCCreativeTabs {
             })
             .build());
 
+    /** Aquaculture: nets, the landing net, fish feed. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> AQUACULTURE = TABS.register("aquaculture", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".aquaculture"))
+            .icon(() -> new ItemStack(PCAquaculture.LANDING_NET.get()))
+            .withTabsBefore(FERMENTING.key())
+            .displayItems((parameters, output) -> {
+                for (var item : PCAquaculture.all()) output.accept(item.get());
+            })
+            .build());
+
     public static void register(IEventBus eventBus) {
         TABS.register(eventBus);
     }

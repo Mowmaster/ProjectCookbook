@@ -244,6 +244,13 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_DOUGH.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get(), ModelTemplates.FLAT_ITEM);
         for (var pickle : com.mowmaster.projectcookbook.Registry.PCFermenting.pickles()) itemModels.generateFlatItem(pickle.get(), ModelTemplates.FLAT_ITEM);
+        // Aquaculture: the fish net (multipart like iron bars: hand-made models block/aquaculture/fish_net_*), landing net, feed
+        fishNet(blockModels, com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET.get());
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET_ITEM.get(),
+                ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/fish_net")));
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.LANDING_NET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_PELLETS.get(), ModelTemplates.FLAT_ITEM);
         // Beer: malt, wort
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOPS_RHIZOME.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCBrewing.HOP_CONES.get(), ModelTemplates.FLAT_ITEM);
@@ -361,6 +368,27 @@ public class PCBasicModelProvider extends ModelProvider {
         java.util.List<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> others = new java.util.ArrayList<>();
         for (int side = 1; side < sides.length; side++) others.add(ItemModelUtils.override(onSide.apply(sides[side]), side));
         return ItemModelUtils.rangeSelect(new net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty(1), onSide.apply(sides[0]), others);
+    }
+
+    /** A pane-like block (as iron bars): post, caps and sides by which sides it joins (block/aquaculture/fish_net_*). */
+    private static void fishNet(BlockModelGenerators blockModels, Block block) {
+        java.util.function.Function<String, net.minecraft.client.data.models.MultiVariant> part = name -> BlockModelGenerators.plainVariant(block("aquaculture/fish_net_" + name));
+        var north = net.minecraft.world.level.block.CrossCollisionBlock.NORTH;
+        var east = net.minecraft.world.level.block.CrossCollisionBlock.EAST;
+        var south = net.minecraft.world.level.block.CrossCollisionBlock.SOUTH;
+        var west = net.minecraft.world.level.block.CrossCollisionBlock.WEST;
+        java.util.function.Supplier<net.minecraft.client.data.models.blockstates.ConditionBuilder> when = net.minecraft.client.data.models.blockstates.ConditionBuilder::new;
+        blockModels.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiPartGenerator.multiPart(block)
+                .with(part.apply("post_ends"))
+                .with(when.get().term(north, false).term(east, false).term(south, false).term(west, false), part.apply("post"))
+                .with(when.get().term(north, true).term(east, false).term(south, false).term(west, false), part.apply("cap"))
+                .with(when.get().term(north, false).term(east, true).term(south, false).term(west, false), part.apply("cap").with(BlockModelGenerators.Y_ROT_90))
+                .with(when.get().term(north, false).term(east, false).term(south, true).term(west, false), part.apply("cap_alt"))
+                .with(when.get().term(north, false).term(east, false).term(south, false).term(west, true), part.apply("cap_alt").with(BlockModelGenerators.Y_ROT_90))
+                .with(when.get().term(north, true), part.apply("side"))
+                .with(when.get().term(east, true), part.apply("side").with(BlockModelGenerators.Y_ROT_90))
+                .with(when.get().term(south, true), part.apply("side_alt"))
+                .with(when.get().term(west, true), part.apply("side_alt").with(BlockModelGenerators.Y_ROT_90)));
     }
 
     private static Identifier bottleModel(String model, String variant) {

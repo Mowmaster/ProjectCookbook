@@ -519,11 +519,19 @@ public class PCDataMapProvider extends DataMapProvider {
         livestock.add(EntityTypes.RABBIT.builtInRegistryHolder(), new LivestockData(12, 6), false);
         // Bees: many to a hive, and hives near each other
         livestock.add(EntityTypes.BEE.builtInRegistryHolder(), new LivestockData(24, 8), false);
+        // Aquaculture: fish (Aquaculture/AquacultureEvents) and turtles
+        livestock.add(EntityTypes.COD.builtInRegistryHolder(), new LivestockData(10, 6), false);
+        livestock.add(EntityTypes.SALMON.builtInRegistryHolder(), new LivestockData(8, 6), false);
+        livestock.add(EntityTypes.TROPICAL_FISH.builtInRegistryHolder(), new LivestockData(12, 6), false);
+        livestock.add(EntityTypes.PUFFERFISH.builtInRegistryHolder(), new LivestockData(4, 6), false);
+        livestock.add(EntityTypes.TURTLE.builtInRegistryHolder(), new LivestockData(8, 8), false);
 
         var fattening = builder(PCDataMaps.FATTENING_FEEDS);
         fattening.add(PCHusbandry.FATTENING_GRAIN_MIX, new FatteningFeed(List.of(EntityTypes.COW, EntityTypes.MOOSHROOM, EntityTypes.SHEEP, EntityTypes.GOAT)), false);
         fattening.add(PCHusbandry.HOG_SLOP, new FatteningFeed(List.of(EntityTypes.PIG)), false);
         fattening.add(PCHusbandry.POULTRY_MASH, new FatteningFeed(List.of(EntityTypes.CHICKEN, EntityTypes.RABBIT)), false);
+        fattening.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_PELLETS, new FatteningFeed(List.of(EntityTypes.COD, EntityTypes.SALMON, EntityTypes.TROPICAL_FISH,
+                EntityTypes.PUFFERFISH, EntityTypes.TURTLE)), false);
     }
 
     private static final Identifier BLOOD = Identifier.fromNamespaceAndPath(PCReferences.MODID, "blood");

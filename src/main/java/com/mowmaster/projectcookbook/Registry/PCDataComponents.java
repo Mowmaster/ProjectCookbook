@@ -98,6 +98,14 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> WAXED = COMPONENTS.registerComponentType("waxed",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 
+    /** A fish scooped up alive in a landing net (Aquaculture/NettedFish). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Aquaculture.NettedFish>> NETTED_FISH = COMPONENTS.registerComponentType("netted_fish",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Aquaculture.NettedFish.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Aquaculture.NettedFish.STREAM_CODEC));
+
+    /** A tagged fish's care, kept on the bucket it's in (Aquaculture/AquacultureEvents). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.nbt.CompoundTag>> FISH_CARE = COMPONENTS.registerComponentType("fish_care",
+            builder -> builder.persistent(net.minecraft.nbt.CompoundTag.CODEC).networkSynchronized(ByteBufCodecs.COMPOUND_TAG));
+
     /** What a bottle of vinegar is (Fermenting/VinegarKind). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Fermenting.VinegarKind>> VINEGAR_KIND = COMPONENTS.registerComponentType("vinegar_kind",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Fermenting.VinegarKind.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Fermenting.VinegarKind.CODEC)));
