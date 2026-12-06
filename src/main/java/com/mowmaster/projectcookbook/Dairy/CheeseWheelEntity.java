@@ -37,11 +37,12 @@ import org.jspecify.annotations.Nullable;
  * on whatever it's on (a slab, the bottom of a shelf block...), so wheels can line custom shelves in an ageing cellar.
  * It keeps ageing as it sits. Right-click it with:
  * <ul>
- * <li>nothing: picks it up (cut or not);</li>
+ * <li>nothing: picks it up (cut or not); sneaking, turns a natural rind (it goes mouldy if left unturned too long);</li>
  * <li>a kitchen knife: cuts off a wedge (its quality the wheel's today), like eating a cake; the last wedge takes it;</li>
  * <li>a honeycomb: waxes it (not once it's mouldy); a dye: colours a waxed wheel's wax;</li>
  * <li>blue mould: rubs it into a whole, fresh or young, unwaxed wheel; then a stick or iron nugget pierces it: blue cheese;</li>
- * <li>a bottle label: labels it (named for the label, in its colour).</li>
+ * <li>a bottle label: labels it (named for the label, in its colour), on top if the top was clicked, otherwise on the
+ *     side facing you; shears take the label back off.</li>
  * </ul>
  * Hit it to knock it off. It falls if what it stands on goes.
  */
@@ -132,6 +133,17 @@ public class CheeseWheelEntity extends BlockAttachedEntity {
         ItemStack wheel = getWheel().copy();
         long today = Ageing.today(level);
 
+        if (held.isEmpty() && player.isShiftKeyDown()) {
+            // Sneaking: turns a natural rind (its mould clock starts again)
+            if (!CheeseWheelItem.canTurn(wheel, today)) return InteractionResult.PASS;
+            if (server) {
+                CheeseWheelItem.turn(wheel, today);
+                setWheel(wheel);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, 0.5F, 1.3F);
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("cheese." + com.mowmaster.projectcookbook.PCReferences.MODID + ".turned"));
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (held.isEmpty()) {
             if (server) {
                 CheeseWheelItem.refresh(wheel, today);
@@ -191,9 +203,18 @@ public class CheeseWheelEntity extends BlockAttachedEntity {
             }
             return InteractionResult.SUCCESS;
         }
+        if (held.is(Items.SHEARS) && wheel.has(com.mowmaster.projectcookbook.Registry.PCDataComponents.BOTTLE_LABEL.get())) {
+            if (server) {
+                ItemStack label = CheeseWheelItem.removeLabel(wheel);
+                setWheel(wheel);
+                if (!player.getInventory().add(label)) spawnAtLocation((ServerLevel) level, label);
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.6F, 1.4F);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (held.is(PCBrewing.BOTTLE_LABEL.get())) {
             if (server) {
-                CheeseWheelItem.label(wheel, held);
+                CheeseWheelItem.label(wheel, held, labelSide(location, player));
                 setWheel(wheel);
                 held.consume(1, player);
                 level.playSound(null, getX(), getY(), getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.2F);
@@ -201,6 +222,22 @@ public class CheeseWheelEntity extends BlockAttachedEntity {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
+    }
+
+    /**
+     * Where a label goes: on top if the top was clicked, otherwise on the side facing the player. The side is in the
+     * model's own space (the renderer turns the model by 180 - yaw degrees about Y), so it stays put as the wheel is drawn.
+     */
+    private int labelSide(Vec3 location, Player player) {
+        // The hit is relative to the wheel (made so here if it came as a world position)
+        Vec3 hit = location.lengthSqr() > 4.0 ? location.subtract(position()) : location;
+        if (hit.y >= getBbHeight() - 0.06) return CheeseWheelItem.LABEL_TOP;
+        double dx = player.getX() - getX(), dz = player.getZ() - getZ();
+        double a = Math.toRadians(180.0F - getYRot());
+        double mx = dx * Math.cos(a) - dz * Math.sin(a);
+        double mz = dx * Math.sin(a) + dz * Math.cos(a);
+        if (Math.abs(mx) > Math.abs(mz)) return mx > 0 ? CheeseWheelItem.LABEL_EAST : CheeseWheelItem.LABEL_WEST;
+        return mz > 0 ? CheeseWheelItem.LABEL_SOUTH : CheeseWheelItem.LABEL_NORTH;
     }
 
     // ---- Saving ----

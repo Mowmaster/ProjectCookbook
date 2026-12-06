@@ -57,7 +57,7 @@ public class CheeseWheelItem extends Item {
     public static ItemStack of(Cheese cheese) {
         ItemStack wheel = new ItemStack(PCDairy.CHEESE_WHEEL.get());
         wheel.set(PCDataComponents.CHEESE.get(), cheese);
-        return QualityHelper.withLevel(wheel, cheese.qualityNow(cheese.madeDay(), false));
+        return QualityHelper.withLevel(wheel, cheese.qualityNow(cheese.madeDay(), false, false));
     }
 
     /** "Goat Cheese Wheel" (its age and state are in the tooltip), or what its label says. */
@@ -103,6 +103,8 @@ public class CheeseWheelItem extends Item {
     public static ItemStack cutWedge(ItemStack wheel, long today) {
         refresh(wheel, today);
         ItemStack wedge = QualityHelper.withLevel(new ItemStack(wedgeItem(wheel)), QualityHelper.getLevel(wheel));
+        // A label on the side the slices come off is cut away with the first wedge
+        if (cut(wheel) == 0 && labelSide(wheel) == LABEL_WEST) removeLabel(wheel);
         wheel.set(PCDataComponents.CHEESE_CUT.get(), cut(wheel) + 1);
         refreshLook(wheel);
         return wedge;
@@ -116,14 +118,14 @@ public class CheeseWheelItem extends Item {
     /** Whether a honeycomb can wax it: not waxed yet, not gone mouldy, and not blue (blue cheese needs air). */
     public static boolean canWax(ItemStack wheel, long today) {
         Cheese cheese = cheese(wheel);
-        return !isWaxed(wheel) && !isBlue(wheel) && !isInoculated(wheel) && (cheese == null || !cheese.mouldy(today, false));
+        return !isWaxed(wheel) && !isBlue(wheel) && !isInoculated(wheel) && (cheese == null || !cheese.mouldy(today, false, false));
     }
 
     /** Whether blue mould can be rubbed into it: a whole, unwaxed wheel, still fresh or young, and not mouldy. */
     public static boolean canInoculate(ItemStack wheel, long today) {
         Cheese cheese = cheese(wheel);
         return cheese != null && !isWaxed(wheel) && !isBlue(wheel) && !isInoculated(wheel) && cut(wheel) == 0
-                && cheese.stage(today).ordinal() <= Cheese.Stage.YOUNG.ordinal() && !cheese.mouldy(today, false);
+                && cheese.stage(today, false).ordinal() <= Cheese.Stage.YOUNG.ordinal() && !cheese.mouldy(today, false, false);
     }
 
     public static void inoculate(ItemStack wheel) {
@@ -150,18 +152,25 @@ public class CheeseWheelItem extends Item {
         wheel.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(rgb));
     }
 
-    /** Puts a label (BottleLabel: the label's colour and text) on it; a new label replaces an old one. */
+    /** Puts a label on top (crafted). */
     public static void label(ItemStack wheel, ItemStack label) {
+        label(wheel, label, LABEL_TOP);
+    }
+
+    /** Puts a label (BottleLabel: the label's colour and text) on this side of it; a new label replaces an old one. */
+    public static void label(ItemStack wheel, ItemStack label, int side) {
         net.minecraft.world.item.component.DyedItemColor dyed = label.get(net.minecraft.core.component.DataComponents.DYED_COLOR);
         int color = dyed != null ? dyed.rgb() : com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER;
         Component name = label.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
         wheel.set(PCDataComponents.BOTTLE_LABEL.get(), new com.mowmaster.projectcookbook.Brewing.BottleLabel(color, java.util.Optional.ofNullable(name).map(Component::getString)));
+        if (side == LABEL_TOP) wheel.remove(PCDataComponents.CHEESE_LABEL_SIDE.get());
+        else wheel.set(PCDataComponents.CHEESE_LABEL_SIDE.get(), side);
         refreshLook(wheel);
     }
 
     /**
-     * Its item model's inputs (custom_model_data): how many wedges are cut (the first float) and its label's colour (the
-     * first colour). Wax and its colour come from projectcookbook:waxed and minecraft:dyed_color.
+     * Its item model's inputs (custom_model_data): how many wedges are cut (the first float), its label's side (the second)
+     * and colour (the first colour). Wax and its colour come from projectcookbook:waxed and minecraft:dyed_color.
      */
     public static void refreshLook(ItemStack wheel) {
         int cut = cut(wheel);
@@ -171,7 +180,7 @@ public class CheeseWheelItem extends Item {
             return;
         }
         wheel.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(
-                List.of((float) cut), List.of(), List.of(), label != null ? List.of(0xFF000000 | label.color()) : List.of()));
+                List.of((float) cut, (float) labelSide(wheel)), List.of(), List.of(), label != null ? List.of(0xFF000000 | label.color()) : List.of()));
     }
 
     /**
@@ -200,30 +209,85 @@ public class CheeseWheelItem extends Item {
     public static void refresh(ItemStack stack, long today) {
         Cheese cheese = cheese(stack);
         if (cheese == null) return;
-        int quality = cheese.qualityNow(today, safeFromMould(stack));
+        int quality = cheese.qualityNow(today, isWaxed(stack), isBlue(stack));
         if (QualityHelper.getLevel(stack) != quality) QualityHelper.withLevel(stack, quality);
     }
 
-    /** Tooltip lines: whose milk, how old, salted or not, waxed or how long until it spoils. */
+    /** Tooltip lines: whose milk, how old, salted or not, its rind (waxed, blue, or how long until it needs turning). */
     public static List<Component> describe(ItemStack stack, long day) {
         List<Component> lines = new ArrayList<>();
         Cheese cheese = cheese(stack);
         if (cheese == null) return lines;
         String key = "cheese." + PCReferences.MODID + ".";
-        boolean waxed = isWaxed(stack);
-        boolean safe = safeFromMould(stack);
-        Component stage = cheese.mouldy(day, safe) ? Component.translatable(key + "mouldy") : cheese.stage(day).displayName();
+        boolean waxed = isWaxed(stack), blue = isBlue(stack);
+        boolean mouldy = cheese.mouldy(day, waxed, blue);
+        Component stage = mouldy ? Component.translatable(key + "mouldy") : cheese.stage(day, waxed).displayName();
         lines.add(Component.translatable(key + "age", stage, cheese.age(day)).withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable(key + (cheese.salted() ? "salted" : "unsalted")).withStyle(ChatFormatting.GRAY));
         if (cut(stack) > 0) lines.add(Component.translatable(key + "wedges_left", wedgesLeft(stack), WEDGES).withStyle(ChatFormatting.GRAY));
-        if (isBlue(stack)) lines.add(Component.translatable(key + "blue").withStyle(ChatFormatting.BLUE));
+        if (blue) lines.add(Component.translatable(key + "blue").withStyle(ChatFormatting.BLUE));
         else if (waxed) lines.add(Component.translatable(key + "waxed").withStyle(ChatFormatting.AQUA));
-        else if (cheese.mouldy(day, false)) lines.add(Component.translatable(key + "gone_mouldy").withStyle(ChatFormatting.RED));
+        else if (mouldy) lines.add(Component.translatable(key + "gone_mouldy").withStyle(ChatFormatting.RED));
         else {
-            long keeps = (cheese.salted() ? Cheese.KEEPS_SALTED : Cheese.KEEPS_UNSALTED) - cheese.age(day);
-            lines.add(Component.translatable(key + "keeps", keeps).withStyle(ChatFormatting.DARK_GRAY));
+            if (cheese.rindMatured(day, false, false)) lines.add(Component.translatable(key + "rind_matured").withStyle(ChatFormatting.GREEN));
+            else lines.add(Component.translatable(key + "rind_maturing", Math.max(0, Cheese.RIND_DAYS - cheese.age(day))).withStyle(ChatFormatting.DARK_GREEN));
+            long left = cheese.daysUntilMould(day);
+            lines.add(Component.translatable(key + (left <= 2 ? "turn_soon" : "turn_in"), left).withStyle(left <= 2 ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY));
         }
         if (isInoculated(stack)) lines.add(Component.translatable(key + "inoculated").withStyle(ChatFormatting.BLUE));
         return lines;
+    }
+
+    // ---- Turning a natural rind ----
+
+    /** Whether it can be turned: a natural rind (not waxed, not blue) that hasn't gone mouldy. */
+    public static boolean canTurn(ItemStack wheel, long today) {
+        Cheese cheese = cheese(wheel);
+        return cheese != null && Cheese.needsTurning(isWaxed(wheel), isBlue(wheel)) && !cheese.mouldy(today, false, false);
+    }
+
+    /** Turns it today (its mould clock starts again). */
+    public static void turn(ItemStack wheel, long today) {
+        Cheese cheese = cheese(wheel);
+        if (cheese != null) wheel.set(PCDataComponents.CHEESE.get(), cheese.turned(today));
+    }
+
+    /** Right-click in the air: turns a natural-rind wheel in your hand (set-down ones: sneak and right-click them empty-handed). */
+    @Override
+    public net.minecraft.world.InteractionResult use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        long today = Ageing.today(level);
+        if (!canTurn(stack, today)) return net.minecraft.world.InteractionResult.PASS;
+        if (!level.isClientSide()) {
+            turn(stack, today);
+            refresh(stack, today);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.WOOD_PLACE, net.minecraft.sounds.SoundSource.PLAYERS, 0.5F, 1.3F);
+            player.sendOverlayMessage(Component.translatable("cheese." + PCReferences.MODID + ".turned"));
+        }
+        return net.minecraft.world.InteractionResult.SUCCESS;
+    }
+
+    // ---- Where its label is ----
+
+    /** Label sides, in the model's own space (Dairy/CheeseWheelEntity works out which from where it was clicked). */
+    public static final int LABEL_TOP = 0, LABEL_NORTH = 1, LABEL_EAST = 2, LABEL_SOUTH = 3, LABEL_WEST = 4;
+
+    public static int labelSide(ItemStack wheel) {
+        return wheel.getOrDefault(PCDataComponents.CHEESE_LABEL_SIDE.get(), LABEL_TOP);
+    }
+
+    /** Takes its label off (shears). Returns the label (its colour and name), or empty if it had none. */
+    public static ItemStack removeLabel(ItemStack wheel) {
+        com.mowmaster.projectcookbook.Brewing.BottleLabel label = wheel.get(PCDataComponents.BOTTLE_LABEL.get());
+        if (label == null) return ItemStack.EMPTY;
+        wheel.remove(PCDataComponents.BOTTLE_LABEL.get());
+        wheel.remove(PCDataComponents.CHEESE_LABEL_SIDE.get());
+        refreshLook(wheel);
+        ItemStack paper = new ItemStack(com.mowmaster.projectcookbook.Registry.PCBrewing.BOTTLE_LABEL.get());
+        if (label.color() != com.mowmaster.projectcookbook.Brewing.BottleLabel.PAPER) {
+            paper.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(label.color()));
+        }
+        label.text().ifPresent(text -> paper.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal(text)));
+        return paper;
     }
 }

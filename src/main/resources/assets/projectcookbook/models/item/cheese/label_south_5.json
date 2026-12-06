@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "projectcookbook:item/cheese/label",
+    "label": "projectcookbook:item/cheese/label"
+  },
+  "elements": [
+    {
+      "from": [
+        12.0,
+        2,
+        15
+      ],
+      "to": [
+        14.0,
+        6,
+        15.05
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#label",
+          "tintindex": 0
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#label",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

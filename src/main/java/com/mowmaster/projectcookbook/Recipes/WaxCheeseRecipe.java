@@ -40,7 +40,7 @@ public class WaxCheeseRecipe extends CustomRecipe {
         ItemStack wheel = wheel(input);
         if (wheel.isEmpty()) return false;
         Cheese cheese = CheeseWheelItem.cheese(wheel);
-        return cheese != null && !cheese.mouldy(Ageing.today(level), false);
+        return cheese != null && !cheese.mouldy(Ageing.today(level), false, false);
     }
 
     @Override

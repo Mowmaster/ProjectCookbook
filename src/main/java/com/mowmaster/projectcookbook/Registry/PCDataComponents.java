@@ -110,6 +110,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> BLUE_VEINED = COMPONENTS.registerComponentType("blue_veined",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 
+    /** Which side of a cheese wheel its label is on (Dairy/CheeseWheelItem.LABEL_*); missing means on top. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHEESE_LABEL_SIDE = COMPONENTS.registerComponentType("cheese_label_side",
+            builder -> builder.persistent(Codec.intRange(0, 4)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** Wedges cut from a cheese wheel (Dairy/CheeseWheelItem.cutWedge); missing means whole. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHEESE_CUT = COMPONENTS.registerComponentType("cheese_cut",
             builder -> builder.persistent(Codec.intRange(0, 16)).networkSynchronized(ByteBufCodecs.VAR_INT));
