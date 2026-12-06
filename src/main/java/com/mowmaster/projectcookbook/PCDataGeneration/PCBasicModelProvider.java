@@ -249,6 +249,14 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET_ITEM.get(),
                 ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/fish_net")));
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.LANDING_NET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.TACKLE_BOX.get(), ModelTemplates.FLAT_ITEM);
+        // Fishing rods: hand-made item/<tier>_fishing_rod and _cast (as vanilla's), the cast one while its line is out
+        for (var tier : com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.values()) {
+            String name = tier.getName() + "_fishing_rod";
+            itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(tier).get(), ItemModelUtils.conditional(new net.minecraft.client.renderer.item.properties.conditional.FishingRodCast(),
+                    ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + name + "_cast")),
+                    ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + name))));
+        }
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_PELLETS.get(), ModelTemplates.FLAT_ITEM);
         for (var cut : com.mowmaster.projectcookbook.Registry.PCAquaculture.cuts()) itemModels.generateFlatItem(cut.get(), ModelTemplates.FLAT_ITEM);

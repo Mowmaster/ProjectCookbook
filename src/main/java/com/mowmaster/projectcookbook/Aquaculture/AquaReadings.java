@@ -112,7 +112,7 @@ public final class AquaReadings {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("item." + PCReferences.MODID + ".landing_net").withStyle(ChatFormatting.BOLD));
         lines.add(line("look").withStyle(ChatFormatting.GRAY));
-        for (String topic : new String[] {"tag", "feed", "plants", "stress", "nets", "breed", "tropical", "net", "butcher", "turtles", "creatures"}) {
+        for (String topic : new String[] {"tag", "feed", "plants", "stress", "nets", "breed", "tropical", "net", "butcher", "turtles", "creatures", "fishing"}) {
             lines.add(line("how." + topic));
         }
         return lines;

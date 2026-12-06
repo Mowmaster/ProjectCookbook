@@ -98,6 +98,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> WAXED = COMPONENTS.registerComponentType("waxed",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 
+    /** The bait in a tackle box (Aquaculture/Fishing/TackleBoxItem). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<net.minecraft.world.item.ItemStack>>> TACKLE_CONTENTS = COMPONENTS.registerComponentType("tackle_contents",
+            builder -> builder.persistent(net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.listOf()).networkSynchronized(net.minecraft.world.item.ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list())));
+
     /** A fish scooped up alive in a landing net (Aquaculture/NettedFish). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Aquaculture.NettedFish>> NETTED_FISH = COMPONENTS.registerComponentType("netted_fish",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Aquaculture.NettedFish.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Aquaculture.NettedFish.STREAM_CODEC));

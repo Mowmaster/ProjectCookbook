@@ -325,6 +325,20 @@ public class PCDataMapProvider extends DataMapProvider {
         pot.add(Items.RABBIT_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.COOKED_RABBIT), Ingredient.of(Items.CARROT),
                 Ingredient.of(Items.BAKED_POTATO), Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 40, 2), false);
 
+        // Bait for our fishing rods: how much sooner fish bite (ticks), and luck
+        var bait = builder(PCDataMaps.BAIT);
+        bait.add(Items.ROTTEN_FLESH.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(20, 0), false);
+        bait.add(Items.SPIDER_EYE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(20, 1), false);
+        bait.add(Items.SLIME_BALL.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(30, 0), false);
+        bait.add(Items.FERMENTED_SPIDER_EYE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(30, 1), false);
+        bait.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD, new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(40, 0), false);
+        for (var kind : com.mowmaster.projectcookbook.Aquaculture.FishKind.values()) {
+            bait.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, com.mowmaster.projectcookbook.Aquaculture.FishCut.TAIL), new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(30, 1), false);
+            bait.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, com.mowmaster.projectcookbook.Aquaculture.FishCut.HEAD), new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(20, 1), false);
+        }
+        bait.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SQUID_TENTACLES, new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(40, 1), false);
+        bait.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.GLOW_SQUID_TENTACLES, new com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait(40, 2), false);
+
         // Pickling in a jar: in vinegar (pickled) and/or in brine (fermented)
         var pickling = builder(PCDataMaps.PICKLING);
         pickling.add(Items.BEETROOT.builtInRegistryHolder(), com.mowmaster.projectcookbook.Fermenting.Pickling.pickled(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_BEETROOT), false);

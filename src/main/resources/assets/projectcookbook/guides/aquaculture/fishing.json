@@ -1,0 +1,501 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.aquaculture.fishing.title"
+  },
+  "items": [
+    "projectcookbook:bamboo_fishing_rod",
+    "projectcookbook:copper_fishing_rod",
+    "projectcookbook:iron_fishing_rod",
+    "projectcookbook:gold_fishing_rod",
+    "projectcookbook:netherite_fishing_rod",
+    "projectcookbook:tackle_box"
+  ],
+  "order": 7,
+  "plate": {
+    "width": 7,
+    "depth": 5,
+    "block": "minecraft:sand",
+    "alt": "minecraft:gravel"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.fishing.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        [],
+        [],
+        "minecraft:bamboo",
+        [],
+        "minecraft:bamboo",
+        "minecraft:string",
+        "minecraft:bamboo",
+        [],
+        "minecraft:string"
+      ],
+      "result": "projectcookbook:bamboo_fishing_rod",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.fishing.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "#minecraft:planks",
+        "minecraft:iron_ingot",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "minecraft:chest",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "#minecraft:planks"
+      ],
+      "result": "projectcookbook:tackle_box",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.fishing.3"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        5,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        0
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        1
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        2
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        3
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "show",
+      "pos": [
+        6,
+        1,
+        4
+      ],
+      "state": "minecraft:water",
+      "ticks": 2
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.fishing.4"
+      },
+      "ticks": 170,
+      "point": [
+        3.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.fishing.5"
+      },
+      "ticks": 200
+    },
+    {
+      "type": "idle",
+      "ticks": 200
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cod",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.0
+        },
+        "tagged": false
+      },
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.aquaculture.fishing.6"
+      },
+      "ticks": 170,
+      "point": [
+        3.5,
+        1.5,
+        3.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    }
+  ]
+}

@@ -31,6 +31,25 @@ public class PCAquaculture {
     public static final DeferredItem<BlockItem> FISH_NET_ITEM = ITEMS.registerSimpleBlockItem("fish_net", FISH_NET);
 
     public static final DeferredItem<LandingNetItem> LANDING_NET = ITEMS.registerItem("landing_net", LandingNetItem::new, properties -> properties.stacksTo(1));
+    // Fishing: tiered rods (the vanilla rod is left alone) and a tackle box for bait
+    private static final java.util.Map<com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier, DeferredItem<com.mowmaster.projectcookbook.Aquaculture.Fishing.TieredRodItem>> RODS =
+            new java.util.EnumMap<>(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.class);
+
+    static {
+        for (var tier : com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.values()) {
+            RODS.put(tier, ITEMS.registerItem(tier.getName() + "_fishing_rod", properties -> new com.mowmaster.projectcookbook.Aquaculture.Fishing.TieredRodItem(tier, properties),
+                    properties -> properties.durability(tier.durability())));
+        }
+    }
+
+    public static DeferredItem<com.mowmaster.projectcookbook.Aquaculture.Fishing.TieredRodItem> rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier tier) {
+        return RODS.get(tier);
+    }
+
+    /** Holds bait; rods take from it first. */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Aquaculture.Fishing.TackleBoxItem> TACKLE_BOX = ITEMS.registerItem("tackle_box",
+            com.mowmaster.projectcookbook.Aquaculture.Fishing.TackleBoxItem::new, properties -> properties.stacksTo(1));
+
     /** A tagged fish's daily feed (protein, vegetable and grain). */
     public static final DeferredItem<Item> FISH_FOOD = ITEMS.registerSimpleItem("fish_food");
     /** Fattening feed for fish and turtles, alongside their daily feed. */
@@ -141,6 +160,8 @@ public class PCAquaculture {
 
     public static List<DeferredItem<? extends Item>> all() {
         List<DeferredItem<? extends Item>> all = new java.util.ArrayList<>(List.of(LANDING_NET, FISH_NET_ITEM, FISH_FOOD, FISH_PELLETS));
+        all.addAll(RODS.values());
+        all.add(TACKLE_BOX);
         all.addAll(cuts());
         all.addAll(List.of(FISH_HEAD_SOUP, TURTLE_MEAT, COOKED_TURTLE_MEAT, TURTLE_SOUP));
         for (var meat : creatureMeats().entrySet()) {

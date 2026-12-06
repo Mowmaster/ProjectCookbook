@@ -525,6 +525,25 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get(), 4).requires(Items.BONE_MEAL)
                 .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get()), has(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_FOOD.get()))
                 .save(output, PCReferences.MODID + ".fish_pellets");
+        // Fishing rods: bamboo and string, then each tier ringed with 8 of its material; netherite at a smithing table.
+        // Tackle box: planks round an iron ingot and a chest
+        shaped(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.BAMBOO).get())
+                .pattern("  B").pattern(" BS").pattern("B S")
+                .define('B', Items.BAMBOO).define('S', Items.STRING)
+                .unlockedBy(getHasName(Items.BAMBOO), has(Items.BAMBOO))
+                .save(output, PCReferences.MODID + ".bamboo_fishing_rod");
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.COPPER).get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.BAMBOO).get(), Items.COPPER_INGOT);
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.IRON).get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.COPPER).get(), Items.IRON_INGOT);
+        ringedHoe(com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.GOLD).get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.IRON).get(), Items.GOLD_INGOT);
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.GOLD).get()),
+                        tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCAquaculture.rod(com.mowmaster.projectcookbook.Aquaculture.Fishing.RodTier.NETHERITE).get())
+                .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                .save(output, PCReferences.MODID + ".netherite_fishing_rod_smithing");
+        shaped(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCAquaculture.TACKLE_BOX.get())
+                .pattern("PIP").pattern("PCP").pattern("PPP")
+                .define('P', ItemTags.PLANKS).define('I', Items.IRON_INGOT).define('C', Items.CHEST)
+                .unlockedBy(getHasName(Items.FISHING_ROD), has(Items.FISHING_ROD))
+                .save(output, PCReferences.MODID + ".tackle_box");
         // Bottles and labels
         shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCBrewing.TALL_BOTTLE.get(), 1)
                 .requires(Items.GLASS_BOTTLE).requires(Items.GLASS)

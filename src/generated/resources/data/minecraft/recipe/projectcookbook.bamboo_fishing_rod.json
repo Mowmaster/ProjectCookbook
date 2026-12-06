@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bamboo",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "  B",
+    " BS",
+    "B S"
+  ],
+  "result": {
+    "id": "projectcookbook:bamboo_fishing_rod"
+  }
+}

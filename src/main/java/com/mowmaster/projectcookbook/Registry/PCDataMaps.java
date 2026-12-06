@@ -101,6 +101,12 @@ public class PCDataMaps {
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "pickling"), Registries.ITEM, com.mowmaster.projectcookbook.Fermenting.Pickling.CODEC)
             .build();
 
+    /** Keyed by item: bait for our fishing rods (Aquaculture/Fishing/Bait). Synced, for tooltips. */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait> BAIT = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "bait"), Registries.ITEM, com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait.CODEC)
+            .synced(com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait.CODEC, false)
+            .build();
+
     /** Keyed by entity type: farm animals whose care is tracked (Husbandry), and their crowding limits. */
     public static final DataMapType<EntityType<?>, LivestockData> LIVESTOCK = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "livestock"), Registries.ENTITY_TYPE, LivestockData.CODEC)
@@ -190,6 +196,7 @@ public class PCDataMaps {
         event.register(CARCASSES);
         event.register(BABY_CARCASSES);
         event.register(PICKLING);
+        event.register(BAIT);
         event.register(CURING);
         event.register(LIVESTOCK);
         event.register(CROP_NUTRIENTS);

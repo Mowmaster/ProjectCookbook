@@ -224,6 +224,16 @@ public class PCTooltipEvents {
             Level dairyLevel = net.minecraft.client.Minecraft.getInstance().level;
             lines.addAll(com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.describe(stack, dairyLevel != null ? com.mowmaster.projectcookbook.Brewing.Ageing.today(dairyLevel) : 0L));
         }
+        // Fishing: a tackle box's bait, a rod's tier, bait
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Aquaculture.Fishing.TackleBoxItem) {
+            lines.addAll(com.mowmaster.projectcookbook.Aquaculture.Fishing.TackleBoxItem.describe(stack));
+        }
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Aquaculture.Fishing.TieredRodItem rod) {
+            var tier = rod.tier();
+            lines.add(Component.translatable("fishing." + PCReferences.MODID + ".rod_stats", Math.round(tier.reelSpeed() * 1000), Math.round((1.0F / tier.tension()) * 100), tier.lureTicks() / 20.0F, tier.luck()).withStyle(ChatFormatting.GRAY));
+        }
+        com.mowmaster.projectcookbook.Aquaculture.Fishing.Bait bait = com.mowmaster.projectcookbook.Aquaculture.Fishing.TackleBoxItem.bait(stack);
+        if (bait != null) lines.add(Component.translatable("fishing." + PCReferences.MODID + ".bait", bait.lureTicks() / 20.0F, bait.luck()).withStyle(ChatFormatting.DARK_AQUA));
         Component honey = com.mowmaster.projectcookbook.Apiarist.FlowerHoney.describe(stack);
         if (honey != null) lines.add(honey);
         Integer hiveCapacity = stack.get(PCDataComponents.HIVE_CAPACITY.get());

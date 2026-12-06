@@ -1,0 +1,54 @@
+{
+  "values": {
+    "minecraft:fermented_spider_eye": {
+      "luck": 1,
+      "lure_ticks": 30
+    },
+    "minecraft:rotten_flesh": {},
+    "minecraft:slime_ball": {
+      "lure_ticks": 30
+    },
+    "minecraft:spider_eye": {
+      "luck": 1
+    },
+    "projectcookbook:cod_head": {
+      "luck": 1
+    },
+    "projectcookbook:cod_tail": {
+      "luck": 1,
+      "lure_ticks": 30
+    },
+    "projectcookbook:fish_food": {
+      "lure_ticks": 40
+    },
+    "projectcookbook:glow_squid_tentacles": {
+      "luck": 2,
+      "lure_ticks": 40
+    },
+    "projectcookbook:pufferfish_head": {
+      "luck": 1
+    },
+    "projectcookbook:pufferfish_tail": {
+      "luck": 1,
+      "lure_ticks": 30
+    },
+    "projectcookbook:salmon_head": {
+      "luck": 1
+    },
+    "projectcookbook:salmon_tail": {
+      "luck": 1,
+      "lure_ticks": 30
+    },
+    "projectcookbook:squid_tentacles": {
+      "luck": 1,
+      "lure_ticks": 40
+    },
+    "projectcookbook:tropical_fish_head": {
+      "luck": 1
+    },
+    "projectcookbook:tropical_fish_tail": {
+      "luck": 1,
+      "lure_ticks": 30
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "projectcookbook:iron_fishing_rod",
+    "M": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "MMM",
+    "MHM",
+    "MMM"
+  ],
+  "result": {
+    "id": "projectcookbook:gold_fishing_rod"
+  }
+}

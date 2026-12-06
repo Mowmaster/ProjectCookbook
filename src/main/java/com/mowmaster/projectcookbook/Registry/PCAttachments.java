@@ -80,6 +80,12 @@ public class PCAttachments {
                     .sync(com.mowmaster.projectcookbook.Aquaculture.FishLife.STREAM_CODEC)
                     .build());
 
+    /** A fish on the line being reeled in (Aquaculture/Fishing/FishFight): synced for the HUD, not saved. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Aquaculture.Fishing.FishFight>> FISH_FIGHT = ATTACHMENTS.register("fish_fight",
+            () -> AttachmentType.builder(() -> new com.mowmaster.projectcookbook.Aquaculture.Fishing.FishFight())
+                    .sync(com.mowmaster.projectcookbook.Aquaculture.Fishing.FishFight.STREAM_CODEC)
+                    .build());
+
     public static void register(IEventBus eventBus) {
         ATTACHMENTS.register(eventBus);
     }
