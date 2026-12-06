@@ -346,7 +346,7 @@ public class HangingCarcassEntity extends BlockAttachedEntity {
         MutableComponent line = Component.empty();
         CarcassMob mob = mob();
         EntityType<?> type = mob != null ? mob.entityType() : null;
-        if (type != null) line.append(type.getDescription()).append("  ");
+        if (type != null) line.append(mob.baby() ? Component.translatable("carcass." + PCReferences.MODID + ".young", type.getDescription()) : type.getDescription()).append("  ");
         if (fatness() > 0) line.append(Component.translatable("carcass." + PCReferences.MODID + ".fatness", fatnessDots(fatness())).withStyle(ChatFormatting.GOLD)).append("  ");
         if (data == null) return line;
         if (!isSkinned()) {

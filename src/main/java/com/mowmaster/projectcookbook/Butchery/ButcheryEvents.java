@@ -16,20 +16,22 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 /**
- * Adult mobs in projectcookbook:carcasses killed by a player holding a butcher's knife leave their body behind
+ * Mobs in projectcookbook:carcasses (young ones: projectcookbook:baby_carcasses) killed by a player holding a butcher's knife leave their body behind
  * (a CarcassEntity, drawn as the mob) instead of their meat and hide; other drops, like a sheep's wool, stay.
  * A tagged animal's carcass has a quality from its care (Husbandry), a star better for a clean one-hit kill and a star
  * worse for a drawn-out one (3 hits or more); a fattened animal's carcass gives more cuts (projectcookbook:fatness).
+ * Young animals can't be fattened: a calf gives veal and a lamb lamb, half the cuts, and rennet when skinned.
  */
 @EventBusSubscriber(modid = PCReferences.MODID)
 public class ButcheryEvents {
     @SubscribeEvent
     public static void onLivingDrops(LivingDropsEvent event) {
         LivingEntity mob = event.getEntity();
-        if (mob.level().isClientSide() || mob.isBaby()) return;
+        if (mob.level().isClientSide()) return;
         if (!(event.getSource().getEntity() instanceof Player player) || !ItemButchersKnife.isKnife(player.getMainHandItem())) return;
 
-        CarcassData data = mob.getType().builtInRegistryHolder().getData(PCDataMaps.CARCASSES);
+        boolean baby = mob.isBaby();
+        CarcassData data = CarcassMob.butchering(mob.getType(), baby);
         if (data == null) return;
 
         event.getDrops().removeIf(drop -> data.replaces(drop.getItem()));
@@ -42,7 +44,7 @@ public class ButcheryEvents {
             int hits = HusbandryEvents.hitsToKill(mob);
             int killBonus = hits <= 1 ? 1 : hits >= 3 ? -1 : 0;
             QualityHelper.withLevel(carcassItem, care.qualityLevel() + killBonus);
-            if (care.fatness() > 0) carcassItem.set(PCDataComponents.FATNESS.get(), Math.min(care.fatness(), AnimalCare.MAX_FATNESS));
+            if (!baby && care.fatness() > 0) carcassItem.set(PCDataComponents.FATNESS.get(), Math.min(care.fatness(), AnimalCare.MAX_FATNESS));
         }
 
         CarcassEntity carcass = new CarcassEntity(PCEntities.CARCASS.get(), mob.level());

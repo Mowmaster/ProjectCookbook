@@ -95,6 +95,20 @@ public class PCButchery {
     public static final DeferredItem<Item> COOKED_LAMB_RACK = cookedCut("cooked_lamb_rack", 7);
     public static final DeferredItem<Item> LEG_OF_LAMB = rawCut("leg_of_lamb", 3);
     public static final DeferredItem<Item> ROAST_LEG_OF_LAMB = cookedCut("roast_leg_of_lamb", 8);
+    public static final DeferredItem<Item> LAMB_SHOULDER = rawCut("lamb_shoulder", 2);
+    public static final DeferredItem<Item> ROAST_LAMB_SHOULDER = cookedCut("roast_lamb_shoulder", 7);
+    // Grown sheep: mutton
+    public static final DeferredItem<Item> MUTTON_CHOP = rawCut("mutton_chop", 2);
+    public static final DeferredItem<Item> COOKED_MUTTON_CHOP = cookedCut("cooked_mutton_chop", 7);
+    public static final DeferredItem<Item> LEG_OF_MUTTON = rawCut("leg_of_mutton", 3);
+    public static final DeferredItem<Item> ROAST_LEG_OF_MUTTON = cookedCut("roast_leg_of_mutton", 8);
+    // Calves: veal
+    public static final DeferredItem<Item> VEAL_CHOP = rawCut("veal_chop", 2);
+    public static final DeferredItem<Item> COOKED_VEAL_CHOP = cookedCut("cooked_veal_chop", 7);
+    public static final DeferredItem<Item> VEAL_CUTLET = rawCut("veal_cutlet", 2);
+    public static final DeferredItem<Item> COOKED_VEAL_CUTLET = cookedCut("cooked_veal_cutlet", 7);
+    public static final DeferredItem<Item> VEAL_SHANK = rawCut("veal_shank", 3);
+    public static final DeferredItem<Item> BRAISED_VEAL_SHANK = cookedCut("braised_veal_shank", 8);
     public static final DeferredItem<Item> CHICKEN_BREAST = rawCut("chicken_breast", 2);
     public static final DeferredItem<Item> COOKED_CHICKEN_BREAST = cookedCut("cooked_chicken_breast", 6);
     public static final DeferredItem<Item> DRUMSTICK = rawCut("drumstick", 1);

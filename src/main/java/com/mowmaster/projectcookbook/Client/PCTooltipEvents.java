@@ -159,7 +159,8 @@ public class PCTooltipEvents {
         // A carcass: which animal
         CarcassMob carcassMob = stack.get(PCDataComponents.CARCASS.get());
         if (carcassMob != null && carcassMob.entityType() != null) {
-            lines.add(carcassMob.entityType().getDescription().copy().withStyle(ChatFormatting.GRAY));
+            Component animal = carcassMob.entityType().getDescription();
+            lines.add((carcassMob.baby() ? Component.translatable("carcass." + PCReferences.MODID + ".young", animal) : animal.copy()).withStyle(ChatFormatting.GRAY));
         }
 
         // A carried serving dish

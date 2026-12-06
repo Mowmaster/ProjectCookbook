@@ -85,7 +85,8 @@ public class PCBasicModelProvider extends ModelProvider {
                 PCButchery.SIRLOIN.get(), PCButchery.COOKED_SIRLOIN.get(), PCButchery.PORK_LOIN.get(), PCButchery.COOKED_PORK_LOIN.get(),
                 PCButchery.RAW_HAM.get(), PCButchery.COOKED_HAM.get(), PCButchery.LAMB_RACK.get(), PCButchery.COOKED_LAMB_RACK.get(),
                 PCButchery.LEG_OF_LAMB.get(), PCButchery.ROAST_LEG_OF_LAMB.get(), PCButchery.CHICKEN_BREAST.get(), PCButchery.COOKED_CHICKEN_BREAST.get(),
-                PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get()}) {
+                PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get(),
+                PCButchery.LAMB_SHOULDER.get(), PCButchery.ROAST_LAMB_SHOULDER.get(), PCButchery.MUTTON_CHOP.get(), PCButchery.COOKED_MUTTON_CHOP.get(), PCButchery.LEG_OF_MUTTON.get(), PCButchery.ROAST_LEG_OF_MUTTON.get(), PCButchery.VEAL_CHOP.get(), PCButchery.COOKED_VEAL_CHOP.get(), PCButchery.VEAL_CUTLET.get(), PCButchery.COOKED_VEAL_CUTLET.get(), PCButchery.VEAL_SHANK.get(), PCButchery.BRAISED_VEAL_SHANK.get()}) {
             itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
         }
 

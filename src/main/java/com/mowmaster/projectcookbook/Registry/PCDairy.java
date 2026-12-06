@@ -75,7 +75,7 @@ public class PCDairy {
     // Cultures
     /** Grow in naturally soured milk now and then; culture kefir, and come back from it (sometimes more of them). */
     public static final DeferredItem<Item> KEFIR_GRAINS = ITEMS.registerSimpleItem("kefir_grains");
-    /** From skinning a cow or sheep: curdles milk for cheese. */
+    /** From skinning a calf or lamb (not grown animals): curdles milk for cheese. */
     public static final DeferredItem<Item> RENNET = ITEMS.registerSimpleItem("rennet");
 
     // Churned

@@ -99,9 +99,6 @@
         {
           "count": 2,
           "id": "minecraft:leather"
-        },
-        {
-          "id": "projectcookbook:rennet"
         }
       ],
       "total_cuts": 6
@@ -171,9 +168,6 @@
         {
           "count": 2,
           "id": "minecraft:leather"
-        },
-        {
-          "id": "projectcookbook:rennet"
         }
       ],
       "total_cuts": 6
@@ -283,15 +277,16 @@
         },
         {
           "cut": {
-            "id": "projectcookbook:lamb_rack"
+            "count": 2,
+            "id": "projectcookbook:mutton_chop"
           },
           "from": 0.35,
-          "name": "rack",
+          "name": "chops",
           "to": 0.65
         },
         {
           "cut": {
-            "id": "projectcookbook:leg_of_lamb"
+            "id": "projectcookbook:leg_of_mutton"
           },
           "from": 0.65,
           "max_cuts": 2,
@@ -305,9 +300,6 @@
       "skins": [
         {
           "id": "minecraft:leather"
-        },
-        {
-          "id": "projectcookbook:rennet"
         }
       ],
       "total_cuts": 4

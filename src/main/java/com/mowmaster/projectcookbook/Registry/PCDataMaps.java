@@ -91,6 +91,11 @@ public class PCDataMaps {
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "carcasses"), Registries.ENTITY_TYPE, CarcassData.CODEC)
             .build();
 
+    /** Keyed by entity type: what the young animal's carcass gives instead (calves: veal, lambs: lamb; rennet). */
+    public static final DataMapType<EntityType<?>, CarcassData> BABY_CARCASSES = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "baby_carcasses"), Registries.ENTITY_TYPE, CarcassData.CODEC)
+            .build();
+
     /** Keyed by entity type: farm animals whose care is tracked (Husbandry), and their crowding limits. */
     public static final DataMapType<EntityType<?>, LivestockData> LIVESTOCK = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "livestock"), Registries.ENTITY_TYPE, LivestockData.CODEC)
@@ -178,6 +183,7 @@ public class PCDataMaps {
         event.register(STOVE_FUELS);
         event.register(POT_LIQUIDS);
         event.register(CARCASSES);
+        event.register(BABY_CARCASSES);
         event.register(CURING);
         event.register(LIVESTOCK);
         event.register(CROP_NUTRIENTS);

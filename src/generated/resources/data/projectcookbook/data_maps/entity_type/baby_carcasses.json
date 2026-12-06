@@ -1,0 +1,151 @@
+{
+  "values": {
+    "minecraft:cow": {
+      "bleed_seconds": 30,
+      "leftovers": [
+        {
+          "id": "minecraft:bone"
+        }
+      ],
+      "length": 0.8,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:veal_chop"
+          },
+          "from": 0.0,
+          "name": "chops",
+          "to": 0.35
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:veal_cutlet"
+          },
+          "from": 0.35,
+          "name": "cutlet",
+          "to": 0.7
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:veal_shank"
+          },
+          "from": 0.7,
+          "name": "shank",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:beef",
+        "minecraft:cooked_beef"
+      ],
+      "skin_strokes": 2,
+      "skins": [
+        {
+          "id": "minecraft:leather"
+        },
+        {
+          "id": "projectcookbook:rennet"
+        }
+      ],
+      "total_cuts": 3
+    },
+    "minecraft:mooshroom": {
+      "bleed_seconds": 30,
+      "leftovers": [
+        {
+          "id": "minecraft:bone"
+        }
+      ],
+      "length": 0.8,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:veal_chop"
+          },
+          "from": 0.0,
+          "name": "chops",
+          "to": 0.35
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:veal_cutlet"
+          },
+          "from": 0.35,
+          "name": "cutlet",
+          "to": 0.7
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:veal_shank"
+          },
+          "from": 0.7,
+          "name": "shank",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:beef",
+        "minecraft:cooked_beef"
+      ],
+      "skin_strokes": 2,
+      "skins": [
+        {
+          "id": "minecraft:leather"
+        },
+        {
+          "id": "projectcookbook:rennet"
+        }
+      ],
+      "total_cuts": 3
+    },
+    "minecraft:sheep": {
+      "bleed_seconds": 25,
+      "leftovers": [
+        {
+          "id": "minecraft:bone"
+        }
+      ],
+      "length": 0.7,
+      "regions": [
+        {
+          "cut": {
+            "id": "projectcookbook:lamb_shoulder"
+          },
+          "from": 0.0,
+          "name": "shoulder",
+          "to": 0.35
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:lamb_rack"
+          },
+          "from": 0.35,
+          "name": "rack",
+          "to": 0.65
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:leg_of_lamb"
+          },
+          "from": 0.65,
+          "name": "leg",
+          "to": 1.0
+        }
+      ],
+      "replaces": [
+        "minecraft:mutton",
+        "minecraft:cooked_mutton"
+      ],
+      "skin_strokes": 2,
+      "skins": [
+        {
+          "id": "minecraft:leather"
+        },
+        {
+          "id": "projectcookbook:rennet"
+        }
+      ],
+      "total_cuts": 2
+    }
+  }
+}

@@ -75,6 +75,9 @@
     "projectcookbook:ayran": {
       "dairy": 1.0
     },
+    "projectcookbook:braised_veal_shank": {
+      "protein": 1.0
+    },
     "projectcookbook:bread_sourdough": {
       "grain": 1.0
     },
@@ -114,6 +117,9 @@
     "projectcookbook:cooked_lamb_rack": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_mutton_chop": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_pork_loin": {
       "protein": 1.0
     },
@@ -121,6 +127,12 @@
       "protein": 1.0
     },
     "projectcookbook:cooked_sirloin": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_veal_chop": {
+      "protein": 1.0
+    },
+    "projectcookbook:cooked_veal_cutlet": {
       "protein": 1.0
     },
     "projectcookbook:cottage_cheese": {
@@ -171,11 +183,20 @@
     "projectcookbook:lamb_rack": {
       "protein": 1.0
     },
+    "projectcookbook:lamb_shoulder": {
+      "protein": 1.0
+    },
     "projectcookbook:lassi": {
       "dairy": 0.7,
       "sugar": 0.3
     },
     "projectcookbook:leg_of_lamb": {
+      "protein": 1.0
+    },
+    "projectcookbook:leg_of_mutton": {
+      "protein": 1.0
+    },
+    "projectcookbook:mutton_chop": {
       "protein": 1.0
     },
     "projectcookbook:plate_trencher": {
@@ -196,7 +217,13 @@
     "projectcookbook:ribeye": {
       "protein": 1.0
     },
+    "projectcookbook:roast_lamb_shoulder": {
+      "protein": 1.0
+    },
     "projectcookbook:roast_leg_of_lamb": {
+      "protein": 1.0
+    },
+    "projectcookbook:roast_leg_of_mutton": {
       "protein": 1.0
     },
     "projectcookbook:salt_pork": {
@@ -213,6 +240,15 @@
     },
     "projectcookbook:sourdough_starter": {
       "grain": 1.0
+    },
+    "projectcookbook:veal_chop": {
+      "protein": 1.0
+    },
+    "projectcookbook:veal_cutlet": {
+      "protein": 1.0
+    },
+    "projectcookbook:veal_shank": {
+      "protein": 1.0
     },
     "projectcookbook:yogurt": {
       "dairy": 1.0

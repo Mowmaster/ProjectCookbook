@@ -1,0 +1,202 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.husbandry.young_animals.title"
+  },
+  "items": [
+    "projectcookbook:veal_chop",
+    "projectcookbook:veal_cutlet",
+    "projectcookbook:veal_shank",
+    "projectcookbook:lamb_rack",
+    "projectcookbook:leg_of_lamb",
+    "projectcookbook:lamb_shoulder",
+    "projectcookbook:mutton_chop",
+    "projectcookbook:leg_of_mutton",
+    "projectcookbook:rennet"
+  ],
+  "order": 8,
+  "plate": {
+    "width": 6,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:cow",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.0,
+          "age": "baby"
+        },
+        "tagged": false
+      },
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        4,
+        1,
+        2
+      ],
+      "state": "projectcookbook:guide_animal",
+      "data": {
+        "mob": {
+          "type": "minecraft:sheep",
+          "facing": "fixed",
+          "yaw": 45,
+          "size": 1.0,
+          "age": "baby",
+          "sheep_color": "white"
+        },
+        "tagged": false
+      },
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.young_animals.1"
+      },
+      "ticks": 140,
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.young_animals.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.4,
+        2.6
+      ],
+      "button": "left",
+      "ticks": 40,
+      "item": "projectcookbook:butcher_knife_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "hide",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "ticks": 8
+    },
+    {
+      "type": "item",
+      "id": "carcass",
+      "item": "projectcookbook:carcass",
+      "at": [
+        1.5,
+        1.3,
+        2.5
+      ],
+      "ticks": 10,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        1.5,
+        1.4,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "item",
+      "id": "rennet",
+      "item": "projectcookbook:rennet",
+      "at": [
+        1.5,
+        2.0,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        1.5,
+        1.3,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.young_animals.3"
+      },
+      "ticks": 160,
+      "point": [
+        1.5,
+        2.0,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "remove",
+      "id": "rennet"
+    },
+    {
+      "type": "remove",
+      "id": "carcass"
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.husbandry.young_animals.4"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    }
+  ]
+}

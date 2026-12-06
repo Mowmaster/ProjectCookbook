@@ -33,6 +33,12 @@ public class PCCreativeTabs {
                 output.accept(PCButchery.COOKED_HAM.get());
                 output.accept(PCButchery.COOKED_LAMB_RACK.get());
                 output.accept(PCButchery.ROAST_LEG_OF_LAMB.get());
+                output.accept(PCButchery.ROAST_LAMB_SHOULDER.get());
+                output.accept(PCButchery.COOKED_MUTTON_CHOP.get());
+                output.accept(PCButchery.ROAST_LEG_OF_MUTTON.get());
+                output.accept(PCButchery.COOKED_VEAL_CHOP.get());
+                output.accept(PCButchery.COOKED_VEAL_CUTLET.get());
+                output.accept(PCButchery.BRAISED_VEAL_SHANK.get());
                 output.accept(PCButchery.COOKED_CHICKEN_BREAST.get());
                 output.accept(PCButchery.COOKED_DRUMSTICK.get());
                 output.accept(PCButchery.JERKY.get());
@@ -59,6 +65,12 @@ public class PCCreativeTabs {
                 output.accept(PCButchery.RAW_HAM.get());
                 output.accept(PCButchery.LAMB_RACK.get());
                 output.accept(PCButchery.LEG_OF_LAMB.get());
+                output.accept(PCButchery.LAMB_SHOULDER.get());
+                output.accept(PCButchery.MUTTON_CHOP.get());
+                output.accept(PCButchery.LEG_OF_MUTTON.get());
+                output.accept(PCButchery.VEAL_CHOP.get());
+                output.accept(PCButchery.VEAL_CUTLET.get());
+                output.accept(PCButchery.VEAL_SHANK.get());
                 output.accept(PCButchery.CHICKEN_BREAST.get());
                 output.accept(PCButchery.DRUMSTICK.get());
                 output.accept(PCButchery.BLOOD_BOTTLE.get());

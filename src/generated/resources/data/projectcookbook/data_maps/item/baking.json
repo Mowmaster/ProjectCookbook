@@ -84,11 +84,29 @@
       },
       "seconds": 45
     },
+    "projectcookbook:lamb_shoulder": {
+      "result": {
+        "id": "projectcookbook:roast_lamb_shoulder"
+      },
+      "seconds": 55
+    },
     "projectcookbook:leg_of_lamb": {
       "result": {
         "id": "projectcookbook:roast_leg_of_lamb"
       },
       "seconds": 60
+    },
+    "projectcookbook:leg_of_mutton": {
+      "result": {
+        "id": "projectcookbook:roast_leg_of_mutton"
+      },
+      "seconds": 60
+    },
+    "projectcookbook:mutton_chop": {
+      "result": {
+        "id": "projectcookbook:cooked_mutton_chop"
+      },
+      "seconds": 45
     },
     "projectcookbook:pork_loin": {
       "result": {
@@ -101,6 +119,24 @@
         "id": "projectcookbook:cooked_ham"
       },
       "seconds": 60
+    },
+    "projectcookbook:veal_chop": {
+      "result": {
+        "id": "projectcookbook:cooked_veal_chop"
+      },
+      "seconds": 45
+    },
+    "projectcookbook:veal_cutlet": {
+      "result": {
+        "id": "projectcookbook:cooked_veal_cutlet"
+      },
+      "seconds": 40
+    },
+    "projectcookbook:veal_shank": {
+      "result": {
+        "id": "projectcookbook:braised_veal_shank"
+      },
+      "seconds": 70
     }
   }
 }
