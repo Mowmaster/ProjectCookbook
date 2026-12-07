@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_milk_bucket": {
+    "has_stove_poor": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:milk_bucket"
+            "items": "projectcookbook:stove_poor"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "minecraft:projectcookbook.butter_churn"
+        "recipes": "minecraft:projectcookbook.smoker_firebox"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_milk_bucket"
+      "has_stove_poor"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:projectcookbook.butter_churn"
+      "minecraft:projectcookbook.smoker_firebox"
     ]
   }
 }

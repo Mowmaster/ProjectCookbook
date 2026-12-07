@@ -30,17 +30,18 @@ import org.jspecify.annotations.Nullable;
  * A curing rack. Right-click with salt to salt it (4 charges per salt), then with raw meat or fish to hang it
  * (one charge each). Empty-handed takes a cured piece, or the last raw one back.
  */
-public class CuringRackBlock extends BaseEntityBlock {
+public class CuringRackBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Smoking.SmokeLoggable {
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 16, 15);
 
     public CuringRackBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).setValue(SMOKE, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.HORIZONTAL_FACING);
+        // SMOKE: it can stand in a smokehouse's smoke (Smoking/SmokeLoggable)
+        builder.add(BlockStateProperties.HORIZONTAL_FACING, SMOKE);
     }
 
     @Override

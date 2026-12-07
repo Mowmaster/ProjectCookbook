@@ -8,7 +8,15 @@ import com.mowmaster.projectcookbook.Registry.PCDairy;
 import net.minecraft.ChatFormatting;
 import com.mowmaster.projectcookbook.Skills.Skill;
 import com.mowmaster.projectcookbook.Skills.Skills;
+import com.mowmaster.mowlib.tint.ITintHolder;
+import com.mowmaster.projectcookbook.Arborist.WoodTypes;
+import com.mowmaster.projectcookbook.Registry.PCDataComponents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -44,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * out, and buttermilk (a bottle per unit), left in the churn for glass bottles to take. The butter is capped by the
  * Ranching of whoever started it, who also gets the experience.
  */
-public class ButterChurnBlockEntity extends BlockEntity {
+public class ButterChurnBlockEntity extends BlockEntity implements ITintHolder {
     public static final int MAX_UNITS = 4;
     public static final int CHURNS = 16;
     public static final int STROKE_TICKS = 20;
@@ -59,6 +67,8 @@ public class ButterChurnBlockEntity extends BlockEntity {
     private int workTicks;
     private int capLevel = QualityTier.MAX_LEVEL;
     private @Nullable UUID churner;
+    /** The wood of the cask it was made from: its colour. */
+    private Identifier wood = WoodTypes.MIXED;
 
     public ButterChurnBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.BUTTER_CHURN.get(), pos, state);
@@ -96,6 +106,10 @@ public class ButterChurnBlockEntity extends BlockEntity {
 
     public int quality() {
         return units > 0 ? QualityTier.clampLevel(Math.round((float) qualitySum / units)) : 0;
+    }
+
+    public boolean cultured() {
+        return cultured;
     }
 
     public boolean working() {
@@ -188,6 +202,37 @@ public class ButterChurnBlockEntity extends BlockEntity {
         return lines;
     }
 
+    // ---- Tint: the cask wood's colour ----
+
+    @Override
+    public int getColor(int region) {
+        return WoodTypes.color(wood);
+    }
+
+    @Override
+    public void setColor(int region, int color) {
+    }
+
+    @Override
+    public int getTint(int tintIndex) {
+        return WoodTypes.color(wood);
+    }
+
+    // ---- The item's wood, in and out ----
+
+    @Override
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        super.applyImplicitComponents(components);
+        wood = components.getOrDefault(PCDataComponents.WOOD.get(), WoodTypes.MIXED);
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        components.set(PCDataComponents.WOOD.get(), wood);
+        components.set(DataComponents.DYED_COLOR, new DyedItemColor(WoodTypes.color(wood)));
+    }
+
     private void changed() {
         setChanged();
         if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -205,6 +250,10 @@ public class ButterChurnBlockEntity extends BlockEntity {
         workTicks = input.getIntOr("work_ticks", 0);
         capLevel = input.getIntOr("cap", QualityTier.MAX_LEVEL);
         churner = input.read("churner", UUIDUtil.CODEC).orElse(null);
+        Identifier oldWood = wood;
+        wood = input.read("wood", Identifier.CODEC).orElse(WoodTypes.MIXED);
+        // The client redraws it in its wood's colour
+        if (level != null && level.isClientSide() && !wood.equals(oldWood)) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         buttermilk = input.getIntOr("buttermilk", 0);
         buttermilkQuality = input.getIntOr("buttermilk_quality", 0);
     }
@@ -219,6 +268,7 @@ public class ButterChurnBlockEntity extends BlockEntity {
         output.putInt("work_ticks", workTicks);
         output.putInt("cap", capLevel);
         if (churner != null) output.store("churner", UUIDUtil.CODEC, churner);
+        output.store("wood", Identifier.CODEC, wood);
         output.putInt("buttermilk", buttermilk);
         output.putInt("buttermilk_quality", buttermilkQuality);
     }

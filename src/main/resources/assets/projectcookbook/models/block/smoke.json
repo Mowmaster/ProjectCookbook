@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "render_type": "translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "all": "projectcookbook:block/smoke",
+    "particle": "projectcookbook:block/smoke"
+  }
+}

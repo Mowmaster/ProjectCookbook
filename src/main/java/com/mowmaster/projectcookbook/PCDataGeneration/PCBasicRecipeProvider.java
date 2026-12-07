@@ -331,6 +331,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.IRON_BARS)
                 .unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
                 .save(output, PCReferences.MODID + ".stove_poor");
+        // The smoker firebox: a brick stove with a flue (an iron ingot) and a door (an iron trapdoor)
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX_ITEM.get(), 1)
+                .requires(PCCooking.STOVE_POOR_ITEM.get()).requires(Items.IRON_INGOT).requires(Items.IRON_TRAPDOOR)
+                .unlockedBy(getHasName(PCCooking.STOVE_POOR_ITEM.get()), has(PCCooking.STOVE_POOR_ITEM.get()))
+                .save(output, PCReferences.MODID + ".smoker_firebox");
         shapeless(RecipeCategory.MISC, PCCooking.OVEN_POOR_ITEM.get(), 1)
                 .requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK)
                 .requires(ItemTags.STONE_TOOL_MATERIALS).requires(ItemTags.STONE_TOOL_MATERIALS)
@@ -498,14 +503,9 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS).define('H', Items.HONEYCOMB)
                 .unlockedBy(getHasName(Items.HONEYCOMB), has(Items.HONEYCOMB))
                 .save(output, PCReferences.MODID + ".apiary");
-        // Dairy: the churn (planks and a stick dasher), the press (planks, sticks and a piston for the screw), the dairy
+        // Dairy: the press (planks, sticks and a piston for the screw), the dairy
         // thermometer; lassi (yogurt and sugar) and ayran (yogurt and salt), each with a glass bottle (wheels are waxed by
-        // a special recipe in data/projectcookbook/recipe)
-        shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN_ITEM.get())
-                .pattern(" S ").pattern("P P").pattern("PPP")
-                .define('S', Items.STICK).define('P', ItemTags.PLANKS)
-                .unlockedBy(getHasName(Items.MILK_BUCKET), has(Items.MILK_BUCKET))
-                .save(output, PCReferences.MODID + ".butter_churn");
+        // a special recipe in data/projectcookbook/recipe, as is the churn: a cask and a stick, of the cask's wood)
         shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS_ITEM.get())
                 .pattern("SXS").pattern("S S").pattern("PPP")
                 .define('S', Items.STICK).define('X', Items.PISTON).define('P', ItemTags.PLANKS)

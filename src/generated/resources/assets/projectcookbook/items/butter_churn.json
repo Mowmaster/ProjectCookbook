@@ -4,7 +4,13 @@
     "models": [
       {
         "type": "minecraft:model",
-        "model": "projectcookbook:block/butter_churn"
+        "model": "projectcookbook:block/butter_churn",
+        "tints": [
+          {
+            "type": "minecraft:dye",
+            "default": -6522291
+          }
+        ]
       },
       {
         "type": "minecraft:model",

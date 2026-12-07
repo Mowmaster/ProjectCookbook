@@ -40,6 +40,10 @@ public class PCRecipeSerializers {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask>> CASK = SERIALIZERS.register("cask",
             () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask.STREAM_CODEC));
 
+    /** A cask and a stick: a butter churn of the cask's wood (Recipes/ButterChurnRecipe). */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.ButterChurnRecipe>> BUTTER_CHURN = SERIALIZERS.register("butter_churn",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.ButterChurnRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.ButterChurnRecipe.STREAM_CODEC));
+
     /** A bottle of a drink and a label: the labelled bottle (Recipes/LabelBottleRecipe). */
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe>> LABEL_BOTTLE = SERIALIZERS.register("label_bottle",
             () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.LabelBottleRecipe.STREAM_CODEC));

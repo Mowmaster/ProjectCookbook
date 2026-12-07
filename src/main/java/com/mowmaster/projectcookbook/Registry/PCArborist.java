@@ -57,7 +57,7 @@ public class PCArborist {
     // ---- Woodworking: logs split on a chopping block into staves; staves into planks, barrel lids and casks ----
 
     /** Wood things tinted their wood's colour, without "Dyed" in the tooltip. */
-    private static net.minecraft.world.item.Item.Properties woodTinted(net.minecraft.world.item.Item.Properties properties) {
+    public static net.minecraft.world.item.Item.Properties woodTinted(net.minecraft.world.item.Item.Properties properties) {
         return properties.component(DataComponents.TOOLTIP_DISPLAY,
                 TooltipDisplay.DEFAULT.withHidden(DataComponents.DYED_COLOR, true));
     }

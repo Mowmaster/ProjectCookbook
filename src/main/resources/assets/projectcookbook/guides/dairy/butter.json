@@ -26,18 +26,11 @@
     {
       "type": "crafting",
       "grid": [
-        [],
-        "minecraft:stick",
-        [],
-        "#minecraft:planks",
-        [],
-        "#minecraft:planks",
-        "#minecraft:planks",
-        "#minecraft:planks",
-        "#minecraft:planks"
+        "projectcookbook:cask",
+        "minecraft:stick"
       ],
       "result": "projectcookbook:butter_churn",
-      "shapeless": false,
+      "shapeless": true,
       "ticks": 110
     },
     {

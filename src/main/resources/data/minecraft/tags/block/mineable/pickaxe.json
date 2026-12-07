@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "projectcookbook:alcohol_still"
+    "projectcookbook:alcohol_still",
+    "projectcookbook:smoker_firebox"
   ]
 }

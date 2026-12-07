@@ -99,6 +99,7 @@ public class PCCreativeTabs {
                 output.accept(PCButchery.MEAT_HOOK_ITEM.get());
                 output.accept(PCButchery.BLOOD_BASIN_ITEM.get());
                 output.accept(PCButchery.CURING_RACK_ITEM.get());
+                output.accept(PCSmoking.SMOKER_FIREBOX_ITEM.get());
             })
             .build());
 

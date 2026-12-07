@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:stove_poor",
+    "minecraft:iron_ingot",
+    "minecraft:iron_trapdoor"
+  ],
+  "result": {
+    "id": "projectcookbook:smoker_firebox"
+  }
+}

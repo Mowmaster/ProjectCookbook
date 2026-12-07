@@ -103,7 +103,10 @@ public class PCDairy {
     // Blocks
     public static final DeferredBlock<ButterChurnBlock> BUTTER_CHURN = BLOCKS.registerBlock("butter_churn", ButterChurnBlock::new,
             properties -> properties.mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).noOcclusion());
-    public static final DeferredItem<BlockItem> BUTTER_CHURN_ITEM = ITEMS.registerSimpleBlockItem("butter_churn", BUTTER_CHURN);
+    /** A cask and a stick: named and tinted for the cask's wood (projectcookbook:wood). */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Dairy.ButterChurnItem> BUTTER_CHURN_ITEM = ITEMS.registerItem("butter_churn",
+            properties -> new com.mowmaster.projectcookbook.Dairy.ButterChurnItem(BUTTER_CHURN.get(), properties),
+            properties -> PCArborist.woodTinted(properties.useBlockDescriptionPrefix()));
     public static final DeferredBlock<CheesePressBlock> CHEESE_PRESS = BLOCKS.registerBlock("cheese_press", CheesePressBlock::new,
             properties -> properties.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> CHEESE_PRESS_ITEM = ITEMS.registerSimpleBlockItem("cheese_press", CHEESE_PRESS);

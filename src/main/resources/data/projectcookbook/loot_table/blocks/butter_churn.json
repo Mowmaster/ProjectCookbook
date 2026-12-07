@@ -8,6 +8,14 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "projectcookbook:wood",
+              "minecraft:dyed_color"
+            ],
+            "source": "block_entity"
+          },
           "name": "projectcookbook:butter_churn"
         }
       ],

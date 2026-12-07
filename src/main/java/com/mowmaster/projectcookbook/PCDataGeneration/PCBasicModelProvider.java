@@ -226,15 +226,22 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL.get(), ItemModelUtils.composite(
                 byCheeseCut(cut -> cheeseWheel(cut)),
                 ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()), cheeseLabel(), new net.minecraft.client.renderer.item.EmptyModel.Unbaked())));
+        // Smoking: the smoker firebox (block/smoker_firebox, its door facing the placer) and smoke (block/smoke, a faint
+        // translucent haze; every heat looks the same)
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX.get(), BlockModelGenerators.plainVariant(block("smoker_firebox")))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX.get(), block("smoker_firebox"));
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKE.get(), BlockModelGenerators.plainVariant(block("smoke"))));
         // The churn: its barrel (block/butter_churn) and, as dasher=true (never set in the world), the dasher
-        // (block/butter_churn_dasher) that Client/ButterChurnRenderer draws moving; the item shows both
+        // (block/butter_churn_dasher) that Client/ButterChurnRenderer draws moving; the item shows both, the barrel in its
+        // cask wood's colour (dyed_color, as the cask)
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN.get())
                 .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Dairy.ButterChurnBlock.DASHER)
                         .select(false, BlockModelGenerators.plainVariant(block("butter_churn")))
                         .select(true, BlockModelGenerators.plainVariant(block("butter_churn_dasher"))))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN_ITEM.get(), ItemModelUtils.composite(
-                ItemModelUtils.plainModel(block("butter_churn")), ItemModelUtils.plainModel(block("butter_churn_dasher"))));
+                ItemModelUtils.tintedModel(block("butter_churn"), woodTint), ItemModelUtils.plainModel(block("butter_churn_dasher"))));
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS.get(), BlockModelGenerators.plainVariant(block("cheese_press")))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS.get(), block("cheese_press"));

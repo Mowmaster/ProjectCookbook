@@ -69,6 +69,8 @@ public class PCBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Apiarist.ExpandedHiveBlockEntity>> EXPANDED_HIVE = BLOCK_ENTITIES.register("expanded_hive",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Apiarist.ExpandedHiveBlockEntity::new, Set.of(PCApiarist.EXPANDED_HIVE.get())));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Smoking.SmokerFireboxBlockEntity>> SMOKER_FIREBOX = BLOCK_ENTITIES.register("smoker_firebox",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Smoking.SmokerFireboxBlockEntity::new, Set.of(PCSmoking.SMOKER_FIREBOX.get())));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Dairy.ButterChurnBlockEntity>> BUTTER_CHURN = BLOCK_ENTITIES.register("butter_churn",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Dairy.ButterChurnBlockEntity::new, Set.of(PCDairy.BUTTER_CHURN.get())));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Dairy.CheesePressBlockEntity>> CHEESE_PRESS = BLOCK_ENTITIES.register("cheese_press",

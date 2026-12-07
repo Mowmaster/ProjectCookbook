@@ -1,6 +1,7 @@
 package com.mowmaster.projectcookbook.Dairy;
 
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.mowlib.tint.IColorableBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -35,9 +36,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A butter churn (ButterChurnBlockEntity). Right-click with cream bottles (sweet butter) or bowls of sour cream or
  * crème fraîche (cultured butter), up to four; then right-click empty-handed to set it churning. The dasher works by
  * itself until the butter comes. The buttermilk left in it fills glass bottles. Churning trains Ranching, which caps the
- * butter.
+ * butter. It is tinted the wood of the cask it was made from (MowLib tinting: tintindex 0, from its block entity).
  */
-public class ButterChurnBlock extends BaseEntityBlock {
+public class ButterChurnBlock extends BaseEntityBlock implements IColorableBlock {
     private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0);
     /**
      * Never true in the world: the churn's block model is its barrel alone, and dasher=true is the dasher's model, which
@@ -53,6 +54,12 @@ public class ButterChurnBlock extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.HORIZONTAL_FACING, DASHER);
+    }
+
+    /** Its own block entity (the wood and contents) instead of MowLib's plain tint one. */
+    @Override
+    public boolean usesTintBlockEntity() {
+        return false;
     }
 
     @Override
