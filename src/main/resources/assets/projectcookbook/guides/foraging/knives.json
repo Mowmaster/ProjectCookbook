@@ -1,0 +1,92 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.foraging.knives.title"
+  },
+  "items": [
+    "projectcookbook:knife_wood",
+    "projectcookbook:knife_stone",
+    "projectcookbook:knife_copper",
+    "projectcookbook:knife_iron",
+    "projectcookbook:knife_gold",
+    "projectcookbook:knife_netherite"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.foraging.knives.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:wooden_sword"
+      ],
+      "result": "projectcookbook:knife_wood",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.foraging.knives.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "projectcookbook:knife_wood",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone"
+      ],
+      "result": "projectcookbook:knife_stone",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.foraging.knives.3"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.foraging.knives.4"
+      },
+      "ticks": 130
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    }
+  ]
+}

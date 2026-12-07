@@ -130,6 +130,12 @@ public class PCDataMaps {
             .synced(Compostable.CODEC, false)
             .build();
 
+    /** Keyed by block: wild plants a knife cuts food from, and how long they take to regrow (Foraging/Forage). */
+    public static final DataMapType<Block, com.mowmaster.projectcookbook.Foraging.Forage> FORAGE = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "forage"), Registries.BLOCK, com.mowmaster.projectcookbook.Foraging.Forage.CODEC)
+            .synced(com.mowmaster.projectcookbook.Foraging.Forage.CODEC, false)
+            .build();
+
     /** Keyed by item: meat and cheese that can be smoked, how long it takes, and what meat cooks into (Smoking/SmokedFood). */
     public static final DataMapType<Item, com.mowmaster.projectcookbook.Smoking.SmokingRecipe> SMOKING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "smoking"), Registries.ITEM, com.mowmaster.projectcookbook.Smoking.SmokingRecipe.CODEC)
@@ -195,6 +201,7 @@ public class PCDataMaps {
         event.register(SERVING_TEMPERATURES);
         event.register(FRYING);
         event.register(SMOKING);
+        event.register(FORAGE);
         event.register(BAKING);
         event.register(CHOPPING);
         event.register(POT_RECIPES);

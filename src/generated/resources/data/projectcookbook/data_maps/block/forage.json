@@ -1,0 +1,93 @@
+{
+  "values": {
+    "minecraft:azure_bluet": {
+      "result": "projectcookbook:edible_flowers"
+    },
+    "minecraft:blue_orchid": {
+      "result": "projectcookbook:edible_flowers"
+    },
+    "minecraft:brown_mushroom": {
+      "max": 2,
+      "regrow_days": 1.5,
+      "result": "projectcookbook:brown_mushroom_cap"
+    },
+    "minecraft:cornflower": {
+      "result": "projectcookbook:edible_flowers"
+    },
+    "minecraft:crimson_fungus": {
+      "max": 2,
+      "regrow_days": 1.5,
+      "result": "projectcookbook:crimson_cap"
+    },
+    "minecraft:dandelion": {
+      "max": 2,
+      "result": "projectcookbook:dandelion_greens"
+    },
+    "minecraft:fern": {
+      "max": 2,
+      "result": "projectcookbook:fiddleheads"
+    },
+    "minecraft:kelp": {
+      "max": 2,
+      "regrow_days": 0.75,
+      "result": "projectcookbook:sea_greens"
+    },
+    "minecraft:kelp_plant": {
+      "max": 2,
+      "regrow_days": 0.75,
+      "result": "projectcookbook:sea_greens"
+    },
+    "minecraft:large_fern": {
+      "max": 3,
+      "result": "projectcookbook:fiddleheads"
+    },
+    "minecraft:orange_tulip": {
+      "result": "projectcookbook:edible_flowers"
+    },
+    "minecraft:oxeye_daisy": {
+      "result": "projectcookbook:edible_flowers"
+    },
+    "minecraft:pink_tulip": {
+      "result": "projectcookbook:edible_flowers"
+    },
+    "minecraft:poppy": {
+      "result": "projectcookbook:edible_flowers"
+    },
+    "minecraft:red_mushroom": {
+      "max": 2,
+      "regrow_days": 1.5,
+      "result": "projectcookbook:red_mushroom_cap"
+    },
+    "minecraft:red_tulip": {
+      "result": "projectcookbook:edible_flowers"
+    },
+    "minecraft:seagrass": {
+      "max": 2,
+      "regrow_days": 0.75,
+      "result": "projectcookbook:sea_greens"
+    },
+    "minecraft:short_grass": {
+      "max": 2,
+      "regrow_days": 0.5,
+      "result": "projectcookbook:wild_greens"
+    },
+    "minecraft:tall_grass": {
+      "max": 3,
+      "regrow_days": 0.5,
+      "result": "projectcookbook:wild_greens"
+    },
+    "minecraft:tall_seagrass": {
+      "max": 2,
+      "regrow_days": 0.75,
+      "result": "projectcookbook:sea_greens"
+    },
+    "minecraft:warped_fungus": {
+      "max": 2,
+      "regrow_days": 1.5,
+      "result": "projectcookbook:warped_cap"
+    },
+    "minecraft:white_tulip": {
+      "result": "projectcookbook:edible_flowers"
+    }
+  }
+}

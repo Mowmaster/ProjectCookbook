@@ -102,6 +102,9 @@
     "projectcookbook:brisket": {
       "protein": 1.0
     },
+    "projectcookbook:brown_mushroom_cap": {
+      "vegetable": 1.0
+    },
     "projectcookbook:butter": {
       "dairy": 1.0
     },
@@ -153,6 +156,9 @@
     "projectcookbook:cooked_brisket": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_brown_mushroom_cap": {
+      "vegetable": 1.0
+    },
     "projectcookbook:cooked_chicken_breast": {
       "protein": 1.0
     },
@@ -164,6 +170,9 @@
     },
     "projectcookbook:cooked_cod_tail": {
       "protein": 1.0
+    },
+    "projectcookbook:cooked_crimson_cap": {
+      "vegetable": 1.0
     },
     "projectcookbook:cooked_dolphin_meat": {
       "protein": 1.0
@@ -203,6 +212,9 @@
     },
     "projectcookbook:cooked_pufferfish_tail": {
       "protein": 1.0
+    },
+    "projectcookbook:cooked_red_mushroom_cap": {
+      "vegetable": 1.0
     },
     "projectcookbook:cooked_ribeye": {
       "protein": 1.0
@@ -246,6 +258,9 @@
     "projectcookbook:cooked_veal_cutlet": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_warped_cap": {
+      "vegetable": 1.0
+    },
     "projectcookbook:cottage_cheese": {
       "dairy": 1.0
     },
@@ -255,11 +270,17 @@
     "projectcookbook:creme_fraiche": {
       "dairy": 1.0
     },
+    "projectcookbook:crimson_cap": {
+      "vegetable": 1.0
+    },
     "projectcookbook:cultured_butter": {
       "dairy": 1.0
     },
     "projectcookbook:curds": {
       "dairy": 1.0
+    },
+    "projectcookbook:dandelion_greens": {
+      "vegetable": 1.0
     },
     "projectcookbook:dolphin_meat": {
       "protein": 1.0
@@ -285,10 +306,16 @@
     "projectcookbook:drumstick": {
       "protein": 1.0
     },
+    "projectcookbook:edible_flowers": {
+      "vegetable": 1.0
+    },
     "projectcookbook:fermented_carrots": {
       "vegetable": 1.0
     },
     "projectcookbook:fermented_kelp": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:fiddleheads": {
       "vegetable": 1.0
     },
     "projectcookbook:filmjolk": {
@@ -417,6 +444,9 @@
     "projectcookbook:raw_ham": {
       "protein": 1.0
     },
+    "projectcookbook:red_mushroom_cap": {
+      "vegetable": 1.0
+    },
     "projectcookbook:ribeye": {
       "protein": 1.0
     },
@@ -446,6 +476,9 @@
     },
     "projectcookbook:salt_pork": {
       "protein": 1.0
+    },
+    "projectcookbook:sea_greens": {
+      "vegetable": 1.0
     },
     "projectcookbook:seaweed_snacks": {
       "vegetable": 1.0
@@ -528,6 +561,12 @@
     },
     "projectcookbook:veal_shank": {
       "protein": 1.0
+    },
+    "projectcookbook:warped_cap": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:wild_greens": {
+      "vegetable": 1.0
     },
     "projectcookbook:yogurt": {
       "dairy": 1.0

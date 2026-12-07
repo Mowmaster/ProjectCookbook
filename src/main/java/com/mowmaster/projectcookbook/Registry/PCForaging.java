@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 
-/** Foraging: the knife (the foraging HUD item and harvesting tool). */
+/** Foraging: the knife (the foraging HUD item and harvesting tool), and the wild food it cuts. */
 public class PCForaging {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PCReferences.MODID);
 
@@ -27,6 +27,49 @@ public class PCForaging {
             if (fireResistant) properties.fireResistant();
             return new ForagingKnifeItem(properties);
         });
+    }
+
+    // ---- Wild food (Foraging/Forage: cut with a knife, or broken with one for a little more) ----
+
+    private static net.minecraft.world.item.component.Consumable food(net.minecraft.world.item.consume_effects.ConsumeEffect... effects) {
+        var builder = net.minecraft.world.item.component.Consumables.defaultFood().onConsume(com.mowmaster.projectcookbook.Food.QualityScaledEffects.saturationOnly());
+        for (var effect : effects) builder.onConsume(effect);
+        return builder.build();
+    }
+
+    private static DeferredItem<net.minecraft.world.item.Item> wild(String name, int nutrition, float saturation, net.minecraft.world.item.consume_effects.ConsumeEffect... effects) {
+        return ITEMS.registerSimpleItem(name, properties -> properties.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build(), food(effects)));
+    }
+
+    /** Eaten raw, some mushrooms make you ill: cook them first. */
+    private static net.minecraft.world.item.consume_effects.ConsumeEffect ill(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect, int seconds, float chance) {
+        return new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(new net.minecraft.world.effect.MobEffectInstance(effect, seconds * 20), chance);
+    }
+
+    // Greens and herbs
+    public static final DeferredItem<net.minecraft.world.item.Item> WILD_GREENS = wild("wild_greens", 2, 0.3F);
+    public static final DeferredItem<net.minecraft.world.item.Item> FIDDLEHEADS = wild("fiddleheads", 2, 0.3F);
+    public static final DeferredItem<net.minecraft.world.item.Item> DANDELION_GREENS = wild("dandelion_greens", 1, 0.3F);
+    public static final DeferredItem<net.minecraft.world.item.Item> EDIBLE_FLOWERS = wild("edible_flowers", 1, 0.2F);
+    public static final DeferredItem<net.minecraft.world.item.Item> SEA_GREENS = wild("sea_greens", 1, 0.3F);
+
+    // Mushrooms: caps, raw (red and warped make you ill raw) and fried
+    public static final DeferredItem<net.minecraft.world.item.Item> BROWN_MUSHROOM_CAP = wild("brown_mushroom_cap", 1, 0.2F);
+    public static final DeferredItem<net.minecraft.world.item.Item> RED_MUSHROOM_CAP = wild("red_mushroom_cap", 1, 0.2F,
+            ill(net.minecraft.world.effect.MobEffects.POISON, 5, 0.8F));
+    public static final DeferredItem<net.minecraft.world.item.Item> CRIMSON_CAP = wild("crimson_cap", 1, 0.2F);
+    public static final DeferredItem<net.minecraft.world.item.Item> WARPED_CAP = wild("warped_cap", 1, 0.2F,
+            ill(net.minecraft.world.effect.MobEffects.NAUSEA, 10, 0.8F));
+    public static final DeferredItem<net.minecraft.world.item.Item> COOKED_BROWN_MUSHROOM_CAP = wild("cooked_brown_mushroom_cap", 3, 0.5F);
+    public static final DeferredItem<net.minecraft.world.item.Item> COOKED_RED_MUSHROOM_CAP = wild("cooked_red_mushroom_cap", 3, 0.5F);
+    public static final DeferredItem<net.minecraft.world.item.Item> COOKED_CRIMSON_CAP = wild("cooked_crimson_cap", 3, 0.5F);
+    public static final DeferredItem<net.minecraft.world.item.Item> COOKED_WARPED_CAP = wild("cooked_warped_cap", 3, 0.5F);
+
+    /** Every wild food, in the order shown. */
+    public static List<DeferredItem<net.minecraft.world.item.Item>> wildFoods() {
+        return List.of(WILD_GREENS, FIDDLEHEADS, DANDELION_GREENS, EDIBLE_FLOWERS, SEA_GREENS,
+                BROWN_MUSHROOM_CAP, RED_MUSHROOM_CAP, CRIMSON_CAP, WARPED_CAP,
+                COOKED_BROWN_MUSHROOM_CAP, COOKED_RED_MUSHROOM_CAP, COOKED_CRIMSON_CAP, COOKED_WARPED_CAP);
     }
 
     /** Every knife, worst to best. */

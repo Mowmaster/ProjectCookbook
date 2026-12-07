@@ -283,13 +283,14 @@ public class PCCreativeTabs {
             })
             .build());
 
-    /** Foraging: the knives. */
+    /** Foraging: the knives and wild food. */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FORAGING = TABS.register("foraging", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".foraging"))
             .icon(() -> new ItemStack(PCForaging.KNIFE_IRON.get()))
             .withTabsBefore(AQUACULTURE.key())
             .displayItems((parameters, output) -> {
                 for (var knife : PCForaging.knives()) output.accept(knife.get());
+                for (var food : PCForaging.wildFoods()) output.accept(food.get());
             })
             .build());
 

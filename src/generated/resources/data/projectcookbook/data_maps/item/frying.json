@@ -72,6 +72,12 @@
       },
       "seconds": 40
     },
+    "projectcookbook:brown_mushroom_cap": {
+      "result": {
+        "id": "projectcookbook:cooked_brown_mushroom_cap"
+      },
+      "seconds": 10
+    },
     "projectcookbook:chicken_breast": {
       "result": {
         "id": "projectcookbook:cooked_chicken_breast"
@@ -95,6 +101,12 @@
         "id": "projectcookbook:cooked_cod_tail"
       },
       "seconds": 15
+    },
+    "projectcookbook:crimson_cap": {
+      "result": {
+        "id": "projectcookbook:cooked_crimson_cap"
+      },
+      "seconds": 12
     },
     "projectcookbook:dolphin_meat": {
       "result": {
@@ -198,6 +210,12 @@
       },
       "seconds": 40
     },
+    "projectcookbook:red_mushroom_cap": {
+      "result": {
+        "id": "projectcookbook:cooked_red_mushroom_cap"
+      },
+      "seconds": 12
+    },
     "projectcookbook:ribeye": {
       "result": {
         "id": "projectcookbook:cooked_ribeye"
@@ -287,6 +305,12 @@
         "id": "projectcookbook:braised_veal_shank"
       },
       "seconds": 45
+    },
+    "projectcookbook:warped_cap": {
+      "result": {
+        "id": "projectcookbook:cooked_warped_cap"
+      },
+      "seconds": 12
     }
   }
 }

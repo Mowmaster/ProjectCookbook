@@ -125,6 +125,13 @@ public class PCDataMapProvider extends DataMapProvider {
         tools.add(PCButchery.BUTCHER_KNIFE_IRON, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);           // Fine 3 stars
         tools.add(PCButchery.BUTCHER_KNIFE_GOLD, new QualityTool(QualityTier.EXQUISITE.firstLevel() + 1, 2), false); // Exquisite 2 stars
         tools.add(PCButchery.BUTCHER_KNIFE_NETHERITE, new QualityTool(QualityTier.MASTERWORK.lastLevel(), 2), false); // Masterwork 3 stars
+        // Knives (foraging): the same steps, for what they cut
+        tools.add(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_WOOD, new QualityTool(QualityTier.POOR.lastLevel(), 1), false);
+        tools.add(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_STONE, new QualityTool(QualityTier.COMMON.firstLevel() + 1, 1), false);
+        tools.add(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_COPPER, new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);
+        tools.add(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_IRON, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);
+        tools.add(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_GOLD, new QualityTool(QualityTier.EXQUISITE.firstLevel() + 1, 2), false);
+        tools.add(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_NETHERITE, new QualityTool(QualityTier.MASTERWORK.lastLevel(), 2), false);
         // Chef's knives (cutting board): the same steps as the butcher's knives
         tools.add(PCCooking.CHEF_KNIFE_WOOD, new QualityTool(QualityTier.POOR.lastLevel(), 1), false);           // Poor 3 stars
         tools.add(PCCooking.CHEF_KNIFE_STONE, new QualityTool(QualityTier.COMMON.firstLevel() + 1, 1), false);   // Common 2 stars
@@ -139,6 +146,8 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Project Cookbook
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE, FoodGroups.of(GRAIN), false);
+        // Foraging: wild greens, flowers, sea greens and mushroom caps are vegetables
+        for (var item : com.mowmaster.projectcookbook.Registry.PCForaging.wildFoods()) groups.add(item, FoodGroups.of(VEGETABLE), false);
         // Preserving: fruit, and the sugar in jams, butters and candied fruit
         for (var item : com.mowmaster.projectcookbook.Registry.PCPreserving.foods()) {
             boolean sweet = !item.getId().getPath().startsWith("dried_");
@@ -329,6 +338,32 @@ public class PCDataMapProvider extends DataMapProvider {
         fry(frying, PCButchery.VEAL_SHANK.get(), PCButchery.BRAISED_VEAL_SHANK.get(), 45);
         fry(frying, PCButchery.CHICKEN_BREAST.get(), PCButchery.COOKED_CHICKEN_BREAST.get(), 22);
         fry(frying, PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get(), 20);
+
+        // Foraging: mushroom caps fry (not smoked: added directly, not through fry())
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.BROWN_MUSHROOM_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_BROWN_MUSHROOM_CAP.get()), 10), false);
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.RED_MUSHROOM_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_RED_MUSHROOM_CAP.get()), 12), false);
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.CRIMSON_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_CRIMSON_CAP.get()), 12), false);
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.WARPED_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_WARPED_CAP.get()), 12), false);
+        // Wild plants a knife cuts food from: block -> food, how many, days to regrow
+        var wild = builder(PCDataMaps.FORAGE);
+        forage(wild, Blocks.SHORT_GRASS, com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS.get(), 1, 2, 0.5F);
+        forage(wild, Blocks.TALL_GRASS, com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS.get(), 1, 3, 0.5F);
+        forage(wild, Blocks.FERN, com.mowmaster.projectcookbook.Registry.PCForaging.FIDDLEHEADS.get(), 1, 2, 1.0F);
+        forage(wild, Blocks.LARGE_FERN, com.mowmaster.projectcookbook.Registry.PCForaging.FIDDLEHEADS.get(), 1, 3, 1.0F);
+        forage(wild, Blocks.DANDELION, com.mowmaster.projectcookbook.Registry.PCForaging.DANDELION_GREENS.get(), 1, 2, 1.0F);
+        for (var flower : List.of(Blocks.POPPY, Blocks.CORNFLOWER, Blocks.OXEYE_DAISY,
+                Blocks.AZURE_BLUET, Blocks.BLUE_ORCHID, Blocks.RED_TULIP,
+                Blocks.ORANGE_TULIP, Blocks.WHITE_TULIP, Blocks.PINK_TULIP)) {
+            forage(wild, flower, com.mowmaster.projectcookbook.Registry.PCForaging.EDIBLE_FLOWERS.get(), 1, 1, 1.0F);
+        }
+        for (var sea : List.of(Blocks.SEAGRASS, Blocks.TALL_SEAGRASS,
+                Blocks.KELP, Blocks.KELP_PLANT)) {
+            forage(wild, sea, com.mowmaster.projectcookbook.Registry.PCForaging.SEA_GREENS.get(), 1, 2, 0.75F);
+        }
+        forage(wild, Blocks.BROWN_MUSHROOM, com.mowmaster.projectcookbook.Registry.PCForaging.BROWN_MUSHROOM_CAP.get(), 1, 2, 1.5F);
+        forage(wild, Blocks.RED_MUSHROOM, com.mowmaster.projectcookbook.Registry.PCForaging.RED_MUSHROOM_CAP.get(), 1, 2, 1.5F);
+        forage(wild, Blocks.CRIMSON_FUNGUS, com.mowmaster.projectcookbook.Registry.PCForaging.CRIMSON_CAP.get(), 1, 2, 1.5F);
+        forage(wild, Blocks.WARPED_FUNGUS, com.mowmaster.projectcookbook.Registry.PCForaging.WARPED_CAP.get(), 1, 2, 1.5F);
 
         // Cutting board: item -> pieces, and chops
         var chopping = builder(PCDataMaps.CHOPPING);
@@ -700,6 +735,11 @@ public class PCDataMapProvider extends DataMapProvider {
 
     private static void bake(Builder<FryingRecipe, Item> builder, Item raw, Item baked, int seconds) {
         builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(baked), seconds), false);
+    }
+
+    private static void forage(Builder<com.mowmaster.projectcookbook.Foraging.Forage, net.minecraft.world.level.block.Block> builder, net.minecraft.world.level.block.Block block,
+                               Item food, int min, int max, float regrowDays) {
+        builder.add(block.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Foraging.Forage(food, min, max, regrowDays), false);
     }
 
     private static Builder<com.mowmaster.projectcookbook.Smoking.SmokingRecipe, Item> smoking;

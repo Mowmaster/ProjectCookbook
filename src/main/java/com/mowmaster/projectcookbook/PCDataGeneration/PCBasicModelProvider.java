@@ -277,6 +277,8 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_DOUGH.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get(), ModelTemplates.FLAT_ITEM);
         for (var pickle : com.mowmaster.projectcookbook.Registry.PCFermenting.pickles()) itemModels.generateFlatItem(pickle.get(), ModelTemplates.FLAT_ITEM);
+        // Foraging: wild food, flat items
+        for (var item : com.mowmaster.projectcookbook.Registry.PCForaging.wildFoods()) itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         // Preserving: flat items (the notebook, jars, dried, syrup and candied fruit)
         for (var item : com.mowmaster.projectcookbook.Registry.PCPreserving.all()) itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         // Aquaculture: the fish net (multipart like iron bars: hand-made models block/aquaculture/fish_net_*), landing net, feed

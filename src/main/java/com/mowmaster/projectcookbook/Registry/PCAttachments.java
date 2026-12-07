@@ -39,6 +39,13 @@ public class PCAttachments {
                     .serialize(com.mowmaster.projectcookbook.Apiarist.HiveRecords.ChunkHives.CODEC.fieldOf("hives"))
                     .build());
 
+    /** Wild plants cut with a knife and when they regrow (Foraging/ForageRecords; saved with the chunk, synced). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Foraging.ForageRecords.ChunkForage>> FORAGED = ATTACHMENTS.register("foraged",
+            () -> AttachmentType.builder(() -> new com.mowmaster.projectcookbook.Foraging.ForageRecords.ChunkForage())
+                    .serialize(com.mowmaster.projectcookbook.Foraging.ForageRecords.ChunkForage.CODEC.fieldOf("foraged"))
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.fromCodecWithRegistries(com.mowmaster.projectcookbook.Foraging.ForageRecords.ChunkForage.CODEC))
+                    .build());
+
     /** The alcohol a player has had, towards getting tipsy (Brewing/Tipsy; server only, saved). */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Brewing.Tipsy.AlcoholData>> ALCOHOL = ATTACHMENTS.register("alcohol",
             () -> AttachmentType.builder(() -> new com.mowmaster.projectcookbook.Brewing.Tipsy.AlcoholData())
