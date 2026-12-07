@@ -1,6 +1,7 @@
 package com.mowmaster.projectcookbook.Smoking;
 
 import com.mowmaster.projectcookbook.Cooking.CooktopInteractions;
+import com.mowmaster.projectcookbook.Cooking.StoveBlock;
 import com.mowmaster.projectcookbook.Cooking.StoveTier;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -31,19 +32,22 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A smoker firebox (SmokerFireboxBlockEntity): stoke it with coal, charcoal or wood, and it fills the closed building
- * it stands in with smoke. The door faces whoever placed it.
+ * it stands in with smoke. Its opening faces whoever placed it. A smoker box (SmokerBoxBlock) on top flavours the
+ * smoke with the wood chips in it.
  */
 public class SmokerFireboxBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(0.5, 0.0, 0.5, 15.5, 14.5, 15.5);
 
     public SmokerFireboxBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).setValue(BlockStateProperties.LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).setValue(BlockStateProperties.LIT, false)
+                .setValue(StoveBlock.FUEL, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.LIT);
+        // FUEL: the logs shown inside, in quarters (as the brick stove's coal)
+        builder.add(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.LIT, StoveBlock.FUEL);
     }
 
     @Override
@@ -95,7 +99,7 @@ public class SmokerFireboxBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    /** Flames behind the door, and smoke from the flue. */
+    /** Flames in the opening, and smoke from the grate. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!state.getValue(BlockStateProperties.LIT)) return;
@@ -105,9 +109,9 @@ public class SmokerFireboxBlock extends BaseEntityBlock {
             level.addParticle(ParticleTypes.SMALL_FLAME, x + (random.nextDouble() - 0.5) * 0.3 * Math.abs(front.getStepZ()), pos.getY() + 0.3 + random.nextDouble() * 0.2,
                     z + (random.nextDouble() - 0.5) * 0.3 * Math.abs(front.getStepX()), 0, 0, 0);
         }
-        if (random.nextFloat() < 0.2F) {
-            Direction flue = front.getCounterClockWise();
-            level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5 + flue.getStepX() * 0.6, pos.getY() + 0.5, pos.getZ() + 0.5 + flue.getStepZ() * 0.6, 0, 0.02, 0);
+        // Smoke up through the grate, unless a smoker box sits on it (it smokes instead)
+        if (random.nextFloat() < 0.2F && !(level.getBlockState(pos.above()).getBlock() instanceof SmokerBoxBlock)) {
+            level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.3 + random.nextDouble() * 0.4, pos.getY() + 0.92, pos.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.02, 0);
         }
     }
 }

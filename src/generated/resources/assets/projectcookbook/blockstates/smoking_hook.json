@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "projectcookbook:block/smoking_hook",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "projectcookbook:block/smoking_hook"
+    },
+    "facing=south": {
+      "model": "projectcookbook:block/smoking_hook",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectcookbook:block/smoking_hook",
+      "y": 270
+    }
+  }
+}

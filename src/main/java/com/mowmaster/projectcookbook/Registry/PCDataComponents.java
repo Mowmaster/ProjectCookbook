@@ -31,6 +31,10 @@ public class PCDataComponents {
             builder -> builder.persistent(PlateContents.CODEC).networkSynchronized(PlateContents.STREAM_CODEC));
 
     /** Warm or chilled food, and until when (Food/Freshness). */
+    /** Smoked, or being smoked: how far it has cooked, its smoke and flavour (Smoking/SmokedFood). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Smoking.SmokedFood>> SMOKED = COMPONENTS.registerComponentType("smoked",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Smoking.SmokedFood.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Smoking.SmokedFood.STREAM_CODEC));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<FreshState>> FRESH = COMPONENTS.registerComponentType("fresh",
             builder -> builder.persistent(FreshState.CODEC).networkSynchronized(FreshState.STREAM_CODEC));
 

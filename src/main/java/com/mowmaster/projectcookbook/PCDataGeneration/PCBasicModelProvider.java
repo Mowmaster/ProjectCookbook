@@ -226,12 +226,24 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL.get(), ItemModelUtils.composite(
                 byCheeseCut(cut -> cheeseWheel(cut)),
                 ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()), cheeseLabel(), new net.minecraft.client.renderer.item.EmptyModel.Unbaked())));
-        // Smoking: the smoker firebox (block/smoker_firebox, its door facing the placer) and smoke (block/smoke, a faint
+        // Smoking: the smoker firebox (block/smoker_firebox, its opening facing the placer; logs inside by fuel:
+        // smoker_firebox_fuel_<one..four>) and smoke (block/smoke, a faint
         // translucent haze; every heat looks the same)
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX.get(), BlockModelGenerators.plainVariant(block("smoker_firebox")))
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX.get())
+                .with(PropertyDispatch.initial(StoveBlock.FUEL).generate(fuel -> BlockModelGenerators.plainVariant(block(fuel == 0 ? "smoker_firebox"
+                        : "smoker_firebox_fuel_" + new String[]{"", "one", "two", "three", "four"}[fuel]))))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX.get(), block("smoker_firebox"));
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKE.get(), BlockModelGenerators.plainVariant(block("smoke"))));
+        // The smoker box (its hand-made model is item/smoker_box), the smoking chain (the vanilla iron chain's models) and
+        // the smoking hook (block/smoking_hook, facing the placer)
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_BOX.get(),
+                BlockModelGenerators.plainVariant(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/smoker_box"))));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_BOX_ITEM.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/smoker_box")));
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKING_CHAIN.get(),
+                BlockModelGenerators.plainVariant(Identifier.withDefaultNamespace("block/iron_chain"))));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKING_CHAIN_ITEM.get(), ItemModelUtils.plainModel(Identifier.withDefaultNamespace("item/iron_chain")));
+        facingModelBlock(blockModels, com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKING_HOOK.get(), "smoking_hook");
         // The churn: its barrel (block/butter_churn) and, as dasher=true (never set in the world), the dasher
         // (block/butter_churn_dasher) that Client/ButterChurnRenderer draws moving; the item shows both, the barrel in its
         // cask wood's colour (dyed_color, as the cask)

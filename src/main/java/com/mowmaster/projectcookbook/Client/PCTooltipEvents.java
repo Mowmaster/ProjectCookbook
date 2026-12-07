@@ -68,6 +68,14 @@ public class PCTooltipEvents {
             lines.add(Component.translatable(PREFIX + "food_groups", list).withStyle(ChatFormatting.GRAY));
         }
 
+        // Smoked (or being smoked): its smoke, flavour and how it came out
+        com.mowmaster.projectcookbook.Smoking.SmokedFood smoked = stack.get(PCDataComponents.SMOKED.get());
+        if (smoked != null) lines.addAll(smoked.describe());
+        // Wood chips: what their smoke is like in a smoker box
+        if (stack.is(com.mowmaster.projectcookbook.Registry.PCArborist.WOOD_CHIPS.get()) && stack.has(PCDataComponents.WOOD.get())) {
+            lines.add(Component.translatable(PREFIX + "smoker_box_chips").withStyle(ChatFormatting.DARK_GRAY));
+        }
+
         // A fattened animal's carcass
         Integer fatness = stack.get(PCDataComponents.FATNESS.get());
         if (fatness != null) {

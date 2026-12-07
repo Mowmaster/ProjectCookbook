@@ -285,6 +285,11 @@ public class PCDataMapProvider extends DataMapProvider {
     private void kitchen() {
         // Frying pan: raw item -> cooked, and seconds to cook
         var frying = builder(PCDataMaps.FRYING);
+        // Smoking: every meat and fish that fries also smokes (fry() adds it), into the same cooked result, over 1 to 3
+        // days by how thick it is (its frying time / 15 seconds a day). Cheese wheels take 1 day of cold smoke (longer
+        // the older the wheel: SmokedFood).
+        smoking = builder(PCDataMaps.SMOKING);
+        smoking.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, com.mowmaster.projectcookbook.Smoking.SmokingRecipe.cheese(1.0F), false);
         // Thick red meat takes longest, poultry less, fish is quick
         fry(frying, Items.BEEF, Items.COOKED_BEEF, 35);
         fry(frying, Items.PORKCHOP, Items.COOKED_PORKCHOP, 30);
@@ -664,8 +669,16 @@ public class PCDataMapProvider extends DataMapProvider {
         builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(baked), seconds), false);
     }
 
+    private static Builder<com.mowmaster.projectcookbook.Smoking.SmokingRecipe, Item> smoking;
+
     private static void fry(Builder<FryingRecipe, Item> builder, Item raw, Item cooked, int seconds) {
         builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(cooked), seconds), false);
+        // Meat and fish smoke too (not eggs or potatoes)
+        boolean notMeat = raw == Items.POTATO || raw == Items.EGG || raw == Items.TURTLE_EGG;
+        if (smoking != null && !notMeat) {
+            float days = Math.max(1.0F, Math.min(3.0F, seconds / 15.0F));
+            smoking.add(raw.builtInRegistryHolder(), com.mowmaster.projectcookbook.Smoking.SmokingRecipe.meat(cooked, Math.round(days * 4) / 4.0F), false);
+        }
     }
 
     /** A squid's carcass: mantle, ink sacs and tentacles, 3 cuts; no bleeding (its ink replaces the ink sac it would drop). */

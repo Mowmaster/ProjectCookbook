@@ -1,0 +1,233 @@
+{
+  "values": {
+    "minecraft:beef": {
+      "days": 2.25,
+      "kind": "meat",
+      "result": "minecraft:cooked_beef"
+    },
+    "minecraft:chicken": {
+      "days": 1.75,
+      "kind": "meat",
+      "result": "minecraft:cooked_chicken"
+    },
+    "minecraft:cod": {
+      "days": 1.0,
+      "kind": "meat",
+      "result": "minecraft:cooked_cod"
+    },
+    "minecraft:mutton": {
+      "days": 2.0,
+      "kind": "meat",
+      "result": "minecraft:cooked_mutton"
+    },
+    "minecraft:porkchop": {
+      "days": 2.0,
+      "kind": "meat",
+      "result": "minecraft:cooked_porkchop"
+    },
+    "minecraft:rabbit": {
+      "days": 1.75,
+      "kind": "meat",
+      "result": "minecraft:cooked_rabbit"
+    },
+    "minecraft:salmon": {
+      "days": 1.0,
+      "kind": "meat",
+      "result": "minecraft:cooked_salmon"
+    },
+    "projectcookbook:axolotl_meat": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_axolotl_meat"
+    },
+    "projectcookbook:brisket": {
+      "days": 2.75,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_brisket"
+    },
+    "projectcookbook:cheese_wheel": {
+      "days": 1.0,
+      "kind": "cheese"
+    },
+    "projectcookbook:chicken_breast": {
+      "days": 1.5,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_chicken_breast"
+    },
+    "projectcookbook:cod_belly": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_cod_belly"
+    },
+    "projectcookbook:cod_fillet": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_cod_fillet"
+    },
+    "projectcookbook:cod_tail": {
+      "days": 1.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_cod_tail"
+    },
+    "projectcookbook:dolphin_meat": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_dolphin_meat"
+    },
+    "projectcookbook:drumstick": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_drumstick"
+    },
+    "projectcookbook:frog_legs": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_frog_legs"
+    },
+    "projectcookbook:glow_squid_mantle": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_glow_squid_mantle"
+    },
+    "projectcookbook:glow_squid_tentacles": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_glow_squid_tentacles"
+    },
+    "projectcookbook:lamb_rack": {
+      "days": 2.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_lamb_rack"
+    },
+    "projectcookbook:lamb_shoulder": {
+      "days": 2.25,
+      "kind": "meat",
+      "result": "projectcookbook:roast_lamb_shoulder"
+    },
+    "projectcookbook:leg_of_lamb": {
+      "days": 2.75,
+      "kind": "meat",
+      "result": "projectcookbook:roast_leg_of_lamb"
+    },
+    "projectcookbook:leg_of_mutton": {
+      "days": 2.75,
+      "kind": "meat",
+      "result": "projectcookbook:roast_leg_of_mutton"
+    },
+    "projectcookbook:mutton_chop": {
+      "days": 2.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_mutton_chop"
+    },
+    "projectcookbook:nautilus_meat": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_nautilus_meat"
+    },
+    "projectcookbook:pork_loin": {
+      "days": 2.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_pork_loin"
+    },
+    "projectcookbook:pufferfish_belly": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_pufferfish_belly"
+    },
+    "projectcookbook:pufferfish_fillet": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_pufferfish_fillet"
+    },
+    "projectcookbook:pufferfish_tail": {
+      "days": 1.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_pufferfish_tail"
+    },
+    "projectcookbook:raw_bacon": {
+      "days": 1.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_bacon"
+    },
+    "projectcookbook:raw_ham": {
+      "days": 2.75,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_ham"
+    },
+    "projectcookbook:ribeye": {
+      "days": 2.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_ribeye"
+    },
+    "projectcookbook:salmon_belly": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_salmon_belly"
+    },
+    "projectcookbook:salmon_fillet": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_salmon_fillet"
+    },
+    "projectcookbook:salmon_tail": {
+      "days": 1.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_salmon_tail"
+    },
+    "projectcookbook:shark_meat": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_shark_meat"
+    },
+    "projectcookbook:sirloin": {
+      "days": 2.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_sirloin"
+    },
+    "projectcookbook:squid_mantle": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_squid_mantle"
+    },
+    "projectcookbook:squid_tentacles": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_squid_tentacles"
+    },
+    "projectcookbook:tropical_fish_belly": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_tropical_fish_belly"
+    },
+    "projectcookbook:tropical_fish_fillet": {
+      "days": 1.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_tropical_fish_fillet"
+    },
+    "projectcookbook:tropical_fish_tail": {
+      "days": 1.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_tropical_fish_tail"
+    },
+    "projectcookbook:turtle_meat": {
+      "days": 2.25,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_turtle_meat"
+    },
+    "projectcookbook:veal_chop": {
+      "days": 2.0,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_veal_chop"
+    },
+    "projectcookbook:veal_cutlet": {
+      "days": 1.75,
+      "kind": "meat",
+      "result": "projectcookbook:cooked_veal_cutlet"
+    },
+    "projectcookbook:veal_shank": {
+      "days": 3.0,
+      "kind": "meat",
+      "result": "projectcookbook:braised_veal_shank"
+    }
+  }
+}

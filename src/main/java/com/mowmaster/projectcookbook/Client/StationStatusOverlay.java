@@ -64,6 +64,10 @@ public class StationStatusOverlay {
             status = rack.status();
         } else if (blockEntity instanceof com.mowmaster.projectcookbook.Smoking.SmokerFireboxBlockEntity firebox) {
             status = firebox.status();
+        } else if (blockEntity instanceof com.mowmaster.projectcookbook.Smoking.SmokerBoxBlockEntity box) {
+            status = box.status();
+        } else if (blockEntity instanceof com.mowmaster.projectcookbook.Smoking.SmokingHookBlockEntity hook) {
+            status = hook.status();
         }
         if (status != null) minecraft.gui.hud.setOverlayMessage(status, false);
     }

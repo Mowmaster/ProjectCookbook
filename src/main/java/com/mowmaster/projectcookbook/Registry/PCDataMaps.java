@@ -130,6 +130,12 @@ public class PCDataMaps {
             .synced(Compostable.CODEC, false)
             .build();
 
+    /** Keyed by item: meat and cheese that can be smoked, how long it takes, and what meat cooks into (Smoking/SmokedFood). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Smoking.SmokingRecipe> SMOKING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "smoking"), Registries.ITEM, com.mowmaster.projectcookbook.Smoking.SmokingRecipe.CODEC)
+            .synced(com.mowmaster.projectcookbook.Smoking.SmokingRecipe.CODEC, false)
+            .build();
+
     /** Curing rack recipes, keyed by the raw item. */
     public static final DataMapType<Item, CuringRecipe> CURING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "curing"), Registries.ITEM, CuringRecipe.CODEC)
@@ -188,6 +194,7 @@ public class PCDataMaps {
         event.register(GARNISHES);
         event.register(SERVING_TEMPERATURES);
         event.register(FRYING);
+        event.register(SMOKING);
         event.register(BAKING);
         event.register(CHOPPING);
         event.register(POT_RECIPES);

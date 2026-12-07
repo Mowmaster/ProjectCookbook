@@ -29,14 +29,21 @@ import java.util.List;
 /**
  * A curing rack: salt it, then hang up to 4 pieces of raw meat or fish (projectcookbook:curing), one salt charge each.
  * They cure over a few minutes into jerky, salt pork, dried fish..., a quality star better than the raw piece.
+ * <p>
+ * Standing in a smokehouse's smoke (Smoking/SmokeLoggable), it smokes meat instead: hung while it's in smoke, a piece
+ * needs no salt and is smoked (Smoking/SmokedFood) for as long as the smoke lasts.
  */
 public class CuringRackBlockEntity extends BlockEntity {
     public static final int SLOTS = 4;
     public static final int MAX_SALT = 16;
     /** Salt charges one salt item gives. */
     public static final int SALT_PER_ITEM = 4;
+    /** How often meat being smoked takes on smoke, in ticks. */
+    public static final int SMOKE_STEP = 20;
 
     private final List<CuringSlot> slots = new ArrayList<>();
+    /** Meat being smoked (hung while the rack stood in smoke). */
+    private final List<ItemStack> smoking = new ArrayList<>();
     private int salt;
 
     public CuringRackBlockEntity(BlockPos pos, BlockState state) {
@@ -45,6 +52,25 @@ public class CuringRackBlockEntity extends BlockEntity {
 
     public List<CuringSlot> slots() {
         return slots;
+    }
+
+    public List<ItemStack> smoking() {
+        return smoking;
+    }
+
+    public boolean inSmoke() {
+        return com.mowmaster.projectcookbook.Smoking.Smoke.heat(getBlockState()) != null;
+    }
+
+    /** Room, the rack in smoke, and meat that smokes. */
+    public boolean canSmoke(ItemStack stack) {
+        return slots.size() + smoking.size() < SLOTS && inSmoke()
+                && com.mowmaster.projectcookbook.Smoking.SmokedFood.canSmoke(stack, com.mowmaster.projectcookbook.Smoking.SmokingRecipe.Kind.MEAT);
+    }
+
+    public void hangToSmoke(ItemStack stack) {
+        smoking.add(stack.copyWithCount(1));
+        changed();
     }
 
     public int salt() {
@@ -65,7 +91,7 @@ public class CuringRackBlockEntity extends BlockEntity {
     }
 
     public boolean canHang(ItemStack stack) {
-        return slots.size() < SLOTS && salt > 0 && recipe(stack) != null;
+        return slots.size() + smoking.size() < SLOTS && salt > 0 && recipe(stack) != null;
     }
 
     public void hang(ItemStack stack) {
@@ -78,6 +104,12 @@ public class CuringRackBlockEntity extends BlockEntity {
 
     /** Takes a cured piece if there is one (+1 quality star over the raw piece), otherwise the last raw piece back. */
     public ItemStack take() {
+        // Smoking meat comes down first
+        if (!smoking.isEmpty()) {
+            ItemStack smoked = smoking.removeLast();
+            changed();
+            return smoked;
+        }
         for (int i = 0; i < slots.size(); i++) {
             if (slots.get(i).isDone()) {
                 CuringSlot slot = slots.remove(i);
@@ -100,6 +132,20 @@ public class CuringRackBlockEntity extends BlockEntity {
             if (!before.isDone() && after.isDone()) finished = true;
         }
         if (!level.isClientSide()) {
+            // Meat on a rack in smoke takes on smoke
+            if (!rack.smoking.isEmpty() && (level.getGameTime() + pos.asLong()) % SMOKE_STEP == 0) {
+                com.mowmaster.projectcookbook.Smoking.Smoke.At smoke = com.mowmaster.projectcookbook.Smoking.Smoke.at(level, pos);
+                if (smoke != null) {
+                    for (int i = 0; i < rack.smoking.size(); i++) {
+                        ItemStack before = rack.smoking.get(i);
+                        ItemStack after = com.mowmaster.projectcookbook.Smoking.SmokedFood.smoke(before, smoke.heat(), smoke.woods(), SMOKE_STEP,
+                                com.mowmaster.projectcookbook.Brewing.Ageing.today(level));
+                        rack.smoking.set(i, after);
+                        if (after.getItem() != before.getItem()) finished = true;
+                    }
+                    rack.setChanged();
+                }
+            }
             if (finished) rack.changed();
             else if (!rack.slots.isEmpty()) rack.setChanged();
         }
@@ -110,12 +156,18 @@ public class CuringRackBlockEntity extends BlockEntity {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
         if (level == null) return;
-        while (!slots.isEmpty()) Block.popResource(level, pos, take());
+        while (!slots.isEmpty() || !smoking.isEmpty()) Block.popResource(level, pos, take());
     }
 
     public @Nullable Component status() {
-        if (slots.isEmpty() && salt == 0) return null;
+        if (slots.isEmpty() && smoking.isEmpty() && salt == 0) return null;
         MutableComponent line = Component.translatable("curing_rack." + PCReferences.MODID + ".salt", salt, MAX_SALT).withStyle(salt > 0 ? ChatFormatting.WHITE : ChatFormatting.RED);
+        for (ItemStack meat : smoking) {
+            line.append("  ");
+            var smoked = com.mowmaster.projectcookbook.Smoking.SmokedFood.of(meat);
+            if (smoked == null || !smoked.cooked()) line.append(Component.translatable("smoked." + PCReferences.MODID + ".cooking", smoked == null ? 0 : Math.round(smoked.cook() * 100)).withStyle(ChatFormatting.YELLOW));
+            else line.append(Component.translatable("smoked." + PCReferences.MODID + ".done").withStyle(ChatFormatting.GREEN));
+        }
         for (CuringSlot slot : slots) {
             line.append("  ");
             if (slot.isDone()) {
@@ -139,6 +191,9 @@ public class CuringRackBlockEntity extends BlockEntity {
         slots.clear();
         slots.addAll(input.read("slots", CuringSlot.CODEC.listOf()).orElse(List.of()));
         salt = input.getIntOr("salt", 0);
+        smoking.clear();
+        smoking.addAll(input.read("smoking", ItemStack.OPTIONAL_CODEC.listOf()).orElse(List.of()));
+        smoking.removeIf(ItemStack::isEmpty);
     }
 
     @Override
@@ -146,6 +201,7 @@ public class CuringRackBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.store("slots", CuringSlot.CODEC.listOf(), List.copyOf(slots));
         output.putInt("salt", salt);
+        output.store("smoking", ItemStack.OPTIONAL_CODEC.listOf(), List.copyOf(smoking));
     }
 
     @Override

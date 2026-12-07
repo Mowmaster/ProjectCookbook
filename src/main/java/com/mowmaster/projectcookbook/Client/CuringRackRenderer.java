@@ -52,6 +52,11 @@ public class CuringRackRenderer implements BlockEntityRenderer<CuringRackBlockEn
             CuringSlot slot = rack.slots().get(i);
             itemModelResolver.updateForTopItem(state.pieces[i], slot.isDone() ? slot.result().create() : slot.input().create(), ItemDisplayContext.FIXED, rack.getLevel(), null, seed + i);
         }
+        // Meat being smoked hangs after the curing pieces
+        for (int i = 0; i < rack.smoking().size() && rack.slots().size() + i < SLOTS; i++) {
+            int index = rack.slots().size() + i;
+            itemModelResolver.updateForTopItem(state.pieces[index], rack.smoking().get(i), ItemDisplayContext.FIXED, rack.getLevel(), null, seed + index);
+        }
     }
 
     @Override

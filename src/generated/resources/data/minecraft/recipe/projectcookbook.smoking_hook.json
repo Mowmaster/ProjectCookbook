@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_chain",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "projectcookbook:smoking_hook"
+  }
+}

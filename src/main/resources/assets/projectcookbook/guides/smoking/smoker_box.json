@@ -1,0 +1,155 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.smoking.smoker_box.title"
+  },
+  "items": [
+    "projectcookbook:smoker_box",
+    "projectcookbook:wood_chips"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:stone_bricks",
+    "alt": "minecraft:mossy_stone_bricks"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.smoking.smoker_box.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:iron_ingot",
+        [],
+        "minecraft:iron_ingot",
+        "minecraft:iron_ingot",
+        "minecraft:iron_ingot",
+        "minecraft:iron_ingot"
+      ],
+      "result": "projectcookbook:smoker_box",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:smoker_firebox[facing=south,fuel=4,lit=true]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:smoker_box",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.smoking.smoker_box.2"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        2.3,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.3,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": {
+        "id": "projectcookbook:wood_chips",
+        "components": {
+          "projectcookbook:wood": "projectcookbook:hickory"
+        }
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.smoking.smoker_box.3"
+      },
+      "ticks": 170,
+      "point": [
+        2.5,
+        2.3,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.smoking.smoker_box.4"
+      },
+      "ticks": 160,
+      "point": [
+        2.5,
+        2.3,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.smoking.smoker_box.5"
+      },
+      "ticks": 90,
+      "point": [
+        2.5,
+        2.3,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 90
+    }
+  ]
+}

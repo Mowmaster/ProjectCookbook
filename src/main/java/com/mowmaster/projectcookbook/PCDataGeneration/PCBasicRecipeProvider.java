@@ -336,6 +336,20 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(PCCooking.STOVE_POOR_ITEM.get()).requires(Items.IRON_INGOT).requires(Items.IRON_TRAPDOOR)
                 .unlockedBy(getHasName(PCCooking.STOVE_POOR_ITEM.get()), has(PCCooking.STOVE_POOR_ITEM.get()))
                 .save(output, PCReferences.MODID + ".smoker_firebox");
+        // The smoker box: an iron pot; smoking chains: an iron chain each; smoking hooks: a chain and an iron nugget hook
+        shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_BOX_ITEM.get())
+                .pattern("I I").pattern("III")
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX_ITEM.get()), has(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX_ITEM.get()))
+                .save(output, PCReferences.MODID + ".smoker_box");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKING_CHAIN_ITEM.get(), 1)
+                .requires(Items.IRON_CHAIN)
+                .unlockedBy(getHasName(Items.IRON_CHAIN), has(Items.IRON_CHAIN))
+                .save(output, PCReferences.MODID + ".smoking_chain");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKING_HOOK_ITEM.get(), 1)
+                .requires(Items.IRON_CHAIN).requires(Items.IRON_NUGGET)
+                .unlockedBy(getHasName(Items.IRON_CHAIN), has(Items.IRON_CHAIN))
+                .save(output, PCReferences.MODID + ".smoking_hook");
         shapeless(RecipeCategory.MISC, PCCooking.OVEN_POOR_ITEM.get(), 1)
                 .requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK).requires(Items.BRICK)
                 .requires(ItemTags.STONE_TOOL_MATERIALS).requires(ItemTags.STONE_TOOL_MATERIALS)

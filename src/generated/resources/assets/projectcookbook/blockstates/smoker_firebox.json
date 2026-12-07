@@ -1,18 +1,78 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,fuel=0": {
       "model": "projectcookbook:block/smoker_firebox",
       "y": 90
     },
-    "facing=north": {
+    "facing=east,fuel=1": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_one",
+      "y": 90
+    },
+    "facing=east,fuel=2": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_two",
+      "y": 90
+    },
+    "facing=east,fuel=3": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_three",
+      "y": 90
+    },
+    "facing=east,fuel=4": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_four",
+      "y": 90
+    },
+    "facing=north,fuel=0": {
       "model": "projectcookbook:block/smoker_firebox"
     },
-    "facing=south": {
+    "facing=north,fuel=1": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_one"
+    },
+    "facing=north,fuel=2": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_two"
+    },
+    "facing=north,fuel=3": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_three"
+    },
+    "facing=north,fuel=4": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_four"
+    },
+    "facing=south,fuel=0": {
       "model": "projectcookbook:block/smoker_firebox",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,fuel=1": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_one",
+      "y": 180
+    },
+    "facing=south,fuel=2": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_two",
+      "y": 180
+    },
+    "facing=south,fuel=3": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_three",
+      "y": 180
+    },
+    "facing=south,fuel=4": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_four",
+      "y": 180
+    },
+    "facing=west,fuel=0": {
       "model": "projectcookbook:block/smoker_firebox",
+      "y": 270
+    },
+    "facing=west,fuel=1": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_one",
+      "y": 270
+    },
+    "facing=west,fuel=2": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_two",
+      "y": 270
+    },
+    "facing=west,fuel=3": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_three",
+      "y": 270
+    },
+    "facing=west,fuel=4": {
+      "model": "projectcookbook:block/smoker_firebox_fuel_four",
       "y": 270
     }
   }

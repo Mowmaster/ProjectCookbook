@@ -78,6 +78,16 @@ public class CuringRackBlock extends BaseEntityBlock implements com.mowmaster.pr
             return InteractionResult.SUCCESS;
         }
 
+        // In a smokehouse's smoke: meat hangs to be smoked, no salt needed
+        if (rack.canSmoke(stack)) {
+            if (!level.isClientSide()) {
+                rack.hangToSmoke(stack);
+                stack.consume(1, player);
+                level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.6F, 1.2F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         if (CuringRackBlockEntity.recipe(stack) != null) {
             if (!rack.canHang(stack)) {
                 if (rack.salt() <= 0 && level.isClientSide()) {
@@ -97,7 +107,7 @@ public class CuringRackBlock extends BaseEntityBlock implements com.mowmaster.pr
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof CuringRackBlockEntity rack) || rack.slots().isEmpty()) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof CuringRackBlockEntity rack) || (rack.slots().isEmpty() && rack.smoking().isEmpty())) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             ItemStack taken = rack.take();
             if (!player.getInventory().add(taken)) Block.popResource(level, pos, taken);

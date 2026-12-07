@@ -61,6 +61,6 @@ public enum SmokeHeat implements StringRepresentable {
     }
 
     public MutableComponent displayName() {
-        return Component.translatable("smoke." + PCReferences.MODID + "." + name).withStyle(color);
+        return Component.translatable("smoke_heat." + PCReferences.MODID + "." + name).withStyle(color);
     }
 }

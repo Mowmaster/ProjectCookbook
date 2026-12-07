@@ -39,6 +39,9 @@ import com.mojang.serialization.Codec;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A smoker firebox: a brick firebox that burns like the brick stove (its heat follows how full it is: 4 quarters High
@@ -145,6 +148,18 @@ public class SmokerFireboxBlockEntity extends BlockEntity {
         };
     }
 
+    // ---- The smoker box on top ----
+
+    private @Nullable SmokerBoxBlockEntity box() {
+        return level != null && level.getBlockEntity(worldPosition.above()) instanceof SmokerBoxBlockEntity box ? box : null;
+    }
+
+    /** The wood chips flavouring its smoke (from a smoker box on top while it burns); empty for plain smoke. */
+    public Map<Identifier, Integer> woods() {
+        SmokerBoxBlockEntity box = box();
+        return box != null && heat().isOn() ? box.woods() : Map.of();
+    }
+
     // ---- Ticking ----
 
     public static void tick(Level level, BlockPos pos, BlockState state, SmokerFireboxBlockEntity firebox) {
@@ -169,7 +184,12 @@ public class SmokerFireboxBlockEntity extends BlockEntity {
             }
             case RUNNING -> {
                 if (!wants) setPhase(Phase.COOLING, TRANSITION_TICKS);
-                else burn(heat().fuelUse());
+                else {
+                    burn(heat().fuelUse());
+                    // Wood chips in a smoker box on top smoulder away
+                    SmokerBoxBlockEntity box = box();
+                    if (box != null) box.smoulder();
+                }
             }
             case COOLING -> {
                 if (wants) setPhase(Phase.HEATING, TRANSITION_TICKS - phaseTicks);
@@ -197,9 +217,10 @@ public class SmokerFireboxBlockEntity extends BlockEntity {
     private void updateBlockState() {
         if (level == null || level.isClientSide()) return;
         BlockState state = getBlockState();
-        if (!state.hasProperty(BlockStateProperties.LIT)) return;
-        boolean lit = heat().isOn();
-        if (state.getValue(BlockStateProperties.LIT) != lit) level.setBlock(worldPosition, state.setValue(BlockStateProperties.LIT, lit), Block.UPDATE_ALL);
+        BlockState next = state;
+        if (state.hasProperty(BlockStateProperties.LIT)) next = next.setValue(BlockStateProperties.LIT, heat().isOn());
+        if (state.hasProperty(com.mowmaster.projectcookbook.Cooking.StoveBlock.FUEL)) next = next.setValue(com.mowmaster.projectcookbook.Cooking.StoveBlock.FUEL, fuelQuarter());
+        if (next != state) level.setBlock(worldPosition, next, Block.UPDATE_ALL);
     }
 
     // ---- Smoke ----
@@ -306,6 +327,7 @@ public class SmokerFireboxBlockEntity extends BlockEntity {
                 else continue;
                 if (smoked != state) level.setBlock(at, smoked, Block.UPDATE_CLIENTS);
                 smoke.add(pos);
+                Smoke.claim(level, pos, worldPosition);
             }
         }
         changed();
@@ -330,11 +352,15 @@ public class SmokerFireboxBlockEntity extends BlockEntity {
             at.set(pos);
             if (level.isLoaded(at) && heatOf(level.getBlockState(at)) == null) missing.add(pos);
         }
-        for (int i = 0; i < missing.size(); i++) smoke.remove(missing.getLong(i));
+        for (int i = 0; i < missing.size(); i++) {
+            smoke.remove(missing.getLong(i));
+            Smoke.release(level, missing.getLong(i), worldPosition);
+        }
     }
 
     private void clear(Level level, long pos) {
         smoke.remove(pos);
+        Smoke.release(level, pos, worldPosition);
         BlockPos at = BlockPos.of(pos);
         if (!level.isLoaded(at)) return;
         BlockState state = level.getBlockState(at);
@@ -349,6 +375,13 @@ public class SmokerFireboxBlockEntity extends BlockEntity {
         all.sort(Comparator.comparingInt((Long pos) -> BlockPos.getY(pos)));
         for (int i = 0; i < all.size() && i < count; i++) clear(level, all.get(i));
         changed();
+    }
+
+    /** Loaded: its smoke is its again (for what smoke tastes of). */
+    @Override
+    public void onLoad() {
+        if (level == null || level.isClientSide()) return;
+        for (long pos : smoke) Smoke.claim(level, pos, worldPosition);
     }
 
     /** Broken: its smoke goes with it. */
@@ -378,7 +411,23 @@ public class SmokerFireboxBlockEntity extends BlockEntity {
             line.append(Component.translatable("stove." + PCReferences.MODID + ".no_fuel").withStyle(ChatFormatting.GRAY)).append("  ");
         }
         SmokeHeat smokeHeat = SmokeHeat.ofFire(heat());
-        if (smokeHeat != null) line.append(Component.translatable(key + "smoke", smokeHeat.displayName())).append("  ");
+        if (smokeHeat != null) {
+            line.append(Component.translatable(key + "smoke", smokeHeat.displayName())).append("  ");
+            // Its flavour: wood chips from a smoker box on top, or plain smoke
+            SmokerBoxBlockEntity box = box();
+            if (box != null && box.chipCount() > 0) {
+                MutableComponent woods = Component.empty();
+                boolean first = true;
+                for (Identifier wood : box.woods().keySet()) {
+                    if (!first) woods.append(", ");
+                    first = false;
+                    woods.append(com.mowmaster.projectcookbook.Arborist.WoodTypes.name(wood));
+                }
+                line.append(Component.translatable(key + "flavoured", woods).withStyle(ChatFormatting.GOLD)).append("  ");
+            } else {
+                line.append(Component.translatable(key + "plain").withStyle(ChatFormatting.GRAY)).append("  ");
+            }
+        }
         switch (space) {
             case FILLING -> line.append(Component.translatable(key + "filling", smokeCount).withStyle(ChatFormatting.GRAY));
             case LEAKING -> line.append(Component.translatable(key + "leaking").withStyle(ChatFormatting.RED));

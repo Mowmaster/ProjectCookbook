@@ -60,6 +60,22 @@ public class CheeseWheelEntity extends BlockAttachedEntity {
         builder.define(DATA_WHEEL, ItemStack.EMPTY);
     }
 
+    /** How often a wheel in smoke takes it on, in ticks. */
+    private static final int SMOKE_STEP = 20;
+
+    /** Set down in a smokehouse's smoke, the wheel smokes (Smoking/SmokedFood). */
+    @Override
+    public void tick() {
+        super.tick();
+        if (!(level() instanceof ServerLevel server) || isRemoved() || (tickCount % SMOKE_STEP) != 0) return;
+        ItemStack wheel = getWheel();
+        if (wheel.isEmpty() || !com.mowmaster.projectcookbook.Smoking.SmokedFood.canSmoke(wheel, com.mowmaster.projectcookbook.Smoking.SmokingRecipe.Kind.CHEESE)) return;
+        com.mowmaster.projectcookbook.Smoking.Smoke.At smoke = com.mowmaster.projectcookbook.Smoking.Smoke.at(server, blockPosition());
+        if (smoke == null) return;
+        setWheel(com.mowmaster.projectcookbook.Smoking.SmokedFood.smoke(wheel.copy(), smoke.heat(), smoke.woods(), SMOKE_STEP,
+                Ageing.today(server)));
+    }
+
     public ItemStack getWheel() {
         return getEntityData().get(DATA_WHEEL);
     }

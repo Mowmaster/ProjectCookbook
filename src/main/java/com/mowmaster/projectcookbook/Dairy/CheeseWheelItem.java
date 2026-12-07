@@ -103,6 +103,8 @@ public class CheeseWheelItem extends Item {
     public static ItemStack cutWedge(ItemStack wheel, long today) {
         refresh(wheel, today);
         ItemStack wedge = QualityHelper.withLevel(new ItemStack(wedgeItem(wheel)), QualityHelper.getLevel(wheel));
+        // A smoked wheel's wedges are smoked too
+        if (wheel.has(PCDataComponents.SMOKED.get())) wedge.set(PCDataComponents.SMOKED.get(), wheel.get(PCDataComponents.SMOKED.get()));
         // A label on the side the slices come off is cut away with the first wedge
         if (cut(wheel) == 0 && labelSide(wheel) == LABEL_WEST) removeLabel(wheel);
         wheel.set(PCDataComponents.CHEESE_CUT.get(), cut(wheel) + 1);
@@ -210,6 +212,9 @@ public class CheeseWheelItem extends Item {
         Cheese cheese = cheese(stack);
         if (cheese == null) return;
         int quality = cheese.qualityNow(today, isWaxed(stack), isBlue(stack));
+        // Smoked: a good smoke a star better, too much or melted worse (Smoking/SmokedFood)
+        com.mowmaster.projectcookbook.Smoking.SmokedFood smoked = com.mowmaster.projectcookbook.Smoking.SmokedFood.of(stack);
+        if (smoked != null) quality = com.mowmaster.projectcookbook.Quality.QualityTier.clampLevel(quality + smoked.qualityChange());
         if (QualityHelper.getLevel(stack) != quality) QualityHelper.withLevel(stack, quality);
     }
 
