@@ -6,7 +6,19 @@ import com.mowmaster.projectcookbook.Quality.QualityTier;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
 import com.mowmaster.projectcookbook.Registry.PCDairy;
 import net.minecraft.ChatFormatting;
+import com.mowmaster.projectcookbook.Skills.Skill;
+import com.mowmaster.projectcookbook.Skills.Skills;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -22,22 +34,31 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A butter churn's contents: up to MAX_UNITS of cream (sweet: cream bottles; or cultured: sour cream or crème fraîche).
- * Churning (CHURNS clicks) splits it into butter (a pat per two units, at least one), which pops out, and buttermilk
- * (a bottle per unit), left in the churn for glass bottles to take.
+ * A right-click starts it churning: the dasher works up and down by itself (Client/ButterChurnRenderer), one stroke every
+ * STROKE_TICKS, and after CHURNS strokes the cream splits into butter (a pat per two units, at least one), which pops
+ * out, and buttermilk (a bottle per unit), left in the churn for glass bottles to take. The butter is capped by the
+ * Ranching of whoever started it, who also gets the experience.
  */
 public class ButterChurnBlockEntity extends BlockEntity {
     public static final int MAX_UNITS = 4;
     public static final int CHURNS = 16;
+    public static final int STROKE_TICKS = 20;
 
     private int units;
     private boolean cultured;
     private int qualitySum;
-    private int churned;
     private int buttermilk;
     private int buttermilkQuality;
+    // Churning: started by a player (their Ranching cap and id, for the experience), counted in ticks
+    private boolean working;
+    private int workTicks;
+    private int capLevel = QualityTier.MAX_LEVEL;
+    private @Nullable UUID churner;
 
     public ButterChurnBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.BUTTER_CHURN.get(), pos, state);
@@ -54,7 +75,7 @@ public class ButterChurnBlockEntity extends BlockEntity {
 
     /** Room, nothing left from the last churning, and the same kind of cream as what's in. */
     public boolean canAdd(ItemStack stack) {
-        if (!isCream(stack) || buttermilk > 0 || units >= MAX_UNITS) return false;
+        if (!isCream(stack) || working || buttermilk > 0 || units >= MAX_UNITS) return false;
         return units == 0 || cultured == isCulturedCream(stack);
     }
 
@@ -77,23 +98,63 @@ public class ButterChurnBlockEntity extends BlockEntity {
         return units > 0 ? QualityTier.clampLevel(Math.round((float) qualitySum / units)) : 0;
     }
 
-    /** A turn of the dasher. Returns the butter when it comes (empty until then). */
-    public ItemStack churn() {
-        if (units <= 0) return ItemStack.EMPTY;
-        churned++;
-        if (churned < CHURNS) {
-            changed();
-            return ItemStack.EMPTY;
+    public boolean working() {
+        return working;
+    }
+
+    /** Sets the dasher going. False if there's no cream or it's already churning. */
+    public boolean start(Player player) {
+        if (units <= 0 || working) return false;
+        working = true;
+        workTicks = 0;
+        capLevel = Skills.qualityCap(player, Skill.RANCHING);
+        churner = player.getUUID();
+        changed();
+        return true;
+    }
+
+    public static void tick(Level level, BlockPos pos, BlockState state, ButterChurnBlockEntity churn) {
+        if (!churn.working) return;
+        churn.workTicks++;
+        if (level.isClientSide()) return;
+        // A slosh at the bottom of each stroke
+        if (churn.workTicks % STROKE_TICKS == 0) {
+            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.6F, 0.8F + level.getRandom().nextFloat() * 0.4F);
+            churn.setChanged();
         }
-        int quality = quality();
+        if (churn.workTicks >= CHURNS * STROKE_TICKS) churn.finish((ServerLevel) level, pos);
+    }
+
+    /** The butter comes: it pops out on top, and the buttermilk stays in. */
+    private void finish(ServerLevel level, BlockPos pos) {
+        int quality = Math.min(quality(), capLevel);
         ItemStack butter = QualityHelper.withLevel(new ItemStack(cultured ? PCDairy.CULTURED_BUTTER.get() : PCDairy.BUTTER.get(), Math.max(1, units / 2)), quality);
         buttermilk = units;
         buttermilkQuality = quality;
         units = 0;
         qualitySum = 0;
-        churned = 0;
+        working = false;
+        workTicks = 0;
+        Player player = churner != null ? level.getPlayerByUUID(churner) : null;
+        if (player != null) {
+            Skills.award(player, Skill.RANCHING, 2);
+            if (player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) < 64) player.sendOverlayMessage(Component.translatable("churn." + PCReferences.MODID + ".butter_came"));
+        }
+        churner = null;
+        capLevel = QualityTier.MAX_LEVEL;
+        Block.popResource(level, pos.above(), butter);
+        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(butter, 1)), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.2, 0.1, 0.2, 0.05);
+        level.playSound(null, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
         changed();
-        return butter;
+    }
+
+    /**
+     * How far the dasher is lifted, 0 (down) to 1 (up), for drawing: a smooth up-and-down once a stroke while churning.
+     */
+    public float dasherLift(float partialTick) {
+        if (!working) return 0.0F;
+        float t = (workTicks + partialTick) / STROKE_TICKS;
+        return 0.5F - 0.5F * Mth.cos(t * Mth.TWO_PI);
     }
 
     /** A bottle of the buttermilk left after churning. */
@@ -105,7 +166,7 @@ public class ButterChurnBlockEntity extends BlockEntity {
     }
 
     public float progress() {
-        return units > 0 ? (float) churned / CHURNS : 0.0F;
+        return working ? Math.min(1.0F, (float) workTicks / (CHURNS * STROKE_TICKS)) : 0.0F;
     }
 
     // ---- The dairy thermometer's reading ----
@@ -116,7 +177,8 @@ public class ButterChurnBlockEntity extends BlockEntity {
         lines.add(Component.translatable("block." + PCReferences.MODID + ".butter_churn").withStyle(ChatFormatting.BOLD));
         if (units > 0) {
             lines.add(Component.translatable(key + (cultured ? "cultured" : "sweet"), units, MAX_UNITS).withStyle(ChatFormatting.GOLD));
-            lines.add(Component.translatable(key + "progress", Math.round(progress() * 100)).withStyle(ChatFormatting.YELLOW));
+            if (working) lines.add(Component.translatable(key + "progress", Math.round(progress() * 100)).withStyle(ChatFormatting.YELLOW));
+            else lines.add(Component.translatable(key + "ready").withStyle(ChatFormatting.GRAY));
             lines.add(QualityTier.describe(quality()));
         } else if (buttermilk > 0) {
             lines.add(Component.translatable(key + "buttermilk", buttermilk).withStyle(ChatFormatting.GOLD));
@@ -139,7 +201,10 @@ public class ButterChurnBlockEntity extends BlockEntity {
         units = input.getIntOr("units", 0);
         cultured = input.getBooleanOr("cultured", false);
         qualitySum = input.getIntOr("quality", 0);
-        churned = input.getIntOr("churned", 0);
+        working = input.getBooleanOr("working", false);
+        workTicks = input.getIntOr("work_ticks", 0);
+        capLevel = input.getIntOr("cap", QualityTier.MAX_LEVEL);
+        churner = input.read("churner", UUIDUtil.CODEC).orElse(null);
         buttermilk = input.getIntOr("buttermilk", 0);
         buttermilkQuality = input.getIntOr("buttermilk_quality", 0);
     }
@@ -150,7 +215,10 @@ public class ButterChurnBlockEntity extends BlockEntity {
         output.putInt("units", units);
         output.putBoolean("cultured", cultured);
         output.putInt("quality", qualitySum);
-        output.putInt("churned", churned);
+        output.putBoolean("working", working);
+        output.putInt("work_ticks", workTicks);
+        output.putInt("cap", capLevel);
+        if (churner != null) output.store("churner", UUIDUtil.CODEC, churner);
         output.putInt("buttermilk", buttermilk);
         output.putInt("buttermilk_quality", buttermilkQuality);
     }

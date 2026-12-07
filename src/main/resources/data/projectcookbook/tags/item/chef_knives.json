@@ -1,0 +1,11 @@
+{
+  "values": [
+    "projectcookbook:kitchen_knife",
+    "projectcookbook:knife_chefs_wood",
+    "projectcookbook:knife_chefs_stone",
+    "projectcookbook:knife_chefs_copper",
+    "projectcookbook:knife_chefs_iron",
+    "projectcookbook:knife_chefs_gold",
+    "projectcookbook:knife_chefs_netherite"
+  ]
+}

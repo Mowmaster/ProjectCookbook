@@ -63,20 +63,16 @@
         {
           "id": "projectcookbook:bottle_label",
           "components": {
-            "components": {
-              "minecraft:dyed_color": 3364266
-            }
+            "minecraft:dyed_color": 3364266
           }
         }
       ],
       "result": {
         "id": "projectcookbook:drink_bottle",
         "components": {
-          "components": {
-            "projectcookbook:bottle_label": {
-              "color": 3364266,
-              "text": "Founder's Reserve"
-            }
+          "projectcookbook:bottle_label": {
+            "color": 3364266,
+            "text": "Founder's Reserve"
           }
         }
       },
@@ -103,9 +99,7 @@
       "result": {
         "id": "projectcookbook:drink_bottle",
         "components": {
-          "components": {
-            "projectcookbook:waxed": {}
-          }
+          "projectcookbook:waxed": {}
         }
       },
       "shapeless": true,

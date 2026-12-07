@@ -87,17 +87,15 @@
       "item": {
         "id": "projectcookbook:glass_wine_red",
         "components": {
-          "components": {
-            "projectcookbook:drink": {
-              "kind": "red_wine",
-              "abv": 13.0,
-              "sugar": 0.5,
-              "yeast": "regular",
-              "color": 8003116
-            },
-            "projectcookbook:drink_amount": 50,
-            "minecraft:dyed_color": 8003116
-          }
+          "projectcookbook:drink": {
+            "kind": "red_wine",
+            "abv": 13.0,
+            "sugar": 0.5,
+            "yeast": "regular",
+            "color": 8003116
+          },
+          "projectcookbook:drink_amount": 50,
+          "minecraft:dyed_color": 8003116
         }
       },
       "at": [

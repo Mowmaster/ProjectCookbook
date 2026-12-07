@@ -116,35 +116,7 @@
     },
     {
       "type": "idle",
-      "ticks": 6
-    },
-    {
-      "type": "click",
-      "point": [
-        2.5,
-        1.6,
-        2.5
-      ],
-      "button": "right",
-      "ticks": 10
-    },
-    {
-      "type": "idle",
-      "ticks": 6
-    },
-    {
-      "type": "click",
-      "point": [
-        2.5,
-        1.6,
-        2.5
-      ],
-      "button": "right",
-      "ticks": 10
-    },
-    {
-      "type": "idle",
-      "ticks": 6
+      "ticks": 20
     },
     {
       "type": "item",
@@ -176,7 +148,7 @@
       "text": {
         "translate": "guide.projectcookbook.dairy.butter.3"
       },
-      "ticks": 110,
+      "ticks": 130,
       "point": [
         2.5,
         2.2,
@@ -185,7 +157,7 @@
     },
     {
       "type": "idle",
-      "ticks": 110
+      "ticks": 130
     },
     {
       "type": "remove",

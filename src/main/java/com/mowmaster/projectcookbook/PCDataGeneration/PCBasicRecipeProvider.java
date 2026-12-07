@@ -291,6 +291,36 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.STICK)
                 .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                 .save(output, PCReferences.MODID + ".kitchen_knife");
+        knives();
+    }
+
+    /**
+     * Knives: the vanilla wooden sword, then each tier ringed with 8 of its material; netherite at a smithing table.
+     * Chef's knives: the wooden knife, then the same path.
+     */
+    private void knives() {
+        shapeless(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_WOOD.get(), 1)
+                .requires(Items.WOODEN_SWORD)
+                .unlockedBy(getHasName(Items.WOODEN_SWORD), has(Items.WOODEN_SWORD))
+                .save(output, PCReferences.MODID + ".knife_wood");
+        shapeless(RecipeCategory.TOOLS, PCCooking.CHEF_KNIFE_WOOD.get(), 1)
+                .requires(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_WOOD.get())
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_WOOD.get()), has(com.mowmaster.projectcookbook.Registry.PCForaging.KNIFE_WOOD.get()))
+                .save(output, PCReferences.MODID + ".knife_chefs_wood");
+        tieredPath(com.mowmaster.projectcookbook.Registry.PCForaging.knives().stream().map(knife -> (Item) knife.get()).toList());
+        tieredPath(PCCooking.chefKnives().stream().map(knife -> knife.get()).toList());
+    }
+
+    /** Wood, stone, copper, iron, gold, netherite: each tier ringed with 8 of its material, netherite a smithing upgrade of gold. */
+    private void tieredPath(List<Item> tiers) {
+        ringedHoe(tiers.get(1), tiers.get(0), Items.COBBLESTONE);
+        ringedHoe(tiers.get(2), tiers.get(1), Items.COPPER_INGOT);
+        ringedHoe(tiers.get(3), tiers.get(2), Items.IRON_INGOT);
+        ringedHoe(tiers.get(4), tiers.get(3), Items.GOLD_INGOT);
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(tiers.get(4)),
+                        tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, tiers.get(5))
+                .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(tiers.get(5)).getPath() + "_smithing");
     }
 
     /** Stoves, ovens and oven/warmers: each tier builds on the one before. */

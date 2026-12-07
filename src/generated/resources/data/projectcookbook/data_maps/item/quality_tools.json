@@ -54,6 +54,29 @@
       "bonus": 1,
       "max_level": 8
     },
+    "projectcookbook:knife_chefs_copper": {
+      "bonus": 1,
+      "max_level": 5
+    },
+    "projectcookbook:knife_chefs_gold": {
+      "bonus": 2,
+      "max_level": 10
+    },
+    "projectcookbook:knife_chefs_iron": {
+      "bonus": 1,
+      "max_level": 8
+    },
+    "projectcookbook:knife_chefs_netherite": {
+      "bonus": 2
+    },
+    "projectcookbook:knife_chefs_stone": {
+      "bonus": 1,
+      "max_level": 4
+    },
+    "projectcookbook:knife_chefs_wood": {
+      "bonus": 1,
+      "max_level": 2
+    },
     "projectcookbook:mortar_and_pestle": {
       "bonus": 1,
       "max_level": 2

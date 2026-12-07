@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "projectcookbook:knife_chefs_stone",
+    "M": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "MMM",
+    "MHM",
+    "MMM"
+  ],
+  "result": {
+    "id": "projectcookbook:knife_chefs_copper"
+  }
+}

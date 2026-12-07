@@ -32,6 +32,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ToolMaterial;
 import java.util.Map;
 
 /** Kitchen workstations: stoves, ovens and warmers, cookware, cutting board and knife, fuels, and what they make. */
@@ -144,6 +148,33 @@ public class PCCooking {
 
     /** Chops on the cutting board; a quality tool (projectcookbook:quality_tools). */
     public static final DeferredItem<Item> KITCHEN_KNIFE = ITEMS.registerSimpleItem("kitchen_knife", properties -> properties.durability(250));
+
+    // Chef's knives: chop on the cutting board and cut cheese wheels (tag projectcookbook:chef_knives), quality tools by
+    // tier. Half the damage and half the speed of the same tier's knife (PCForaging); each tier's tool material gives
+    // durability, enchanting and repairs. Numbers are the total attack damage and attacks per second they show.
+    public static final DeferredItem<Item> CHEF_KNIFE_WOOD = chefKnife("knife_chefs_wood", ToolMaterial.WOOD, 1.0F, 1.8F);
+    public static final DeferredItem<Item> CHEF_KNIFE_STONE = chefKnife("knife_chefs_stone", ToolMaterial.STONE, 1.25F, 1.8F);
+    public static final DeferredItem<Item> CHEF_KNIFE_COPPER = chefKnife("knife_chefs_copper", ToolMaterial.COPPER, 1.375F, 1.8F);
+    public static final DeferredItem<Item> CHEF_KNIFE_IRON = chefKnife("knife_chefs_iron", ToolMaterial.IRON, 1.5F, 1.8F);
+    public static final DeferredItem<Item> CHEF_KNIFE_GOLD = chefKnife("knife_chefs_gold", ToolMaterial.GOLD, 1.75F, 3.0F);
+    public static final DeferredItem<Item> CHEF_KNIFE_NETHERITE = chefKnife("knife_chefs_netherite", ToolMaterial.NETHERITE, 2.0F, 1.8F);
+
+    private static DeferredItem<Item> chefKnife(String name, ToolMaterial material, float damage, float speed) {
+        // sword() adds the material's own damage bonus and a player's base 1 damage and 4 speed; take them back off
+        return ITEMS.registerSimpleItem(name, properties -> {
+            properties.sword(material, damage - 1.0F - material.attackDamageBonus(), speed - 4.0F);
+            if (material == ToolMaterial.NETHERITE) properties.fireResistant();
+            return properties;
+        });
+    }
+
+    /** Every chef's knife, worst to best. */
+    public static List<DeferredItem<Item>> chefKnives() {
+        return List.of(CHEF_KNIFE_WOOD, CHEF_KNIFE_STONE, CHEF_KNIFE_COPPER, CHEF_KNIFE_IRON, CHEF_KNIFE_GOLD, CHEF_KNIFE_NETHERITE);
+    }
+
+    /** Knives that chop on the cutting board and cut cheese wheels: the chef's knives and the kitchen knife. */
+    public static final TagKey<Item> CHEF_KNIVES = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(PCReferences.MODID, "chef_knives"));
 
     public static final FoodProperties FRIED_EGG_FOOD = new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build();
     public static final DeferredItem<Item> FRIED_EGG = ITEMS.registerSimpleItem("fried_egg",

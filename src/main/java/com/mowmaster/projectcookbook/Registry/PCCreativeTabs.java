@@ -165,6 +165,7 @@ public class PCCreativeTabs {
                 for (var cookware : PCCooking.allCookware()) output.accept(cookware.get());
                 output.accept(PCCooking.CUTTING_BOARD_ITEM.get());
                 output.accept(PCCooking.KITCHEN_KNIFE.get());
+                for (var knife : PCCooking.chefKnives()) output.accept(knife.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_MORTAR_AND_PESTLE.get());
                 output.accept(FirstDraftItemRegistry.STONE_MORTAR_AND_PESTLE.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_TOOL_YEAST_PRIMITIVE.get());
@@ -275,6 +276,16 @@ public class PCCreativeTabs {
             .withTabsBefore(FERMENTING.key())
             .displayItems((parameters, output) -> {
                 for (var item : PCAquaculture.all()) output.accept(item.get());
+            })
+            .build());
+
+    /** Foraging: the knives. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FORAGING = TABS.register("foraging", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".foraging"))
+            .icon(() -> new ItemStack(PCForaging.KNIFE_IRON.get()))
+            .withTabsBefore(AQUACULTURE.key())
+            .displayItems((parameters, output) -> {
+                for (var knife : PCForaging.knives()) output.accept(knife.get());
             })
             .build());
 

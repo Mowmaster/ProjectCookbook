@@ -78,6 +78,13 @@ public class PCBasicModelProvider extends ModelProvider {
         for (var knife : PCButchery.butcherKnives()) {
             itemModels.itemModelOutput.accept(knife.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + knife.getId().getPath())));
         }
+        // Knives and chef's knives: hand-made 3D models (item/knife_<tier>.json, item/knife_chefs_<tier>.json)
+        for (var knife : com.mowmaster.projectcookbook.Registry.PCForaging.knives()) {
+            itemModels.itemModelOutput.accept(knife.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + knife.getId().getPath())));
+        }
+        for (var knife : PCCooking.chefKnives()) {
+            itemModels.itemModelOutput.accept(knife.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + knife.getId().getPath())));
+        }
         itemModels.generateFlatItem(PCButchery.GUIDE_TO_BUTCHERING.get(), ModelTemplates.FLAT_ITEM);
         for (Item item : new Item[] {PCButchery.CARCASS.get(), PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(),
                 PCButchery.JERKY.get(), PCButchery.SALT_PORK.get(), PCButchery.DRIED_FISH.get(), PCButchery.BLOOD_BUCKET.get(), PCButchery.BLOOD_BOTTLE.get(),
@@ -219,9 +226,15 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL.get(), ItemModelUtils.composite(
                 byCheeseCut(cut -> cheeseWheel(cut)),
                 ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()), cheeseLabel(), new net.minecraft.client.renderer.item.EmptyModel.Unbaked())));
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN.get(), BlockModelGenerators.plainVariant(block("butter_churn")))
+        // The churn: its barrel (block/butter_churn) and, as dasher=true (never set in the world), the dasher
+        // (block/butter_churn_dasher) that Client/ButterChurnRenderer draws moving; the item shows both
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN.get())
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Dairy.ButterChurnBlock.DASHER)
+                        .select(false, BlockModelGenerators.plainVariant(block("butter_churn")))
+                        .select(true, BlockModelGenerators.plainVariant(block("butter_churn_dasher"))))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-        blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN.get(), block("butter_churn"));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER_CHURN_ITEM.get(), ItemModelUtils.composite(
+                ItemModelUtils.plainModel(block("butter_churn")), ItemModelUtils.plainModel(block("butter_churn_dasher"))));
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS.get(), BlockModelGenerators.plainVariant(block("cheese_press")))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_PRESS.get(), block("cheese_press"));

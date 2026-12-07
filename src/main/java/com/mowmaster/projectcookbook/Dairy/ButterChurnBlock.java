@@ -1,14 +1,9 @@
 package com.mowmaster.projectcookbook.Dairy;
 
 import com.mowmaster.projectcookbook.PCReferences;
-import com.mowmaster.projectcookbook.Skills.Skill;
-import com.mowmaster.projectcookbook.Skills.Skills;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -24,6 +19,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -33,20 +33,31 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A butter churn (ButterChurnBlockEntity). Right-click with cream bottles (sweet butter) or bowls of sour cream or
- * crème fraîche (cultured butter), up to four; then right-click empty-handed to churn until the butter comes. The
- * buttermilk left in it fills glass bottles. Churning trains Ranching, which caps the butter.
+ * crème fraîche (cultured butter), up to four; then right-click empty-handed to set it churning. The dasher works by
+ * itself until the butter comes. The buttermilk left in it fills glass bottles. Churning trains Ranching, which caps the
+ * butter.
  */
 public class ButterChurnBlock extends BaseEntityBlock {
-    private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 16.0, 13.0);
+    private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0);
+    /**
+     * Never true in the world: the churn's block model is its barrel alone, and dasher=true is the dasher's model, which
+     * Client/ButterChurnRenderer draws on top, moving it up and down while it churns.
+     */
+    public static final BooleanProperty DASHER = BooleanProperty.create("dasher");
 
     public ButterChurnBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).setValue(DASHER, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.HORIZONTAL_FACING);
+        builder.add(BlockStateProperties.HORIZONTAL_FACING, DASHER);
+    }
+
+    @Override
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return createTickerHelper(type, PCBlockEntities.BUTTER_CHURN.get(), ButterChurnBlockEntity::tick);
     }
 
     @Override
@@ -114,23 +125,21 @@ public class ButterChurnBlock extends BaseEntityBlock {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
-    /** Empty-handed: a turn of the dasher. */
+    /** Empty-handed: sets the dasher going. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof ButterChurnBlockEntity churn)) return InteractionResult.PASS;
+        if (churn.working()) {
+            if (!level.isClientSide()) say(player, "churning");
+            return InteractionResult.PASS;
+        }
         if (churn.units() <= 0) {
             if (!level.isClientSide()) say(player, churn.buttermilk() > 0 ? "take_buttermilk" : "needs_cream");
             return InteractionResult.PASS;
         }
-        if (level instanceof ServerLevel server) {
-            ItemStack butter = churn.churn();
-            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.6F, 0.8F + level.getRandom().nextFloat() * 0.4F);
-            if (!butter.isEmpty()) {
-                Block.popResource(level, pos.above(), Skills.cap(butter, player, Skill.RANCHING));
-                Skills.award(player, Skill.RANCHING, 2);
-                server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(butter, 1)), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.2, 0.1, 0.2, 0.05);
-                say(player, "butter_came");
-            }
+        if (!level.isClientSide() && churn.start(player)) {
+            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.6F, 1.0F);
+            say(player, "started");
         }
         return InteractionResult.SUCCESS;
     }

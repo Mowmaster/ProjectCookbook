@@ -1,6 +1,15 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "projectcookbook:block/butter_churn"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "projectcookbook:block/butter_churn"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "projectcookbook:block/butter_churn_dasher"
+      }
+    ]
   }
 }

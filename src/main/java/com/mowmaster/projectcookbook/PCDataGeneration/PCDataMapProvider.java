@@ -125,6 +125,13 @@ public class PCDataMapProvider extends DataMapProvider {
         tools.add(PCButchery.BUTCHER_KNIFE_IRON, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);           // Fine 3 stars
         tools.add(PCButchery.BUTCHER_KNIFE_GOLD, new QualityTool(QualityTier.EXQUISITE.firstLevel() + 1, 2), false); // Exquisite 2 stars
         tools.add(PCButchery.BUTCHER_KNIFE_NETHERITE, new QualityTool(QualityTier.MASTERWORK.lastLevel(), 2), false); // Masterwork 3 stars
+        // Chef's knives (cutting board): the same steps as the butcher's knives
+        tools.add(PCCooking.CHEF_KNIFE_WOOD, new QualityTool(QualityTier.POOR.lastLevel(), 1), false);           // Poor 3 stars
+        tools.add(PCCooking.CHEF_KNIFE_STONE, new QualityTool(QualityTier.COMMON.firstLevel() + 1, 1), false);   // Common 2 stars
+        tools.add(PCCooking.CHEF_KNIFE_COPPER, new QualityTool(QualityTier.COMMON.lastLevel(), 1), false);       // Common 3 stars
+        tools.add(PCCooking.CHEF_KNIFE_IRON, new QualityTool(QualityTier.FINE.lastLevel(), 1), false);           // Fine 3 stars
+        tools.add(PCCooking.CHEF_KNIFE_GOLD, new QualityTool(QualityTier.EXQUISITE.firstLevel() + 1, 2), false); // Exquisite 2 stars
+        tools.add(PCCooking.CHEF_KNIFE_NETHERITE, new QualityTool(QualityTier.MASTERWORK.lastLevel(), 2), false); // Masterwork 3 stars
     }
 
     private void foodGroups() {

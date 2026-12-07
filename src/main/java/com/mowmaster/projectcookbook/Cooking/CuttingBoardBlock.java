@@ -51,7 +51,7 @@ public class CuttingBoardBlock extends BaseEntityBlock {
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity board)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         // Chop
-        if (stack.is(PCCooking.KITCHEN_KNIFE.get()) && board.item() != null && board.recipe() != null) {
+        if (stack.is(PCCooking.CHEF_KNIVES) && board.item() != null && board.recipe() != null) {
             if (level instanceof ServerLevel serverLevel) {
                 ItemStack item = board.item().create();
                 serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, board.item()), pos.getX() + 0.5, pos.getY() + 0.15, pos.getZ() + 0.5, 5, 0.1, 0.02, 0.1, 0.05);

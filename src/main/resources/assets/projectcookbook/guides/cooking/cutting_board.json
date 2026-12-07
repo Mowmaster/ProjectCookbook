@@ -4,7 +4,13 @@
   },
   "items": [
     "projectcookbook:cutting_board",
-    "projectcookbook:kitchen_knife"
+    "projectcookbook:kitchen_knife",
+    "projectcookbook:knife_chefs_wood",
+    "projectcookbook:knife_chefs_stone",
+    "projectcookbook:knife_chefs_copper",
+    "projectcookbook:knife_chefs_iron",
+    "projectcookbook:knife_chefs_gold",
+    "projectcookbook:knife_chefs_netherite"
   ],
   "order": 11,
   "plate": {
@@ -45,11 +51,58 @@
     {
       "type": "crafting",
       "grid": [
-        "minecraft:iron_ingot",
-        "minecraft:stick"
+        "minecraft:wooden_sword"
       ],
-      "result": "projectcookbook:kitchen_knife",
+      "result": "projectcookbook:knife_wood",
       "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cutting_board.3"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "projectcookbook:knife_wood"
+      ],
+      "result": "projectcookbook:knife_chefs_wood",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.cutting_board.4"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "projectcookbook:knife_chefs_wood",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone"
+      ],
+      "result": "projectcookbook:knife_chefs_stone",
+      "shapeless": false,
       "ticks": 110
     },
     {
@@ -88,7 +141,7 @@
     {
       "type": "text",
       "text": {
-        "translate": "guide.projectcookbook.cooking.cutting_board.3"
+        "translate": "guide.projectcookbook.cooking.cutting_board.5"
       },
       "ticks": 100,
       "point": [
@@ -110,7 +163,7 @@
       ],
       "button": "right",
       "ticks": 40,
-      "item": "projectcookbook:kitchen_knife"
+      "item": "projectcookbook:knife_chefs_iron"
     },
     {
       "type": "idle",
@@ -125,7 +178,7 @@
       ],
       "button": "right",
       "ticks": 40,
-      "item": "projectcookbook:kitchen_knife"
+      "item": "projectcookbook:knife_chefs_iron"
     },
     {
       "type": "idle",
@@ -140,7 +193,7 @@
       ],
       "button": "right",
       "ticks": 40,
-      "item": "projectcookbook:kitchen_knife"
+      "item": "projectcookbook:knife_chefs_iron"
     },
     {
       "type": "idle",
@@ -175,7 +228,7 @@
     {
       "type": "text",
       "text": {
-        "translate": "guide.projectcookbook.cooking.cutting_board.4"
+        "translate": "guide.projectcookbook.cooking.cutting_board.6"
       },
       "ticks": 130,
       "point": [

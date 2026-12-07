@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=east": {
+    "dasher=false,facing=east": {
       "model": "projectcookbook:block/butter_churn",
       "y": 90
     },
-    "facing=north": {
+    "dasher=false,facing=north": {
       "model": "projectcookbook:block/butter_churn"
     },
-    "facing=south": {
+    "dasher=false,facing=south": {
       "model": "projectcookbook:block/butter_churn",
       "y": 180
     },
-    "facing=west": {
+    "dasher=false,facing=west": {
       "model": "projectcookbook:block/butter_churn",
+      "y": 270
+    },
+    "dasher=true,facing=east": {
+      "model": "projectcookbook:block/butter_churn_dasher",
+      "y": 90
+    },
+    "dasher=true,facing=north": {
+      "model": "projectcookbook:block/butter_churn_dasher"
+    },
+    "dasher=true,facing=south": {
+      "model": "projectcookbook:block/butter_churn_dasher",
+      "y": 180
+    },
+    "dasher=true,facing=west": {
+      "model": "projectcookbook:block/butter_churn_dasher",
       "y": 270
     }
   }

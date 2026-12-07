@@ -153,7 +153,7 @@ public class CheeseWheelEntity extends BlockAttachedEntity {
             }
             return InteractionResult.SUCCESS;
         }
-        if (held.is(PCCooking.KITCHEN_KNIFE.get())) {
+        if (held.is(PCCooking.CHEF_KNIVES)) {
             if (server) {
                 ItemStack wedge = CheeseWheelItem.cutWedge(wheel, today);
                 if (!player.getInventory().add(wedge)) spawnAtLocation((ServerLevel) level, wedge);
