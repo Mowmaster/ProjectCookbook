@@ -69,6 +69,9 @@
     "minecraft:wheat": {
       "grain": 1.0
     },
+    "projectcookbook:acorns": {
+      "protein": 1.0
+    },
     "projectcookbook:amasi": {
       "dairy": 1.0
     },
@@ -85,6 +88,12 @@
     },
     "projectcookbook:ayran": {
       "dairy": 1.0
+    },
+    "projectcookbook:bamboo_shoot": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:beechnuts": {
+      "protein": 1.0
     },
     "projectcookbook:blue_cheese_wedge": {
       "dairy": 1.0
@@ -152,6 +161,9 @@
     },
     "projectcookbook:cooked_bacon": {
       "protein": 1.0
+    },
+    "projectcookbook:cooked_bamboo_shoot": {
+      "vegetable": 1.0
     },
     "projectcookbook:cooked_brisket": {
       "protein": 1.0
@@ -344,6 +356,9 @@
     "projectcookbook:glow_squid_tentacles": {
       "protein": 1.0
     },
+    "projectcookbook:grilled_nopal": {
+      "vegetable": 1.0
+    },
     "projectcookbook:jerky": {
       "protein": 1.0
     },
@@ -379,6 +394,9 @@
     "projectcookbook:leg_of_mutton": {
       "protein": 1.0
     },
+    "projectcookbook:lily_pad_stem": {
+      "vegetable": 1.0
+    },
     "projectcookbook:melon_jam": {
       "fruit": 0.6,
       "sugar": 0.4
@@ -388,6 +406,9 @@
     },
     "projectcookbook:nautilus_meat": {
       "protein": 1.0
+    },
+    "projectcookbook:nopal": {
+      "vegetable": 1.0
     },
     "projectcookbook:pickled_beetroot": {
       "vegetable": 1.0
@@ -406,6 +427,9 @@
     },
     "projectcookbook:pickled_sea_pickles": {
       "vegetable": 1.0
+    },
+    "projectcookbook:pine_nuts": {
+      "protein": 1.0
     },
     "projectcookbook:plate_trencher": {
       "grain": 1.0
@@ -459,6 +483,15 @@
     "projectcookbook:roast_leg_of_mutton": {
       "protein": 1.0
     },
+    "projectcookbook:roasted_acorns": {
+      "protein": 1.0
+    },
+    "projectcookbook:roasted_beechnuts": {
+      "protein": 1.0
+    },
+    "projectcookbook:roasted_pine_nuts": {
+      "protein": 1.0
+    },
     "projectcookbook:salmon_belly": {
       "protein": 1.0
     },
@@ -507,6 +540,9 @@
     },
     "projectcookbook:squid_tentacles": {
       "protein": 1.0
+    },
+    "projectcookbook:sugar_cane_root": {
+      "vegetable": 1.0
     },
     "projectcookbook:surstromming": {
       "protein": 1.0

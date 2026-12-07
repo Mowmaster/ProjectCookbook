@@ -146,8 +146,11 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Project Cookbook
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE, FoodGroups.of(GRAIN), false);
-        // Foraging: wild greens, flowers, sea greens and mushroom caps are vegetables
-        for (var item : com.mowmaster.projectcookbook.Registry.PCForaging.wildFoods()) groups.add(item, FoodGroups.of(VEGETABLE), false);
+        // Foraging: wild greens, flowers, sea greens, mushroom caps, shoots and pads are vegetables; nuts are protein
+        for (var item : com.mowmaster.projectcookbook.Registry.PCForaging.wildFoods()) {
+            boolean nut = com.mowmaster.projectcookbook.Registry.PCForaging.nuts().contains(item);
+            groups.add(item, nut ? FoodGroups.of(PROTEIN) : FoodGroups.of(VEGETABLE), false);
+        }
         // Preserving: fruit, and the sugar in jams, butters and candied fruit
         for (var item : com.mowmaster.projectcookbook.Registry.PCPreserving.foods()) {
             boolean sweet = !item.getId().getPath().startsWith("dried_");
@@ -344,6 +347,12 @@ public class PCDataMapProvider extends DataMapProvider {
         frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.RED_MUSHROOM_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_RED_MUSHROOM_CAP.get()), 12), false);
         frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.CRIMSON_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_CRIMSON_CAP.get()), 12), false);
         frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.WARPED_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_WARPED_CAP.get()), 12), false);
+        // Nuts roast and shoots and pads cook in a pan
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.ACORNS, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.ROASTED_ACORNS.get()), 8), false);
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.PINE_NUTS, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.ROASTED_PINE_NUTS.get()), 8), false);
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.BEECHNUTS, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.ROASTED_BEECHNUTS.get()), 8), false);
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.BAMBOO_SHOOT, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_BAMBOO_SHOOT.get()), 15), false);
+        frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.NOPAL, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.GRILLED_NOPAL.get()), 12), false);
         // Wild plants a knife cuts food from: block -> food, how many, days to regrow
         var wild = builder(PCDataMaps.FORAGE);
         forage(wild, Blocks.SHORT_GRASS, com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS.get(), 1, 2, 0.5F);
@@ -364,6 +373,16 @@ public class PCDataMapProvider extends DataMapProvider {
         forage(wild, Blocks.RED_MUSHROOM, com.mowmaster.projectcookbook.Registry.PCForaging.RED_MUSHROOM_CAP.get(), 1, 2, 1.5F);
         forage(wild, Blocks.CRIMSON_FUNGUS, com.mowmaster.projectcookbook.Registry.PCForaging.CRIMSON_CAP.get(), 1, 2, 1.5F);
         forage(wild, Blocks.WARPED_FUNGUS, com.mowmaster.projectcookbook.Registry.PCForaging.WARPED_CAP.get(), 1, 2, 1.5F);
+        // Nuts from natural (not placed) leaves: oak and dark oak acorns, spruce pine nuts, birch beechnuts
+        forage(wild, Blocks.OAK_LEAVES, com.mowmaster.projectcookbook.Registry.PCForaging.ACORNS.get(), 1, 2, 2.0F);
+        forage(wild, Blocks.DARK_OAK_LEAVES, com.mowmaster.projectcookbook.Registry.PCForaging.ACORNS.get(), 1, 2, 2.0F);
+        forage(wild, Blocks.SPRUCE_LEAVES, com.mowmaster.projectcookbook.Registry.PCForaging.PINE_NUTS.get(), 1, 2, 2.0F);
+        forage(wild, Blocks.BIRCH_LEAVES, com.mowmaster.projectcookbook.Registry.PCForaging.BEECHNUTS.get(), 1, 2, 2.0F);
+        // Shoots and pads
+        forage(wild, Blocks.BAMBOO, com.mowmaster.projectcookbook.Registry.PCForaging.BAMBOO_SHOOT.get(), 1, 1, 1.0F);
+        forage(wild, Blocks.CACTUS, com.mowmaster.projectcookbook.Registry.PCForaging.NOPAL.get(), 1, 2, 2.0F);
+        forage(wild, Blocks.SUGAR_CANE, com.mowmaster.projectcookbook.Registry.PCForaging.SUGAR_CANE_ROOT.get(), 1, 1, 1.5F);
+        forage(wild, Blocks.LILY_PAD, com.mowmaster.projectcookbook.Registry.PCForaging.LILY_PAD_STEM.get(), 1, 1, 1.0F);
 
         // Cutting board: item -> pieces, and chops
         var chopping = builder(PCDataMaps.CHOPPING);

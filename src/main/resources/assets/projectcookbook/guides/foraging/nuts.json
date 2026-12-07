@@ -1,0 +1,132 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.foraging.nuts.title"
+  },
+  "items": [
+    "projectcookbook:acorns",
+    "projectcookbook:pine_nuts",
+    "projectcookbook:beechnuts",
+    "projectcookbook:roasted_acorns",
+    "projectcookbook:roasted_pine_nuts",
+    "projectcookbook:roasted_beechnuts"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:oak_leaves[persistent=false]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:spruce_leaves[persistent=false]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:birch_leaves[persistent=false]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.foraging.nuts.1"
+      },
+      "ticks": 170,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        1.5,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "projectcookbook:knife_iron"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "item",
+      "id": "n",
+      "item": {
+        "id": "projectcookbook:acorns"
+      },
+      "at": [
+        1.5,
+        2.1,
+        2.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false,
+      "from": [
+        1.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.foraging.nuts.2"
+      },
+      "ticks": 130,
+      "point": [
+        1.5,
+        2.1,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "remove",
+      "id": "n"
+    }
+  ]
+}

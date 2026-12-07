@@ -23,7 +23,9 @@ import org.jspecify.annotations.Nullable;
 public final class Foraging {
     private Foraging() {}
 
+    /** What a plant gives, or null. Leaves only give nuts while they grow on a tree (not placed by a player). */
     public static @Nullable Forage forage(BlockState state) {
+        if (state.hasProperty(net.minecraft.world.level.block.LeavesBlock.PERSISTENT) && state.getValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT)) return null;
         return state.getBlock().builtInRegistryHolder().getData(PCDataMaps.FORAGE);
     }
 

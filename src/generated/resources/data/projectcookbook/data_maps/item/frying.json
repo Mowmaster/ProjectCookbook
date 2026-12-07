@@ -60,11 +60,29 @@
       },
       "seconds": 12
     },
+    "projectcookbook:acorns": {
+      "result": {
+        "id": "projectcookbook:roasted_acorns"
+      },
+      "seconds": 8
+    },
     "projectcookbook:axolotl_meat": {
       "result": {
         "id": "projectcookbook:cooked_axolotl_meat"
       },
       "seconds": 20
+    },
+    "projectcookbook:bamboo_shoot": {
+      "result": {
+        "id": "projectcookbook:cooked_bamboo_shoot"
+      },
+      "seconds": 15
+    },
+    "projectcookbook:beechnuts": {
+      "result": {
+        "id": "projectcookbook:roasted_beechnuts"
+      },
+      "seconds": 8
     },
     "projectcookbook:brisket": {
       "result": {
@@ -173,6 +191,18 @@
         "id": "projectcookbook:cooked_nautilus_meat"
       },
       "seconds": 20
+    },
+    "projectcookbook:nopal": {
+      "result": {
+        "id": "projectcookbook:grilled_nopal"
+      },
+      "seconds": 12
+    },
+    "projectcookbook:pine_nuts": {
+      "result": {
+        "id": "projectcookbook:roasted_pine_nuts"
+      },
+      "seconds": 8
     },
     "projectcookbook:pork_loin": {
       "result": {

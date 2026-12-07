@@ -110,7 +110,9 @@ public class ForagingKnifeItem extends Item implements IReadableItem {
                 Component.translatable(key + "break"),
                 Component.translatable(key + "quality", QualityTier.describe(Foraging.bestFor(player, stack))),
                 Component.translatable(key + "greens"),
-                Component.translatable(key + "mushrooms")));
+                Component.translatable(key + "mushrooms"),
+                Component.translatable(key + "nuts"),
+                Component.translatable(key + "shoots")));
     }
 
     @Override

@@ -1,0 +1,83 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.foraging.shoots.title"
+  },
+  "items": [
+    "projectcookbook:bamboo_shoot",
+    "projectcookbook:cooked_bamboo_shoot",
+    "projectcookbook:nopal",
+    "projectcookbook:grilled_nopal",
+    "projectcookbook:sugar_cane_root",
+    "projectcookbook:lily_pad_stem"
+  ],
+  "order": 3,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:grass_block",
+    "alt": "minecraft:grass_block"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:bamboo",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:cactus",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:sugar_cane",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.foraging.shoots.1"
+      },
+      "ticks": 140,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.foraging.shoots.2"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    }
+  ]
+}

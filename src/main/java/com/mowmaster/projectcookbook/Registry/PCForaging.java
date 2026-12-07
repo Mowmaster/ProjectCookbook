@@ -65,11 +65,37 @@ public class PCForaging {
     public static final DeferredItem<net.minecraft.world.item.Item> COOKED_CRIMSON_CAP = wild("cooked_crimson_cap", 3, 0.5F);
     public static final DeferredItem<net.minecraft.world.item.Item> COOKED_WARPED_CAP = wild("cooked_warped_cap", 3, 0.5F);
 
+    // Nuts, cut from (natural) leaves and roasted in a pan: acorns are bitter raw
+    public static final DeferredItem<net.minecraft.world.item.Item> ACORNS = wild("acorns", 1, 0.2F,
+            ill(net.minecraft.world.effect.MobEffects.HUNGER, 10, 0.6F));
+    public static final DeferredItem<net.minecraft.world.item.Item> PINE_NUTS = wild("pine_nuts", 1, 0.4F);
+    public static final DeferredItem<net.minecraft.world.item.Item> BEECHNUTS = wild("beechnuts", 1, 0.4F);
+    public static final DeferredItem<net.minecraft.world.item.Item> ROASTED_ACORNS = wild("roasted_acorns", 3, 0.6F);
+    public static final DeferredItem<net.minecraft.world.item.Item> ROASTED_PINE_NUTS = wild("roasted_pine_nuts", 3, 0.7F);
+    public static final DeferredItem<net.minecraft.world.item.Item> ROASTED_BEECHNUTS = wild("roasted_beechnuts", 3, 0.7F);
+
+    // Shoots and pads: bamboo shoots are bitter raw; nopales (cactus pads) prickle raw
+    public static final DeferredItem<net.minecraft.world.item.Item> BAMBOO_SHOOT = wild("bamboo_shoot", 1, 0.2F,
+            ill(net.minecraft.world.effect.MobEffects.HUNGER, 10, 0.6F));
+    public static final DeferredItem<net.minecraft.world.item.Item> COOKED_BAMBOO_SHOOT = wild("cooked_bamboo_shoot", 3, 0.5F);
+    public static final DeferredItem<net.minecraft.world.item.Item> NOPAL = wild("nopal", 1, 0.2F,
+            ill(net.minecraft.world.effect.MobEffects.INSTANT_DAMAGE, 0, 0.3F));
+    public static final DeferredItem<net.minecraft.world.item.Item> GRILLED_NOPAL = wild("grilled_nopal", 3, 0.5F);
+    public static final DeferredItem<net.minecraft.world.item.Item> SUGAR_CANE_ROOT = wild("sugar_cane_root", 2, 0.3F);
+    public static final DeferredItem<net.minecraft.world.item.Item> LILY_PAD_STEM = wild("lily_pad_stem", 2, 0.3F);
+
     /** Every wild food, in the order shown. */
     public static List<DeferredItem<net.minecraft.world.item.Item>> wildFoods() {
         return List.of(WILD_GREENS, FIDDLEHEADS, DANDELION_GREENS, EDIBLE_FLOWERS, SEA_GREENS,
                 BROWN_MUSHROOM_CAP, RED_MUSHROOM_CAP, CRIMSON_CAP, WARPED_CAP,
-                COOKED_BROWN_MUSHROOM_CAP, COOKED_RED_MUSHROOM_CAP, COOKED_CRIMSON_CAP, COOKED_WARPED_CAP);
+                COOKED_BROWN_MUSHROOM_CAP, COOKED_RED_MUSHROOM_CAP, COOKED_CRIMSON_CAP, COOKED_WARPED_CAP,
+                ACORNS, PINE_NUTS, BEECHNUTS, ROASTED_ACORNS, ROASTED_PINE_NUTS, ROASTED_BEECHNUTS,
+                BAMBOO_SHOOT, COOKED_BAMBOO_SHOOT, NOPAL, GRILLED_NOPAL, SUGAR_CANE_ROOT, LILY_PAD_STEM);
+    }
+
+    /** The nuts (protein and grain rather than vegetables). */
+    public static List<DeferredItem<net.minecraft.world.item.Item>> nuts() {
+        return List.of(ACORNS, PINE_NUTS, BEECHNUTS, ROASTED_ACORNS, ROASTED_PINE_NUTS, ROASTED_BEECHNUTS);
     }
 
     /** Every knife, worst to best. */

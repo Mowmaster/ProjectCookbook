@@ -3,6 +3,14 @@
     "minecraft:azure_bluet": {
       "result": "projectcookbook:edible_flowers"
     },
+    "minecraft:bamboo": {
+      "result": "projectcookbook:bamboo_shoot"
+    },
+    "minecraft:birch_leaves": {
+      "max": 2,
+      "regrow_days": 2.0,
+      "result": "projectcookbook:beechnuts"
+    },
     "minecraft:blue_orchid": {
       "result": "projectcookbook:edible_flowers"
     },
@@ -10,6 +18,11 @@
       "max": 2,
       "regrow_days": 1.5,
       "result": "projectcookbook:brown_mushroom_cap"
+    },
+    "minecraft:cactus": {
+      "max": 2,
+      "regrow_days": 2.0,
+      "result": "projectcookbook:nopal"
     },
     "minecraft:cornflower": {
       "result": "projectcookbook:edible_flowers"
@@ -22,6 +35,11 @@
     "minecraft:dandelion": {
       "max": 2,
       "result": "projectcookbook:dandelion_greens"
+    },
+    "minecraft:dark_oak_leaves": {
+      "max": 2,
+      "regrow_days": 2.0,
+      "result": "projectcookbook:acorns"
     },
     "minecraft:fern": {
       "max": 2,
@@ -40,6 +58,14 @@
     "minecraft:large_fern": {
       "max": 3,
       "result": "projectcookbook:fiddleheads"
+    },
+    "minecraft:lily_pad": {
+      "result": "projectcookbook:lily_pad_stem"
+    },
+    "minecraft:oak_leaves": {
+      "max": 2,
+      "regrow_days": 2.0,
+      "result": "projectcookbook:acorns"
     },
     "minecraft:orange_tulip": {
       "result": "projectcookbook:edible_flowers"
@@ -70,6 +96,15 @@
       "max": 2,
       "regrow_days": 0.5,
       "result": "projectcookbook:wild_greens"
+    },
+    "minecraft:spruce_leaves": {
+      "max": 2,
+      "regrow_days": 2.0,
+      "result": "projectcookbook:pine_nuts"
+    },
+    "minecraft:sugar_cane": {
+      "regrow_days": 1.5,
+      "result": "projectcookbook:sugar_cane_root"
     },
     "minecraft:tall_grass": {
       "max": 3,
