@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "projectcookbook:preservers_notebook"
+  }
+}

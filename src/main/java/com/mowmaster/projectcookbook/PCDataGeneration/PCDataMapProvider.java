@@ -139,6 +139,11 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Project Cookbook
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE, FoodGroups.of(GRAIN), false);
+        // Preserving: fruit, and the sugar in jams, butters and candied fruit
+        for (var item : com.mowmaster.projectcookbook.Registry.PCPreserving.foods()) {
+            boolean sweet = !item.getId().getPath().startsWith("dried_");
+            groups.add(item, sweet ? FoodGroups.of(FRUIT, 0.6F, SUGAR, 0.4F) : FoodGroups.of(FRUIT), false);
+        }
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_YEAST_PRIMITIVE, FoodGroups.of(GRAIN), false);
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE, FoodGroups.of(GRAIN), false);
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, FoodGroups.of(GRAIN), false);
@@ -335,6 +340,26 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Cooking pot: more servings than crafting the same dish by hand
         var pot = builder(PCDataMaps.POT_RECIPES);
+        // Preserving: jams and jellies (fruit and 2 sugar, 3 jars), fruit butters (cooked down long and slow), and fruit
+        // simmered in syrup for candying (taken by hand). Jars are served into glass bottles (their use remainder).
+        Ingredient sugar = Ingredient.of(Items.SUGAR);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SWEET_BERRY_JAM, new PotRecipe(List.of(Ingredient.of(Items.SWEET_BERRIES), Ingredient.of(Items.SWEET_BERRIES),
+                Ingredient.of(Items.SWEET_BERRIES), Ingredient.of(Items.SWEET_BERRIES), sugar, sugar), 40, 3), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.GLOW_BERRY_JAM, new PotRecipe(List.of(Ingredient.of(Items.GLOW_BERRIES), Ingredient.of(Items.GLOW_BERRIES),
+                Ingredient.of(Items.GLOW_BERRIES), Ingredient.of(Items.GLOW_BERRIES), sugar, sugar), 40, 3), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_JELLY, new PotRecipe(List.of(Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE),
+                Ingredient.of(Items.APPLE), sugar, sugar), 50, 3), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.MELON_JAM, new PotRecipe(List.of(Ingredient.of(Items.MELON_SLICE), Ingredient.of(Items.MELON_SLICE),
+                Ingredient.of(Items.MELON_SLICE), Ingredient.of(Items.MELON_SLICE), sugar, sugar), 40, 3), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_BUTTER, new PotRecipe(List.of(Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE),
+                Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE), sugar, sugar), 120, 3), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.PUMPKIN_BUTTER, new PotRecipe(List.of(Ingredient.of(Items.PUMPKIN), Ingredient.of(Items.APPLE),
+                sugar, sugar), 120, 3), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_APPLE, new PotRecipe(List.of(Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE), sugar, sugar), 30, 4), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_MELON_RIND, new PotRecipe(List.of(Ingredient.of(Items.MELON_SLICE), Ingredient.of(Items.MELON_SLICE),
+                Ingredient.of(Items.MELON_SLICE), sugar, sugar), 30, 4), false);
+        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_CHORUS_FRUIT, new PotRecipe(List.of(Ingredient.of(Items.CHORUS_FRUIT), Ingredient.of(Items.CHORUS_FRUIT),
+                sugar, sugar), 30, 4), false);
         pot.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.BROWN_MUSHROOM), Ingredient.of(Items.RED_MUSHROOM),
                 Ingredient.of(Items.BROWN_MUSHROOM), Ingredient.of(Items.RED_MUSHROOM)), 30, 3), false);
         pot.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT),
@@ -539,6 +564,14 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Curing rack: raw -> cured, seconds
         var curing = builder(PCDataMaps.CURING);
+        // Preserving: fruit dries on a curing rack without salt; fruit simmered in syrup dries into candied fruit
+        curing.add(Items.APPLE.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_APPLE.get()), 300), false);
+        curing.add(Items.SWEET_BERRIES.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_SWEET_BERRIES.get()), 240), false);
+        curing.add(Items.GLOW_BERRIES.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_GLOW_BERRIES.get()), 240), false);
+        curing.add(Items.MELON_SLICE.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_MELON.get()), 300), false);
+        curing.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_APPLE, CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.CANDIED_APPLE.get()), 360), false);
+        curing.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_MELON_RIND, CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.CANDIED_MELON_RIND.get()), 360), false);
+        curing.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_CHORUS_FRUIT, CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.CANDIED_CHORUS_FRUIT.get()), 360), false);
         curing.add(Items.BEEF.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.JERKY.get()), 240), false);
         curing.add(Items.MUTTON.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.JERKY.get()), 240), false);
         curing.add(Items.PORKCHOP.builtInRegistryHolder(), new CuringRecipe(new ItemStackTemplate(PCButchery.SALT_PORK.get()), 300), false);

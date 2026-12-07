@@ -35,6 +35,29 @@
       "seconds": 40,
       "servings": 2
     },
+    "projectcookbook:apple_butter": {
+      "ingredients": [
+        "minecraft:apple",
+        "minecraft:apple",
+        "minecraft:apple",
+        "minecraft:apple",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 120,
+      "servings": 3
+    },
+    "projectcookbook:apple_jelly": {
+      "ingredients": [
+        "minecraft:apple",
+        "minecraft:apple",
+        "minecraft:apple",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 50,
+      "servings": 3
+    },
     "projectcookbook:fish_head_soup": {
       "ingredients": [
         [
@@ -57,6 +80,40 @@
       "seconds": 40,
       "servings": 3
     },
+    "projectcookbook:glow_berry_jam": {
+      "ingredients": [
+        "minecraft:glow_berries",
+        "minecraft:glow_berries",
+        "minecraft:glow_berries",
+        "minecraft:glow_berries",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 40,
+      "servings": 3
+    },
+    "projectcookbook:melon_jam": {
+      "ingredients": [
+        "minecraft:melon_slice",
+        "minecraft:melon_slice",
+        "minecraft:melon_slice",
+        "minecraft:melon_slice",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 40,
+      "servings": 3
+    },
+    "projectcookbook:pumpkin_butter": {
+      "ingredients": [
+        "minecraft:pumpkin",
+        "minecraft:apple",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 120,
+      "servings": 3
+    },
     "projectcookbook:shark_fin_soup": {
       "ingredients": [
         "projectcookbook:shark_fin",
@@ -68,6 +125,49 @@
       ],
       "seconds": 50,
       "servings": 3
+    },
+    "projectcookbook:sweet_berry_jam": {
+      "ingredients": [
+        "minecraft:sweet_berries",
+        "minecraft:sweet_berries",
+        "minecraft:sweet_berries",
+        "minecraft:sweet_berries",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 40,
+      "servings": 3
+    },
+    "projectcookbook:syrup_apple": {
+      "ingredients": [
+        "minecraft:apple",
+        "minecraft:apple",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 30,
+      "servings": 4
+    },
+    "projectcookbook:syrup_chorus_fruit": {
+      "ingredients": [
+        "minecraft:chorus_fruit",
+        "minecraft:chorus_fruit",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 30,
+      "servings": 4
+    },
+    "projectcookbook:syrup_melon_rind": {
+      "ingredients": [
+        "minecraft:melon_slice",
+        "minecraft:melon_slice",
+        "minecraft:melon_slice",
+        "minecraft:sugar",
+        "minecraft:sugar"
+      ],
+      "seconds": 30,
+      "servings": 4
     },
     "projectcookbook:tarhana_soup": {
       "ingredients": [

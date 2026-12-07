@@ -36,6 +36,11 @@ public class HydrometerItem extends Item implements IReadableItem {
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
         if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
                 && level.getBlockEntity(blockHit.getBlockPos()) instanceof FermentingJarBlockEntity jar) {
+            // Fermenting (vinegar, fish, grains, pickles) is read with the Preserver's Notebook
+            if (com.mowmaster.projectcookbook.Preserving.PreserversNotebookItem.FERMENTING.contains(jar.stage())) {
+                return ReadingPaper.of(List.of(Component.translatable("block." + PCReferences.MODID + ".fermenting_jar").withStyle(ChatFormatting.BOLD),
+                        Component.translatable("hydrometer." + PCReferences.MODID + ".use_notebook").withStyle(ChatFormatting.GRAY)));
+            }
             return ReadingPaper.of(jar.readings());
         }
         if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
@@ -57,11 +62,7 @@ public class HydrometerItem extends Item implements IReadableItem {
                 Component.translatable(key + "still"),
                 Component.translatable(key + "yeast"),
                 Component.translatable(key + "fruit"),
-                Component.translatable(key + "filter"),
-                Component.translatable(key + "vinegar"),
-                Component.translatable(key + "fish"),
-                Component.translatable(key + "grain"),
-                Component.translatable(key + "pickles")));
+                Component.translatable(key + "filter")));
     }
 
     @Override

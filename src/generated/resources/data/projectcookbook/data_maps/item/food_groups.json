@@ -72,6 +72,14 @@
     "projectcookbook:amasi": {
       "dairy": 1.0
     },
+    "projectcookbook:apple_butter": {
+      "fruit": 0.6,
+      "sugar": 0.4
+    },
+    "projectcookbook:apple_jelly": {
+      "fruit": 0.6,
+      "sugar": 0.4
+    },
     "projectcookbook:axolotl_meat": {
       "protein": 1.0
     },
@@ -99,6 +107,18 @@
     },
     "projectcookbook:buttermilk": {
       "dairy": 1.0
+    },
+    "projectcookbook:candied_apple": {
+      "fruit": 0.6,
+      "sugar": 0.4
+    },
+    "projectcookbook:candied_chorus_fruit": {
+      "fruit": 0.6,
+      "sugar": 0.4
+    },
+    "projectcookbook:candied_melon_rind": {
+      "fruit": 0.6,
+      "sugar": 0.4
     },
     "projectcookbook:cheese_wedge": {
       "dairy": 1.0
@@ -247,8 +267,20 @@
     "projectcookbook:dough_sourdough": {
       "grain": 1.0
     },
+    "projectcookbook:dried_apple": {
+      "fruit": 1.0
+    },
     "projectcookbook:dried_fish": {
       "protein": 1.0
+    },
+    "projectcookbook:dried_glow_berries": {
+      "fruit": 1.0
+    },
+    "projectcookbook:dried_melon": {
+      "fruit": 1.0
+    },
+    "projectcookbook:dried_sweet_berries": {
+      "fruit": 1.0
     },
     "projectcookbook:drumstick": {
       "protein": 1.0
@@ -274,6 +306,10 @@
     },
     "projectcookbook:frog_legs": {
       "protein": 1.0
+    },
+    "projectcookbook:glow_berry_jam": {
+      "fruit": 0.6,
+      "sugar": 0.4
     },
     "projectcookbook:glow_squid_mantle": {
       "protein": 1.0
@@ -315,6 +351,10 @@
     },
     "projectcookbook:leg_of_mutton": {
       "protein": 1.0
+    },
+    "projectcookbook:melon_jam": {
+      "fruit": 0.6,
+      "sugar": 0.4
     },
     "projectcookbook:mutton_chop": {
       "protein": 1.0
@@ -360,6 +400,10 @@
     },
     "projectcookbook:pufferfish_tail": {
       "protein": 1.0
+    },
+    "projectcookbook:pumpkin_butter": {
+      "fruit": 0.6,
+      "sugar": 0.4
     },
     "projectcookbook:quark": {
       "dairy": 1.0
@@ -433,6 +477,22 @@
     },
     "projectcookbook:surstromming": {
       "protein": 1.0
+    },
+    "projectcookbook:sweet_berry_jam": {
+      "fruit": 0.6,
+      "sugar": 0.4
+    },
+    "projectcookbook:syrup_apple": {
+      "fruit": 0.6,
+      "sugar": 0.4
+    },
+    "projectcookbook:syrup_chorus_fruit": {
+      "fruit": 0.6,
+      "sugar": 0.4
+    },
+    "projectcookbook:syrup_melon_rind": {
+      "fruit": 0.6,
+      "sugar": 0.4
     },
     "projectcookbook:tarhana_soup": {
       "dairy": 0.4,

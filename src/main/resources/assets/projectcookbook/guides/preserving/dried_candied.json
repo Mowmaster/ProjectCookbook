@@ -1,0 +1,144 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.preserving.dried_candied.title"
+  },
+  "items": [
+    "projectcookbook:dried_apple",
+    "projectcookbook:dried_sweet_berries",
+    "projectcookbook:dried_glow_berries",
+    "projectcookbook:dried_melon",
+    "projectcookbook:syrup_apple",
+    "projectcookbook:syrup_melon_rind",
+    "projectcookbook:syrup_chorus_fruit",
+    "projectcookbook:candied_apple",
+    "projectcookbook:candied_melon_rind",
+    "projectcookbook:candied_chorus_fruit"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:curing_rack[facing=south]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:apple"
+    },
+    {
+      "type": "idle",
+      "ticks": 5
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "slots": [
+          {
+            "input": {
+              "id": "minecraft:apple"
+            },
+            "progress": 0,
+            "ticks": 6000,
+            "result": {
+              "id": "projectcookbook:dried_apple"
+            }
+          }
+        ],
+        "salt": 0
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.preserving.dried_candied.1"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.preserving.dried_candied.2"
+      },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "slots": [
+          {
+            "input": {
+              "id": "projectcookbook:syrup_apple"
+            },
+            "progress": 0,
+            "ticks": 7200,
+            "result": {
+              "id": "projectcookbook:candied_apple"
+            }
+          }
+        ],
+        "salt": 0
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.preserving.dried_candied.3"
+      },
+      "ticks": 120,
+      "point": [
+        2.5,
+        1.6,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    }
+  ]
+}

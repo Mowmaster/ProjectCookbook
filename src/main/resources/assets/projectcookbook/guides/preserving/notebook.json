@@ -1,0 +1,60 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.preserving.notebook.title"
+  },
+  "items": [
+    "projectcookbook:preservers_notebook"
+  ],
+  "order": 0,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.preserving.notebook.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:book",
+        "minecraft:glass_bottle"
+      ],
+      "result": "projectcookbook:preservers_notebook",
+      "shapeless": true,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.preserving.notebook.2"
+      },
+      "ticks": 170
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.preserving.notebook.3"
+      },
+      "ticks": 80
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    }
+  ]
+}

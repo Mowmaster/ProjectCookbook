@@ -235,10 +235,11 @@ public class PCBasicModelProvider extends ModelProvider {
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModels.registerSimpleItemModel(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_FIREBOX.get(), block("smoker_firebox"));
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKE.get(), BlockModelGenerators.plainVariant(block("smoke"))));
-        // The smoker box (its hand-made model is item/smoker_box), the smoking chain (the vanilla iron chain's models) and
+        // The smoker box (block/smoker_box placed, item/smoker_box held: the same model, each with its texture from its own
+        // atlas, as a block model can't use item textures), the smoking chain (the vanilla iron chain's models) and
         // the smoking hook (block/smoking_hook, facing the placer)
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_BOX.get(),
-                BlockModelGenerators.plainVariant(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/smoker_box"))));
+                BlockModelGenerators.plainVariant(block("smoker_box"))));
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_BOX_ITEM.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/smoker_box")));
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKING_CHAIN.get(),
                 BlockModelGenerators.plainVariant(Identifier.withDefaultNamespace("block/iron_chain"))));
@@ -276,6 +277,8 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_DOUGH.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get(), ModelTemplates.FLAT_ITEM);
         for (var pickle : com.mowmaster.projectcookbook.Registry.PCFermenting.pickles()) itemModels.generateFlatItem(pickle.get(), ModelTemplates.FLAT_ITEM);
+        // Preserving: flat items (the notebook, jars, dried, syrup and candied fruit)
+        for (var item : com.mowmaster.projectcookbook.Registry.PCPreserving.all()) itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         // Aquaculture: the fish net (multipart like iron bars: hand-made models block/aquaculture/fish_net_*), landing net, feed
         fishNet(blockModels, com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET.get());
         itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_NET_ITEM.get(),

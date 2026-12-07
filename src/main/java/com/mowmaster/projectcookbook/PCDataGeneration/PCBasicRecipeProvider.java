@@ -336,6 +336,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(PCCooking.STOVE_POOR_ITEM.get()).requires(Items.IRON_INGOT).requires(Items.IRON_TRAPDOOR)
                 .unlockedBy(getHasName(PCCooking.STOVE_POOR_ITEM.get()), has(PCCooking.STOVE_POOR_ITEM.get()))
                 .save(output, PCReferences.MODID + ".smoker_firebox");
+        // The Preserver's Notebook (preserving and fermenting): a book and a glass bottle
+        shapeless(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCPreserving.PRESERVERS_NOTEBOOK.get(), 1)
+                .requires(Items.BOOK).requires(Items.GLASS_BOTTLE)
+                .unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
+                .save(output, PCReferences.MODID + ".preservers_notebook");
         // The smoker box: an iron pot; smoking chains: an iron chain each; smoking hooks: a chain and an iron nugget hook
         shaped(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCSmoking.SMOKER_BOX_ITEM.get())
                 .pattern("I I").pattern("III")

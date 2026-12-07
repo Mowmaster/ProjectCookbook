@@ -1,5 +1,12 @@
 {
   "values": {
+    "minecraft:apple": {
+      "result": {
+        "id": "projectcookbook:dried_apple"
+      },
+      "salt": false,
+      "seconds": 300
+    },
     "minecraft:beef": {
       "result": {
         "id": "projectcookbook:jerky"
@@ -11,6 +18,20 @@
         "id": "projectcookbook:dried_fish"
       },
       "seconds": 180
+    },
+    "minecraft:glow_berries": {
+      "result": {
+        "id": "projectcookbook:dried_glow_berries"
+      },
+      "salt": false,
+      "seconds": 240
+    },
+    "minecraft:melon_slice": {
+      "result": {
+        "id": "projectcookbook:dried_melon"
+      },
+      "salt": false,
+      "seconds": 300
     },
     "minecraft:mutton": {
       "result": {
@@ -29,6 +50,34 @@
         "id": "projectcookbook:dried_fish"
       },
       "seconds": 180
+    },
+    "minecraft:sweet_berries": {
+      "result": {
+        "id": "projectcookbook:dried_sweet_berries"
+      },
+      "salt": false,
+      "seconds": 240
+    },
+    "projectcookbook:syrup_apple": {
+      "result": {
+        "id": "projectcookbook:candied_apple"
+      },
+      "salt": false,
+      "seconds": 360
+    },
+    "projectcookbook:syrup_chorus_fruit": {
+      "result": {
+        "id": "projectcookbook:candied_chorus_fruit"
+      },
+      "salt": false,
+      "seconds": 360
+    },
+    "projectcookbook:syrup_melon_rind": {
+      "result": {
+        "id": "projectcookbook:candied_melon_rind"
+      },
+      "salt": false,
+      "seconds": 360
     },
     "projectcookbook:tarhana_dough": {
       "result": {

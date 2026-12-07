@@ -293,6 +293,16 @@ public class PCCreativeTabs {
             })
             .build());
 
+    /** Preserving: the notebook, jams, fruit butters, dried and candied fruit. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> PRESERVING = TABS.register("preserving", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + PCReferences.MODID + ".preserving"))
+            .icon(() -> new ItemStack(PCPreserving.SWEET_BERRY_JAM.get()))
+            .withTabsBefore(FORAGING.key())
+            .displayItems((parameters, output) -> {
+                for (var item : PCPreserving.all()) output.accept(item.get());
+            })
+            .build());
+
     public static void register(IEventBus eventBus) {
         TABS.register(eventBus);
     }

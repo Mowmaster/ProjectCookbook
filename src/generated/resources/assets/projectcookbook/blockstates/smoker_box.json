@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "projectcookbook:item/smoker_box"
+      "model": "projectcookbook:block/smoker_box"
     }
   }
 }

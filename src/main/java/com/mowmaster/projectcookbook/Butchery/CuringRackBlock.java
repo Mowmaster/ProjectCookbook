@@ -90,7 +90,7 @@ public class CuringRackBlock extends BaseEntityBlock implements com.mowmaster.pr
 
         if (CuringRackBlockEntity.recipe(stack) != null) {
             if (!rack.canHang(stack)) {
-                if (rack.salt() <= 0 && level.isClientSide()) {
+                if (rack.salt() <= 0 && CuringRackBlockEntity.recipe(stack).salt() && level.isClientSide()) {
                     player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("curing_rack." + com.mowmaster.projectcookbook.PCReferences.MODID + ".needs_salt"));
                 }
                 return InteractionResult.FAIL;

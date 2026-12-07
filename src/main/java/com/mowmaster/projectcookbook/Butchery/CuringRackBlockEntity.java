@@ -28,7 +28,8 @@ import java.util.List;
 
 /**
  * A curing rack: salt it, then hang up to 4 pieces of raw meat or fish (projectcookbook:curing), one salt charge each.
- * They cure over a few minutes into jerky, salt pork, dried fish..., a quality star better than the raw piece.
+ * They cure over a few minutes into jerky, salt pork, dried fish..., a quality star better than the raw piece. Fruit
+ * (and fruit soaked in syrup) hangs to dry without salt, into dried and candied fruit.
  * <p>
  * Standing in a smokehouse's smoke (Smoking/SmokeLoggable), it smokes meat instead: hung while it's in smoke, a piece
  * needs no salt and is smoked (Smoking/SmokedFood) for as long as the smoke lasts.
@@ -91,14 +92,16 @@ public class CuringRackBlockEntity extends BlockEntity {
     }
 
     public boolean canHang(ItemStack stack) {
-        return slots.size() + smoking.size() < SLOTS && salt > 0 && recipe(stack) != null;
+        CuringRecipe recipe = recipe(stack);
+        return slots.size() + smoking.size() < SLOTS && recipe != null && (salt > 0 || !recipe.salt());
     }
 
     public void hang(ItemStack stack) {
         CuringRecipe recipe = recipe(stack);
         if (recipe == null) return;
         slots.add(new CuringSlot(ItemStackTemplate.fromNonEmptyStack(stack, 1), 0, recipe.ticks(), recipe.result()));
-        salt--;
+        // Fruit dries without salt
+        if (recipe.salt()) salt--;
         changed();
     }
 
