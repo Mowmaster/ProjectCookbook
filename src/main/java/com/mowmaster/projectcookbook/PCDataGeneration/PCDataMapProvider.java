@@ -353,6 +353,10 @@ public class PCDataMapProvider extends DataMapProvider {
         frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.BEECHNUTS, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.ROASTED_BEECHNUTS.get()), 8), false);
         frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.BAMBOO_SHOOT, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_BAMBOO_SHOOT.get()), 15), false);
         frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.NOPAL, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.GRILLED_NOPAL.get()), 12), false);
+        // Pantry: ingredients kept in kitchen containers (colour, label letter, kind). Salt is the first spice.
+        var pantry = builder(PCDataMaps.PANTRY);
+        pantry.add(FirstDraftItemRegistry.FIRSTDRAFT_SALT, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xF4F3EE, "s",
+                com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
         // Wild plants a knife cuts food from: block -> food, how many, days to regrow
         var wild = builder(PCDataMaps.FORAGE);
         forage(wild, Blocks.SHORT_GRASS, com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS.get(), 1, 2, 0.5F);

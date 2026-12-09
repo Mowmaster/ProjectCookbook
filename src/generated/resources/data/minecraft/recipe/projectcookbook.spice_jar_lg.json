@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:glass",
+    "#minecraft:wooden_slabs"
+  ],
+  "result": {
+    "id": "projectcookbook:spice_jar_lg"
+  }
+}

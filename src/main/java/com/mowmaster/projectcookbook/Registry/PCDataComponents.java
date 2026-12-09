@@ -31,6 +31,12 @@ public class PCDataComponents {
             builder -> builder.persistent(PlateContents.CODEC).networkSynchronized(PlateContents.STREAM_CODEC));
 
     /** Warm or chilled food, and until when (Food/Freshness). */
+    /** What a kitchen container or measuring tool holds (Pantry/PantryContents), and a container's label (Pantry/PantryLabel). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Pantry.PantryContents>> PANTRY_CONTENTS = COMPONENTS.registerComponentType("pantry_contents",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Pantry.PantryContents.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Pantry.PantryContents.STREAM_CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Pantry.PantryLabel>> PANTRY_LABEL = COMPONENTS.registerComponentType("pantry_label",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Pantry.PantryLabel.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Pantry.PantryLabel.STREAM_CODEC));
+
     /** Smoked, or being smoked: how far it has cooked, its smoke and flavour (Smoking/SmokedFood). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Smoking.SmokedFood>> SMOKED = COMPONENTS.registerComponentType("smoked",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Smoking.SmokedFood.CODEC).networkSynchronized(com.mowmaster.projectcookbook.Smoking.SmokedFood.STREAM_CODEC));

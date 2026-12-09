@@ -1,0 +1,38 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/measuring_cup_sm_leveled",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 1.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/measuring_cup_sm",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 2.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:item/cooking/measuring_cup_sm_empty"
+    },
+    "property": "minecraft:custom_model_data"
+  }
+}

@@ -67,6 +67,21 @@ Minecraft 26.3 (NeoForge 26.3.0.94, the main version) and 26.1.2 (NeoForge 26.1.
 - To check 26.3 APIs, clone the public `neoforged/neoforge` repo (branch `26.3.x`) and read the 26.3 porting primer in `neoforged/.github` (`primers/26.3/index.md`; 26.1 and 26.2 primers cover earlier changes). NeoForge's docs are in the public `neoforged/Documentation` repo (`docs/`).
 
 ## ProjectCookbook TODO
-- 
+- Pantry phase 2: small and large spice racks (2 shelves x 4 x 2 small jars; 2 large jars), placed against blocks, taking a
+  right-clicked block's look (MowLib tint from its map colour); the small storage canister (256 units, flour and sugar,
+  labels, same retexturing); small and large storage bags (1024 / 2048, dyeable, nearly full blocks); a jar held on a
+  canister or bag: right-click empties it in, left-click fills it.
+- Click consistency: everywhere, right-click puts in and left-click takes out (as in all MowLib mods). Go through every
+  block that takes things out with an empty-hand right-click (cutting board, curing rack, hooks, churn, smoker box,
+  plates...) and change it.
+- Kitchen furniture: cabinets and counters (models in block/storage).
+- Recipe overhaul: recipes by ratios, so larger batches are easy. Milling by quality: Poor wheat 1 unit of flour, Common
+  4, Fine 8, Exquisite 16, Masterwork 32; drying and crushing herbs and spices 1, 2, 4, 6, 8. Jarred ingredients cook
+  faster; dried ones slower. The milling/processing feature has to fit this.
+- More cooking methods: frying, pressure cooking, steaming, marinating.
+- Sauces: ketchup, mustard, soy, worcestershire, hot sauce.
+- Juices; tea, coffee, hot cocoa, herbal infusions.
+- Food as a custom potions/effects system: quality and extra seasonings and garnishes change the effects given.
+- Meal portioning and serving utensils.
 
 

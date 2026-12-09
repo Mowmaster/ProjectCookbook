@@ -14,6 +14,7 @@ public class PCClientRenderers {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(PCEntities.PLATE.get(), PlateEntityRenderer::new);
         event.registerEntityRenderer(PCEntities.BOTTLE.get(), BottleEntityRenderer::new);
+        event.registerEntityRenderer(PCEntities.PANTRY_ITEM.get(), PantryItemEntityRenderer::new);
         event.registerEntityRenderer(PCEntities.CHEESE_WHEEL.get(), CheeseWheelEntityRenderer::new);
         event.registerEntityRenderer(PCEntities.SHARK.get(), SharkRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.SERVING_DISH.get(), ServingDishRenderer::new);

@@ -277,6 +277,18 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_DOUGH.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get(), ModelTemplates.FLAT_ITEM);
         for (var pickle : com.mowmaster.projectcookbook.Registry.PCFermenting.pickles()) itemModels.generateFlatItem(pickle.get(), ModelTemplates.FLAT_ITEM);
+        // Pantry: measuring tools (item/cooking/<name>_empty, then levelled and heaped by custom_model_data's first float,
+        // the fill in the ingredient's colour: its first colour) and spice jars (item/cooking/spicejar_<sm|lg>_<units>)
+        net.minecraft.client.color.item.CustomModelDataSource fill = new net.minecraft.client.color.item.CustomModelDataSource(0, 0xFFFFFFFF);
+        for (var tool : com.mowmaster.projectcookbook.Registry.PCPantry.measuringTools()) {
+            String name = tool.getId().getPath();
+            itemModels.itemModelOutput.accept(tool.get(), ItemModelUtils.rangeSelect(new net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty(0),
+                    ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cooking/" + name + "_empty")),
+                    ItemModelUtils.override(ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cooking/" + name + "_leveled"), fill), 1.0F),
+                    ItemModelUtils.override(ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cooking/" + name), fill), 2.0F)));
+        }
+        spiceJarModel(itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_SM.get(), "sm", 8, fill);
+        spiceJarModel(itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_LG.get(), "lg", 32, fill);
         // Foraging: wild food, flat items
         for (var item : com.mowmaster.projectcookbook.Registry.PCForaging.wildFoods()) itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         // Preserving: flat items (the notebook, jars, dried, syrup and candied fruit)
@@ -392,6 +404,16 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()),
                 ItemModelUtils.conditional(isWaxed, labelledWaxed, labelled),
                 ItemModelUtils.conditional(isWaxed, waxed, plain)));
+    }
+
+    /** A spice jar by how full it is (custom_model_data's first float: units), the spice in its colour. */
+    private static void spiceJarModel(ItemModelGenerators itemModels, Item jar, String size, int capacity, net.minecraft.client.color.item.ItemTintSource fill) {
+        java.util.List<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> levels = new java.util.ArrayList<>();
+        for (int units = 1; units <= capacity; units++) {
+            levels.add(ItemModelUtils.override(ItemModelUtils.tintedModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cooking/spicejar_" + size + "_" + units), fill), units));
+        }
+        itemModels.itemModelOutput.accept(jar, ItemModelUtils.rangeSelect(new net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty(0),
+                ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cooking/spicejar_" + size + "_0")), levels));
     }
 
     /** A cheese wheel's item model by wedges cut, waxed or not (Dairy/CheeseWheelItem.refreshLook). */

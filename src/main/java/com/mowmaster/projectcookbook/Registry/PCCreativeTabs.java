@@ -170,6 +170,8 @@ public class PCCreativeTabs {
                 output.accept(PCCooking.CUTTING_BOARD_ITEM.get());
                 output.accept(PCCooking.KITCHEN_KNIFE.get());
                 for (var knife : PCCooking.chefKnives()) output.accept(knife.get());
+                for (var tool : PCPantry.measuringTools()) output.accept(tool.get());
+                for (var jar : PCPantry.spiceJars()) output.accept(jar.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_MORTAR_AND_PESTLE.get());
                 output.accept(FirstDraftItemRegistry.STONE_MORTAR_AND_PESTLE.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_TOOL_YEAST_PRIMITIVE.get());

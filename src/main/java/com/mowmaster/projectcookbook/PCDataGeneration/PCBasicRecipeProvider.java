@@ -336,6 +336,20 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(PCCooking.STOVE_POOR_ITEM.get()).requires(Items.IRON_INGOT).requires(Items.IRON_TRAPDOOR)
                 .unlockedBy(getHasName(PCCooking.STOVE_POOR_ITEM.get()), has(PCCooking.STOVE_POOR_ITEM.get()))
                 .save(output, PCReferences.MODID + ".smoker_firebox");
+        // Pantry: measuring spoons (iron nuggets and a stick) and cups (iron ingots and a nugget), spice jars (glass and a wooden lid)
+        tool(com.mowmaster.projectcookbook.Registry.PCPantry.MEASURING_SPOON_SM.get(), Items.IRON_NUGGET, 1, true);
+        tool(com.mowmaster.projectcookbook.Registry.PCPantry.MEASURING_SPOON_LG.get(), Items.IRON_NUGGET, 2, true);
+        tool(com.mowmaster.projectcookbook.Registry.PCPantry.MEASURING_CUP_SM.get(), Items.IRON_INGOT, 1, false);
+        tool(com.mowmaster.projectcookbook.Registry.PCPantry.MEASURING_CUP_MD.get(), Items.IRON_INGOT, 2, false);
+        tool(com.mowmaster.projectcookbook.Registry.PCPantry.MEASURING_CUP_LG.get(), Items.IRON_INGOT, 3, false);
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_SM.get(), 2)
+                .requires(Items.GLASS).requires(ItemTags.WOODEN_BUTTONS)
+                .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
+                .save(output, PCReferences.MODID + ".spice_jar_sm");
+        shapeless(RecipeCategory.MISC, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_LG.get(), 1)
+                .requires(Items.GLASS).requires(Items.GLASS).requires(ItemTags.WOODEN_SLABS)
+                .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
+                .save(output, PCReferences.MODID + ".spice_jar_lg");
         // The Preserver's Notebook (preserving and fermenting): a book and a glass bottle
         shapeless(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCPreserving.PRESERVERS_NOTEBOOK.get(), 1)
                 .requires(Items.BOOK).requires(Items.GLASS_BOTTLE)
@@ -747,6 +761,15 @@ public class PCBasicRecipeProvider extends RecipeProvider {
         for (String row : rows) recipe = recipe.pattern(row);
         recipe.unlockedBy(getHasName(Items.GLASS_PANE), has(Items.GLASS_PANE))
                 .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(glass).getPath());
+    }
+
+    /** A measuring tool: some iron, and a handle (a stick for a spoon, an iron nugget for a cup). */
+    private void tool(Item tool, Item metal, int count, boolean spoon) {
+        var recipe = shapeless(RecipeCategory.TOOLS, tool, 1);
+        for (int i = 0; i < count; i++) recipe.requires(metal);
+        // A spoon's handle; a cup's handle (a nugget, so the iron alone doesn't clash with vanilla recipes)
+        recipe.requires(spoon ? Items.STICK : Items.IRON_NUGGET);
+        recipe.unlockedBy(getHasName(metal), has(metal)).save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(tool).getPath());
     }
 
     private void ringedHoe(Item hoe, Item previous, Item material) {

@@ -40,6 +40,10 @@ public class PCRecipeSerializers {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask>> CASK = SERIALIZERS.register("cask",
             () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.WoodworkingRecipes.Cask.STREAM_CODEC));
 
+    /** A spice jar on its own: emptied (Recipes/EmptyJarRecipe). */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.EmptyJarRecipe>> EMPTY_JAR = SERIALIZERS.register("empty_jar",
+            () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.EmptyJarRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.EmptyJarRecipe.STREAM_CODEC));
+
     /** A cask and a stick: a butter churn of the cask's wood (Recipes/ButterChurnRecipe). */
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.mowmaster.projectcookbook.Recipes.ButterChurnRecipe>> BUTTER_CHURN = SERIALIZERS.register("butter_churn",
             () -> new RecipeSerializer<>(com.mowmaster.projectcookbook.Recipes.ButterChurnRecipe.MAP_CODEC, com.mowmaster.projectcookbook.Recipes.ButterChurnRecipe.STREAM_CODEC));

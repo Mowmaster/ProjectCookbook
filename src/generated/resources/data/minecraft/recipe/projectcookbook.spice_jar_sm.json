@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass",
+    "#minecraft:wooden_buttons"
+  ],
+  "result": {
+    "count": 2,
+    "id": "projectcookbook:spice_jar_sm"
+  }
+}

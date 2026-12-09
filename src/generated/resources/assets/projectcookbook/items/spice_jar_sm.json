@@ -1,0 +1,116 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/spicejar_sm_1",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 1.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/spicejar_sm_2",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 2.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/spicejar_sm_3",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 3.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/spicejar_sm_4",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 4.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/spicejar_sm_5",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 5.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/spicejar_sm_6",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 6.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/spicejar_sm_7",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 7.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/spicejar_sm_8",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        },
+        "threshold": 8.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:item/cooking/spicejar_sm_0"
+    },
+    "property": "minecraft:custom_model_data"
+  }
+}
