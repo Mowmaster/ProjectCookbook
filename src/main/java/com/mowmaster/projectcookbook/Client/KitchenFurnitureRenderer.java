@@ -28,7 +28,8 @@ import java.util.List;
 
 /**
  * Draws what's kept in a cabinet or counter, in its spaces: jars, measuring tools and canisters as they stand (canisters
- * and large jars smaller to fit), anything else (a pan, a pot) at the size it lies on the ground.
+ * and large jars smaller to fit), anything else (a pan, a pot) at the size it lies on the ground. A stack shows as a
+ * pile: two of it, or three for a big stack (standing things side by side, lying things on top of each other).
  */
 public class KitchenFurnitureRenderer implements BlockEntityRenderer<KitchenFurnitureBlockEntity, KitchenFurnitureRenderer.State> {
     /** Space centres in model pixels (x, y): a cabinet's 4 on two shelves, a counter's 2 on its floor. */
@@ -47,6 +48,7 @@ public class KitchenFurnitureRenderer implements BlockEntityRenderer<KitchenFurn
         public final float[][] at = new float[MAX][3];
         public final float[] scale = new float[MAX];
         public final boolean[] standing = new boolean[MAX];
+        public final int[] copies = new int[MAX];
         public int count;
         public float yRot;
 
@@ -74,6 +76,7 @@ public class KitchenFurnitureRenderer implements BlockEntityRenderer<KitchenFurn
                 int n = state.count++;
                 boolean standing = stack.getItem() instanceof SpiceJarItem || stack.getItem() instanceof MeasuringToolItem || stack.getItem() instanceof PantryStorageItem;
                 state.standing[n] = standing;
+                state.copies[n] = stack.getCount() >= 32 ? 3 : stack.getCount() > 1 ? 2 : 1;
                 state.scale[n] = stack.getItem() instanceof PantryStorageItem || stack.is(PCPantry.SPICE_JAR_LG.get()) ? 0.55F : 1.0F;
                 // Two small things side by side, front and back
                 float z = space.size() > 1 ? (i == 0 ? 6.0F : 10.0F) : 8.0F;
@@ -99,7 +102,15 @@ public class KitchenFurnitureRenderer implements BlockEntityRenderer<KitchenFurn
             // Item models are centred on the origin: lift them so they stand on the shelf
             poseStack.translate(0.0F, state.standing[n] ? 0.5F : 0.125F, 0.0F);
             if (state.standing[n]) poseStack.rotateDegrees(Axis.YP, 180.0F);
-            state.items[n].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            for (int copy = 0; copy < state.copies[n]; copy++) {
+                state.items[n].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+                // The next of the pile: lying things a little higher and turned, standing ones a little to the side
+                if (state.standing[n]) poseStack.translate(0.12F, 0.0F, 0.0F);
+                else {
+                    poseStack.translate(0.03F, 0.07F, -0.02F);
+                    poseStack.rotateDegrees(Axis.YP, 25.0F);
+                }
+            }
             poseStack.popPose();
         }
     }

@@ -101,7 +101,7 @@
       "text": {
         "translate": "guide.projectcookbook.pantry.furniture.3"
       },
-      "ticks": 170,
+      "ticks": 190,
       "point": [
         1.5,
         1.5,
@@ -110,7 +110,7 @@
     },
     {
       "type": "idle",
-      "ticks": 170
+      "ticks": 190
     },
     {
       "type": "text",
@@ -127,6 +127,70 @@
     {
       "type": "idle",
       "ticks": 140
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:cabinet[facing=north,open=false,type=right]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "state": "projectcookbook:cabinet[facing=north,open=false,type=left]",
+      "ticks": 5
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:cabinet[facing=north,open=true,type=right]",
+      "ticks": 5
+    },
+    {
+      "type": "show",
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "state": "projectcookbook:cabinet[facing=north,open=true,type=left]",
+      "ticks": 5
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.furniture.5"
+      },
+      "ticks": 150,
+      "point": [
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
     }
   ]
 }

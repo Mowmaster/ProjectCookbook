@@ -19,8 +19,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * What's kept in a cabinet or counter: a few spaces (a cabinet 4, on two shelves; a counter 2), each holding one thing
- * (a pan, a pot, a storage canister...), or two measuring tools or spice jars. Storage bags are too big.
+ * What's kept in a cabinet or counter: a few spaces (a cabinet 4, two on each shelf; a counter 2), each holding a stack
+ * of one thing (pans, pots, storage canisters...), or two stacks of small things side by side (measuring tools, spice
+ * jars). Storage bags are too big. Which space is used is where it's clicked (KitchenFurnitureBlock.spaceAt).
  */
 public class KitchenFurnitureBlockEntity extends BlockEntity {
     private final List<List<ItemStack>> spaces = new ArrayList<>();
@@ -35,7 +36,7 @@ public class KitchenFurnitureBlockEntity extends BlockEntity {
         return spaces;
     }
 
-    /** Small things two fit in a space: measuring tools and spice jars. */
+    /** Small things, two stacks of which fit in a space: measuring tools and spice jars. */
     public static boolean pairs(ItemStack stack) {
         return stack.getItem() instanceof MeasuringToolItem || stack.getItem() instanceof SpiceJarItem;
     }
@@ -45,40 +46,43 @@ public class KitchenFurnitureBlockEntity extends BlockEntity {
         return !stack.isEmpty() && !stack.is(PCPantry.STORAGE_BAG_SM_ITEM.get()) && !stack.is(PCPantry.STORAGE_BAG_LG_ITEM.get());
     }
 
-    /** Puts one in: beside another small thing if it's small, otherwise in an empty space. False if there's no room. */
-    public boolean insert(ItemStack stack) {
-        if (!fits(stack)) return false;
-        ItemStack one = stack.copyWithCount(1);
-        if (pairs(one)) {
-            for (List<ItemStack> space : spaces) {
-                if (space.size() == 1 && pairs(space.getFirst())) {
-                    space.add(one);
-                    changed();
-                    return true;
-                }
+    /**
+     * Puts as much of a stack as fits into this space: onto a stack of the same thing there, else into an empty space,
+     * else (small things) beside another small thing. Returns how many went in; the stack itself isn't changed.
+     */
+    public int insert(int index, ItemStack stack) {
+        if (!fits(stack) || index < 0 || index >= spaces.size()) return 0;
+        List<ItemStack> space = spaces.get(index);
+        int moved = 0;
+        for (ItemStack kept : space) {
+            if (ItemStack.isSameItemSameComponents(kept, stack)) {
+                moved = Math.min(stack.getCount(), kept.getMaxStackSize() - kept.getCount());
+                if (moved > 0) kept.grow(moved);
+                break;
             }
         }
-        for (List<ItemStack> space : spaces) {
-            if (space.isEmpty()) {
-                space.add(one);
-                changed();
-                return true;
-            }
+        if (moved == 0 && (space.isEmpty() || (space.size() == 1 && pairs(stack) && pairs(space.getFirst())))) {
+            moved = stack.getCount();
+            space.add(stack.copy());
         }
-        return false;
+        if (moved > 0) changed();
+        return moved;
     }
 
-    /** Takes out the last thing put in (from the furthest-filled space). */
-    public ItemStack takeLast() {
-        for (int i = spaces.size() - 1; i >= 0; i--) {
-            List<ItemStack> space = spaces.get(i);
-            if (!space.isEmpty()) {
-                ItemStack taken = space.removeLast();
-                changed();
-                return taken;
-            }
-        }
-        return ItemStack.EMPTY;
+    /** Takes from the last stack put into this space: one, or the whole stack. */
+    public ItemStack take(int index, boolean all) {
+        if (index < 0 || index >= spaces.size()) return ItemStack.EMPTY;
+        List<ItemStack> space = spaces.get(index);
+        if (space.isEmpty()) return ItemStack.EMPTY;
+        ItemStack last = space.getLast();
+        ItemStack taken = last.split(all ? last.getCount() : 1);
+        if (last.isEmpty()) space.removeLast();
+        changed();
+        return taken;
+    }
+
+    public boolean isEmpty(int index) {
+        return index < 0 || index >= spaces.size() || spaces.get(index).isEmpty();
     }
 
     public boolean isEmpty() {

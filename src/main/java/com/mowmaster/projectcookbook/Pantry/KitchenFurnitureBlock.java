@@ -21,13 +21,27 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Kitchen furniture with a door (KitchenFurnitureBlockEntity): a cabinet (4 spaces on two shelves) or a counter
- * (2 spaces, with a stone top). Right-click to open the door; while it's open, right-click with something to put it in
- * and left-click to take the last thing out; right-click empty-handed to close it. Its front faces the placer.
+ * Kitchen furniture with a door (KitchenFurnitureBlockEntity): a cabinet (4 spaces, two on each shelf) or a counter
+ * (2 spaces, with a stone top). Right-click to open the door; while it's open, right-click a space with something to put
+ * it in (a stack at a time) and left-click a space to take it out (one, or a stack sneaking: PantryEvents); right-click
+ * empty-handed to close it. Its front faces the placer.
+ * Two of the same placed side by side, facing the same way, join as a pair, as chests do (sneak to place one without
+ * joining, or sneak-place against the side of one to join it): their doors hinge on the outside, open out from
+ * between them, and open and close together. TYPE says which of a pair it is: LEFT has its partner clockwise of its
+ * facing (block/storage/<name>_left, hinged on the other side), RIGHT counter-clockwise.
  */
 public class KitchenFurnitureBlock extends BaseEntityBlock {
+    public static final EnumProperty<ChestType> TYPE = BlockStateProperties.CHEST_TYPE;
+
     public enum Style {
         CABINET(4), COUNTER(2);
 
@@ -47,7 +61,8 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
     public KitchenFurnitureBlock(Style style, Properties properties) {
         super(properties);
         this.style = style;
-        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).setValue(BlockStateProperties.OPEN, false));
+        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
+                .setValue(BlockStateProperties.OPEN, false).setValue(TYPE, ChestType.SINGLE));
     }
 
     public Style style() {
@@ -56,12 +71,62 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.OPEN);
+        builder.add(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.OPEN, TYPE);
+    }
+
+    // ---- pairs (as ChestBlock) ----
+
+    /** The side its partner is on (only meaningful when paired). */
+    public static Direction partnerSide(BlockState state) {
+        Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        return state.getValue(TYPE) == ChestType.LEFT ? facing.getClockWise() : facing.getCounterClockWise();
+    }
+
+    /** The facing of an unpaired one of these on that side, or null. */
+    private @Nullable Direction candidateFacing(Level level, BlockPos pos, Direction side) {
+        BlockState there = level.getBlockState(pos.relative(side));
+        return there.is(this) && there.getValue(TYPE) == ChestType.SINGLE ? there.getValue(BlockStateProperties.HORIZONTAL_FACING) : null;
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, context.getHorizontalDirection().getOpposite());
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        ChestType type = ChestType.SINGLE;
+        boolean sneaking = context.isSecondaryUseActive();
+        Direction clicked = context.getClickedFace();
+        // Sneak-placed against the side of one: joins it, facing its way
+        if (clicked.getAxis().isHorizontal() && sneaking) {
+            Direction partnerFacing = candidateFacing(level, pos, clicked.getOpposite());
+            if (partnerFacing != null && partnerFacing.getAxis() != clicked.getAxis()) {
+                facing = partnerFacing;
+                type = facing.getCounterClockWise() == clicked.getOpposite() ? ChestType.RIGHT : ChestType.LEFT;
+            }
+        }
+        // Otherwise joins one beside it facing the same way
+        if (type == ChestType.SINGLE && !sneaking) {
+            if (facing == candidateFacing(level, pos, facing.getClockWise())) type = ChestType.LEFT;
+            else if (facing == candidateFacing(level, pos, facing.getCounterClockWise())) type = ChestType.RIGHT;
+        }
+        return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing).setValue(TYPE, type);
+    }
+
+    /** Becomes the other half when one joins it; single again when its partner goes. */
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos,
+                                     BlockState neighborState, RandomSource random) {
+        if (neighborState.is(this) && direction.getAxis().isHorizontal()) {
+            ChestType theirs = neighborState.getValue(TYPE);
+            if (state.getValue(TYPE) == ChestType.SINGLE && theirs != ChestType.SINGLE
+                    && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == neighborState.getValue(BlockStateProperties.HORIZONTAL_FACING)
+                    && partnerSide(neighborState) == direction.getOpposite()) {
+                return state.setValue(TYPE, theirs.getOpposite()).setValue(BlockStateProperties.OPEN, neighborState.getValue(BlockStateProperties.OPEN));
+            }
+        } else if (state.getValue(TYPE) != ChestType.SINGLE && partnerSide(state) == direction) {
+            return state.setValue(TYPE, ChestType.SINGLE);
+        }
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
     }
 
     @Override
@@ -71,7 +136,8 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
 
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
+        BlockState turned = state.rotate(mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
+        return mirror == Mirror.NONE ? turned : turned.setValue(TYPE, turned.getValue(TYPE).getOpposite());
     }
 
     @Override
@@ -79,12 +145,36 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
         return new KitchenFurnitureBlockEntity(pos, state);
     }
 
+    // ---- the door ----
+
+    /** Opens or closes it, and its partner with it. */
     private static void setOpen(Level level, BlockPos pos, BlockState state, boolean open) {
         level.setBlock(pos, state.setValue(BlockStateProperties.OPEN, open), Block.UPDATE_ALL);
+        if (state.getValue(TYPE) != ChestType.SINGLE) {
+            BlockPos partnerPos = pos.relative(partnerSide(state));
+            BlockState partner = level.getBlockState(partnerPos);
+            if (partner.is(state.getBlock()) && partner.getValue(TYPE) == state.getValue(TYPE).getOpposite()) {
+                level.setBlock(partnerPos, partner.setValue(BlockStateProperties.OPEN, open), Block.UPDATE_ALL);
+            }
+        }
         level.playSound(null, pos, open ? SoundEvents.WOODEN_TRAPDOOR_OPEN : SoundEvents.WOODEN_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.7F, 1.1F);
     }
 
-    /** Closed: opens it. Open: puts the held thing in (or, if it doesn't go in, closes it). */
+    // ---- spaces ----
+
+    /**
+     * The space at a point on it (a hit location): left or right half as its model is drawn (x below or above 8
+     * pixels), and for a cabinet the lower or upper shelf (y below or above 7.75). Matches KitchenFurnitureRenderer.
+     */
+    public static int spaceAt(BlockState state, BlockPos pos, Vec3 hit) {
+        Direction facing = state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH);
+        Vec3 model = RackLayout.toModel(facing, pos, hit);
+        int column = model.x < 0.5 ? 0 : 1;
+        boolean cabinet = state.getBlock() instanceof KitchenFurnitureBlock furniture && furniture.style() == Style.CABINET;
+        return cabinet && model.y >= 7.75 / 16.0 ? 2 + column : column;
+    }
+
+    /** Closed: opens it. Open: puts the held stack into the space clicked (if it isn't something that goes in: closes it). */
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof KitchenFurnitureBlockEntity furniture)) return InteractionResult.TRY_WITH_EMPTY_HAND;
@@ -94,8 +184,9 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
         }
         if (!KitchenFurnitureBlockEntity.fits(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide()) {
-            if (furniture.insert(stack)) {
-                stack.consume(1, player);
+            int moved = furniture.insert(spaceAt(state, pos, hit.getLocation()), stack);
+            if (moved > 0) {
+                stack.consume(moved, player);
                 level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.5F, 1.3F);
             } else {
                 player.sendOverlayMessage(Component.translatable("kitchen_furniture." + PCReferences.MODID + ".full"));

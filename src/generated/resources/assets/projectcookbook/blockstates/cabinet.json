@@ -1,32 +1,92 @@
 {
   "variants": {
-    "facing=east,open=false": {
+    "facing=east,open=false,type=left": {
+      "model": "projectcookbook:block/storage/cabinet_left",
+      "y": 90
+    },
+    "facing=east,open=false,type=right": {
       "model": "projectcookbook:block/storage/cabinet",
       "y": 90
     },
-    "facing=east,open=true": {
+    "facing=east,open=false,type=single": {
+      "model": "projectcookbook:block/storage/cabinet",
+      "y": 90
+    },
+    "facing=east,open=true,type=left": {
+      "model": "projectcookbook:block/storage/cabinet_open_left",
+      "y": 90
+    },
+    "facing=east,open=true,type=right": {
       "model": "projectcookbook:block/storage/cabinet_open",
       "y": 90
     },
-    "facing=north,open=false": {
+    "facing=east,open=true,type=single": {
+      "model": "projectcookbook:block/storage/cabinet_open",
+      "y": 90
+    },
+    "facing=north,open=false,type=left": {
+      "model": "projectcookbook:block/storage/cabinet_left"
+    },
+    "facing=north,open=false,type=right": {
       "model": "projectcookbook:block/storage/cabinet"
     },
-    "facing=north,open=true": {
+    "facing=north,open=false,type=single": {
+      "model": "projectcookbook:block/storage/cabinet"
+    },
+    "facing=north,open=true,type=left": {
+      "model": "projectcookbook:block/storage/cabinet_open_left"
+    },
+    "facing=north,open=true,type=right": {
       "model": "projectcookbook:block/storage/cabinet_open"
     },
-    "facing=south,open=false": {
+    "facing=north,open=true,type=single": {
+      "model": "projectcookbook:block/storage/cabinet_open"
+    },
+    "facing=south,open=false,type=left": {
+      "model": "projectcookbook:block/storage/cabinet_left",
+      "y": 180
+    },
+    "facing=south,open=false,type=right": {
       "model": "projectcookbook:block/storage/cabinet",
       "y": 180
     },
-    "facing=south,open=true": {
+    "facing=south,open=false,type=single": {
+      "model": "projectcookbook:block/storage/cabinet",
+      "y": 180
+    },
+    "facing=south,open=true,type=left": {
+      "model": "projectcookbook:block/storage/cabinet_open_left",
+      "y": 180
+    },
+    "facing=south,open=true,type=right": {
       "model": "projectcookbook:block/storage/cabinet_open",
       "y": 180
     },
-    "facing=west,open=false": {
+    "facing=south,open=true,type=single": {
+      "model": "projectcookbook:block/storage/cabinet_open",
+      "y": 180
+    },
+    "facing=west,open=false,type=left": {
+      "model": "projectcookbook:block/storage/cabinet_left",
+      "y": 270
+    },
+    "facing=west,open=false,type=right": {
       "model": "projectcookbook:block/storage/cabinet",
       "y": 270
     },
-    "facing=west,open=true": {
+    "facing=west,open=false,type=single": {
+      "model": "projectcookbook:block/storage/cabinet",
+      "y": 270
+    },
+    "facing=west,open=true,type=left": {
+      "model": "projectcookbook:block/storage/cabinet_open_left",
+      "y": 270
+    },
+    "facing=west,open=true,type=right": {
+      "model": "projectcookbook:block/storage/cabinet_open",
+      "y": 270
+    },
+    "facing=west,open=true,type=single": {
       "model": "projectcookbook:block/storage/cabinet_open",
       "y": 270
     }

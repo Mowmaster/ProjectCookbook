@@ -29,10 +29,9 @@ import org.jspecify.annotations.Nullable;
  * The quern (QuernBlockEntity): grinds grain into flour, and dried herbs and spices into ground ones (MillingRecipe).
  *   right-click the hole on top with something it grinds    puts it in (a stack of one kind)
  *   left-click the hole                                     takes it back (1, or a stack sneaking)
- *   left-click the base                                     takes out what it has ground (1, or a stack sneaking)
  *   right-click empty-handed, or a redstone pulse            turns the top once, grinding one
- * Hoppers and pipes put in from the top (and the sides) and take out from the bottom. What it grinds goes first into a
- * canister, bag or jar right under it.
+ * Hoppers and pipes put in from any side. What it grinds is pushed into a canister, bag, jar or hopper right under it,
+ * else into containers beside it (kitchen containers, chests), else dropped on top.
  * The block model is the base (block/quern_base); the top and its handle (the top=true model, block/quern_top) turn
  * in Client/QuernRenderer.
  */
@@ -82,7 +81,7 @@ public class QuernBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof QuernBlockEntity quern) || quern.getInput().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide() && !quern.startTurn(level) && !quern.isTurning()) quern.full(player);
+        if (!level.isClientSide()) quern.startTurn(level);
         return InteractionResult.SUCCESS;
     }
 

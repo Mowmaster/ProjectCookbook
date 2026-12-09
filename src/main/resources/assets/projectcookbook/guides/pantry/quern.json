@@ -181,7 +181,7 @@
       "text": {
         "translate": "guide.projectcookbook.pantry.quern.6"
       },
-      "ticks": 100,
+      "ticks": 90,
       "point": [
         2.5,
         2.5,
@@ -190,7 +190,7 @@
     },
     {
       "type": "idle",
-      "ticks": 100
+      "ticks": 90
     },
     {
       "type": "item",

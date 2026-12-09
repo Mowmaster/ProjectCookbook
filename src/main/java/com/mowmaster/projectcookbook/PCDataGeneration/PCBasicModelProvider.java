@@ -295,11 +295,13 @@ public class PCBasicModelProvider extends ModelProvider {
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_CANISTER_SM.get(), "storage_canister_sm");
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM.get(), "storage_bag_sm");
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_LG.get(), "storage_bag_lg");
-        // Kitchen furniture: block/storage/<cabinet|counter>, _open with the door swung out, turned to face the placer
+        // Kitchen furniture: block/storage/<cabinet|counter>, _open with the door swung out, turned to face the placer;
+        // the left of a pair (_left) is mirrored, hinged on the other side, so a pair's doors open out from between them
         for (var furniture : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCPantry.CABINET, com.mowmaster.projectcookbook.Registry.PCPantry.COUNTER)) {
             String name = furniture.getId().getPath();
             blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(furniture.get())
-                    .with(PropertyDispatch.initial(BlockStateProperties.OPEN).generate(open -> BlockModelGenerators.plainVariant(block("storage/" + name + (open ? "_open" : "")))))
+                    .with(PropertyDispatch.initial(BlockStateProperties.OPEN, BlockStateProperties.CHEST_TYPE).generate((open, type) -> BlockModelGenerators.plainVariant(
+                            block("storage/" + name + (open ? "_open" : "") + (type == net.minecraft.world.level.block.state.properties.ChestType.LEFT ? "_left" : "")))))
                     .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
             blockModels.registerSimpleItemModel(furniture.get(), block("storage/" + name));
         }
