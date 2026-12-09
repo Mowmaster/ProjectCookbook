@@ -20,9 +20,10 @@ import java.util.List;
  * <ul>
  * <li>ingredients: right-click puts the held stack in (as much as fits); left-click empty-handed takes one out
  *     (sneak: a stack);</li>
- * <li>an empty measuring tool: right-click scoops (its scooped amount, a bit over its measure);</li>
- * <li>a scooped measuring tool: left-click levels it off (the extra goes back); right-click levels it and pours the
- *     rest back too, leaving it empty;</li>
+ * <li>an empty measuring tool: left-click scoops it heaped (a bit over its measure); sneak-left-click scoops just its
+ *     measure;</li>
+ * <li>a filled measuring tool: right-click levels a heaped one off (the extra goes back), and pours a level one back;
+ *     sneak-right-click pours it all back from either;</li>
  * <li>a bottle label: right-click labels it (keeping it for its ingredient); shears take the label off.</li>
  * </ul>
  */
@@ -74,12 +75,12 @@ public final class Pantry {
 
     // ---- Measuring tools ----
 
-    /** Scoops with an empty measuring tool: up to its scooped amount. Returns whether it took any. */
-    public static boolean scoop(PantryContainer container, ItemStack tool) {
+    /** Scoops with an empty measuring tool: heaped (its scooped amount) or level (its measure). Returns whether it took any. */
+    public static boolean scoop(PantryContainer container, ItemStack tool, boolean heaped) {
         if (!(tool.getItem() instanceof MeasuringToolItem measure) || !MeasuringToolItem.contents(tool).isEmpty()) return false;
         PantryContents contents = container.contents();
         if (contents.isEmpty()) return false;
-        int taken = Math.min(measure.scoopUnits(), contents.units());
+        int taken = Math.min(heaped ? measure.scoopUnits() : measure.baseUnits(), contents.units());
         MeasuringToolItem.setContents(tool, new PantryContents(contents.item(), taken, contents.quality()));
         container.setContents(contents.minus(taken));
         return true;
@@ -97,7 +98,13 @@ public final class Pantry {
         return true;
     }
 
-    /** Levels off and pours the rest back too, leaving the tool empty (as much as fits). */
+    /** A right-click with a filled measuring tool: levels a heaped one off, pours a level one back. */
+    public static boolean levelOrPour(PantryContainer container, ItemStack tool) {
+        if (!(tool.getItem() instanceof MeasuringToolItem measure)) return false;
+        return MeasuringToolItem.contents(tool).units() > measure.baseUnits() ? level(container, tool) : pourBack(container, tool);
+    }
+
+    /** Pours it all back, leaving the tool empty (as much as fits). */
     public static boolean pourBack(PantryContainer container, ItemStack tool) {
         if (!(tool.getItem() instanceof MeasuringToolItem)) return false;
         PantryContents held = MeasuringToolItem.contents(tool);

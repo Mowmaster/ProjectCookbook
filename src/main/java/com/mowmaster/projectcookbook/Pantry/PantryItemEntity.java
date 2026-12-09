@@ -32,7 +32,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * A spice jar or measuring tool set down in the world, standing exactly where it was put (as a bottle does: on a slab,
  * a shelf, inside other blocks). Clicks never knock it over, they work with it: a jar is a kitchen container (Pantry:
- * right-click puts in, left-click takes out). Sneak and right-click it empty-handed to pick it up. It falls if what
+ * right-click puts in, left-click takes out; measuring tools scoop with a left-click and level and pour back with a
+ * right-click). Sneak and right-click it empty-handed to pick it up. It falls if what
  * it stands on goes.
  */
 public class PantryItemEntity extends BlockAttachedEntity {
@@ -103,7 +104,9 @@ public class PantryItemEntity extends BlockAttachedEntity {
         if (container == null) return InteractionResult.PASS;
         boolean done;
         if (held.getItem() instanceof MeasuringToolItem) {
-            done = MeasuringToolItem.contents(held).isEmpty() ? server && Pantry.scoop(container, held) : server && Pantry.pourBack(container, held);
+            // A filled one: level it off, then pour it back (sneak: pour it all back at once). An empty one scoops with a left-click.
+            if (MeasuringToolItem.contents(held).isEmpty()) return InteractionResult.PASS;
+            done = server && (player.isShiftKeyDown() ? Pantry.pourBack(container, held) : Pantry.levelOrPour(container, held));
             if (!server) return InteractionResult.SUCCESS;
         } else if (Pantry.isLabel(held)) {
             if (container.label() != null) return InteractionResult.FAIL;
@@ -128,7 +131,7 @@ public class PantryItemEntity extends BlockAttachedEntity {
         return InteractionResult.SUCCESS;
     }
 
-    // ---- Left-click: take out, or level off a heaped measuring tool; never knocks it over ----
+    // ---- Left-click: take out (an empty measuring tool scoops, heaped; sneaking, level); never knocks it over ----
 
     @Override
     public boolean skipAttackInteraction(Entity attacker) {
@@ -137,7 +140,7 @@ public class PantryItemEntity extends BlockAttachedEntity {
         if (container == null) return true;
         ItemStack held = player.getMainHandItem();
         if (held.getItem() instanceof MeasuringToolItem) {
-            if (Pantry.level(container, held)) level().playSound(null, getX(), getY(), getZ(), SoundEvents.SAND_PLACE, SoundSource.PLAYERS, 0.3F, 1.8F);
+            if (Pantry.scoop(container, held, !player.isShiftKeyDown())) level().playSound(null, getX(), getY(), getZ(), SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 0.3F, 1.6F);
         } else if (held.isEmpty()) {
             ItemStack taken = Pantry.take(container, player.isShiftKeyDown() ? 64 : 1);
             if (!taken.isEmpty()) {

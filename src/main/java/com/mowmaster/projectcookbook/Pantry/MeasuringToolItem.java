@@ -29,9 +29,9 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * A measuring spoon or cup: it measures BASE units of an ingredient (a unit is an item). Right-click a kitchen
- * container (Pantry) to scoop: it comes up heaped, SCOOP units; left-click levels it off to its measure, right-click
- * pours it back. Set down on a block with a right-click, as a bottle is. Held, it reads the container looked at.
+ * A measuring spoon or cup: it measures BASE units of an ingredient (a unit is an item). Left-click a kitchen
+ * container (Pantry) with it empty to scoop: it comes up heaped, SCOOP units (sneaking: level, BASE units). Right-click
+ * levels a heaped one off to its measure, then pours a level one back; sneak-right-click pours it all back. Set down on a block with a right-click, as a bottle is. Held, it reads the container looked at.
  * Its model shows it empty, levelled or heaped (custom_model_data's first float: 0, 1, 2), the fill in the
  * ingredient's colour (its first colour).
  */

@@ -187,9 +187,9 @@
   "entity.projectcookbook.pantry_item": "Pantry Item",
   "pantry.projectcookbook.title": "Measuring",
   "pantry.projectcookbook.look": "Hold a measuring spoon or cup and look at a spice jar",
-  "pantry.projectcookbook.help_scoop": "Right-click a jar with an empty spoon or cup to scoop: it comes up heaped, a little over its measure",
-  "pantry.projectcookbook.help_level": "Left-click the jar to level it off: the extra goes back, leaving its measure",
-  "pantry.projectcookbook.help_pour": "Right-click the jar with a full spoon or cup to pour it all back",
+  "pantry.projectcookbook.help_scoop": "Left-click a jar with an empty spoon or cup to scoop: it comes up heaped, a little over its measure (sneak: just its measure)",
+  "pantry.projectcookbook.help_level": "Right-click the jar with a heaped one to level it off: the extra goes back, leaving its measure",
+  "pantry.projectcookbook.help_pour": "Right-click again to pour a level one back; sneak and right-click to pour it all back from either",
   "pantry.projectcookbook.help_jars": "Right-click a jar with spice to fill it; left-click it empty-handed to take one out (sneak: a stack). Sneak and right-click empty-handed to pick it up",
   "pantry.projectcookbook.help_label": "A bottle label keeps a jar for its spice; shears take it off. Crafting a jar on its own empties it",
   "pantry.projectcookbook.empty": "Empty (holds %s)",
@@ -1834,7 +1834,7 @@
   "guide.projectcookbook.pantry.measuring.title": "Measuring Spoons and Cups",
   "guide.projectcookbook.pantry.measuring.1": "Spoons: iron nuggets and a stick. Cups: iron ingots and a nugget.",
   "guide.projectcookbook.pantry.measuring.2": "Each measures an amount: small spoon 1, large spoon 2, cups 4, 8 and 16.",
-  "guide.projectcookbook.pantry.measuring.3": "Right-click a jar with an empty one to scoop: it comes up heaped, a little over (2, 3, 5, 10, 20).",
-  "guide.projectcookbook.pantry.measuring.4": "Left-click the jar to level it off: the extra falls back, leaving just its measure. Right-click the jar to pour it all back.",
+  "guide.projectcookbook.pantry.measuring.3": "Left-click a jar with an empty one to scoop: it comes up heaped, a little over (2, 3, 5, 10, 20). Sneak to scoop just its measure.",
+  "guide.projectcookbook.pantry.measuring.4": "Right-click the jar to level a heaped one off: the extra falls back, leaving its measure. Right-click again to pour it back, or sneak and right-click to pour it all back at once.",
   "guide.projectcookbook.pantry.measuring.5": "Hold one and look at a jar to read it: what's in it, how full, and what the spice does for food. Set them down like jars to keep them out of the way."
 }
