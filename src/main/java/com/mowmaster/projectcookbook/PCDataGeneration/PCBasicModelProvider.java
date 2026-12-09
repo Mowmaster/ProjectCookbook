@@ -289,6 +289,18 @@ public class PCBasicModelProvider extends ModelProvider {
         }
         spiceJarModel(itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_SM.get(), "sm", 8, fill);
         spiceJarModel(itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_LG.get(), "lg", 32, fill);
+        // Storage canister and bags: by fill (eighths: item/cooking/storage_<canister|bag>_<sm|lg>_<fill>), turned to
+        // face the placer; the contents (tintindex 0) and the shell (tintindex 1) tinted from the block entity, and on
+        // the item from custom_model_data's colours
+        pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_CANISTER_SM.get(), "storage_canister_sm");
+        pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM.get(), "storage_bag_sm");
+        pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_LG.get(), "storage_bag_lg");
+        // Spice racks (block/storage/spice_rack_<sm|lg>), tinted the colour a block gave them (dyed_color on the item)
+        for (var rack : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_RACK_SM, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_RACK_LG)) {
+            Identifier model = block("storage/" + rack.getId().getPath());
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(rack.get(), BlockModelGenerators.plainVariant(model)).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+            itemModels.itemModelOutput.accept(rack.get().asItem(), ItemModelUtils.tintedModel(model, new net.minecraft.client.color.item.Dye(0xFFFFFFFF)));
+        }
         // Foraging: wild food, flat items
         for (var item : com.mowmaster.projectcookbook.Registry.PCForaging.wildFoods()) itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         // Preserving: flat items (the notebook, jars, dried, syrup and candied fruit)
@@ -404,6 +416,20 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(PCDataComponents.BOTTLE_LABEL.get()),
                 ItemModelUtils.conditional(isWaxed, labelledWaxed, labelled),
                 ItemModelUtils.conditional(isWaxed, waxed, plain)));
+    }
+
+    /** A storage canister or bag: blockstates by fill and facing, and its item by fill (custom_model_data), both colours tinted. */
+    private static void pantryStorage(BlockModelGenerators blockModels, ItemModelGenerators itemModels, Block block, String name) {
+        java.util.function.IntFunction<Identifier> model = fill -> Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/cooking/" + name + "_" + fill);
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Pantry.PantryStorageBlock.FILL).generate(fill -> BlockModelGenerators.plainVariant(model.apply(fill))))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        var contents = new net.minecraft.client.color.item.CustomModelDataSource(0, 0xFFFFFFFF);
+        var shell = new net.minecraft.client.color.item.CustomModelDataSource(1, 0xFFFFFFFF);
+        java.util.List<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> levels = new java.util.ArrayList<>();
+        for (int fill = 1; fill <= 8; fill++) levels.add(ItemModelUtils.override(ItemModelUtils.tintedModel(model.apply(fill), contents, shell), fill));
+        itemModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.rangeSelect(new net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty(0),
+                ItemModelUtils.tintedModel(model.apply(0), contents, shell), levels));
     }
 
     /** A spice jar by how full it is (custom_model_data's first float: units), the spice in its colour. */

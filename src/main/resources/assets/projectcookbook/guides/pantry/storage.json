@@ -1,0 +1,139 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.pantry.storage.title"
+  },
+  "items": [
+    "projectcookbook:storage_canister_sm",
+    "projectcookbook:storage_bag_sm",
+    "projectcookbook:storage_bag_lg"
+  ],
+  "order": 3,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.storage.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:brick",
+        [],
+        "minecraft:brick",
+        "minecraft:brick",
+        "minecraft:brick",
+        "minecraft:brick"
+      ],
+      "result": "projectcookbook:storage_canister_sm",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.storage.2"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:string",
+        [],
+        "minecraft:string",
+        "#minecraft:wool",
+        [],
+        "#minecraft:wool",
+        "#minecraft:wool",
+        "#minecraft:wool",
+        "#minecraft:wool"
+      ],
+      "result": "projectcookbook:storage_bag_sm",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:storage_canister_sm[facing=north,fill=4]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:storage_bag_sm[facing=north,fill=6]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.storage.3"
+      },
+      "ticks": 160,
+      "point": [
+        2.5,
+        1.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.storage.4"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        1.8,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.storage.5"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:string",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "S S",
+    "W W",
+    "WWW"
+  ],
+  "result": {
+    "id": "projectcookbook:storage_bag_sm"
+  }
+}

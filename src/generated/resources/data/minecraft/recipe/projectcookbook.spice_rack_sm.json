@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "L": "#minecraft:wooden_slabs",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SLS",
+    "SLS"
+  ],
+  "result": {
+    "id": "projectcookbook:spice_rack_sm"
+  }
+}

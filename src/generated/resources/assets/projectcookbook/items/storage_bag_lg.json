@@ -1,0 +1,167 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/storage_bag_lg_1",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1,
+              "index": 1
+            }
+          ]
+        },
+        "threshold": 1.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/storage_bag_lg_2",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1,
+              "index": 1
+            }
+          ]
+        },
+        "threshold": 2.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/storage_bag_lg_3",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1,
+              "index": 1
+            }
+          ]
+        },
+        "threshold": 3.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/storage_bag_lg_4",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1,
+              "index": 1
+            }
+          ]
+        },
+        "threshold": 4.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/storage_bag_lg_5",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1,
+              "index": 1
+            }
+          ]
+        },
+        "threshold": 5.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/storage_bag_lg_6",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1,
+              "index": 1
+            }
+          ]
+        },
+        "threshold": 6.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/storage_bag_lg_7",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1,
+              "index": 1
+            }
+          ]
+        },
+        "threshold": 7.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "projectcookbook:item/cooking/storage_bag_lg_8",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            },
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1,
+              "index": 1
+            }
+          ]
+        },
+        "threshold": 8.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "projectcookbook:item/cooking/storage_bag_lg_0",
+      "tints": [
+        {
+          "type": "minecraft:custom_model_data",
+          "default": -1
+        },
+        {
+          "type": "minecraft:custom_model_data",
+          "default": -1,
+          "index": 1
+        }
+      ]
+    },
+    "property": "minecraft:custom_model_data"
+  }
+}

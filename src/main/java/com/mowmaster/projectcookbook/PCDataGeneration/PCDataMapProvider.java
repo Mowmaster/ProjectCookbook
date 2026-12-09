@@ -357,6 +357,11 @@ public class PCDataMapProvider extends DataMapProvider {
         var pantry = builder(PCDataMaps.PANTRY);
         pantry.add(FirstDraftItemRegistry.FIRSTDRAFT_SALT, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xF4F3EE, "s",
                 com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        // Bulk: flour and sugar, for canisters and bags
+        pantry.add(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xE8DCC0, "f",
+                com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.BULK), false);
+        pantry.add(Items.SUGAR.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xFAFAF4, "su",
+                com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.BULK), false);
         // Wild plants a knife cuts food from: block -> food, how many, days to regrow
         var wild = builder(PCDataMaps.FORAGE);
         forage(wild, Blocks.SHORT_GRASS, com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS.get(), 1, 2, 0.5F);

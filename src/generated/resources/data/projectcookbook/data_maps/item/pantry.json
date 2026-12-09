@@ -1,8 +1,18 @@
 {
   "values": {
+    "minecraft:sugar": {
+      "color": 16448244,
+      "icon": "su",
+      "kind": "bulk"
+    },
     "projectcookbook:basic_salt": {
       "color": 16053230,
       "icon": "s"
+    },
+    "projectcookbook:flour_wheat_whole": {
+      "color": 15260864,
+      "icon": "f",
+      "kind": "bulk"
     }
   }
 }

@@ -1,0 +1,105 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.pantry.spice_racks.title"
+  },
+  "items": [
+    "projectcookbook:spice_rack_sm",
+    "projectcookbook:spice_rack_lg"
+  ],
+  "order": 2,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.spice_racks.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "minecraft:stick",
+        "#minecraft:wooden_slabs",
+        "minecraft:stick",
+        "minecraft:stick",
+        "#minecraft:wooden_slabs",
+        "minecraft:stick"
+      ],
+      "result": "projectcookbook:spice_rack_sm",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        3
+      ],
+      "state": "minecraft:stone_bricks",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:spice_rack_sm[facing=north]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.spice_racks.2"
+      },
+      "ticks": 150,
+      "point": [
+        2.5,
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.spice_racks.3"
+      },
+      "ticks": 150
+    },
+    {
+      "type": "idle",
+      "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.spice_racks.4"
+      },
+      "ticks": 100
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    }
+  ]
+}

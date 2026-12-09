@@ -102,33 +102,7 @@ public class PantryItemEntity extends BlockAttachedEntity {
         }
         PantryContainer container = container();
         if (container == null) return InteractionResult.PASS;
-        boolean done;
-        if (held.getItem() instanceof MeasuringToolItem) {
-            // A filled one: level it off, then pour it back (sneak: pour it all back at once). An empty one scoops with a left-click.
-            if (MeasuringToolItem.contents(held).isEmpty()) return InteractionResult.PASS;
-            done = server && (player.isShiftKeyDown() ? Pantry.pourBack(container, held) : Pantry.levelOrPour(container, held));
-            if (!server) return InteractionResult.SUCCESS;
-        } else if (Pantry.isLabel(held)) {
-            if (container.label() != null) return InteractionResult.FAIL;
-            if (server && Pantry.label(container)) held.consume(1, player);
-            done = true;
-        } else if (Pantry.isShears(held)) {
-            if (container.label() == null) return InteractionResult.PASS;
-            if (server) {
-                ItemStack label = Pantry.unlabel(container);
-                if (!player.getInventory().add(label)) spawnAtLocation((ServerLevel) level(), label);
-                level().playSound(null, getX(), getY(), getZ(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.5F, 1.4F);
-            }
-            done = true;
-        } else if (PantryIngredient.of(held) != null) {
-            if (!Pantry.accepts(container, held.getItem())) return InteractionResult.FAIL;
-            if (server) Pantry.insertStack(container, held);
-            done = true;
-        } else {
-            return InteractionResult.PASS;
-        }
-        if (done && server) level().playSound(null, getX(), getY(), getZ(), SoundEvents.SAND_PLACE, SoundSource.PLAYERS, 0.4F, 1.6F);
-        return InteractionResult.SUCCESS;
+        return PantryClicks.use(container, player, held, level(), position(), true) ? InteractionResult.SUCCESS : InteractionResult.PASS;
     }
 
     // ---- Left-click: take out (an empty measuring tool scoops, heaped; sneaking, level); never knocks it over ----
@@ -137,17 +111,7 @@ public class PantryItemEntity extends BlockAttachedEntity {
     public boolean skipAttackInteraction(Entity attacker) {
         if (!(attacker instanceof Player player) || level().isClientSide()) return true;
         PantryContainer container = container();
-        if (container == null) return true;
-        ItemStack held = player.getMainHandItem();
-        if (held.getItem() instanceof MeasuringToolItem) {
-            if (Pantry.scoop(container, held, !player.isShiftKeyDown())) level().playSound(null, getX(), getY(), getZ(), SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 0.3F, 1.6F);
-        } else if (held.isEmpty()) {
-            ItemStack taken = Pantry.take(container, player.isShiftKeyDown() ? 64 : 1);
-            if (!taken.isEmpty()) {
-                if (!player.getInventory().add(taken)) spawnAtLocation((ServerLevel) level(), taken);
-                level().playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.3F, 1.4F);
-            }
-        }
+        if (container != null) PantryClicks.hit(container, player, player.getMainHandItem(), level(), position());
         return true;
     }
 

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "projectcookbook:block/storage/spice_rack_lg",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "projectcookbook:block/storage/spice_rack_lg"
+    },
+    "facing=south": {
+      "model": "projectcookbook:block/storage/spice_rack_lg",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "projectcookbook:block/storage/spice_rack_lg",
+      "y": 270
+    }
+  }
+}

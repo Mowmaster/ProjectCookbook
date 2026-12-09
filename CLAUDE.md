@@ -67,10 +67,6 @@ Minecraft 26.3 (NeoForge 26.3.0.94, the main version) and 26.1.2 (NeoForge 26.1.
 - To check 26.3 APIs, clone the public `neoforged/neoforge` repo (branch `26.3.x`) and read the 26.3 porting primer in `neoforged/.github` (`primers/26.3/index.md`; 26.1 and 26.2 primers cover earlier changes). NeoForge's docs are in the public `neoforged/Documentation` repo (`docs/`).
 
 ## ProjectCookbook TODO
-- Pantry phase 2: small and large spice racks (2 shelves x 4 x 2 small jars; 2 large jars), placed against blocks, taking a
-  right-clicked block's look (MowLib tint from its map colour); the small storage canister (256 units, flour and sugar,
-  labels, same retexturing); small and large storage bags (1024 / 2048, dyeable, nearly full blocks); a jar held on a
-  canister or bag: right-click empties it in, left-click fills it.
 - Click consistency: everywhere, right-click puts in and left-click takes out (as in all MowLib mods). Go through every
   block that takes things out with an empty-hand right-click (cutting board, curing rack, hooks, churn, smoker box,
   plates...) and change it.

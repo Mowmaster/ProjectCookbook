@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "projectcookbook:storage_canister_sm",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "projectcookbook:pantry_contents",
+              "projectcookbook:pantry_label",
+              "minecraft:dyed_color",
+              "minecraft:custom_model_data"
+            ],
+            "source": "block_entity"
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "projectcookbook:blocks/storage_canister_sm"
+}

@@ -350,6 +350,28 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS).requires(Items.GLASS).requires(ItemTags.WOODEN_SLABS)
                 .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
                 .save(output, PCReferences.MODID + ".spice_jar_lg");
+        // Spice racks (sticks and slabs), the storage canister (bricks), storage bags (wool and string; the large one
+        // a small bag wrapped in wool)
+        shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_RACK_SM_ITEM.get())
+                .pattern("SLS").pattern("SLS").define('S', Items.STICK).define('L', ItemTags.WOODEN_SLABS)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_SM.get()), has(com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_SM.get()))
+                .save(output, PCReferences.MODID + ".spice_rack_sm");
+        shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_RACK_LG_ITEM.get())
+                .pattern("S S").pattern("SLS").define('S', Items.STICK).define('L', ItemTags.WOODEN_SLABS)
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_LG.get()), has(com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_JAR_LG.get()))
+                .save(output, PCReferences.MODID + ".spice_rack_lg");
+        shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_CANISTER_SM_ITEM.get())
+                .pattern("B B").pattern("BBB").define('B', Items.BRICK)
+                .unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+                .save(output, PCReferences.MODID + ".storage_canister_sm");
+        shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM_ITEM.get())
+                .pattern("S S").pattern("W W").pattern("WWW").define('S', Items.STRING).define('W', ItemTags.WOOL)
+                .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+                .save(output, PCReferences.MODID + ".storage_bag_sm");
+        shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_LG_ITEM.get())
+                .pattern("WWW").pattern("WBW").pattern("WWW").define('W', ItemTags.WOOL).define('B', com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM_ITEM.get())
+                .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM_ITEM.get()), has(com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM_ITEM.get()))
+                .save(output, PCReferences.MODID + ".storage_bag_lg");
         // The Preserver's Notebook (preserving and fermenting): a book and a glass bottle
         shapeless(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCPreserving.PRESERVERS_NOTEBOOK.get(), 1)
                 .requires(Items.BOOK).requires(Items.GLASS_BOTTLE)

@@ -69,6 +69,11 @@ public class PCBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Apiarist.ExpandedHiveBlockEntity>> EXPANDED_HIVE = BLOCK_ENTITIES.register("expanded_hive",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Apiarist.ExpandedHiveBlockEntity::new, Set.of(PCApiarist.EXPANDED_HIVE.get())));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Pantry.PantryStorageBlockEntity>> PANTRY_STORAGE = BLOCK_ENTITIES.register("pantry_storage",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Pantry.PantryStorageBlockEntity::new,
+                    Set.of(PCPantry.STORAGE_CANISTER_SM.get(), PCPantry.STORAGE_BAG_SM.get(), PCPantry.STORAGE_BAG_LG.get())));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Pantry.SpiceRackBlockEntity>> SPICE_RACK = BLOCK_ENTITIES.register("spice_rack",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Pantry.SpiceRackBlockEntity::new, Set.of(PCPantry.SPICE_RACK_SM.get(), PCPantry.SPICE_RACK_LG.get())));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Smoking.SmokerBoxBlockEntity>> SMOKER_BOX = BLOCK_ENTITIES.register("smoker_box",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Smoking.SmokerBoxBlockEntity::new, Set.of(PCSmoking.SMOKER_BOX.get())));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Smoking.SmokingHookBlockEntity>> SMOKING_HOOK = BLOCK_ENTITIES.register("smoking_hook",

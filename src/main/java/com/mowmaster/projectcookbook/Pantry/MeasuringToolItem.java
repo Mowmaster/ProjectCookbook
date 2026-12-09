@@ -103,7 +103,7 @@ public class MeasuringToolItem extends Item implements IReadableItem {
                 Component.translatable(key + "help_label")));
     }
 
-    /** The kitchen container the player looks at: a set-down jar, or (later) a block. */
+    /** The kitchen container the player looks at: a set-down jar, a jar on a rack, a canister or a bag. */
     public static @Nullable PantryContainer lookedAt(Level level, Player player) {
         double reach = player.blockInteractionRange();
         Vec3 eye = player.getEyePosition();
@@ -114,9 +114,11 @@ public class MeasuringToolItem extends Item implements IReadableItem {
         AABB box = player.getBoundingBox().expandTowards(look.scale(reach)).inflate(1.0);
         EntityHitResult entity = ProjectileUtil.getEntityHitResult(player, eye, end, box, e -> e instanceof PantryItemEntity, blockDistance);
         if (entity != null && entity.getEntity() instanceof PantryItemEntity placed && placed.container() != null) return placed.container();
-        if (block instanceof BlockHitResult blockHit && block.getType() == HitResult.Type.BLOCK
-                && level.getBlockEntity(blockHit.getBlockPos()) instanceof PantryContainer container) {
-            return container;
+        if (block instanceof BlockHitResult blockHit && block.getType() == HitResult.Type.BLOCK) {
+            var at = level.getBlockEntity(blockHit.getBlockPos());
+            if (at instanceof PantryContainer container) return container;
+            // A jar on a spice rack: the one aimed at
+            if (at instanceof SpiceRackBlockEntity rack) return rack.container(SpiceRackBlock.slotAt(level.getBlockState(blockHit.getBlockPos()), blockHit.getBlockPos(), block.getLocation()));
         }
         return null;
     }

@@ -23,6 +23,8 @@ public class PCClientRenderers {
         event.registerBlockEntityRenderer(PCBlockEntities.CUTTING_BOARD.get(), CuttingBoardRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.BUTTER_CHURN.get(), ButterChurnRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.SMOKER_BOX.get(), SmokerBoxRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.PANTRY_STORAGE.get(), PantryStorageRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.SPICE_RACK.get(), SpiceRackRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.SMOKING_HOOK.get(), SmokingHookRenderer::new);
         event.registerEntityRenderer(PCEntities.CARCASS.get(), CarcassRenderer::new);
         event.registerEntityRenderer(PCEntities.HANGING_CARCASS.get(), CarcassRenderer::new);
