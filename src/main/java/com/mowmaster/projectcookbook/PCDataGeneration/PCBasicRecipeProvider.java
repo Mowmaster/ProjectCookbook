@@ -372,6 +372,20 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .pattern("WWW").pattern("WBW").pattern("WWW").define('W', ItemTags.WOOL).define('B', com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM_ITEM.get())
                 .unlockedBy(getHasName(com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM_ITEM.get()), has(com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM_ITEM.get()))
                 .save(output, PCReferences.MODID + ".storage_bag_lg");
+        // Kitchen furniture: a cabinet (planks round a chest), a counter (a cabinet's base with a stone top)
+        shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.CABINET_ITEM.get())
+                .pattern("PPP").pattern("PCP").pattern("PPP").define('P', ItemTags.PLANKS).define('C', Items.CHEST)
+                .unlockedBy(getHasName(Items.CHEST), has(Items.CHEST))
+                .save(output, PCReferences.MODID + ".cabinet");
+        shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.COUNTER_ITEM.get())
+                .pattern("SSS").pattern("PCP").pattern("PPP").define('S', Items.SMOOTH_STONE_SLAB).define('P', ItemTags.PLANKS).define('C', Items.CHEST)
+                .unlockedBy(getHasName(Items.CHEST), has(Items.CHEST))
+                .save(output, PCReferences.MODID + ".counter");
+        // The quern: a stick handle on two smooth stone millstones, on a cobblestone base
+        shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.QUERN_ITEM.get())
+                .pattern(" K ").pattern("SSS").pattern("CCC").define('K', Items.STICK).define('S', Items.SMOOTH_STONE_SLAB).define('C', Items.COBBLESTONE)
+                .unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
+                .save(output, PCReferences.MODID + ".quern");
         // The Preserver's Notebook (preserving and fermenting): a book and a glass bottle
         shapeless(RecipeCategory.TOOLS, com.mowmaster.projectcookbook.Registry.PCPreserving.PRESERVERS_NOTEBOOK.get(), 1)
                 .requires(Items.BOOK).requires(Items.GLASS_BOTTLE)

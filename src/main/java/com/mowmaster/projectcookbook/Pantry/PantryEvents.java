@@ -15,7 +15,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Left-clicks on kitchen container blocks (canisters, bags, jars on racks): they take out, scoop or fill a held jar
- * (PantryClicks.hit) instead of breaking the block. A left-click that does nothing there (holding a tool, or nothing
+ * (PantryClicks.hit) instead of breaking the block. On an open cabinet or counter, a left-click takes the last thing
+ * put in back out. A left-click that does nothing there (holding a tool, or nothing
  * to take) breaks it as usual.
  */
 @EventBusSubscriber(modid = PCReferences.MODID)
@@ -27,6 +28,18 @@ public class PantryEvents {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockEntity blockEntity = level.getBlockEntity(pos);
+        // An open cabinet or counter: take the last thing out (instead of breaking it)
+        if (blockEntity instanceof KitchenFurnitureBlockEntity furniture
+                && level.getBlockState(pos).getOptionalValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN).orElse(false)
+                && !furniture.isEmpty()) {
+            event.setCanceled(true);
+            if (!level.isClientSide()) {
+                ItemStack taken = furniture.takeLast();
+                if (!player.getInventory().add(taken)) net.minecraft.world.level.block.Block.popResource(level, pos, taken);
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS, 0.4F, 1.2F);
+            }
+            return;
+        }
         PantryContainer container = null;
         if (blockEntity instanceof PantryStorageBlockEntity storage) container = storage;
         else if (blockEntity instanceof SpiceRackBlockEntity rack) {

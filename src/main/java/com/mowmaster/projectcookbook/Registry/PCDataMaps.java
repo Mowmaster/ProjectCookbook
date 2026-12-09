@@ -154,6 +154,12 @@ public class PCDataMaps {
             .synced(CuringRecipe.CODEC, false)
             .build();
 
+    /** What a quern grinds things into, and how many units at each quality. */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Milling.MillingRecipe> MILLING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "milling"), Registries.ITEM, com.mowmaster.projectcookbook.Milling.MillingRecipe.CODEC)
+            .synced(com.mowmaster.projectcookbook.Milling.MillingRecipe.CODEC, false)
+            .build();
+
     /** How long each fuel keeps a stove lit. */
     public static final DataMapType<Item, StoveFuel> STOVE_FUELS = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "stove_fuels"), Registries.ITEM, StoveFuel.CODEC)
@@ -219,6 +225,7 @@ public class PCDataMaps {
         event.register(PICKLING);
         event.register(BAIT);
         event.register(CURING);
+        event.register(MILLING);
         event.register(LIVESTOCK);
         event.register(CROP_NUTRIENTS);
         event.register(COMPOSTABLES);

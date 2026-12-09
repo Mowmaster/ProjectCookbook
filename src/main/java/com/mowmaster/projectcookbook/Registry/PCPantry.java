@@ -55,6 +55,33 @@ public class PCPantry {
     public static final DeferredItem<PantryStorageItem> STORAGE_BAG_SM_ITEM = storageItem("storage_bag_sm", STORAGE_BAG_SM);
     public static final DeferredItem<PantryStorageItem> STORAGE_BAG_LG_ITEM = storageItem("storage_bag_lg", STORAGE_BAG_LG);
 
+    // Kitchen furniture: a cabinet and a counter, with doors, to keep cookware and pantry things in
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock> CABINET = BLOCKS.registerBlock("cabinet",
+            properties -> new com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock(com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock.Style.CABINET, properties), PCPantry::furniture);
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock> COUNTER = BLOCKS.registerBlock("counter",
+            properties -> new com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock(com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock.Style.COUNTER, properties), PCPantry::furniture);
+    public static final DeferredItem<BlockItem> CABINET_ITEM = ITEMS.registerSimpleBlockItem("cabinet", CABINET);
+    public static final DeferredItem<BlockItem> COUNTER_ITEM = ITEMS.registerSimpleBlockItem("counter", COUNTER);
+
+    // Milling: the quern, and what it grinds (Milling/: MillingRecipe yields by quality, in pantry units)
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Milling.QuernBlock> QUERN = BLOCKS.registerBlock("quern",
+            com.mowmaster.projectcookbook.Milling.QuernBlock::new,
+            properties -> properties.mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.STONE).noOcclusion());
+    public static final DeferredItem<BlockItem> QUERN_ITEM = ITEMS.registerSimpleBlockItem("quern", QUERN);
+    /** Greens dried on a curing rack, ready to grind. */
+    public static final DeferredItem<net.minecraft.world.item.Item> DRIED_HERBS = ITEMS.registerSimpleItem("dried_herbs");
+    /** Ground in a quern: spices for jars and racks. */
+    public static final DeferredItem<net.minecraft.world.item.Item> GROUND_HERBS = ITEMS.registerSimpleItem("ground_herbs");
+    public static final DeferredItem<net.minecraft.world.item.Item> COCOA_POWDER = ITEMS.registerSimpleItem("cocoa_powder");
+
+    public static List<DeferredItem<net.minecraft.world.item.Item>> millingItems() {
+        return List.of(DRIED_HERBS, GROUND_HERBS, COCOA_POWDER);
+    }
+
+    private static BlockBehaviour.Properties furniture(BlockBehaviour.Properties properties) {
+        return properties.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion();
+    }
+
     private static BlockBehaviour.Properties rack(BlockBehaviour.Properties properties) {
         return properties.mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED);
     }
@@ -68,7 +95,7 @@ public class PCPantry {
     }
 
     public static List<DeferredItem<? extends net.minecraft.world.item.Item>> storageItems() {
-        return List.of(SPICE_RACK_SM_ITEM, SPICE_RACK_LG_ITEM, STORAGE_CANISTER_SM_ITEM, STORAGE_BAG_SM_ITEM, STORAGE_BAG_LG_ITEM);
+        return List.of(SPICE_RACK_SM_ITEM, SPICE_RACK_LG_ITEM, STORAGE_CANISTER_SM_ITEM, STORAGE_BAG_SM_ITEM, STORAGE_BAG_LG_ITEM, CABINET_ITEM, COUNTER_ITEM, QUERN_ITEM);
     }
 
     private static DeferredItem<MeasuringToolItem> tool(String name, int base, int scoop) {
@@ -89,8 +116,10 @@ public class PCPantry {
         eventBus.addListener(PCPantry::registerCapabilities);
     }
 
-    /** Pipes and hoppers can fill the jars on a spice rack (through its inbox). */
+    /** Pipes and hoppers can fill the jars on a spice rack (through its inbox), and use a quern. */
     private static void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, PCBlockEntities.SPICE_RACK.get(), (rack, side) -> rack.inbox());
+        // The quern: into the hole from above and the sides, what it has ground out of the bottom
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, PCBlockEntities.QUERN.get(), (quern, side) -> quern.handler(side));
     }
 }

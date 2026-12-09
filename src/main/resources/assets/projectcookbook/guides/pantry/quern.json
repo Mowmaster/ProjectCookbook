@@ -1,0 +1,230 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.pantry.quern.title"
+  },
+  "items": [
+    "projectcookbook:quern",
+    "projectcookbook:dried_herbs",
+    "projectcookbook:ground_herbs",
+    "projectcookbook:cocoa_powder"
+  ],
+  "order": 5,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.quern.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "",
+        "minecraft:stick",
+        "",
+        "minecraft:smooth_stone_slab",
+        "minecraft:smooth_stone_slab",
+        "minecraft:smooth_stone_slab",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone"
+      ],
+      "result": "projectcookbook:quern",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "state": "projectcookbook:quern",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "projectcookbook:storage_canister_sm",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        3.0,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.quern.2"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        3.0,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.5,
+        2.1
+      ],
+      "button": "right",
+      "ticks": 40
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.quern.3"
+      },
+      "ticks": 110,
+      "point": [
+        2.5,
+        3.0,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.quern.4"
+      },
+      "ticks": 190,
+      "point": [
+        2.5,
+        3.0,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 190
+    },
+    {
+      "type": "highlight",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        3,
+        2,
+        3
+      ],
+      "color": "#FFFF55",
+      "ticks": 80
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.quern.5"
+      },
+      "ticks": 160,
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 160
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.quern.6"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        2.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 100
+    },
+    {
+      "type": "item",
+      "id": "herbs",
+      "item": "projectcookbook:dried_herbs",
+      "at": [
+        1.5,
+        2.3,
+        1.5
+      ],
+      "ticks": 15,
+      "lasts": -1,
+      "scale": 0.6,
+      "spin": false
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.quern.7"
+      },
+      "ticks": 130,
+      "point": [
+        1.5,
+        2.6,
+        1.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "remove",
+      "id": "herbs"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "values": {
+    "minecraft:cocoa_beans": {
+      "result": {
+        "id": "projectcookbook:cocoa_powder"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "minecraft:sugar_cane": {
+      "result": {
+        "id": "minecraft:sugar"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "minecraft:wheat": {
+      "result": {
+        "id": "projectcookbook:flour_wheat_whole"
+      },
+      "yields": [
+        1,
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    "projectcookbook:dried_herbs": {
+      "result": {
+        "id": "projectcookbook:ground_herbs"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    }
+  }
+}

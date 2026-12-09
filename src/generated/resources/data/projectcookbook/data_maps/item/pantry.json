@@ -9,10 +9,18 @@
       "color": 16053230,
       "icon": "s"
     },
+    "projectcookbook:cocoa_powder": {
+      "color": 7029801,
+      "icon": "c"
+    },
     "projectcookbook:flour_wheat_whole": {
       "color": 15260864,
       "icon": "f",
       "kind": "bulk"
+    },
+    "projectcookbook:ground_herbs": {
+      "color": 7307066,
+      "icon": "h"
     }
   }
 }

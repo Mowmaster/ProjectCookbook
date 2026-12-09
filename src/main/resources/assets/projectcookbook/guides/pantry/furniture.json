@@ -1,0 +1,132 @@
+{
+  "title": {
+    "translate": "guide.projectcookbook.pantry.furniture.title"
+  },
+  "items": [
+    "projectcookbook:cabinet",
+    "projectcookbook:counter"
+  ],
+  "order": 4,
+  "plate": {
+    "width": 5,
+    "depth": 5,
+    "block": "minecraft:smooth_stone",
+    "alt": "minecraft:polished_andesite"
+  },
+  "steps": [
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.furniture.1"
+      },
+      "ticks": 110
+    },
+    {
+      "type": "crafting",
+      "grid": [
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "minecraft:chest",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "#minecraft:planks",
+        "#minecraft:planks"
+      ],
+      "result": "projectcookbook:cabinet",
+      "shapeless": false,
+      "ticks": 110
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:cabinet[facing=north,open=false]",
+      "ticks": 10
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "projectcookbook:counter[facing=north,open=false]",
+      "ticks": 10
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.furniture.2"
+      },
+      "ticks": 80,
+      "point": [
+        1.5,
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 80
+    },
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "projectcookbook:cabinet[facing=north,open=true]",
+      "ticks": 5
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.furniture.3"
+      },
+      "ticks": 170,
+      "point": [
+        1.5,
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 170
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.furniture.4"
+      },
+      "ticks": 140,
+      "point": [
+        1.5,
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    }
+  ]
+}

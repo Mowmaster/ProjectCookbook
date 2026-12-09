@@ -362,6 +362,21 @@ public class PCDataMapProvider extends DataMapProvider {
                 com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.BULK), false);
         pantry.add(Items.SUGAR.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xFAFAF4, "su",
                 com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.BULK), false);
+        // Ground in a quern: herbs and cocoa
+        pantry.add(com.mowmaster.projectcookbook.Registry.PCPantry.GROUND_HERBS, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0x6F7F3A, "h",
+                com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        pantry.add(com.mowmaster.projectcookbook.Registry.PCPantry.COCOA_POWDER, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0x6B4429, "c",
+                com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        // The quern: what it grinds, and how many units one gives at each quality (grain 1/4/8/16/32, herbs and spices 1/2/4/6/8)
+        var milling = builder(PCDataMaps.MILLING);
+        milling.add(Items.WHEAT.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Milling.MillingRecipe(
+                new ItemStackTemplate(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.GRAIN), false);
+        milling.add(Items.SUGAR_CANE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Milling.MillingRecipe(
+                new ItemStackTemplate(Items.SUGAR), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
+        milling.add(com.mowmaster.projectcookbook.Registry.PCPantry.DRIED_HERBS, new com.mowmaster.projectcookbook.Milling.MillingRecipe(
+                new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPantry.GROUND_HERBS.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
+        milling.add(Items.COCOA_BEANS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Milling.MillingRecipe(
+                new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPantry.COCOA_POWDER.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
         // Wild plants a knife cuts food from: block -> food, how many, days to regrow
         var wild = builder(PCDataMaps.FORAGE);
         forage(wild, Blocks.SHORT_GRASS, com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS.get(), 1, 2, 0.5F);
@@ -631,6 +646,11 @@ public class PCDataMapProvider extends DataMapProvider {
         curing.add(Items.APPLE.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_APPLE.get()), 300), false);
         curing.add(Items.SWEET_BERRIES.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_SWEET_BERRIES.get()), 240), false);
         curing.add(Items.GLOW_BERRIES.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_GLOW_BERRIES.get()), 240), false);
+        // Greens dry into herbs for the quern
+        for (var greens : List.of(com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS, com.mowmaster.projectcookbook.Registry.PCForaging.DANDELION_GREENS,
+                com.mowmaster.projectcookbook.Registry.PCForaging.FIDDLEHEADS)) {
+            curing.add(greens, CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPantry.DRIED_HERBS.get()), 180), false);
+        }
         curing.add(Items.MELON_SLICE.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_MELON.get()), 300), false);
         curing.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_APPLE, CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.CANDIED_APPLE.get()), 360), false);
         curing.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_MELON_RIND, CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.CANDIED_MELON_RIND.get()), 360), false);

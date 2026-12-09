@@ -72,6 +72,10 @@ public class PCBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Pantry.PantryStorageBlockEntity>> PANTRY_STORAGE = BLOCK_ENTITIES.register("pantry_storage",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Pantry.PantryStorageBlockEntity::new,
                     Set.of(PCPantry.STORAGE_CANISTER_SM.get(), PCPantry.STORAGE_BAG_SM.get(), PCPantry.STORAGE_BAG_LG.get())));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlockEntity>> KITCHEN_FURNITURE = BLOCK_ENTITIES.register("kitchen_furniture",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlockEntity::new, Set.of(PCPantry.CABINET.get(), PCPantry.COUNTER.get())));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Milling.QuernBlockEntity>> QUERN = BLOCK_ENTITIES.register("quern",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Milling.QuernBlockEntity::new, Set.of(PCPantry.QUERN.get())));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Pantry.SpiceRackBlockEntity>> SPICE_RACK = BLOCK_ENTITIES.register("spice_rack",
             () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Pantry.SpiceRackBlockEntity::new, Set.of(PCPantry.SPICE_RACK_SM.get(), PCPantry.SPICE_RACK_LG.get())));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Smoking.SmokerBoxBlockEntity>> SMOKER_BOX = BLOCK_ENTITIES.register("smoker_box",

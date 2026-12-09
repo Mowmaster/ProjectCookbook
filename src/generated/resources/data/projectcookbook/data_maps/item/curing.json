@@ -58,6 +58,20 @@
       "salt": false,
       "seconds": 240
     },
+    "projectcookbook:dandelion_greens": {
+      "result": {
+        "id": "projectcookbook:dried_herbs"
+      },
+      "salt": false,
+      "seconds": 180
+    },
+    "projectcookbook:fiddleheads": {
+      "result": {
+        "id": "projectcookbook:dried_herbs"
+      },
+      "salt": false,
+      "seconds": 180
+    },
     "projectcookbook:syrup_apple": {
       "result": {
         "id": "projectcookbook:candied_apple"
@@ -84,6 +98,13 @@
         "id": "projectcookbook:tarhana"
       },
       "seconds": 240
+    },
+    "projectcookbook:wild_greens": {
+      "result": {
+        "id": "projectcookbook:dried_herbs"
+      },
+      "salt": false,
+      "seconds": 180
     }
   }
 }

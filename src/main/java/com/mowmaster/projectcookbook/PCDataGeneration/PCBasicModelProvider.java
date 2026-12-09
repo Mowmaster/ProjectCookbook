@@ -295,6 +295,23 @@ public class PCBasicModelProvider extends ModelProvider {
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_CANISTER_SM.get(), "storage_canister_sm");
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM.get(), "storage_bag_sm");
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_LG.get(), "storage_bag_lg");
+        // Kitchen furniture: block/storage/<cabinet|counter>, _open with the door swung out, turned to face the placer
+        for (var furniture : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCPantry.CABINET, com.mowmaster.projectcookbook.Registry.PCPantry.COUNTER)) {
+            String name = furniture.getId().getPath();
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(furniture.get())
+                    .with(PropertyDispatch.initial(BlockStateProperties.OPEN).generate(open -> BlockModelGenerators.plainVariant(block("storage/" + name + (open ? "_open" : "")))))
+                    .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+            blockModels.registerSimpleItemModel(furniture.get(), block("storage/" + name));
+        }
+        // The quern: its base (block/quern_base) and, as top=true (never set in the world), the top and handle
+        // (block/quern_top) that Client/QuernRenderer turns; the item shows both. Ground things are flat items.
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCPantry.QUERN.get())
+                .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Milling.QuernBlock.TOP)
+                        .select(false, BlockModelGenerators.plainVariant(block("quern_base")))
+                        .select(true, BlockModelGenerators.plainVariant(block("quern_top")))));
+        itemModels.itemModelOutput.accept(com.mowmaster.projectcookbook.Registry.PCPantry.QUERN_ITEM.get(), ItemModelUtils.composite(
+                ItemModelUtils.plainModel(block("quern_base")), ItemModelUtils.plainModel(block("quern_top"))));
+        for (var milled : com.mowmaster.projectcookbook.Registry.PCPantry.millingItems()) itemModels.generateFlatItem(milled.get(), ModelTemplates.FLAT_ITEM);
         // Spice racks (block/storage/spice_rack_<sm|lg>), tinted the colour a block gave them (dyed_color on the item)
         for (var rack : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_RACK_SM, com.mowmaster.projectcookbook.Registry.PCPantry.SPICE_RACK_LG)) {
             Identifier model = block("storage/" + rack.getId().getPath());

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "top=false": {
+      "model": "projectcookbook:block/quern_base"
+    },
+    "top=true": {
+      "model": "projectcookbook:block/quern_top"
+    }
+  }
+}

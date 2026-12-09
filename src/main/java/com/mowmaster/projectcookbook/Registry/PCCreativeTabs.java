@@ -54,6 +54,7 @@ public class PCCreativeTabs {
             .withTabsBefore(FOODS.key())
             .displayItems((parameters, output) -> {
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get());
+                for (var milled : PCPantry.millingItems()) output.accept(milled.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_YEAST_PRIMITIVE.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_WATER.get());
