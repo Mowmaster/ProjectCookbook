@@ -100,6 +100,17 @@
     {
       "type": "idle",
       "ticks": 100
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.spice_racks.5"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
     }
   ]
 }

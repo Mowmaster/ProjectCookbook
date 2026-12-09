@@ -81,7 +81,7 @@ public final class Pantry {
         PantryContents contents = container.contents();
         if (contents.isEmpty()) return false;
         int taken = Math.min(heaped ? measure.scoopUnits() : measure.baseUnits(), contents.units());
-        MeasuringToolItem.setContents(tool, new PantryContents(contents.item(), taken, contents.quality()));
+        MeasuringToolItem.setContents(tool, contents.portion(taken));
         container.setContents(contents.minus(taken));
         return true;
     }

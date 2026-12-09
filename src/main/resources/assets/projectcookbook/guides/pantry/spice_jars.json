@@ -73,11 +73,11 @@
       "text": {
         "translate": "guide.projectcookbook.pantry.spice_jars.4"
       },
-      "ticks": 130
+      "ticks": 170
     },
     {
       "type": "idle",
-      "ticks": 130
+      "ticks": 170
     },
     {
       "type": "text",

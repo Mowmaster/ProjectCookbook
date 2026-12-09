@@ -43,6 +43,11 @@ public class ForagingKnifeItem extends Item implements IReadableItem {
         super(properties);
     }
 
+    /** Whether a player holds a knife (MowLib's ReadingSight condition). */
+    public static boolean isHeld(Player player) {
+        return player.getMainHandItem().getItem() instanceof ForagingKnifeItem || player.getOffhandItem().getItem() instanceof ForagingKnifeItem;
+    }
+
     /** Main-hand attack damage and speed, as the totals shown in the tooltip (a player's base is 1 damage, 4 speed). */
     public static ItemAttributeModifiers attributes(float damage, float speed) {
         return ItemAttributeModifiers.builder()

@@ -18,6 +18,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -25,11 +28,14 @@ import java.util.List;
 
 /**
  * A spice rack's jars, one per slot (RackLayout), and the colour it was given by a block (MowLib tint region 0).
- * Each jar is a kitchen container where it stands. Broken, the rack drops its jars and keeps its colour.
+ * Each jar is a kitchen container where it stands. Pipes and hoppers can feed it spices (a one-slot inbox that only
+ * takes what some jar on it has room for); the rack shares them out into its jars. Broken, the rack drops its jars
+ * (and anything still in the inbox) and keeps its colour.
  */
 public class SpiceRackBlockEntity extends BlockEntity implements ITintHolder {
     private final ItemStack[] jars;
     private int color = PantryStorageBlockEntity.WHITE;
+    private final Inbox inbox = new Inbox();
 
     public SpiceRackBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.SPICE_RACK.get(), pos, state);
@@ -70,6 +76,64 @@ public class SpiceRackBlockEntity extends BlockEntity implements ITintHolder {
         return SpiceJarItem.container(jar, this::changed);
     }
 
+    // ---- Automation: the inbox pipes and hoppers fill ----
+
+    public Inbox inbox() {
+        return inbox;
+    }
+
+    /** Whether some jar on the rack can take this. */
+    private boolean someJarTakes(ItemStack stack) {
+        for (int slot = 0; slot < jars.length; slot++) {
+            PantryContainer jar = container(slot);
+            if (jar != null && Pantry.accepts(jar, stack.getItem()) && Pantry.room(jar) > 0) return true;
+        }
+        return false;
+    }
+
+    /** One slot for pipes and hoppers to put spices in, as long as some jar on the rack has room for them. */
+    public class Inbox extends ItemStacksResourceHandler {
+        public Inbox() {
+            super(1);
+        }
+
+        @Override
+        public boolean isValid(int index, ItemResource resource) {
+            return !resource.isEmpty() && PantryIngredient.of(resource.toStack(1)) != null && someJarTakes(resource.toStack(1));
+        }
+
+        /** Pipes can't take anything back out (left-click the jars for that). */
+        @Override
+        public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            return 0;
+        }
+
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            setChanged();
+        }
+
+        /** Shares out what's waiting into the jars: those already holding it first, then empty ones. */
+        private void feed() {
+            ItemResource resource = getResource(0);
+            int amount = (int) getAmountAsLong(0);
+            if (resource.isEmpty() || amount <= 0) return;
+            ItemStack stack = resource.toStack(amount);
+            for (int pass = 0; pass < 2 && !stack.isEmpty(); pass++) {
+                for (int slot = 0; slot < jars.length && !stack.isEmpty(); slot++) {
+                    PantryContainer jar = container(slot);
+                    if (jar == null || (pass == 0) == jar.contents().isEmpty()) continue;
+                    Pantry.insertStack(jar, stack);
+                }
+            }
+            if (stack.getCount() != amount) set(0, stack.isEmpty() ? ItemResource.EMPTY : resource, stack.getCount());
+        }
+    }
+
+    public static void tick(net.minecraft.world.level.Level level, BlockPos pos, BlockState state, SpiceRackBlockEntity rack) {
+        if (!level.isClientSide() && level.getGameTime() % 10 == 0) rack.inbox.feed();
+    }
+
     public int color() {
         return color;
     }
@@ -102,6 +166,9 @@ public class SpiceRackBlockEntity extends BlockEntity implements ITintHolder {
         if (level == null || level.isClientSide()) return;
         for (ItemStack jar : jars) if (!jar.isEmpty()) Block.popResource(level, pos, jar);
         java.util.Arrays.fill(jars, ItemStack.EMPTY);
+        ItemResource waiting = inbox.getResource(0);
+        int amount = (int) inbox.getAmountAsLong(0);
+        if (!waiting.isEmpty() && amount > 0) Block.popResource(level, pos, waiting.toStack(amount));
     }
 
     private void changed() {
@@ -130,6 +197,7 @@ public class SpiceRackBlockEntity extends BlockEntity implements ITintHolder {
         for (int i = 0; i < saved.size() && i < jars.length; i++) jars[i] = saved.get(i);
         int old = color;
         color = input.getIntOr("color", PantryStorageBlockEntity.WHITE);
+        inbox.deserialize(input.childOrEmpty("inbox"));
         if (level != null && level.isClientSide() && old != color) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
@@ -138,6 +206,7 @@ public class SpiceRackBlockEntity extends BlockEntity implements ITintHolder {
         super.saveAdditional(output);
         output.store("jars", ItemStack.OPTIONAL_CODEC.listOf(), new ArrayList<>(List.of(jars)));
         output.putInt("color", color);
+        inbox.serialize(output.child("inbox"));
     }
 
     @Override

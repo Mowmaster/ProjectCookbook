@@ -95,6 +95,10 @@ public class ProjectCookbook {
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Dairy.DairyThermometerItem::isHeld);
         // So does holding a landing net (its paper reads the fish or turtle being looked at)
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Aquaculture.LandingNetItem::isHeld);
+        // So do the Preserver's Notebook, a foraging knife and a measuring spoon or cup (the container looked at)
+        ReadingSight.addCondition(com.mowmaster.projectcookbook.Preserving.PreserversNotebookItem::isHeld);
+        ReadingSight.addCondition(com.mowmaster.projectcookbook.Foraging.ForagingKnifeItem::isHeld);
+        ReadingSight.addCondition(com.mowmaster.projectcookbook.Pantry.MeasuringToolItem::isHeld);
         // Dispensers harvest hives and apiaries with their honey kind and some quality
         event.enqueueWork(com.mowmaster.projectcookbook.Apiarist.HiveDispensing::register);
 

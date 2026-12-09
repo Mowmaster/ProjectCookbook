@@ -86,5 +86,11 @@ public class PCPantry {
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
         ITEMS.register(eventBus);
+        eventBus.addListener(PCPantry::registerCapabilities);
+    }
+
+    /** Pipes and hoppers can fill the jars on a spice rack (through its inbox). */
+    private static void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, PCBlockEntities.SPICE_RACK.get(), (rack, side) -> rack.inbox());
     }
 }

@@ -45,6 +45,11 @@ public class MeasuringToolItem extends Item implements IReadableItem {
         this.scoopUnits = scoopUnits;
     }
 
+    /** Whether a player holds a measuring spoon or cup (MowLib's ReadingSight condition). */
+    public static boolean isHeld(Player player) {
+        return player.getMainHandItem().getItem() instanceof MeasuringToolItem || player.getOffhandItem().getItem() instanceof MeasuringToolItem;
+    }
+
     public int baseUnits() {
         return baseUnits;
     }
@@ -91,8 +96,16 @@ public class MeasuringToolItem extends Item implements IReadableItem {
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
         PantryContainer container = lookedAt(level, player);
-        if (container != null) return ReadingPaper.of(Pantry.readings(container));
         String key = "pantry." + PCReferences.MODID + ".";
+        if (container != null) {
+            List<Component> lines = new java.util.ArrayList<>(Pantry.readings(container));
+            // What's in the spoon or cup held
+            PantryContents held = contents(stack);
+            lines.add(held.isEmpty() ? Component.translatable(key + "tool_empty", stack.getHoverName()).withStyle(ChatFormatting.DARK_GRAY)
+                    : Component.translatable(key + (held.units() > baseUnits ? "tool_heaped" : "tool_level"), stack.getHoverName(), held.units(),
+                    held.item().get().getName(new ItemStack(held.item().get()))).withStyle(ChatFormatting.GRAY));
+            return ReadingPaper.of(lines);
+        }
         return ReadingPaper.of(List.of(
                 Component.translatable(key + "title").withStyle(ChatFormatting.BOLD),
                 Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
