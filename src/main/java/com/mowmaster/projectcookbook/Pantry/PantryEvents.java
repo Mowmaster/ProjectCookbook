@@ -28,16 +28,16 @@ public class PantryEvents {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        // An open cabinet or counter: take from the space clicked (one, or a stack sneaking) instead of breaking it
+        // An open cabinet or counter: take from the slot clicked (one, or a stack sneaking) instead of breaking it
         if (blockEntity instanceof KitchenFurnitureBlockEntity furniture
                 && level.getBlockState(pos).getOptionalValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN).orElse(false)) {
             HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
             if (!(hit instanceof BlockHitResult blockHit) || !blockHit.getBlockPos().equals(pos)) return;
-            int space = KitchenFurnitureBlock.spaceAt(level.getBlockState(pos), pos, hit.getLocation());
-            if (furniture.isEmpty(space)) return;
+            int slot = KitchenFurnitureBlock.slotAt(level.getBlockState(pos), pos, hit.getLocation());
+            if (furniture.isEmpty(slot)) return;
             event.setCanceled(true);
             if (!level.isClientSide()) {
-                ItemStack taken = furniture.take(space, player.isShiftKeyDown());
+                ItemStack taken = furniture.take(slot, player.isShiftKeyDown());
                 if (!player.getInventory().add(taken)) net.minecraft.world.level.block.Block.popResource(level, pos, taken);
                 level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS, 0.4F, 1.2F);
             }

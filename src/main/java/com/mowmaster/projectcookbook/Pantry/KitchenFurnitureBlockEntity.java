@@ -1,10 +1,17 @@
 package com.mowmaster.projectcookbook.Pantry;
 
+import com.mowmaster.mowlib.reading.IReadableBlock;
+import com.mowmaster.mowlib.reading.ReadingContext;
+import com.mowmaster.mowlib.reading.ReadingPaper;
+import com.mowmaster.projectcookbook.Cooking.CookwareItem;
+import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
 import com.mowmaster.projectcookbook.Registry.PCPantry;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -12,33 +19,39 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * What's kept in a cabinet or counter: a few spaces (a cabinet 4, two on each shelf; a counter 2), each holding a stack
- * of one thing (pans, pots, storage canisters...), or two stacks of small things side by side (measuring tools, spice
- * jars). Storage bags are too big. Which space is used is where it's clicked (KitchenFurnitureBlock.spaceAt).
+ * What's kept in a cabinet (two shelves) or counter (one): each shelf has 4 slots, left and right, front and back
+ * (slot = shelf * 4 + column * 2 + depth; depth 0 is the front), each holding a stack of one thing. Cookware, spice jars
+ * and storage canisters are big (big()): one takes the front slot of its side and the back slot behind it too, so a
+ * shelf takes 2 of them. Storage bags are too big for it. Which slot is used is where it's clicked
+ * (KitchenFurnitureBlock.slotAt). With the reading HUD, looking at a slot shows what's in it and how many.
  */
-public class KitchenFurnitureBlockEntity extends BlockEntity {
-    private final List<List<ItemStack>> spaces = new ArrayList<>();
+public class KitchenFurnitureBlockEntity extends BlockEntity implements IReadableBlock {
+    public static final int PER_SHELF = 4;
+
+    private final List<ItemStack> slots = new ArrayList<>();
 
     public KitchenFurnitureBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.KITCHEN_FURNITURE.get(), pos, state);
-        int count = state.getBlock() instanceof KitchenFurnitureBlock furniture ? furniture.style().spaces() : 2;
-        for (int i = 0; i < count; i++) spaces.add(new ArrayList<>());
+        int shelves = state.getBlock() instanceof KitchenFurnitureBlock furniture ? furniture.style().shelves() : 1;
+        for (int i = 0; i < shelves * PER_SHELF; i++) slots.add(ItemStack.EMPTY);
     }
 
-    public List<List<ItemStack>> spaces() {
-        return spaces;
+    public List<ItemStack> slots() {
+        return slots;
     }
 
-    /** Small things, two stacks of which fit in a space: measuring tools and spice jars. */
-    public static boolean pairs(ItemStack stack) {
-        return stack.getItem() instanceof MeasuringToolItem || stack.getItem() instanceof SpiceJarItem;
+    /** Big things, one to a side of a shelf (shown at the front): our cookware, spice jars, storage canisters. */
+    public static boolean big(ItemStack stack) {
+        return stack.getItem() instanceof CookwareItem || stack.getItem() instanceof SpiceJarItem || stack.getItem() instanceof PantryStorageItem;
     }
 
     /** Whether it can go in at all: anything but a storage bag. */
@@ -46,48 +59,74 @@ public class KitchenFurnitureBlockEntity extends BlockEntity {
         return !stack.isEmpty() && !stack.is(PCPantry.STORAGE_BAG_SM_ITEM.get()) && !stack.is(PCPantry.STORAGE_BAG_LG_ITEM.get());
     }
 
+    private static int front(int slot) {
+        return slot & ~1;
+    }
+
+    private boolean valid(int slot) {
+        return slot >= 0 && slot < slots.size();
+    }
+
+    /** The slot that holds what's at this slot: the front one when a big thing there fills the side. */
+    public int holder(int slot) {
+        if (!valid(slot)) return -1;
+        return big(slots.get(front(slot))) ? front(slot) : slot;
+    }
+
+    /** What's at this slot (a big thing in front counts for the slot behind it too). */
+    public ItemStack at(int slot) {
+        int holder = holder(slot);
+        return holder < 0 ? ItemStack.EMPTY : slots.get(holder);
+    }
+
     /**
-     * Puts as much of a stack as fits into this space: onto a stack of the same thing there, else into an empty space,
-     * else (small things) beside another small thing. Returns how many went in; the stack itself isn't changed.
+     * Puts as much of a stack as fits at this slot: onto a stack of the same thing there, or into it if it's empty (a big
+     * thing into the front slot of that side, if the side is empty). Returns how many went in; the stack isn't changed.
      */
-    public int insert(int index, ItemStack stack) {
-        if (!fits(stack) || index < 0 || index >= spaces.size()) return 0;
-        List<ItemStack> space = spaces.get(index);
-        int moved = 0;
-        for (ItemStack kept : space) {
-            if (ItemStack.isSameItemSameComponents(kept, stack)) {
-                moved = Math.min(stack.getCount(), kept.getMaxStackSize() - kept.getCount());
-                if (moved > 0) kept.grow(moved);
-                break;
-            }
+    public int insert(int slot, ItemStack stack) {
+        if (!fits(stack) || !valid(slot)) return 0;
+        int target = big(stack) ? front(slot) : holder(slot);
+        ItemStack kept = slots.get(target);
+        int moved;
+        if (kept.isEmpty()) {
+            // A big thing needs the whole side
+            if (big(stack) && !slots.get(target + 1).isEmpty()) return 0;
+            moved = Math.min(stack.getCount(), stack.getMaxStackSize());
+            slots.set(target, stack.copyWithCount(moved));
+        } else if (ItemStack.isSameItemSameComponents(kept, stack)) {
+            moved = Math.min(stack.getCount(), kept.getMaxStackSize() - kept.getCount());
+            if (moved <= 0) return 0;
+            kept.grow(moved);
+        } else {
+            return 0;
         }
-        if (moved == 0 && (space.isEmpty() || (space.size() == 1 && pairs(stack) && pairs(space.getFirst())))) {
-            moved = stack.getCount();
-            space.add(stack.copy());
-        }
-        if (moved > 0) changed();
+        changed();
         return moved;
     }
 
-    /** Takes from the last stack put into this space: one, or the whole stack. */
-    public ItemStack take(int index, boolean all) {
-        if (index < 0 || index >= spaces.size()) return ItemStack.EMPTY;
-        List<ItemStack> space = spaces.get(index);
-        if (space.isEmpty()) return ItemStack.EMPTY;
-        ItemStack last = space.getLast();
-        ItemStack taken = last.split(all ? last.getCount() : 1);
-        if (last.isEmpty()) space.removeLast();
+    /** Takes from what's at this slot: one, or the whole stack. */
+    public ItemStack take(int slot, boolean all) {
+        int holder = holder(slot);
+        if (holder < 0 || slots.get(holder).isEmpty()) return ItemStack.EMPTY;
+        ItemStack kept = slots.get(holder);
+        ItemStack taken = kept.split(all ? kept.getCount() : 1);
+        if (kept.isEmpty()) slots.set(holder, ItemStack.EMPTY);
         changed();
         return taken;
     }
 
-    public boolean isEmpty(int index) {
-        return index < 0 || index >= spaces.size() || spaces.get(index).isEmpty();
+    public boolean isEmpty(int slot) {
+        return at(slot).isEmpty();
     }
 
-    public boolean isEmpty() {
-        for (List<ItemStack> space : spaces) if (!space.isEmpty()) return false;
-        return true;
+    /** The reading HUD: what's in the slot looked at, and how many (nothing while the door is shut). */
+    @Override
+    public @Nullable ReadingPaper read(ReadingContext context) {
+        if (!context.state().getOptionalValue(BlockStateProperties.OPEN).orElse(false)) return null;
+        ItemStack stack = at(KitchenFurnitureBlock.slotAt(context.state(), context.pos(), context.hit().getLocation()));
+        String key = "kitchen_furniture." + PCReferences.MODID + ".";
+        if (stack.isEmpty()) return ReadingPaper.of(List.of(Component.translatable(key + "empty").withStyle(ChatFormatting.GRAY)));
+        return ReadingPaper.of(List.of(Component.translatable(key + "holds", stack.getHoverName(), stack.getCount()).withStyle(ChatFormatting.GOLD)));
     }
 
     /** Broken: everything inside drops. */
@@ -95,8 +134,8 @@ public class KitchenFurnitureBlockEntity extends BlockEntity {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
         if (level == null || level.isClientSide()) return;
-        for (List<ItemStack> space : spaces) for (ItemStack stack : space) Block.popResource(level, pos, stack);
-        for (List<ItemStack> space : spaces) space.clear();
+        for (ItemStack stack : slots) if (!stack.isEmpty()) Block.popResource(level, pos, stack);
+        slots.replaceAll(stack -> ItemStack.EMPTY);
     }
 
     private void changed() {
@@ -107,19 +146,22 @@ public class KitchenFurnitureBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        for (List<ItemStack> space : spaces) space.clear();
-        List<List<ItemStack>> saved = input.read("spaces", ItemStack.OPTIONAL_CODEC.listOf().listOf()).orElse(List.of());
-        for (int i = 0; i < saved.size() && i < spaces.size(); i++) {
-            for (ItemStack stack : saved.get(i)) if (!stack.isEmpty()) spaces.get(i).add(stack);
+        slots.replaceAll(stack -> ItemStack.EMPTY);
+        List<ItemStack> saved = input.read("slots", ItemStack.OPTIONAL_CODEC.listOf()).orElse(List.of());
+        for (int i = 0; i < saved.size() && i < slots.size(); i++) slots.set(i, saved.get(i));
+        // Saved before shelves had 4 slots: spaces of up to two stacks, left and right on each shelf
+        List<List<ItemStack>> old = input.read("spaces", ItemStack.OPTIONAL_CODEC.listOf().listOf()).orElse(List.of());
+        for (int space = 0; space < old.size(); space++) {
+            int first = (space / 2) * PER_SHELF + (space % 2) * 2;
+            List<ItemStack> stacks = old.get(space);
+            for (int i = 0; i < stacks.size() && i < 2 && first + i < slots.size(); i++) slots.set(first + i, stacks.get(i));
         }
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        List<List<ItemStack>> copy = new ArrayList<>();
-        for (List<ItemStack> space : spaces) copy.add(List.copyOf(space));
-        output.store("spaces", ItemStack.OPTIONAL_CODEC.listOf().listOf(), copy);
+        output.store("slots", ItemStack.OPTIONAL_CODEC.listOf(), List.copyOf(slots));
     }
 
     @Override

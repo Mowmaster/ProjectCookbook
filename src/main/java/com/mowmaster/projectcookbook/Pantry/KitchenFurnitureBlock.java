@@ -28,12 +28,17 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jspecify.annotations.Nullable;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Kitchen furniture with a door (KitchenFurnitureBlockEntity): a cabinet (4 spaces, two on each shelf) or a counter
- * (2 spaces, with a stone top). Right-click to open the door; while it's open, right-click a space with something to put
- * it in (a stack at a time) and left-click a space to take it out (one, or a stack sneaking: PantryEvents); right-click
- * empty-handed to close it. Its front faces the placer.
+ * Kitchen furniture with a door (KitchenFurnitureBlockEntity): a cabinet (two shelves) or a counter (one, with a stone
+ * top), 4 slots to a shelf. Right-click to open the door; while it's open, right-click a slot with something to put it
+ * in (a stack at a time) and left-click a slot to take it out (one, or a stack sneaking: PantryEvents); right-click
+ * empty-handed to close it. Open, its shape is hollow (the frame, back and shelves), so a click lands on the shelf or
+ * wall where something is kept. Its front faces the placer.
  * Two of the same placed side by side, facing the same way, join as a pair, as chests do (sneak to place one without
  * joining, or sneak-place against the side of one to join it): their doors hinge on the outside, open out from
  * between them, and open and close together. TYPE says which of a pair it is: LEFT has its partner clockwise of its
@@ -43,16 +48,16 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
     public static final EnumProperty<ChestType> TYPE = BlockStateProperties.CHEST_TYPE;
 
     public enum Style {
-        CABINET(4), COUNTER(2);
+        CABINET(2), COUNTER(1);
 
-        private final int spaces;
+        private final int shelves;
 
-        Style(int spaces) {
-            this.spaces = spaces;
+        Style(int shelves) {
+            this.shelves = shelves;
         }
 
-        public int spaces() {
-            return spaces;
+        public int shelves() {
+            return shelves;
         }
     }
 
@@ -160,18 +165,54 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
         level.playSound(null, pos, open ? SoundEvents.WOODEN_TRAPDOOR_OPEN : SoundEvents.WOODEN_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.7F, 1.1F);
     }
 
-    // ---- spaces ----
+    // ---- slots ----
 
     /**
-     * The space at a point on it (a hit location): left or right half as its model is drawn (x below or above 8
-     * pixels), and for a cabinet the lower or upper shelf (y below or above 7.75). Matches KitchenFurnitureRenderer.
+     * The slot at a point on it (a hit location), as its model is drawn (facing north, the door at z 0): left or right
+     * (x below or above 8 pixels), front or back (z below or above 8), and for a cabinet the lower or upper shelf (y
+     * below or above 7.75: the top of the shelf is the upper shelf's floor). Matches KitchenFurnitureRenderer.
      */
-    public static int spaceAt(BlockState state, BlockPos pos, Vec3 hit) {
+    public static int slotAt(BlockState state, BlockPos pos, Vec3 hit) {
         Direction facing = state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH);
         Vec3 model = RackLayout.toModel(facing, pos, hit);
         int column = model.x < 0.5 ? 0 : 1;
+        int depth = model.z < 0.5 ? 0 : 1;
         boolean cabinet = state.getBlock() instanceof KitchenFurnitureBlock furniture && furniture.style() == Style.CABINET;
-        return cabinet && model.y >= 7.75 / 16.0 ? 2 + column : column;
+        int shelf = cabinet && model.y >= 7.75 / 16.0 ? 1 : 0;
+        return shelf * KitchenFurnitureBlockEntity.PER_SHELF + column * 2 + depth;
+    }
+
+    // ---- shape: hollow while open, so clicks reach the shelves ----
+
+    private static final java.util.Map<Direction, VoxelShape> CABINET_OPEN = new java.util.EnumMap<>(Direction.class);
+    private static final java.util.Map<Direction, VoxelShape> COUNTER_OPEN = new java.util.EnumMap<>(Direction.class);
+
+    static {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            VoxelShape frame = Shapes.or(
+                    RackLayout.shape(facing, 0, 0, 0, 16, 1, 16),      // floor
+                    RackLayout.shape(facing, 0, 1, 0, 1, 16, 16),      // sides
+                    RackLayout.shape(facing, 15, 1, 0, 16, 16, 16),
+                    RackLayout.shape(facing, 1, 1, 15, 15, 16, 16));   // back
+            CABINET_OPEN.put(facing, Shapes.or(frame,
+                    RackLayout.shape(facing, 1, 15, 0, 15, 16, 15),    // top
+                    RackLayout.shape(facing, 1, 7.5, 1, 15, 8, 15)));  // shelf
+            COUNTER_OPEN.put(facing, Shapes.or(frame,
+                    RackLayout.shape(facing, 1, 11, 0, 15, 16, 15)));  // the stone top and its board
+        }
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (!state.getValue(BlockStateProperties.OPEN)) return Shapes.block();
+        Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        return (style == Style.CABINET ? CABINET_OPEN : COUNTER_OPEN).get(facing);
+    }
+
+    /** Solid to walk into, open or not. */
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return Shapes.block();
     }
 
     /** Closed: opens it. Open: puts the held stack into the space clicked (if it isn't something that goes in: closes it). */
@@ -184,7 +225,7 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
         }
         if (!KitchenFurnitureBlockEntity.fits(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide()) {
-            int moved = furniture.insert(spaceAt(state, pos, hit.getLocation()), stack);
+            int moved = furniture.insert(slotAt(state, pos, hit.getLocation()), stack);
             if (moved > 0) {
                 stack.consume(moved, player);
                 level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.5F, 1.3F);

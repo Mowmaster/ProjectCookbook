@@ -101,7 +101,7 @@
       "text": {
         "translate": "guide.projectcookbook.pantry.furniture.3"
       },
-      "ticks": 190,
+      "ticks": 200,
       "point": [
         1.5,
         1.5,
@@ -110,14 +110,14 @@
     },
     {
       "type": "idle",
-      "ticks": 190
+      "ticks": 200
     },
     {
       "type": "text",
       "text": {
         "translate": "guide.projectcookbook.pantry.furniture.4"
       },
-      "ticks": 140,
+      "ticks": 170,
       "point": [
         1.5,
         1.5,
@@ -126,7 +126,7 @@
     },
     {
       "type": "idle",
-      "ticks": 140
+      "ticks": 170
     },
     {
       "type": "show",
