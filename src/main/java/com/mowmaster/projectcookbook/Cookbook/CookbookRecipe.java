@@ -80,6 +80,18 @@ public record CookbookRecipe(CookbookCategory category, Station station, List<St
         public ItemStack icon() {
             return ingredient.items().findFirst().map(item -> new ItemStack(item, Math.min(64, count))).orElse(ItemStack.EMPTY);
         }
+
+        /** For a step taking any of several items (a tag): each in turn, a second apiece (tick: game time). */
+        public ItemStack icon(long tick) {
+            List<Holder<Item>> items = ingredient.items().toList();
+            if (items.size() <= 1) return icon();
+            return new ItemStack(items.get((int) ((tick / 20) % items.size())), Math.min(64, count));
+        }
+
+        /** Whether it takes any of several items (a tag, or a list). */
+        public boolean substitutes() {
+            return ingredient.items().limit(2).count() > 1;
+        }
     }
 
     public static final Codec<CookbookRecipe> CODEC = RecordCodecBuilder.create(instance -> instance.group(

@@ -355,11 +355,12 @@ public final class CookbookBook {
             CookbookRecipe.Step step = open.steps().get(i);
             int sy = RIGHT_ROWS_TOP + i * ROW_H;
             if (sy + ROW_H > CONTENT_BOTTOM) break;
-            ItemStack icon = step.icon();
+            // A step taking any of several items (a tag) shows each in turn, "or similar"
+            ItemStack icon = step.icon(tick());
             Item link = linkOf(step);
             if (link != null && hover instanceof Link hit && hit.dish() == link) graphics.fill(RIGHT_X, sy, RIGHT_X + PAGE_W, sy + ROW_H, HOVER);
             graphics.item(icon, RIGHT_X + 2, sy + 1);
-            Component label = Component.translatable(KEY + "step", step.count(), icon.getHoverName());
+            Component label = Component.translatable(KEY + (step.substitutes() ? "step_any" : "step"), step.count(), icon.getHoverName());
             if (!step.key()) label = Component.translatable(KEY + "optional", label);
             graphics.text(font, clip(font, label, PAGE_W - 34), RIGHT_X + 21, sy + 5, link != null ? LINK : step.key() ? INK : FADED, false);
             if (player != null && carried(player, step) >= step.count()) graphics.text(font, "✔", RIGHT_X + PAGE_W - 9, sy + 5, HAVE, false);
@@ -397,8 +398,8 @@ public final class CookbookBook {
         String station = open.station().getSerializedName();
         steps.add(new MethodStep(stationIcon(open.station()), Component.translatable(KEY + "method.ready." + station)));
         for (CookbookRecipe.Step step : open.steps()) {
-            ItemStack icon = step.icon();
-            Component text = Component.translatable(KEY + "method.add", step.count(), icon.getHoverName());
+            ItemStack icon = step.icon(tick());
+            Component text = Component.translatable(KEY + (step.substitutes() ? "method.add_any" : "method.add"), step.count(), icon.getHoverName());
             if (!step.key()) text = Component.translatable(KEY + "optional", text);
             steps.add(new MethodStep(icon, text));
         }
@@ -468,6 +469,12 @@ public final class CookbookBook {
         boolean isChosen = chosen != null && chosen.equals(BuiltInRegistries.ITEM.getKey(dish));
         Component choose = Component.translatable(KEY + (isChosen ? "chosen" : "choose"));
         graphics.text(font, choose, RIGHT_X + PAGE_W - 3 - font.width(choose), FOOTER_Y + 1, isChosen ? CHOSEN : hover instanceof Choose ? LINK : INK, false);
+    }
+
+    /** Game time, for icons that cycle (0 with no level). */
+    private static long tick() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return minecraft.level != null ? minecraft.level.getGameTime() : 0;
     }
 
     /** How many of a step's ingredient the player carries. */

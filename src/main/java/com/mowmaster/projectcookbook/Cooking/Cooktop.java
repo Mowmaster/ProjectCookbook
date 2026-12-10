@@ -178,8 +178,10 @@ public class Cooktop {
         return guide;
     }
 
+    /** Follows a recipe (or stops); a pot not yet done looks again at what it's cooking (only that dish, or goo). */
     public void setGuide(@Nullable Identifier guide) {
         this.guide = guide;
+        if (isPot() && potServings == 0 && (potResult == null || potProgress < potCookTicks)) rematchPot();
     }
 
     /** Whether a recipe cooked at this station can be followed in this cookware (a pot's recipes fit a stock pot too). */
@@ -785,24 +787,44 @@ public class Cooktop {
     }
 
     /**
-     * Finds the cookbook recipe the pot holds now: everything in it is one of the recipe's ingredients, it has at least
-     * as many of each key ingredient as the recipe asks, and enough of the recipe's liquid (and no other). Of those that
-     * fit, the one with the most key ingredients. A stock pot recipe needs a stock pot; a pot recipe cooks in either.
+     * Finds what the pot is cooking now.
+     * Following a cookbook recipe (guide): only that dish, if the pot holds it (as below); anything else in it cooks into
+     * food goo (isGoo), and the goo's timer starts over whenever the pot's contents change, so it only comes out of a pot
+     * left alone that way.
+     * Otherwise the cookbook recipe the pot holds: everything in it is one of the recipe's ingredients, it has at least as
+     * many of each key ingredient as the recipe asks, and enough of the recipe's liquid (and no other). Of those that fit,
+     * the one with the most key ingredients, then the one asking for the most of them (12 apple slices: jelly, not the 8
+     * of apples in syrup). A stock pot recipe needs a stock pot; a pot recipe cooks in either.
      */
     private void rematchPot() {
         CookwareType type = type();
         List<ItemStack> items = potIngredients.stream().map(ItemStackTemplate::create).toList();
         ItemStackTemplate result = null;
         com.mowmaster.projectcookbook.Cookbook.CookbookRecipe best = null;
-        int bestKeys = -1;
-        if (type != null && type.isPot() && !items.isEmpty()) {
+        var guided = guide != null ? com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.of(guide) : null;
+        if (guided != null && guided.inPot() && type != null && type.isPot()) {
+            if (!items.isEmpty()) {
+                best = guided;
+                boolean fits = guided.station() != com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.STOCK_POT || type == CookwareType.STOCK_POT;
+                result = fits && potMatches(guided, items, false) ? new ItemStackTemplate(BuiltInRegistries.ITEM.getValue(guide)) : new ItemStackTemplate(PCCooking.FOOD_GOO.get());
+            }
+        } else if (type != null && type.isPot() && !items.isEmpty()) {
+            int bestKeys = -1;
+            int bestAmount = -1;
             for (var entry : potRecipes()) {
                 var recipe = entry.getValue();
                 if (recipe.station() == com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.STOCK_POT && type != CookwareType.STOCK_POT) continue;
-                if (!potMatches(recipe, items)) continue;
-                int keys = (int) recipe.steps().stream().filter(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step::key).count();
-                if (keys > bestKeys) {
+                if (!potMatches(recipe, items, true)) continue;
+                int keys = 0;
+                int amount = 0;
+                for (var step : recipe.steps()) {
+                    if (!step.key()) continue;
+                    keys++;
+                    amount += step.count();
+                }
+                if (keys > bestKeys || (keys == bestKeys && amount > bestAmount)) {
                     bestKeys = keys;
+                    bestAmount = amount;
                     best = recipe;
                     result = new ItemStackTemplate(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
                 }
@@ -815,15 +837,44 @@ public class Cooktop {
             potBatch = 1;
             return;
         }
-        if (potResult == null || !potResult.equals(result)) potProgress = 0;
+        if (potResult == null || !potResult.equals(result) || isGoo(result)) potProgress = 0;
         potResult = result;
         potCookTicks = Math.max(1, Math.round(best.ticks() * CookTime.average(items)));
-        potBatch = Math.max(1, (int) Math.floor(potScale(best, items)));
+        potBatch = isGoo(result) ? 1 : Math.max(1, (int) Math.floor(potScale(best, items)));
         potServings = 0;
     }
 
-    private boolean potMatches(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe recipe, List<ItemStack> items) {
-        for (ItemStack item : items) if (!recipe.uses(item)) return false;
+    private static boolean isGoo(@Nullable ItemStackTemplate result) {
+        return result != null && result.item().value() == PCCooking.FOOD_GOO.get();
+    }
+
+    /**
+     * Food goo, served: the poorest quality, and only what its ingredients would have fed, shared out between the
+     * servings, with none of their effects.
+     */
+    private ItemStack goo(int servings) {
+        int nutrition = 0;
+        float saturation = 0;
+        for (ItemStackTemplate ingredient : potIngredients) {
+            var food = ingredient.create().get(DataComponents.FOOD);
+            if (food == null) continue;
+            nutrition += food.nutrition();
+            saturation += food.saturation();
+        }
+        int share = Math.max(1, servings);
+        ItemStack goo = new ItemStack(PCCooking.FOOD_GOO.get());
+        goo.set(DataComponents.FOOD, new net.minecraft.world.food.FoodProperties(Math.max(1, Math.round((float) nutrition / share)), saturation / share, false));
+        return QualityHelper.withLevel(goo, 0);
+    }
+
+    /**
+     * Whether the pot holds the recipe: at least as many of each key ingredient as it asks (a tagged step counts every
+     * item in the tag: two "any fruit" filled by three different fruits), and enough of its liquid (and no other). strict:
+     * nothing else may be in it (how a pot not following a recipe tells dishes apart); following a recipe, extras are
+     * the cook's own touch and go into the dish (potStrength).
+     */
+    private boolean potMatches(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe recipe, List<ItemStack> items, boolean strict) {
+        if (strict) for (ItemStack item : items) if (!recipe.uses(item)) return false;
         for (var step : recipe.steps()) {
             if (step.key() && count(step, items) < step.count()) return false;
         }
@@ -859,6 +910,11 @@ public class Cooktop {
 
     /** The servings the pot makes: the recipe's, times how many times the recipe it holds. */
     private int recipeServings() {
+        // Goo: the followed recipe's servings
+        if (isGoo(potResult)) {
+            var guided = guide != null ? com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.of(guide) : null;
+            return guided != null ? guided.servings() : 1;
+        }
         var recipe = potRecipe();
         if (recipe == null) return 1;
         List<ItemStack> items = potIngredients.stream().map(ItemStackTemplate::create).toList();
@@ -875,11 +931,18 @@ public class Cooktop {
         if (recipe == null) return strength;
         List<ItemStack> items = potIngredients.stream().map(ItemStackTemplate::create).toList();
         float scale = potScale(recipe, items);
-        for (var step : recipe.steps()) {
-            if (!step.key()) continue;
-            ItemStack icon = step.icon();
-            if (icon.isEmpty()) continue;
-            strength.merge(BuiltInRegistries.ITEM.getKey(icon.getItem()), (float) count(step, items) / step.count() / scale, Float::sum);
+        // Each item in the pot, by kind: a key step's items against what the step asks (tagged steps by each item they
+        // were filled with: three fruits for two, each a share); extras (optional steps and the cook's own touches)
+        // against one apiece
+        for (ItemStack item : items) {
+            float asked = 1.0F;
+            for (var step : recipe.steps()) {
+                if (step.key() && step.ingredient().test(item)) {
+                    asked = step.count();
+                    break;
+                }
+            }
+            strength.merge(BuiltInRegistries.ITEM.getKey(item.getItem()), 1.0F / asked / scale, Float::sum);
         }
         return strength;
     }
@@ -916,8 +979,16 @@ public class Cooktop {
             int sum = 0;
             for (ItemStackTemplate ingredient : potIngredients) sum += QualityHelper.getLevel(ingredient.create());
             int average = potIngredients.isEmpty() ? 0 : Math.round((float) sum / potIngredients.size());
-            served = cooked(potResult.create(), average, doneness, level, warmth());
-            com.mowmaster.projectcookbook.Cookbook.DishStrength.apply(served, potStrength());
+            if (isGoo(potResult)) {
+                // Goo: no doneness bonus, no strength, the poorest quality (but still warm from the pot)
+                served = goo(recipeServings());
+                Freshness.markCooked(served);
+                Freshness.update(served, level);
+                Freshness.scaleWarmth(served, level, warmth());
+            } else {
+                served = cooked(potResult.create(), average, doneness, level, warmth());
+                com.mowmaster.projectcookbook.Cookbook.DishStrength.apply(served, potStrength());
+            }
             potServings--;
         }
         if (potServings <= 0) clearContents();

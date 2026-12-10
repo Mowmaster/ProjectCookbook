@@ -184,6 +184,13 @@ public class PCCooking {
             properties -> properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).build(),
                     Consumables.defaultFood().onConsume(QualityScaledEffects.saturationOnly()).build()));
 
+    /**
+     * What a pot following a cookbook recipe makes when the recipe isn't kept to: the poorest quality, feeding only what
+     * went in (set on each serving), with no effects.
+     */
+    public static final DeferredItem<Item> FOOD_GOO = ITEMS.registerSimpleItem("food_goo",
+            properties -> properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build()));
+
     public static final FoodProperties FRIED_EGG_FOOD = new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build();
     public static final DeferredItem<Item> FRIED_EGG = ITEMS.registerSimpleItem("fried_egg",
             properties -> properties.food(FRIED_EGG_FOOD, Consumables.defaultFood().onConsume(QualityScaledEffects.saturationOnly()).build()));
