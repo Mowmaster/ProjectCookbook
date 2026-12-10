@@ -24,7 +24,7 @@ import java.util.List;
  * (CookbookScreen), so they look the same. Everything is in "book pixels": (0, 0) is the top-left of the bookmarks and
  * the book is WIDTH x TOTAL_HEIGHT; callers move and scale the drawing.
  *
- *   [meat][fish][soups]...                    a bookmark per category, along the top
+ *   [all][meat][fish]...                      "All Recipes", then a bookmark per category, along the top
  *   +------------------+------------------+
  *   | the bookmark's   | the open recipe:  |    left: the recipes under the bookmark, a page at a time
  *   | recipes          | where it's cooked,|    right: the dish, its station and servings, and its ingredients (those
@@ -50,8 +50,8 @@ public final class CookbookBook {
     private static final int RIGHT_X = WIDTH - 10 - PAGE_W;
     private static final int FOOTER_Y = PAGE_BOTTOM - 12;
 
-    private static final int TAB_W = 26;
-    private static final int TAB_GAP = 3;
+    private static final int TAB_W = 24;
+    private static final int TAB_GAP = 2;
     private static final int TABS_X = 12;
 
     private static final int LIST_TOP = PAGE_TOP + 14;
@@ -74,7 +74,8 @@ public final class CookbookBook {
     private static final String KEY = "cookbook." + PCReferences.MODID + ".";
 
     // ---- what's open ----
-    private static CookbookCategory category = CookbookCategory.MEAT;
+    /** The bookmark open: a category, or null for All Recipes (the first bookmark). */
+    private static @Nullable CookbookCategory category = null;
     private static int listPage = 0;
     private static @Nullable Item recipe;
     private static final Deque<Item> history = new ArrayDeque<>();
@@ -86,7 +87,7 @@ public final class CookbookBook {
 
     /** The page keys, or scrolling: the recipe list's page. */
     public static void turn(int direction) {
-        int pages = pages(CookbookRecipe.dishes(category).size());
+        int pages = pages(dishes().size());
         listPage = Math.floorMod(listPage + direction, pages);
     }
 
@@ -97,7 +98,7 @@ public final class CookbookBook {
     // ---- what a click hits ----
 
     public sealed interface Hit permits Tab, Row, Prev, Next, Link, Back, Choose {}
-    public record Tab(CookbookCategory category) implements Hit {}
+    public record Tab(@Nullable CookbookCategory category) implements Hit {}
     public record Row(Item dish) implements Hit {}
     public record Prev() implements Hit {}
     public record Next() implements Hit {}
@@ -107,12 +108,12 @@ public final class CookbookBook {
 
     /** What's at this point (book pixels), or null. */
     public static @Nullable Hit hit(Font font, double x, double y) {
-        CookbookCategory[] categories = CookbookCategory.values();
-        for (int i = 0; i < categories.length; i++) {
+        List<@Nullable CookbookCategory> tabs = tabs();
+        for (int i = 0; i < tabs.size(); i++) {
             int tx = TABS_X + i * (TAB_W + TAB_GAP);
-            if (x >= tx && x < tx + TAB_W && y >= 0 && y < TABS_H) return new Tab(categories[i]);
+            if (x >= tx && x < tx + TAB_W && y >= 0 && y < TABS_H) return new Tab(tabs.get(i));
         }
-        List<Item> dishes = CookbookRecipe.dishes(category);
+        List<Item> dishes = dishes();
         int first = listPage * ROWS;
         for (int i = 0; i < ROWS && first + i < dishes.size(); i++) {
             int ry = LIST_TOP + i * ROW_H;
@@ -182,23 +183,43 @@ public final class CookbookBook {
         graphics.fill(x + 1, y + 1, x + w - 1, y + h - 1, PAPER);
     }
 
+    /** The bookmarks in order: All Recipes (null), then each category. */
+    private static List<@Nullable CookbookCategory> tabs() {
+        List<@Nullable CookbookCategory> tabs = new java.util.ArrayList<>();
+        tabs.add(null);
+        tabs.addAll(List.of(CookbookCategory.values()));
+        return tabs;
+    }
+
+    private static ItemStack tabIcon(@Nullable CookbookCategory tab) {
+        return tab == null ? new ItemStack(com.mowmaster.projectcookbook.Registry.PCCooking.COOKBOOK.get()) : tab.icon();
+    }
+
+    private static Component tabTitle(@Nullable CookbookCategory tab) {
+        return tab == null ? Component.translatable(KEY + "all") : tab.title();
+    }
+
+    private static List<Item> dishes() {
+        return category == null ? CookbookRecipe.allDishes() : CookbookRecipe.dishes(category);
+    }
+
     private static void drawTabs(GuiGraphicsExtractor graphics) {
-        CookbookCategory[] categories = CookbookCategory.values();
-        for (int i = 0; i < categories.length; i++) {
-            boolean on = categories[i] == category;
+        List<@Nullable CookbookCategory> tabs = tabs();
+        for (int i = 0; i < tabs.size(); i++) {
+            boolean on = tabs.get(i) == category;
             int x = TABS_X + i * (TAB_W + TAB_GAP);
             int top = on ? 0 : 3;
             graphics.fill(x, top, x + TAB_W, COVER_TOP + 2, COVER_EDGE);
             graphics.fill(x + 1, top + 1, x + TAB_W - 1, COVER_TOP + 2, on ? TAB_ON : TAB_OFF);
-            graphics.item(categories[i].icon(), x + (TAB_W - 16) / 2, top + 3);
+            graphics.item(tabIcon(tabs.get(i)), x + (TAB_W - 16) / 2, top + 3);
         }
     }
 
     private static void drawList(GuiGraphicsExtractor graphics, Font font, @Nullable Hit hover) {
-        List<Item> dishes = CookbookRecipe.dishes(category);
+        List<Item> dishes = dishes();
         int pages = pages(dishes.size());
         if (listPage >= pages) listPage = pages - 1;
-        centred(graphics, font, category.title(), LEFT_X + PAGE_W / 2, PAGE_TOP + 2, INK);
+        centred(graphics, font, tabTitle(category), LEFT_X + PAGE_W / 2, PAGE_TOP + 2, INK);
         if (dishes.isEmpty()) {
             graphics.textWithWordWrap(font, Component.translatable(KEY + "none"), LEFT_X + 4, LIST_TOP + 4, PAGE_W - 8, FADED, false);
         }

@@ -16,13 +16,13 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
  * The cookbook drawn at the side of the screen while held in either hand (main hand first), so you can read a recipe
- * while you cook: the middle of the right edge (the reading HUD has the left), at SCALE. Hidden while the cookbook screen is open.
+ * while you cook. Where and how big: client config (cookbookAnchor, cookbookX/Y, cookbookScale; by default the middle of
+ * the right edge, the reading HUD having the left, at 90%), placed with MowLib's HudAnchor. Hidden while the cookbook
+ * screen is open.
  */
 @EventBusSubscriber(modid = PCReferences.MODID, value = Dist.CLIENT)
 public final class CookbookHud {
     private CookbookHud() {}
-
-    private static final float SCALE = 0.45F;
 
     @SubscribeEvent
     public static void registerLayer(RegisterGuiLayersEvent event) {
@@ -35,13 +35,15 @@ public final class CookbookHud {
         if (player == null || minecraft.gui.screen() instanceof CookbookScreen) return;
         ItemStack book = player.getMainHandItem().getItem() instanceof CookbookItem ? player.getMainHandItem() : player.getOffhandItem();
         if (!(book.getItem() instanceof CookbookItem)) return;
-        int width = Math.round(CookbookBook.WIDTH * SCALE);
-        int height = Math.round(CookbookBook.TOTAL_HEIGHT * SCALE);
-        int x = HudAnchor.keepOnScreen(HudAnchor.MIDDLE_RIGHT.x(graphics.guiWidth(), width), width, graphics.guiWidth());
-        int y = HudAnchor.keepOnScreen(HudAnchor.MIDDLE_RIGHT.y(graphics.guiHeight(), height), height, graphics.guiHeight());
+        float scale = com.mowmaster.projectcookbook.Config.COOKBOOK_SCALE.get() / 100.0F;
+        HudAnchor anchor = com.mowmaster.projectcookbook.Config.COOKBOOK_ANCHOR.get();
+        int width = Math.round(CookbookBook.WIDTH * scale);
+        int height = Math.round(CookbookBook.TOTAL_HEIGHT * scale);
+        int x = HudAnchor.keepOnScreen(anchor.x(graphics.guiWidth(), width) + com.mowmaster.projectcookbook.Config.COOKBOOK_X.get(), width, graphics.guiWidth());
+        int y = HudAnchor.keepOnScreen(anchor.y(graphics.guiHeight(), height) + com.mowmaster.projectcookbook.Config.COOKBOOK_Y.get(), height, graphics.guiHeight());
         graphics.pose().pushMatrix();
         graphics.pose().translate(x, y);
-        graphics.pose().scale(SCALE, SCALE);
+        graphics.pose().scale(scale, scale);
         CookbookBook.draw(graphics, minecraft.font, -1, -1, CookbookItem.selected(book));
         graphics.pose().popMatrix();
     }

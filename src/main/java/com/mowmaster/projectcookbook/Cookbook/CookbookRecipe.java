@@ -97,9 +97,18 @@ public record CookbookRecipe(CookbookCategory category, Station station, List<St
 
     /** The dishes with recipes under a bookmark that a cook knows, by name. */
     public static List<Item> dishes(CookbookCategory category) {
+        return dishes(recipe -> recipe.category() == category);
+    }
+
+    /** Every dish with a recipe a cook knows, by name (the All Recipes bookmark). */
+    public static List<Item> allDishes() {
+        return dishes(recipe -> true);
+    }
+
+    private static List<Item> dishes(java.util.function.Predicate<CookbookRecipe> filter) {
         List<Item> dishes = new ArrayList<>();
         for (Map.Entry<net.minecraft.resources.ResourceKey<Item>, CookbookRecipe> entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.COOKBOOK).entrySet()) {
-            if (entry.getValue().category() == category && entry.getValue().known()) dishes.add(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
+            if (filter.test(entry.getValue()) && entry.getValue().known()) dishes.add(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
         }
         dishes.sort(Comparator.comparing(item -> new ItemStack(item).getHoverName().getString()));
         return dishes;

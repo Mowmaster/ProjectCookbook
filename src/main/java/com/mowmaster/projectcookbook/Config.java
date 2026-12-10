@@ -41,6 +41,20 @@ public class Config {
             .comment("Which side of the crosshair the fishing minigame's bars are drawn: LEFT or RIGHT")
             .defineEnum("fishingHudSide", HudSide.RIGHT);
 
+    // The cookbook drawn at the side of the screen while held (Client/CookbookHud)
+    public static final ModConfigSpec.EnumValue<com.mowmaster.mowlib.client.HudAnchor> COOKBOOK_ANCHOR = BUILDER
+            .comment("Where on the screen the held cookbook is drawn")
+            .defineEnum("cookbookAnchor", com.mowmaster.mowlib.client.HudAnchor.MIDDLE_RIGHT);
+    public static final ModConfigSpec.IntValue COOKBOOK_X = BUILDER
+            .comment("Moves the held cookbook right (negative: left), in GUI pixels")
+            .defineInRange("cookbookX", 0, -2000, 2000);
+    public static final ModConfigSpec.IntValue COOKBOOK_Y = BUILDER
+            .comment("Moves the held cookbook down (negative: up), in GUI pixels")
+            .defineInRange("cookbookY", 0, -2000, 2000);
+    public static final ModConfigSpec.IntValue COOKBOOK_SCALE = BUILDER
+            .comment("The held cookbook's size, in percent of the opened book's")
+            .defineInRange("cookbookScale", 90, 20, 200);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {
