@@ -72,6 +72,9 @@ public class CookbookScreen extends Screen {
             boolean already = dish.equals(CookbookItem.selected(book()));
             ClientPacketDistributor.sendToServer(new CookbookItem.Select(hand == InteractionHand.OFF_HAND, already ? Optional.empty() : Optional.of(dish)));
         }
+        if (hit instanceof CookbookBook.Find find) {
+            ClientPacketDistributor.sendToServer(new com.mowmaster.projectcookbook.Cookbook.CookbookLocate.Locate(BuiltInRegistries.ITEM.getKey(find.dish())));
+        }
         CookbookBook.apply(hit);
         minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, 1.0F));
         return true;

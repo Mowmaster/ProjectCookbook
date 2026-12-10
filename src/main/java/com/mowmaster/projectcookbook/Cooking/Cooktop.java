@@ -64,7 +64,8 @@ public class Cooktop {
     /** Carried cookware cools this many times slower (it's out of the draught of the kitchen... and it's a game). */
     private static final int CARRIED_RETENTION = 2;
 
-    public static final Codec<Cooktop> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    /** Everything but the recipe followed (a record codec takes at most 16 fields; CODEC adds it alongside, flat). */
+    private static final com.mojang.serialization.MapCodec<Cooktop> CORE = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ItemStackTemplate.CODEC.optionalFieldOf("cookware").forGetter(c -> Optional.ofNullable(c.cookwareItem)),
             Direction.CODEC.optionalFieldOf("handle", Direction.EAST).forGetter(c -> c.handle),
             CookingSlot.CODEC.listOf().optionalFieldOf("pan", List.of()).forGetter(c -> List.copyOf(c.pan)),
@@ -82,6 +83,14 @@ public class Cooktop {
             Codec.BOOL.optionalFieldOf("batch_seasoned", false).forGetter(c -> c.batchSeasoned),
             BrewAddition.CODEC.listOf().optionalFieldOf("brew_additions", List.of()).forGetter(c -> List.copyOf(c.brewAdditions))
     ).apply(instance, Cooktop::new));
+
+    public static final Codec<Cooktop> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            CORE.forGetter(c -> c),
+            Identifier.CODEC.optionalFieldOf("guide").forGetter(c -> Optional.ofNullable(c.guide))
+    ).apply(instance, (cooktop, guide) -> {
+        cooktop.guide = guide.orElse(null);
+        return cooktop;
+    }));
 
     /** Chance stuck food doesn't come out on a try (it comes loose for the next one). */
     private static final float STUCK_HOLD = 0.5F;
@@ -110,6 +119,8 @@ public class Cooktop {
     private boolean batchSeasoned;
     /** Hops and spices in a pot of wort, and when they went in. */
     private final List<BrewAddition> brewAdditions = new ArrayList<>();
+    /** The cookbook recipe being followed here (the dish's id), or null: set with a cookbook, kept until changed. */
+    private @Nullable Identifier guide;
 
     public Cooktop() {
         this(Optional.empty(), Direction.EAST, List.of(), List.of(), Optional.empty(), 0, Optional.empty(), 0.0F, 0, 0, 1, 0.0F, 0, -1L, false, List.of());
@@ -158,6 +169,60 @@ public class Cooktop {
         batchSeasoned = other.batchSeasoned;
         brewAdditions.clear();
         brewAdditions.addAll(other.brewAdditions);
+        guide = other.guide;
+    }
+
+    // ---- Following a cookbook recipe ----
+
+    public @Nullable Identifier guide() {
+        return guide;
+    }
+
+    public void setGuide(@Nullable Identifier guide) {
+        this.guide = guide;
+    }
+
+    /** Whether a recipe cooked at this station can be followed in this cookware (a pot's recipes fit a stock pot too). */
+    public boolean suits(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station station) {
+        CookwareType type = type();
+        if (type == null) return false;
+        return switch (station) {
+            case SKILLET -> type == CookwareType.PAN;
+            case POT -> type.isPot();
+            case STOCK_POT -> type == CookwareType.STOCK_POT;
+            default -> false;
+        };
+    }
+
+    /**
+     * The next key ingredient the followed recipe wants that isn't in yet (as many as are still wanted), or empty: no
+     * recipe followed, or everything's in. What's in the pan or pot counts toward the steps in order.
+     */
+    public ItemStack nextIngredient() {
+        if (guide == null) return ItemStack.EMPTY;
+        com.mowmaster.projectcookbook.Cookbook.CookbookRecipe recipe = com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.of(guide);
+        if (recipe == null) return ItemStack.EMPTY;
+        List<ItemStack> inside = new ArrayList<>();
+        for (CookingSlot slot : pan) inside.add(slot.input().create());
+        for (ItemStackTemplate ingredient : potIngredients) inside.add(ingredient.create());
+        // Done cooking (or serving): nothing more to add
+        if (potResult != null && potServings > 0) return ItemStack.EMPTY;
+        for (var step : recipe.steps()) {
+            if (!step.key()) continue;
+            int wanted = step.count();
+            for (int i = 0; i < inside.size() && wanted > 0; i++) {
+                if (step.ingredient().test(inside.get(i))) {
+                    inside.remove(i--);
+                    wanted--;
+                }
+            }
+            if (wanted > 0) {
+                ItemStack icon = step.icon();
+                if (!icon.isEmpty()) icon.setCount(Math.min(64, wanted));
+                return icon;
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     // ---- Reading ----
@@ -275,6 +340,7 @@ public class Cooktop {
         }
         ItemStack plain = item.copyWithCount(1);
         plain.remove(PCDataComponents.COOKTOP.get());
+        if (carried == null) guide = null;
         cookwareItem = ItemStackTemplate.fromNonEmptyStack(plain, 1);
         this.handle = handle.getAxis().isHorizontal() ? handle : Direction.EAST;
         pickedUpAt = -1L;
@@ -297,6 +363,7 @@ public class Cooktop {
         heatedTicks = 0;
         pickedUpAt = -1L;
         batchSeasoned = false;
+        guide = null;
         return item;
     }
 

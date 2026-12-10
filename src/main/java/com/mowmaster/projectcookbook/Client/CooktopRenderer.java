@@ -53,6 +53,10 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
         public net.minecraft.network.chat.@Nullable Component progress;
         public float progressHeight;
         public float foodHeight;
+        /** The next ingredient the cookbook recipe followed here wants, floating over the cookware (empty if none). */
+        public final ItemStackRenderState guide = new ItemStackRenderState();
+        public float guideBob;
+        public float guideSpin;
         /** Turn around the vertical axis so the model's handle (+X) points the stored way. */
         public float rotation;
 
@@ -91,7 +95,17 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
         for (ItemStackRenderState food : state.food) food.clear();
         state.foodCount = 0;
         state.progress = null;
+        state.guide.clear();
         if (!holder.cooktopUsable() || cooktop.cookwareItem() == null || state.type == null) return;
+
+        // The next ingredient a followed cookbook recipe wants, turning and bobbing over the cookware
+        ItemStack next = cooktop.nextIngredient();
+        if (!next.isEmpty()) {
+            itemModelResolver.updateForTopItem(state.guide, next, ItemDisplayContext.GROUND, holder.getLevel(), null, seed);
+            float time = (holder.getLevel() != null ? holder.getLevel().getGameTime() : 0) + partialTick;
+            state.guideBob = (float) Math.sin(time / 10.0F) * 0.05F;
+            state.guideSpin = (time * 3.0F) % 360.0F;
+        }
 
         float ratio = cooktop.displayRatio();
         if (ratio >= 0 && cameraPosition.distanceToSqr(Vec3.atCenterOf(holder.getBlockPos())) < PROGRESS_DISTANCE * PROGRESS_DISTANCE) {
@@ -132,6 +146,14 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         if (state.cookware.isEmpty()) return;
+        if (!state.guide.isEmpty()) {
+            poseStack.pushPose();
+            poseStack.translate(0.5F, 1.55F + state.guideBob, 0.5F);
+            poseStack.rotateDegrees(Axis.YP, state.guideSpin);
+            poseStack.scale(0.8F, 0.8F, 0.8F);
+            state.guide.submit(poseStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+            poseStack.popPose();
+        }
         // A name-tag style label facing the camera, hidden behind walls
         if (state.progress != null) {
             collector.submitNameTag(poseStack, new Vec3(0.5, state.progressHeight, 0.5), 0, state.progress, false, LightCoordsUtil.FULL_BRIGHT, camera);

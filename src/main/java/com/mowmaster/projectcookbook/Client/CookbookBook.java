@@ -34,7 +34,8 @@ import java.util.List;
  *   The list: the bookmark's dishes as icons over both pages (hover one for its name), a spread at a time.
  *   A recipe, first spread: the finished dish and what eating it does (its tooltip) on the left; its ingredients on
  *     the right (those you carry ticked, those with their own recipe a link). Later spreads: its steps, in order, left
- *     page then right. Footer: Back (to the recipe followed here from, or the list), the page arrows, "Cook this".
+ *     page then right. Footer: Back (to the recipe followed here from, or the list), "Find" (outlines nearby containers
+ *     holding its ingredients), the page arrows, "Cook this" (choose it, then right-click cookware with the book).
  *
  * What's open (bookmark, list spread, recipe and its spread, the recipes followed to get there) is kept here, so the
  * side view shows whatever was last opened in the screen.
@@ -148,7 +149,7 @@ public final class CookbookBook {
 
     // ---- what a click hits ----
 
-    public sealed interface Hit permits Tab, Entry, Prev, Next, Link, Back, Choose {}
+    public sealed interface Hit permits Tab, Entry, Prev, Next, Link, Back, Choose, Find {}
     public record Tab(@Nullable CookbookCategory category) implements Hit {}
     public record Entry(Item dish) implements Hit {}
     public record Prev() implements Hit {}
@@ -156,6 +157,8 @@ public final class CookbookBook {
     public record Link(Item dish) implements Hit {}
     public record Back() implements Hit {}
     public record Choose(Item dish) implements Hit {}
+    /** "Find": outline the containers nearby holding its ingredients (the screen asks the server). */
+    public record Find(Item dish) implements Hit {}
 
     /** What's at this point (book pixels), or null. */
     public static @Nullable Hit hit(Font font, double x, double y) {
@@ -171,6 +174,7 @@ public final class CookbookBook {
                 return null;
             }
             if (x >= LEFT_X && x < LEFT_X + 40) return new Back();
+            if (recipeSpread == 0 && x >= LEFT_X + PAGE_W - 40 && x < LEFT_X + PAGE_W) return new Find(recipe);
             if (recipeSpread > 0 && x >= LEFT_X + PAGE_W - 12 && x < LEFT_X + PAGE_W) return new Prev();
             if (recipeSpread < recipeSpreads() - 1 && x >= RIGHT_X && x < RIGHT_X + (recipeSpread == 0 ? 50 : 12)) return new Next();
             if (x >= RIGHT_X + PAGE_W - 56 && x < RIGHT_X + PAGE_W) return new Choose(recipe);
@@ -240,6 +244,7 @@ public final class CookbookBook {
                 recipeSpread = 0;
             }
             case Choose choose -> {}
+            case Find find -> {}
         }
     }
 
@@ -438,6 +443,10 @@ public final class CookbookBook {
         graphics.text(font, Component.translatable(KEY + "back"), LEFT_X + 3, FOOTER_Y + 1, hover instanceof Back ? LINK : INK, false);
         int spreads = recipeSpreads();
         if (recipeSpread > 0) graphics.text(font, "<", LEFT_X + PAGE_W - 8, FOOTER_Y + 1, hover instanceof Prev ? LINK : INK, false);
+        else {
+            Component find = Component.translatable(KEY + "find");
+            graphics.text(font, find, LEFT_X + PAGE_W - 3 - font.width(find), FOOTER_Y + 1, hover instanceof Find ? LINK : INK, false);
+        }
         if (recipeSpread < spreads - 1) graphics.text(font, ">", RIGHT_X + 3, FOOTER_Y + 1, hover instanceof Next ? LINK : INK, false);
         if (recipeSpread == 0 && spreads > 1) {
             Component method = Component.translatable(KEY + "to_method");

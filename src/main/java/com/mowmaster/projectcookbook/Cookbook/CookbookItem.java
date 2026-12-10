@@ -30,7 +30,8 @@ import java.util.function.Consumer;
  *   held in either hand    the open page shows at the side of the screen (Client/CookbookHud); the page keys turn it
  *   right-click            opens it for clicking (Client/CookbookScreen): bookmarks, the recipe list, a recipe's page
  *                          (its ingredients link to their own recipes; Back returns), and choosing a recipe to cook
- * The chosen recipe is kept on the book (SELECTED_RECIPE), for the cookware to follow (next: guided cooking).
+ * The chosen recipe is kept on the book (SELECTED_RECIPE). Right-click a skillet or pot on a stove with the book to follow
+ * it there: the next ingredient it wants floats over the cookware (Cooktop.nextIngredient); sneak-right-click to stop.
  * What's open in the book is kept on the client (Client/CookbookBook), so the side view shows what was last opened.
  */
 public class CookbookItem extends Item implements IPageable {

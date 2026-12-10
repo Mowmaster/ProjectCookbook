@@ -35,9 +35,43 @@ public final class CooktopInteractions {
         if (!player.getInventory().add(stack)) Block.popResource(level, pos.above(), stack);
     }
 
+    /** Follows the recipe chosen in a cookbook in this cookware, if it's cooked in it; sneaking stops following. */
+    private static void follow(Cooktop cooktop, ItemStack book, Player player) {
+        if (player.isShiftKeyDown()) {
+            cooktop.setGuide(null);
+            message(player, "guide_cleared");
+            return;
+        }
+        net.minecraft.resources.Identifier dish = com.mowmaster.projectcookbook.Cookbook.CookbookItem.selected(book);
+        com.mowmaster.projectcookbook.Cookbook.CookbookRecipe recipe = dish == null ? null : com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.of(dish);
+        if (dish == null || recipe == null) {
+            message(player, "guide_choose");
+            return;
+        }
+        if (!cooktop.suits(recipe.station())) {
+            message(player, "guide_wrong_station", recipe.station().displayName());
+            return;
+        }
+        cooktop.setGuide(dish);
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.get(dish).ifPresent(item -> message(player, "guide_following", new ItemStack(item).getHoverName()));
+    }
+
     public static InteractionResult useItem(CooktopHolder holder, ItemStack stack, Level level, BlockPos pos, Player player) {
         if (!holder.cooktopUsable()) return InteractionResult.TRY_WITH_EMPTY_HAND;
         Cooktop cooktop = holder.cooktop();
+
+        // A cookbook: follow the recipe chosen in it here (sneaking: stop following)
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Cookbook.CookbookItem) {
+            if (!cooktop.hasCookware()) {
+                if (!level.isClientSide()) message(player, "guide_no_cookware");
+                return InteractionResult.FAIL;
+            }
+            if (!level.isClientSide()) {
+                follow(cooktop, stack, player);
+                holder.changed();
+            }
+            return InteractionResult.SUCCESS;
+        }
 
         // Set a pan or pot down
         if (stack.getItem() instanceof CookwareItem) {
