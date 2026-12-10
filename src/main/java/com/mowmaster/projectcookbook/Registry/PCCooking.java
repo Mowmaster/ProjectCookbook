@@ -179,6 +179,11 @@ public class PCCooking {
     /** Knives that chop on the cutting board and cut cheese wheels: the chef's knives and the kitchen knife. */
     public static final TagKey<Item> CHEF_KNIVES = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(PCReferences.MODID, "chef_knives"));
 
+    /** An apple cut into four on the cutting board: what jellies, butters and syrups are made from. */
+    public static final DeferredItem<Item> APPLE_SLICE = ITEMS.registerSimpleItem("apple_slice",
+            properties -> properties.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).build(),
+                    Consumables.defaultFood().onConsume(QualityScaledEffects.saturationOnly()).build()));
+
     public static final FoodProperties FRIED_EGG_FOOD = new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build();
     public static final DeferredItem<Item> FRIED_EGG = ITEMS.registerSimpleItem("fried_egg",
             properties -> properties.food(FRIED_EGG_FOOD, Consumables.defaultFood().onConsume(QualityScaledEffects.saturationOnly()).build()));

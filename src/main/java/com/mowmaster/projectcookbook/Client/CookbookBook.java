@@ -407,7 +407,8 @@ public final class CookbookBook {
                 Component.translatable(KEY + "method.pour", liquid.units(), liquid.name()))));
         // How long: food cooked by degrees says which it's best at
         CookPreference preference = open.steps().isEmpty() ? null : CookPreference.of(open.steps().getFirst().icon().typeHolder());
-        Component cook = preference != null
+        Component cook = open.station() == CookbookRecipe.Station.CUTTING_BOARD ? Component.translatable(KEY + "method.chop")
+                : preference != null
                 ? Component.translatable(KEY + "method.cook_to", Component.translatable(KEY + "degree." + preference.preferred().getSerializedName()))
                 : Component.translatable(KEY + "method.cook");
         steps.add(new MethodStep(ItemStack.EMPTY, cook));

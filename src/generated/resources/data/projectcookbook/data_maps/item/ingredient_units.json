@@ -1,0 +1,64 @@
+{
+  "values": {
+    "minecraft:beetroot": {
+      "units": 8
+    },
+    "minecraft:brown_mushroom": {
+      "units": 8
+    },
+    "minecraft:chorus_fruit": {
+      "units": 16
+    },
+    "minecraft:dried_kelp": {
+      "units": 8
+    },
+    "minecraft:glow_berries": {
+      "units": 8
+    },
+    "minecraft:kelp": {
+      "units": 8
+    },
+    "minecraft:melon_slice": {
+      "units": 8
+    },
+    "minecraft:red_mushroom": {
+      "units": 8
+    },
+    "minecraft:seagrass": {
+      "units": 8
+    },
+    "minecraft:sweet_berries": {
+      "units": 8
+    },
+    "projectcookbook:apple_slice": {
+      "units": 4
+    },
+    "projectcookbook:cod_head": {
+      "units": 16
+    },
+    "projectcookbook:crushed_grain": {
+      "units": 8
+    },
+    "projectcookbook:crushed_malt": {
+      "units": 8
+    },
+    "projectcookbook:pufferfish_head": {
+      "units": 16
+    },
+    "projectcookbook:salmon_head": {
+      "units": 16
+    },
+    "projectcookbook:shark_fin": {
+      "units": 16
+    },
+    "projectcookbook:tarhana": {
+      "units": 8
+    },
+    "projectcookbook:tropical_fish_head": {
+      "units": 16
+    },
+    "projectcookbook:turtle_meat": {
+      "units": 16
+    }
+  }
+}

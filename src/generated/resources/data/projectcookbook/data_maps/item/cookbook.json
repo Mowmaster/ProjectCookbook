@@ -135,8 +135,8 @@
       "station": "pot",
       "steps": [
         {
-          "count": 4,
-          "ingredient": "minecraft:apple"
+          "count": 16,
+          "ingredient": "projectcookbook:apple_slice"
         },
         {
           "count": 2,
@@ -155,12 +155,22 @@
       "station": "pot",
       "steps": [
         {
-          "count": 3,
-          "ingredient": "minecraft:apple"
+          "count": 12,
+          "ingredient": "projectcookbook:apple_slice"
         },
         {
           "count": 2,
           "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:apple_slice": {
+      "category": "sides",
+      "servings": 4,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "minecraft:apple"
         }
       ]
     },
@@ -335,7 +345,8 @@
           "ingredient": "minecraft:pumpkin"
         },
         {
-          "ingredient": "minecraft:apple"
+          "count": 4,
+          "ingredient": "projectcookbook:apple_slice"
         },
         {
           "count": 2,
@@ -395,8 +406,8 @@
       "station": "pot",
       "steps": [
         {
-          "count": 2,
-          "ingredient": "minecraft:apple"
+          "count": 8,
+          "ingredient": "projectcookbook:apple_slice"
         },
         {
           "count": 2,

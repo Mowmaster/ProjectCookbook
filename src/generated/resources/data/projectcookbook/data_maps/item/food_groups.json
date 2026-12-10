@@ -83,6 +83,9 @@
       "fruit": 0.6,
       "sugar": 0.4
     },
+    "projectcookbook:apple_slice": {
+      "fruit": 1.0
+    },
     "projectcookbook:axolotl_meat": {
       "protein": 1.0
     },

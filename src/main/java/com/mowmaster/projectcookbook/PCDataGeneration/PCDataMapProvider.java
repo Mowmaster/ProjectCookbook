@@ -160,6 +160,7 @@ public class PCDataMapProvider extends DataMapProvider {
         groups.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, FoodGroups.of(GRAIN), false);
         groups.add(PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER), FoodGroups.of(GRAIN), false);
         groups.add(PCCooking.FRIED_EGG, FoodGroups.of(PROTEIN), false);
+        groups.add(PCCooking.APPLE_SLICE, FoodGroups.of(FRUIT), false);
         // Aquaculture: fish cuts, soups, turtle meat
         for (var cut : com.mowmaster.projectcookbook.Registry.PCAquaculture.cuts()) groups.add(cut, FoodGroups.of(PROTEIN), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT, FoodGroups.of(PROTEIN), false);
@@ -451,6 +452,8 @@ public class PCDataMapProvider extends DataMapProvider {
         Item trencher = PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER).get();
         chopping.add(Items.BREAD.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
         chopping.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
+        // An apple cuts into 4 slices in 2 chops (a stack can go on the board: one is cut at a time)
+        chopping.add(Items.APPLE.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(PCCooking.APPLE_SLICE.get(), 4), 2), false);
         chopping.add(Items.MELON.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(Items.MELON_SLICE, 9), 3), false);
         chopping.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE.get(), com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.WEDGES), 4), false);
 
@@ -462,11 +465,11 @@ public class PCDataMapProvider extends DataMapProvider {
         // simmered in syrup for candying (taken by hand). Jars are served into glass bottles (their use remainder).
         potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SWEET_BERRY_JAM, pot(PRESERVES, 3, 40, water, step(Items.SWEET_BERRIES, 4), step(Items.SUGAR, 2)), false);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.GLOW_BERRY_JAM, pot(PRESERVES, 3, 40, water, step(Items.GLOW_BERRIES, 4), step(Items.SUGAR, 2)), false);
-        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_JELLY, pot(PRESERVES, 3, 50, water, step(Items.APPLE, 3), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_JELLY, pot(PRESERVES, 3, 50, water, step(PCCooking.APPLE_SLICE.get(), 12), step(Items.SUGAR, 2)), false);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.MELON_JAM, pot(PRESERVES, 3, 40, water, step(Items.MELON_SLICE, 4), step(Items.SUGAR, 2)), false);
-        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_BUTTER, pot(PRESERVES, 3, 120, water, step(Items.APPLE, 4), step(Items.SUGAR, 2)), false);
-        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.PUMPKIN_BUTTER, pot(PRESERVES, 3, 120, water, step(Items.PUMPKIN, 1), step(Items.APPLE, 1), step(Items.SUGAR, 2)), false);
-        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_APPLE, pot(PRESERVES, 4, 30, water, step(Items.APPLE, 2), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_BUTTER, pot(PRESERVES, 3, 120, water, step(PCCooking.APPLE_SLICE.get(), 16), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.PUMPKIN_BUTTER, pot(PRESERVES, 3, 120, water, step(Items.PUMPKIN, 1), step(PCCooking.APPLE_SLICE.get(), 4), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_APPLE, pot(PRESERVES, 4, 30, water, step(PCCooking.APPLE_SLICE.get(), 8), step(Items.SUGAR, 2)), false);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_MELON_RIND, pot(PRESERVES, 4, 30, water, step(Items.MELON_SLICE, 3), step(Items.SUGAR, 2)), false);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_CHORUS_FRUIT, pot(PRESERVES, 4, 30, water, step(Items.CHORUS_FRUIT, 2), step(Items.SUGAR, 2)), false);
         potBook.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), pot(SOUPS, 3, 30, water, step(Items.BROWN_MUSHROOM, 2), step(Items.RED_MUSHROOM, 2)), false);
@@ -513,6 +516,10 @@ public class PCDataMapProvider extends DataMapProvider {
         // Tarhana soup: dried tarhana simmered in water
         potBook.add(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP, pot(SOUPS, 3, 30, water, step(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get(), 2)), false);
 
+        // Prepared on the cutting board: apple slices (an apple cuts into 4), for jellies, butters and syrups
+        potBook.add(PCCooking.APPLE_SLICE, new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SIDES,
+                com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.CUTTING_BOARD, List.of(step(Items.APPLE, 1)), 4), false);
+
         // Wort for beer: 4 crushed malt or grain in a bucket of water, a bucket each (more water and grain: more buckets)
         potBook.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET, pot(BREWS, 1, 60,
                 new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Liquid(PotLiquidSource.WATER, PotLiquidSource.BUCKET),
@@ -521,6 +528,23 @@ public class PCDataMapProvider extends DataMapProvider {
         // Pot liquids, in units (water bottles are handled in code)
         var liquids = builder(PCDataMaps.POT_LIQUIDS);
         liquids.add(Items.WATER_BUCKET.builtInRegistryHolder(), new PotLiquidSource(PotLiquidSource.WATER, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
+
+        // Ingredient units: small things several of which go in a slot (64 units), so recipes asking for several fit
+        var units = builder(PCDataMaps.INGREDIENT_UNITS);
+        java.util.Map<Item, Integer> small = new java.util.LinkedHashMap<>();
+        small.put(PCCooking.APPLE_SLICE.get(), 4);
+        for (Item berry : List.of(Items.SWEET_BERRIES, Items.GLOW_BERRIES, Items.MELON_SLICE, Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.BEETROOT,
+                Items.KELP, Items.DRIED_KELP, Items.SEAGRASS, com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GRAIN.get(),
+                com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get())) {
+            small.put(berry, 8);
+        }
+        for (Item piece : List.of(Items.CHORUS_FRUIT, com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get())) {
+            small.put(piece, 16);
+        }
+        for (var kind : com.mowmaster.projectcookbook.Aquaculture.FishKind.values()) {
+            small.put(com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, com.mowmaster.projectcookbook.Aquaculture.FishCut.HEAD).get(), 16);
+        }
+        for (var entry : small.entrySet()) units.add(entry.getKey().builtInRegistryHolder(), new com.mowmaster.projectcookbook.Cookbook.IngredientUnits(entry.getValue()), false);
 
         // Cook time: dried fruit and herbs take longer to soften; jarred (pickled, preserved) things are soft already
         var cookTime = builder(PCDataMaps.COOK_TIME);

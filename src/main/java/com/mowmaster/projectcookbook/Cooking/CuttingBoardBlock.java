@@ -25,9 +25,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.List;
 
 /**
- * A cutting board. Right-click with something choppable (projectcookbook:chopping) to put it on the board, then with
- * a kitchen knife to chop it; the pieces pop off when it's done. The knife is a quality tool, so chopping can raise
- * quality. Empty-handed takes the item back.
+ * A cutting board. Right-click with something choppable (projectcookbook:chopping) to put it on the board (a stack of
+ * it: as many as you hold), then with a kitchen knife to chop the top one; its pieces pop off when it's done, and the
+ * next is cut. The knife is a quality tool, so chopping can raise quality. Empty-handed takes what's left back.
  */
 public class CuttingBoardBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = box(1, 0, 3, 15, 1.5, 13);
@@ -53,7 +53,7 @@ public class CuttingBoardBlock extends BaseEntityBlock {
         // Chop
         if (stack.is(PCCooking.CHEF_KNIVES) && board.item() != null && board.recipe() != null) {
             if (level instanceof ServerLevel serverLevel) {
-                ItemStack item = board.item().create();
+                ItemStack item = board.item().create().copyWithCount(1);
                 serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, board.item()), pos.getX() + 0.5, pos.getY() + 0.15, pos.getZ() + 0.5, 5, 0.1, 0.02, 0.1, 0.05);
                 serverLevel.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8F, 1.3F + level.getRandom().nextFloat() * 0.3F);
                 ChoppingRecipe recipe = board.recipe();
@@ -69,7 +69,7 @@ public class CuttingBoardBlock extends BaseEntityBlock {
                         pieces = new ItemStack(com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.wedgeItem(item), com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.wedgesLeft(item));
                     }
                     QualityHelper.withLevel(pieces, quality);
-                    board.removeItem();
+                    board.cutOne();
                     Block.popResource(level, pos.above(), pieces);
                     stack.hurtAndBreak(1, player, hand);
                 }
@@ -77,12 +77,15 @@ public class CuttingBoardBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
 
-        // Put something on the board
-        if (board.item() == null && stack.typeHolder().getData(com.mowmaster.projectcookbook.Registry.PCDataMaps.CHOPPING) != null) {
+        // Put something on the board (or more of what's on it)
+        if (stack.typeHolder().getData(com.mowmaster.projectcookbook.Registry.PCDataMaps.CHOPPING) != null
+                && (board.item() == null || ItemStack.isSameItemSameComponents(board.item().create(), stack))) {
             if (!level.isClientSide()) {
-                board.setItem(stack);
-                stack.consume(1, player);
-                level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
+                int moved = board.add(stack);
+                if (moved > 0) {
+                    stack.consume(moved, player);
+                    level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
+                }
             }
             return InteractionResult.SUCCESS;
         }

@@ -25,6 +25,7 @@ public class PCCreativeTabs {
             .displayItems((parameters, output) -> {
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
                 output.accept(PCCooking.FRIED_EGG.get());
+                output.accept(PCCooking.APPLE_SLICE.get());
                 output.accept(PCButchery.COOKED_BACON.get());
                 output.accept(PCButchery.COOKED_RIBEYE.get());
                 output.accept(PCButchery.COOKED_SIRLOIN.get());

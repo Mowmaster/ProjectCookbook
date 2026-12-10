@@ -17,7 +17,10 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-/** Holds the item on a cutting board and how many chops it has had. */
+/**
+ * Holds what's on a cutting board (a stack of one choppable item: the top one is cut, then the next) and how many chops
+ * the top one has had.
+ */
 public class CuttingBoardBlockEntity extends BlockEntity {
     private @Nullable ItemStackTemplate item;
     private int chops;
@@ -40,6 +43,43 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 
     public void setItem(ItemStack stack) {
         item = ItemStackTemplate.fromNonEmptyStack(stack, 1);
+        chops = 0;
+        changed();
+    }
+
+    /** How many are on the board. */
+    public int count() {
+        return item == null ? 0 : item.count();
+    }
+
+    /**
+     * Puts as many of a stack as fit onto the board: on an empty board, or onto the same item (up to a stack). Returns
+     * how many went on; the stack itself isn't changed.
+     */
+    public int add(ItemStack stack) {
+        if (stack.isEmpty()) return 0;
+        int max = stack.getMaxStackSize();
+        if (item == null) {
+            int moved = Math.min(stack.getCount(), max);
+            item = ItemStackTemplate.fromNonEmptyStack(stack, moved);
+            chops = 0;
+            changed();
+            return moved;
+        }
+        ItemStack held = item.create();
+        if (!ItemStack.isSameItemSameComponents(held, stack)) return 0;
+        int moved = Math.min(stack.getCount(), max - held.getCount());
+        if (moved <= 0) return 0;
+        item = ItemStackTemplate.fromNonEmptyStack(held, held.getCount() + moved);
+        changed();
+        return moved;
+    }
+
+    /** The top one is cut: one fewer on the board, and the next starts from no chops. */
+    public void cutOne() {
+        if (item == null) return;
+        int left = item.count() - 1;
+        item = left > 0 ? ItemStackTemplate.fromNonEmptyStack(item.create(), left) : null;
         chops = 0;
         changed();
     }

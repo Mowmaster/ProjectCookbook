@@ -71,6 +71,7 @@ public class PCBasicModelProvider extends ModelProvider {
         itemModels.generateFlatItem(PCCooking.BOTTLED_LIGHTNING.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.KITCHEN_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(PCCooking.FRIED_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(PCCooking.APPLE_SLICE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.BURNT_FOOD.get(), ModelTemplates.FLAT_ITEM);
 
         // Butchery
