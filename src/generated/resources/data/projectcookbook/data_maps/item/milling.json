@@ -48,6 +48,30 @@
         8
       ]
     },
+    "projectcookbook:dried_cayenne_pepper": {
+      "result": {
+        "id": "projectcookbook:cayenne_powder"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:dried_chili_pepper": {
+      "result": {
+        "id": "projectcookbook:crushed_red_pepper"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
     "projectcookbook:dried_fennel": {
       "result": {
         "id": "projectcookbook:crushed_fennel"
@@ -135,6 +159,18 @@
     "projectcookbook:dried_thyme": {
       "result": {
         "id": "projectcookbook:crushed_thyme"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:peppercorns": {
+      "result": {
+        "id": "projectcookbook:ground_black_pepper"
       },
       "yields": [
         1,

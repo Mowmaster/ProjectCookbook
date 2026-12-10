@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:peppercorns"
+  ],
+  "result": {
+    "id": "projectcookbook:black_pepper_seeds"
+  }
+}

@@ -58,6 +58,20 @@
       "salt": false,
       "seconds": 240
     },
+    "projectcookbook:cayenne_pepper": {
+      "result": {
+        "id": "projectcookbook:dried_cayenne_pepper"
+      },
+      "salt": false,
+      "seconds": 180
+    },
+    "projectcookbook:chili_pepper": {
+      "result": {
+        "id": "projectcookbook:dried_chili_pepper"
+      },
+      "salt": false,
+      "seconds": 180
+    },
     "projectcookbook:dandelion_greens": {
       "result": {
         "id": "projectcookbook:dried_herbs"

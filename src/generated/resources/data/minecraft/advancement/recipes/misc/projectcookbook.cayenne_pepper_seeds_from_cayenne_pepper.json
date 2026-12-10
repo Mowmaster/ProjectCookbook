@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cayenne_pepper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "projectcookbook:cayenne_pepper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:projectcookbook.cayenne_pepper_seeds_from_cayenne_pepper"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cayenne_pepper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:projectcookbook.cayenne_pepper_seeds_from_cayenne_pepper"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:chili_pepper"
+  ],
+  "result": {
+    "id": "projectcookbook:chili_pepper_seeds"
+  }
+}

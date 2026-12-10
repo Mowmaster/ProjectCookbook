@@ -13,7 +13,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
-/** Wild herbs: breaking grass or a fern (not with shears) now and then drops a herb's seeds (any herb, at random). */
+/**
+ * Wild herbs and crops: breaking grass or a fern (not with shears) now and then drops a herb's or field crop's seeds
+ * (any of them, at random).
+ */
 @EventBusSubscriber(modid = PCReferences.MODID)
 public final class HerbEvents {
     private HerbEvents() {}
@@ -28,10 +31,11 @@ public final class HerbEvents {
         if (!grass || event.getTool().is(Items.SHEARS)) return;
         RandomSource random = event.getLevel().getRandom();
         if (random.nextFloat() >= SEED_CHANCE) return;
-        PCHerbs.Herb[] herbs = PCHerbs.Herb.values();
-        PCHerbs.Herb herb = herbs[random.nextInt(herbs.length)];
+        java.util.List<net.minecraft.world.item.Item> seeds = new java.util.ArrayList<>();
+        for (var herb : PCHerbs.Herb.values()) seeds.add(PCHerbs.SEEDS.get(herb).get());
+        for (var crop : com.mowmaster.projectcookbook.Registry.PCCrops.Crop.values()) seeds.add(com.mowmaster.projectcookbook.Registry.PCCrops.SEEDS.get(crop).get());
         BlockPos pos = event.getPos();
-        ItemEntity drop = new ItemEntity(event.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(PCHerbs.SEEDS.get(herb).get()));
+        ItemEntity drop = new ItemEntity(event.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(seeds.get(random.nextInt(seeds.size()))));
         drop.setDefaultPickUpDelay();
         event.getDrops().add(drop);
     }

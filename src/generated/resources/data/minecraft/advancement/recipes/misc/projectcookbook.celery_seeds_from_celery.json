@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_celery": {
+      "conditions": {
+        "items": [
+          {
+            "items": "projectcookbook:celery"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:projectcookbook.celery_seeds_from_celery"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_celery"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:projectcookbook.celery_seeds_from_celery"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:tomato"
+  ],
+  "result": {
+    "id": "projectcookbook:tomato_seeds"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:onion"
+  ],
+  "result": {
+    "id": "projectcookbook:onion_seeds"
+  }
+}

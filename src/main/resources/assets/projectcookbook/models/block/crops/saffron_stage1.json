@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "projectcookbook:block/crops/saffron_stage1"
+  }
+}

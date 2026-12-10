@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:saffron"
+  ],
+  "result": {
+    "id": "projectcookbook:saffron_seeds"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:celery"
+  ],
+  "result": {
+    "id": "projectcookbook:celery_seeds"
+  }
+}

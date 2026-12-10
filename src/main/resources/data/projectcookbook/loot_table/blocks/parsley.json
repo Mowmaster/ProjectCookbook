@@ -23,9 +23,9 @@
         {
           "type": "minecraft:item",
           "name": "projectcookbook:fresh_parsley",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 1
             }
           ]
@@ -45,9 +45,9 @@
         {
           "type": "minecraft:item",
           "name": "projectcookbook:fresh_parsley",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 2
             }
           ]
@@ -67,9 +67,9 @@
         {
           "type": "minecraft:item",
           "name": "projectcookbook:fresh_parsley",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 3
             }
           ]
@@ -89,9 +89,9 @@
         {
           "type": "minecraft:item",
           "name": "projectcookbook:fresh_parsley",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 4
             }
           ]

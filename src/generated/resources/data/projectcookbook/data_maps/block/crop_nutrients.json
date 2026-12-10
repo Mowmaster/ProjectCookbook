@@ -232,6 +232,33 @@
       "water_min": 35,
       "water_use": 10
     },
+    "projectcookbook:black_pepper_crop": {
+      "coldest": 0.9,
+      "k": 8,
+      "n": 8,
+      "p": 6,
+      "water_max": 95,
+      "water_min": 55,
+      "water_use": 7
+    },
+    "projectcookbook:cayenne_pepper_crop": {
+      "coldest": 0.7,
+      "k": 8,
+      "n": 6,
+      "p": 8,
+      "water_max": 75,
+      "water_min": 30
+    },
+    "projectcookbook:celery_crop": {
+      "coldest": -0.2,
+      "hottest": 1.0,
+      "k": 8,
+      "n": 10,
+      "p": 4,
+      "water_max": 95,
+      "water_min": 50,
+      "water_use": 7
+    },
     "projectcookbook:chestnut_sapling": {
       "coldest": 0.3,
       "hottest": 1.1,
@@ -241,6 +268,24 @@
       "water_max": 85,
       "water_min": 30,
       "water_use": 10
+    },
+    "projectcookbook:chili_pepper_crop": {
+      "coldest": 0.7,
+      "k": 8,
+      "n": 6,
+      "p": 8,
+      "water_max": 75,
+      "water_min": 30
+    },
+    "projectcookbook:garlic_crop": {
+      "coldest": -0.3,
+      "hottest": 1.2,
+      "k": 8,
+      "n": 6,
+      "p": 6,
+      "water_max": 70,
+      "water_min": 30,
+      "water_use": 4
     },
     "projectcookbook:hickory_sapling": {
       "coldest": 0.3,
@@ -301,6 +346,15 @@
       "water_min": 30,
       "water_use": 8
     },
+    "projectcookbook:onion_crop": {
+      "coldest": -0.3,
+      "hottest": 1.2,
+      "k": 8,
+      "n": 6,
+      "p": 6,
+      "water_max": 80,
+      "water_min": 35
+    },
     "projectcookbook:pecan_sapling": {
       "coldest": 0.6,
       "hottest": 1.5,
@@ -318,6 +372,34 @@
       "p": 8,
       "water_max": 70,
       "water_use": 4
+    },
+    "projectcookbook:rice_crop": {
+      "coldest": 0.5,
+      "k": 6,
+      "n": 10,
+      "p": 6,
+      "water_max": 100,
+      "water_min": 75,
+      "water_use": 9
+    },
+    "projectcookbook:saffron_crop": {
+      "coldest": 0.4,
+      "k": 6,
+      "n": 4,
+      "p": 8,
+      "water_max": 55,
+      "water_min": 20,
+      "water_use": 3
+    },
+    "projectcookbook:tomato_crop": {
+      "coldest": 0.5,
+      "hottest": 1.8,
+      "k": 10,
+      "n": 8,
+      "p": 8,
+      "water_max": 85,
+      "water_min": 40,
+      "water_use": 6
     },
     "projectcookbook:white_grape_vine": {
       "coldest": 0.0,

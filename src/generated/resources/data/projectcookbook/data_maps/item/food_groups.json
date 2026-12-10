@@ -135,6 +135,12 @@
       "fruit": 0.6,
       "sugar": 0.4
     },
+    "projectcookbook:cayenne_pepper": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:celery": {
+      "vegetable": 1.0
+    },
     "projectcookbook:cheese_wedge": {
       "dairy": 1.0
     },
@@ -143,6 +149,9 @@
     },
     "projectcookbook:chicken_breast": {
       "protein": 1.0
+    },
+    "projectcookbook:chili_pepper": {
+      "vegetable": 1.0
     },
     "projectcookbook:cod_belly": {
       "protein": 1.0
@@ -349,6 +358,9 @@
     "projectcookbook:frog_legs": {
       "protein": 1.0
     },
+    "projectcookbook:garlic": {
+      "vegetable": 1.0
+    },
     "projectcookbook:glow_berry_jam": {
       "fruit": 0.6,
       "sugar": 0.4
@@ -411,6 +423,9 @@
       "protein": 1.0
     },
     "projectcookbook:nopal": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:onion": {
       "vegetable": 1.0
     },
     "projectcookbook:pickled_beetroot": {
@@ -476,6 +491,9 @@
     },
     "projectcookbook:ribeye": {
       "protein": 1.0
+    },
+    "projectcookbook:rice": {
+      "grain": 1.0
     },
     "projectcookbook:roast_lamb_shoulder": {
       "protein": 1.0
@@ -569,6 +587,9 @@
     "projectcookbook:tarhana_soup": {
       "dairy": 0.4,
       "grain": 0.6
+    },
+    "projectcookbook:tomato": {
+      "vegetable": 1.0
     },
     "projectcookbook:tropical_fish_belly": {
       "protein": 1.0

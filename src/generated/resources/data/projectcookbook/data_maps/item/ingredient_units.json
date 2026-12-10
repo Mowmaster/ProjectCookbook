@@ -33,6 +33,15 @@
     "projectcookbook:apple_slice": {
       "units": 4
     },
+    "projectcookbook:cayenne_pepper": {
+      "units": 8
+    },
+    "projectcookbook:celery": {
+      "units": 16
+    },
+    "projectcookbook:chili_pepper": {
+      "units": 8
+    },
     "projectcookbook:cod_head": {
       "units": 16
     },
@@ -43,6 +52,12 @@
       "units": 8
     },
     "projectcookbook:dried_basil": {
+      "units": 4
+    },
+    "projectcookbook:dried_cayenne_pepper": {
+      "units": 4
+    },
+    "projectcookbook:dried_chili_pepper": {
       "units": 4
     },
     "projectcookbook:dried_fennel": {
@@ -90,6 +105,15 @@
     "projectcookbook:fresh_thyme": {
       "units": 8
     },
+    "projectcookbook:garlic": {
+      "units": 8
+    },
+    "projectcookbook:onion": {
+      "units": 16
+    },
+    "projectcookbook:peppercorns": {
+      "units": 2
+    },
     "projectcookbook:pufferfish_head": {
       "units": 16
     },
@@ -101,6 +125,9 @@
     },
     "projectcookbook:tarhana": {
       "units": 8
+    },
+    "projectcookbook:tomato": {
+      "units": 16
     },
     "projectcookbook:tropical_fish_head": {
       "units": 16

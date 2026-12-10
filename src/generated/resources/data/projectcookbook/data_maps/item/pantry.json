@@ -9,6 +9,10 @@
       "color": 16053230,
       "icon": "s"
     },
+    "projectcookbook:cayenne_powder": {
+      "color": 13190687,
+      "icon": "cy"
+    },
     "projectcookbook:cocoa_powder": {
       "color": 7029801,
       "icon": "c"
@@ -33,6 +37,10 @@
       "color": 4170573,
       "icon": "p"
     },
+    "projectcookbook:crushed_red_pepper": {
+      "color": 11874334,
+      "icon": "rp"
+    },
     "projectcookbook:crushed_rosemary": {
       "color": 5140058,
       "icon": "r"
@@ -50,9 +58,22 @@
       "icon": "f",
       "kind": "bulk"
     },
+    "projectcookbook:ground_black_pepper": {
+      "color": 3814188,
+      "icon": "bp"
+    },
     "projectcookbook:ground_herbs": {
       "color": 7307066,
       "icon": "h"
+    },
+    "projectcookbook:rice": {
+      "color": 15921126,
+      "icon": "ri",
+      "kind": "bulk"
+    },
+    "projectcookbook:saffron": {
+      "color": 14242846,
+      "icon": "sf"
     }
   }
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:cayenne_pepper"
+  ],
+  "result": {
+    "id": "projectcookbook:cayenne_pepper_seeds"
+  }
+}

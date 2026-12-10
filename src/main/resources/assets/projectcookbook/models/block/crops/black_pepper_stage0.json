@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "projectcookbook:block/crops/black_pepper_stage0"
+  }
+}

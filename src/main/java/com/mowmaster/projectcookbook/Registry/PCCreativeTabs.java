@@ -58,6 +58,7 @@ public class PCCreativeTabs {
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get());
                 for (var milled : PCPantry.millingItems()) output.accept(milled.get());
                 for (var herb : PCHerbs.items()) output.accept(herb.get());
+                for (var crop : PCCrops.items()) output.accept(crop.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_YEAST_PRIMITIVE.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_DOUGH_SOURDOUGH_PRIMITIVE.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_WATER.get());

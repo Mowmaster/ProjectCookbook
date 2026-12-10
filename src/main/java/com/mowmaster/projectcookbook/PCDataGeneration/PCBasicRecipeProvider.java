@@ -730,6 +730,7 @@ public class PCBasicRecipeProvider extends RecipeProvider {
         seedFrom(com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPE_CUTTING.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPES.get());
         seedFrom(Items.WHEAT_SEEDS, Items.WHEAT);
         // Herbs: a bunch of fresh leaves gives the herb's seeds
+        for (var crop : com.mowmaster.projectcookbook.Registry.PCCrops.Crop.values()) seedFrom(com.mowmaster.projectcookbook.Registry.PCCrops.SEEDS.get(crop).get(), com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(crop).get());
         for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) seedFrom(com.mowmaster.projectcookbook.Registry.PCHerbs.SEEDS.get(herb).get(), com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(herb).get());
         seedFrom(Items.BEETROOT_SEEDS, Items.BEETROOT);
         // Crop sticks: 4 sticks around a Cookbook hoe; breeder sticks: 8. The hoe is given back (KeepHoeShapedRecipe)

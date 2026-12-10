@@ -307,6 +307,17 @@ public class PCBasicModelProvider extends ModelProvider {
             kitchenFurniture(blockModels, furniture.get(), furniture.getId().getPath());
             blockModels.registerSimpleItemModel(furniture.get(), block("storage/" + furniture.getId().getPath()));
         }
+        // Field crops: ages 0-7 shown in four stages (block/crops/<crop>_stage<0-3>, crop models), and flat items
+        int[] cropStage = {0, 0, 1, 1, 2, 2, 2, 3};
+        for (var crop : com.mowmaster.projectcookbook.Registry.PCCrops.Crop.values()) {
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(crop).get())
+                    .with(PropertyDispatch.initial(net.minecraft.world.level.block.CropBlock.AGE).generate(age -> BlockModelGenerators.plainVariant(block("crops/" + crop.id() + "_stage" + cropStage[age])))));
+            itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCCrops.SEEDS.get(crop).get(), ModelTemplates.FLAT_ITEM);
+            itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(crop).get(), ModelTemplates.FLAT_ITEM);
+        }
+        for (var spice : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CHILI_PEPPER, com.mowmaster.projectcookbook.Registry.PCCrops.CRUSHED_RED_PEPPER, com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CAYENNE_PEPPER, com.mowmaster.projectcookbook.Registry.PCCrops.CAYENNE_POWDER, com.mowmaster.projectcookbook.Registry.PCCrops.GROUND_BLACK_PEPPER)) {
+            itemModels.generateFlatItem(spice.get(), ModelTemplates.FLAT_ITEM);
+        }
         // Herbs: their plants by age (block/herbs/<herb>_stage<age>, cross models), and flat items
         for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
             blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCHerbs.PLANTS.get(herb).get())

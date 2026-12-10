@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:garlic"
+  ],
+  "result": {
+    "id": "projectcookbook:garlic_seeds"
+  }
+}

@@ -161,6 +161,11 @@ public class PCDataMapProvider extends DataMapProvider {
         groups.add(PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER), FoodGroups.of(GRAIN), false);
         groups.add(PCCooking.FRIED_EGG, FoodGroups.of(PROTEIN), false);
         groups.add(PCCooking.APPLE_SLICE, FoodGroups.of(FRUIT), false);
+        for (var crop : List.of(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.GARLIC, com.mowmaster.projectcookbook.Registry.PCCrops.Crop.ONION, com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CELERY, com.mowmaster.projectcookbook.Registry.PCCrops.Crop.TOMATO,
+                com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CHILI_PEPPER, com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CAYENNE_PEPPER)) {
+            groups.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(crop), FoodGroups.of(VEGETABLE), false);
+        }
+        groups.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.RICE), FoodGroups.of(GRAIN), false);
         // Aquaculture: fish cuts, soups, turtle meat
         for (var cut : com.mowmaster.projectcookbook.Registry.PCAquaculture.cuts()) groups.add(cut, FoodGroups.of(PROTEIN), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT, FoodGroups.of(PROTEIN), false);
@@ -406,6 +411,12 @@ public class PCDataMapProvider extends DataMapProvider {
                 com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
         pantry.add(com.mowmaster.projectcookbook.Registry.PCPantry.COCOA_POWDER, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0x6B4429, "c",
                 com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        // Field crops in the pantry: rice (bulk), saffron, black pepper and the ground peppers (spices)
+        pantry.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.RICE), new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xF2EFE6, "ri", com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.BULK), false);
+        pantry.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.SAFFRON), new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xD9541E, "sf", com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        pantry.add(com.mowmaster.projectcookbook.Registry.PCCrops.GROUND_BLACK_PEPPER, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0x3A332C, "bp", com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        pantry.add(com.mowmaster.projectcookbook.Registry.PCCrops.CRUSHED_RED_PEPPER, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xB5301E, "rp", com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        pantry.add(com.mowmaster.projectcookbook.Registry.PCCrops.CAYENNE_POWDER, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0xC9461F, "cy", com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
         // Herbs: crushed, a spice (their colour and label letter)
         for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
             pantry.add(com.mowmaster.projectcookbook.Registry.PCHerbs.CRUSHED.get(herb), new com.mowmaster.projectcookbook.Pantry.PantryIngredient(herb.color(), herb.label(),
@@ -423,6 +434,9 @@ public class PCDataMapProvider extends DataMapProvider {
             milling.add(com.mowmaster.projectcookbook.Registry.PCHerbs.DRIED.get(herb), new com.mowmaster.projectcookbook.Milling.MillingRecipe(
                     new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCHerbs.CRUSHED.get(herb).get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
         }
+        milling.add(com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CHILI_PEPPER, new com.mowmaster.projectcookbook.Milling.MillingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.CRUSHED_RED_PEPPER.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
+        milling.add(com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CAYENNE_PEPPER, new com.mowmaster.projectcookbook.Milling.MillingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.CAYENNE_POWDER.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
+        milling.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.BLACK_PEPPER), new com.mowmaster.projectcookbook.Milling.MillingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.GROUND_BLACK_PEPPER.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
         milling.add(Items.COCOA_BEANS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Milling.MillingRecipe(
                 new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPantry.COCOA_POWDER.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
         // Wild plants a knife cuts food from: block -> food, how many, days to regrow
@@ -553,6 +567,15 @@ public class PCDataMapProvider extends DataMapProvider {
         for (var kind : com.mowmaster.projectcookbook.Aquaculture.FishKind.values()) {
             small.put(com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, com.mowmaster.projectcookbook.Aquaculture.FishCut.HEAD).get(), 16);
         }
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.TOMATO).get(), 16);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.ONION).get(), 16);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CELERY).get(), 16);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.GARLIC).get(), 8);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CHILI_PEPPER).get(), 8);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CAYENNE_PEPPER).get(), 8);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.BLACK_PEPPER).get(), 2);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CHILI_PEPPER.get(), 4);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CAYENNE_PEPPER.get(), 4);
         for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
             small.put(com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(herb).get(), 8);
             small.put(com.mowmaster.projectcookbook.Registry.PCHerbs.DRIED.get(herb).get(), 4);
@@ -725,6 +748,9 @@ public class PCDataMapProvider extends DataMapProvider {
         curing.add(Items.APPLE.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_APPLE.get()), 300), false);
         curing.add(Items.SWEET_BERRIES.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_SWEET_BERRIES.get()), 240), false);
         curing.add(Items.GLOW_BERRIES.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_GLOW_BERRIES.get()), 240), false);
+        // Chili and cayenne peppers dry on the rack, for the quern
+        curing.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CHILI_PEPPER), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CHILI_PEPPER.get()), 180), false);
+        curing.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CAYENNE_PEPPER), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CAYENNE_PEPPER.get()), 180), false);
         // Fresh herbs dry on the rack (and gain a star, as everything dried there)
         for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
             curing.add(com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(herb), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCHerbs.DRIED.get(herb).get()), 120), false);
@@ -763,6 +789,16 @@ public class PCDataMapProvider extends DataMapProvider {
         crops.add(Blocks.CARROTS.builtInRegistryHolder(), new CropNeeds(4, 4, 12, 35, 85, 0.0F, 1.0F, 6), false);
         crops.add(Blocks.POTATOES.builtInRegistryHolder(), new CropNeeds(4, 8, 10, 40, 90, 0.0F, 0.9F, 6), false);
         crops.add(Blocks.BEETROOTS.builtInRegistryHolder(), new CropNeeds(4, 12, 4, 30, 80, 0.3F, 1.4F, 5), false);
+        // Field crops: alliums and celery like cool, damp soil; tomatoes and peppers warmth; rice standing water; saffron dry heat
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.GARLIC), new CropNeeds(6, 6, 8, 30, 70, -0.3F, 1.2F, 4), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.ONION), new CropNeeds(6, 6, 8, 35, 80, -0.3F, 1.2F, 5), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CELERY), new CropNeeds(10, 4, 8, 50, 95, -0.2F, 1.0F, 7), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.RICE), new CropNeeds(10, 6, 6, 75, 100, 0.5F, 2.0F, 9), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.TOMATO), new CropNeeds(8, 8, 10, 40, 85, 0.5F, 1.8F, 6), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CHILI_PEPPER), new CropNeeds(6, 8, 8, 30, 75, 0.7F, 2.0F, 5), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CAYENNE_PEPPER), new CropNeeds(6, 8, 8, 30, 75, 0.7F, 2.0F, 5), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.BLACK_PEPPER), new CropNeeds(8, 6, 8, 55, 95, 0.9F, 2.0F, 7), false);
+        crops.add(com.mowmaster.projectcookbook.Registry.PCCrops.PLANTS.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.SAFFRON), new CropNeeds(4, 8, 6, 20, 55, 0.4F, 2.0F, 3), false);
         crops.add(Blocks.TORCHFLOWER_CROP.builtInRegistryHolder(), new CropNeeds(6, 8, 6, 30, 70, 0.5F, 2.0F, 4), false);
         // Melons and pumpkins: their quality comes from the soil under the stem
         crops.add(Blocks.MELON_STEM.builtInRegistryHolder(), new CropNeeds(6, 8, 12, 40, 90, 0.5F, 2.0F, 6), false);

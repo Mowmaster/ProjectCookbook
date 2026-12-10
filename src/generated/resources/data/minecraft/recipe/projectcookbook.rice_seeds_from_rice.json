@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:rice"
+  ],
+  "result": {
+    "id": "projectcookbook:rice_seeds"
+  }
+}
