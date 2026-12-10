@@ -516,6 +516,16 @@ public class Cooktop {
         return stack.isEmpty() ? null : stack.typeHolder().getData(PCDataMaps.FRYING);
     }
 
+    /**
+     * Following a skillet recipe, only its ingredients go in the pan (true: this one doesn't). Food the pan can't fry
+     * at all is turned away as usual.
+     */
+    public boolean guideRefuses(ItemStack stack) {
+        if (guide == null || type() != CookwareType.PAN) return false;
+        var recipe = com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.of(guide);
+        return recipe != null && recipe.station() == com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.SKILLET && !recipe.uses(stack);
+    }
+
     public boolean canFry(ItemStack stack) {
         CookwareType type = type();
         return type == CookwareType.PAN && pan.size() < type.slots(material()) && fryingRecipe(stack) != null;
@@ -814,7 +824,8 @@ public class Cooktop {
             for (var entry : potRecipes()) {
                 var recipe = entry.getValue();
                 if (recipe.station() == com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.STOCK_POT && type != CookwareType.STOCK_POT) continue;
-                if (!potMatches(recipe, items, true)) continue;
+                // Unlocked recipes (regional dishes) only come from following them
+                if (!recipe.known() || !potMatches(recipe, items, true)) continue;
                 int keys = 0;
                 int amount = 0;
                 for (var step : recipe.steps()) {

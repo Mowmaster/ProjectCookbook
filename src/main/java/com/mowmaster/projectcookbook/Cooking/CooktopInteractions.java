@@ -44,7 +44,7 @@ public final class CooktopInteractions {
         }
         net.minecraft.resources.Identifier dish = com.mowmaster.projectcookbook.Cookbook.CookbookItem.selected(book);
         com.mowmaster.projectcookbook.Cookbook.CookbookRecipe recipe = dish == null ? null : com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.of(dish);
-        if (dish == null || recipe == null) {
+        if (dish == null || recipe == null || !recipe.knownBy(player, dish)) {
             message(player, "guide_choose");
             return;
         }
@@ -109,7 +109,14 @@ public final class CooktopInteractions {
             return InteractionResult.SUCCESS;
         }
 
-        // Fry
+        // Fry (following a skillet recipe: only its ingredients)
+        if (cooktop.canFry(stack) && cooktop.guideRefuses(stack)) {
+            if (!level.isClientSide()) {
+                net.minecraft.resources.Identifier guide = cooktop.guide();
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.get(guide).ifPresent(item -> message(player, "guide_not_ingredient", new ItemStack(item).getHoverName()));
+            }
+            return InteractionResult.FAIL;
+        }
         if (cooktop.canFry(stack)) {
             if (!level.isClientSide()) {
                 cooktop.addToPan(stack, level.getRandom());

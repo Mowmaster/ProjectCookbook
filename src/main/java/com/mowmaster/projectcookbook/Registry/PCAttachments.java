@@ -60,6 +60,14 @@ public class PCAttachments {
                     .sync(SkillData.STREAM_CODEC)
                     .build());
 
+    /** The cookbook recipes a player has unlocked (Cookbook/CookbookKnowledge). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.mowmaster.projectcookbook.Cookbook.CookbookKnowledge>> COOKBOOK_KNOWLEDGE = ATTACHMENTS.register("cookbook_knowledge",
+            () -> AttachmentType.builder(() -> com.mowmaster.projectcookbook.Cookbook.CookbookKnowledge.NONE)
+                    .serialize(com.mowmaster.projectcookbook.Cookbook.CookbookKnowledge.CODEC.fieldOf("known"))
+                    .copyOnDeath()
+                    .sync(com.mowmaster.projectcookbook.Cookbook.CookbookKnowledge.STREAM_CODEC)
+                    .build());
+
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<NutritionData>> NUTRITION = ATTACHMENTS.register("nutrition",
             () -> AttachmentType.builder(() -> new NutritionData())
                     .serialize(NutritionData.CODEC)

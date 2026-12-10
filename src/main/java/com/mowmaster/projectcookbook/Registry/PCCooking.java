@@ -150,6 +150,9 @@ public class PCCooking {
     /** The cookbook: recipes under bookmarks, read in hand or opened to choose one (Cookbook/). */
     public static final DeferredItem<com.mowmaster.projectcookbook.Cookbook.CookbookItem> COOKBOOK = ITEMS.registerItem("cookbook",
             com.mowmaster.projectcookbook.Cookbook.CookbookItem::new, properties -> properties.stacksTo(1));
+    /** Regional cookbooks (dungeon loot): read one to learn its cuisine's recipes. */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Cookbook.RegionalCookbookItem> ITALIAN_COOKBOOK = ITEMS.registerItem("italian_cookbook",
+            properties -> new com.mowmaster.projectcookbook.Cookbook.RegionalCookbookItem("italian", properties), properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> KITCHEN_KNIFE = ITEMS.registerSimpleItem("kitchen_knife", properties -> properties.durability(250));
 
     // Chef's knives: chop on the cutting board and cut cheese wheels (tag projectcookbook:chef_knives), quality tools by

@@ -146,20 +146,27 @@ public record CookbookRecipe(CookbookCategory category, Station station, List<St
         return unlock.isEmpty();
     }
 
-    /** The dishes with recipes under a bookmark that a cook knows, by name. */
-    public static List<Item> dishes(CookbookCategory category) {
-        return dishes(recipe -> recipe.category() == category);
+    /** Whether this player knows it (CookbookKnowledge). */
+    public boolean knownBy(net.minecraft.world.entity.player.Player player, Identifier dish) {
+        return CookbookKnowledge.knows(player, dish, this);
     }
 
-    /** Every dish with a recipe a cook knows, by name (the All Recipes bookmark). */
-    public static List<Item> allDishes() {
-        return dishes(recipe -> true);
+    /** The dishes with recipes under a bookmark that this player knows, by name (null player: only those every cook knows). */
+    public static List<Item> dishes(CookbookCategory category, net.minecraft.world.entity.player.@Nullable Player player) {
+        return dishes(recipe -> recipe.category() == category, player);
     }
 
-    private static List<Item> dishes(java.util.function.Predicate<CookbookRecipe> filter) {
+    /** Every dish with a recipe this player knows, by name (the All Recipes bookmark). */
+    public static List<Item> allDishes(net.minecraft.world.entity.player.@Nullable Player player) {
+        return dishes(recipe -> true, player);
+    }
+
+    private static List<Item> dishes(java.util.function.Predicate<CookbookRecipe> filter, net.minecraft.world.entity.player.@Nullable Player player) {
         List<Item> dishes = new ArrayList<>();
         for (Map.Entry<net.minecraft.resources.ResourceKey<Item>, CookbookRecipe> entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.COOKBOOK).entrySet()) {
-            if (filter.test(entry.getValue()) && entry.getValue().known()) dishes.add(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
+            CookbookRecipe recipe = entry.getValue();
+            boolean known = player != null ? recipe.knownBy(player, entry.getKey().identifier()) : recipe.known();
+            if (filter.test(recipe) && known) dishes.add(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
         }
         dishes.sort(Comparator.comparing(item -> new ItemStack(item).getHoverName().getString()));
         return dishes;

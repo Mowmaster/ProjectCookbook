@@ -171,6 +171,7 @@ public class PCCreativeTabs {
                 output.accept(PCCooking.BOTTLED_LIGHTNING.get());
                 for (var cookware : PCCooking.allCookware()) output.accept(cookware.get());
                 output.accept(PCCooking.COOKBOOK.get());
+                output.accept(PCCooking.ITALIAN_COOKBOOK.get());
                 output.accept(PCCooking.CUTTING_BOARD_ITEM.get());
                 output.accept(PCCooking.KITCHEN_KNIFE.get());
                 for (var knife : PCCooking.chefKnives()) output.accept(knife.get());

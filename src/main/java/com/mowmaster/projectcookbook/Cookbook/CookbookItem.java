@@ -101,7 +101,8 @@ public class CookbookItem extends Item implements IPageable {
         static void handle(Select select, IPayloadContext context) {
             ItemStack book = context.player().getItemInHand(select.offhand() ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
             if (!(book.getItem() instanceof CookbookItem)) return;
-            if (select.dish().isPresent() && CookbookRecipe.of(select.dish().get()) != null) book.set(PCDataComponents.SELECTED_RECIPE.get(), select.dish().get());
+            CookbookRecipe recipe = select.dish().map(CookbookRecipe::of).orElse(null);
+            if (recipe != null && recipe.knownBy(context.player(), select.dish().get())) book.set(PCDataComponents.SELECTED_RECIPE.get(), select.dish().get());
             else book.remove(PCDataComponents.SELECTED_RECIPE.get());
         }
     }

@@ -53,6 +53,7 @@ public class ProjectCookbook {
         PCBlockEntities.register(modEventBus);
         PCEntities.register(modEventBus);
         PCCooking.register(modEventBus);
+        com.mowmaster.projectcookbook.Cookbook.RegionalCookbookLoot.register(modEventBus);
         PCButchery.register(modEventBus);
         PCHusbandry.register(modEventBus);
         PCFarming.register(modEventBus);

@@ -144,7 +144,7 @@ public final class CookbookBook {
     }
 
     private static List<Item> dishes() {
-        return category == null ? CookbookRecipe.allDishes() : CookbookRecipe.dishes(category);
+        return category == null ? CookbookRecipe.allDishes(Minecraft.getInstance().player) : CookbookRecipe.dishes(category, Minecraft.getInstance().player);
     }
 
     // ---- what a click hits ----
