@@ -217,7 +217,7 @@ public class PCDataMapProvider extends DataMapProvider {
                 com.mowmaster.projectcookbook.Registry.PCDairy.CURDS, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER,
                 com.mowmaster.projectcookbook.Registry.PCDairy.CULTURED_BUTTER, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTERMILK,
                 com.mowmaster.projectcookbook.Registry.PCDairy.AYRAN, com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE,
-                com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE)) {
+                com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE, com.mowmaster.projectcookbook.Registry.PCDairy.ROMANO_WEDGE, com.mowmaster.projectcookbook.Registry.PCDairy.MOZZARELLA, com.mowmaster.projectcookbook.Registry.PCDairy.RICOTTA)) {
             groups.add(dairy, FoodGroups.of(DAIRY), false);
         }
         groups.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, FoodGroups.of(DAIRY), false);
@@ -567,6 +567,16 @@ public class PCDataMapProvider extends DataMapProvider {
                     com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.CUTTING_BOARD, List.of(step(PCCooking.NOODLE_DOUGH.get(), 1)), 2, pasta.getValue(), "italian", null), false);
         }
 
+        // Italian cheeses in the pot (taught by the Italian cookbook): mozzarella, curds stretched in a bucket of hot water
+        // with salt; ricotta, a bucket of milk curdled with vinegar
+        var milk = new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Liquid(MILK, PotLiquidSource.BUCKET);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCDairy.MOZZARELLA, new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SIDES,
+                com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.POT, List.of(step(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS.get(), 4), step(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get(), 1)), 4,
+                Optional.of("italian"), 30, Optional.of(new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Liquid(PotLiquidSource.WATER, PotLiquidSource.BUCKET)), 3), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCDairy.RICOTTA, new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SIDES,
+                com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.POT, List.of(step(com.mowmaster.projectcookbook.Registry.PCFermenting.VINEGAR.get(), 1), step(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get(), 1)), 4,
+                Optional.of("italian"), 40, Optional.of(milk), 3), false);
+
         // Wort for beer: 4 crushed malt or grain in a bucket of water, a bucket each (more water and grain: more buckets)
         potBook.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET, pot(BREWS, 1, 60,
                 new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Liquid(PotLiquidSource.WATER, PotLiquidSource.BUCKET),
@@ -575,6 +585,7 @@ public class PCDataMapProvider extends DataMapProvider {
         // Pot liquids, in units (water bottles are handled in code)
         var liquids = builder(PCDataMaps.POT_LIQUIDS);
         liquids.add(Items.WATER_BUCKET.builtInRegistryHolder(), new PotLiquidSource(PotLiquidSource.WATER, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
+        liquids.add(Items.MILK_BUCKET.builtInRegistryHolder(), new PotLiquidSource(MILK, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
 
         // Ingredient units: small things several of which go in a slot (64 units), so recipes asking for several fit
         var units = builder(PCDataMaps.INGREDIENT_UNITS);
@@ -593,6 +604,7 @@ public class PCDataMapProvider extends DataMapProvider {
         }
         small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.TOMATO).get(), 16);
         small.put(Items.EGG, 16);
+        small.put(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS.get(), 16);
         small.put(PCCooking.SPAGHETTI.get(), 16);
         small.put(PCCooking.TAGLIATELLE.get(), 16);
         small.put(PCCooking.LASAGNA_SHEETS.get(), 16);
@@ -927,6 +939,7 @@ public class PCDataMapProvider extends DataMapProvider {
     }
 
     private static final Identifier BLOOD = Identifier.fromNamespaceAndPath(PCReferences.MODID, "blood");
+    private static final Identifier MILK = Identifier.withDefaultNamespace("milk");
 
     private static void bake(Builder<FryingRecipe, Item> builder, Item raw, Item baked, int seconds) {
         builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(baked), seconds), false);

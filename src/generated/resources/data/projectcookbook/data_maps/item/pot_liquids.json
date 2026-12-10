@@ -1,5 +1,12 @@
 {
   "values": {
+    "minecraft:milk_bucket": {
+      "liquid": "minecraft:milk",
+      "remainder": {
+        "id": "minecraft:bucket"
+      },
+      "units": 16
+    },
     "minecraft:water_bucket": {
       "liquid": "minecraft:water",
       "remainder": {

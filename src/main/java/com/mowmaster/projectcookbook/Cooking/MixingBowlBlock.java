@@ -31,6 +31,8 @@ import java.util.Map;
  * A mixing bowl (MixingBowlBlockEntity): for things mixed by hand from the cookbook's mixing bowl recipes (doughs,
  * seasoning blends).
  *   right-click with an ingredient           puts one in
+ *   right-click with a filled measuring tool or spice jar   pours what's in it in (Pantry/StationPantry)
+ *   left-click with an empty one             scoops the last spice or flour back out
  *   right-click with water (bucket, bottle)  pours it in
  *   right-click with a cookbook              follows the recipe chosen in it (sneaking: stops)
  *   right-click empty-handed                 stirs, once it holds a recipe: after its stirs, out comes what it made
@@ -71,6 +73,21 @@ public class MixingBowlBlock extends BaseEntityBlock {
                     Identifier dish = CookbookItem.chosenFor(player, stack, CookbookRecipe.Station.MIXING_BOWL);
                     if (dish != null) bowl.setGuide(dish);
                 }
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        // A measuring tool or spice jar: pours what's in it in, a unit at a time
+        if (com.mowmaster.projectcookbook.Pantry.StationPantry.isMeasure(stack)) {
+            ItemStack first = com.mowmaster.projectcookbook.Pantry.StationPantry.pourable(stack);
+            if (first.isEmpty() || !bowl.accepts(first) || !bowl.fits(first)) return InteractionResult.FAIL;
+            if (!level.isClientSide()) {
+                int poured = com.mowmaster.projectcookbook.Pantry.StationPantry.pour(player, stack, one -> {
+                    if (!bowl.accepts(one) || !bowl.fits(one)) return false;
+                    bowl.add(one);
+                    return true;
+                });
+                if (poured > 0) level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.5F, 1.6F);
             }
             return InteractionResult.SUCCESS;
         }

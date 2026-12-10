@@ -97,7 +97,8 @@ public class MixingBowlBlockEntity extends BlockEntity {
 
     /** Whether it could go in at all: following a recipe, anything; otherwise an ingredient of a mixing bowl recipe. */
     public boolean accepts(ItemStack stack) {
-        if (stack.isEmpty()) return false;
+        // Measuring tools and jars pour what's in them instead (Pantry/StationPantry)
+        if (stack.isEmpty() || com.mowmaster.projectcookbook.Pantry.StationPantry.isKitchenware(stack)) return false;
         if (guide != null) return true;
         for (CookbookRecipe recipe : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.COOKBOOK).values()) {
             if (recipe.station() == CookbookRecipe.Station.MIXING_BOWL && recipe.uses(stack)) return true;
@@ -107,6 +108,12 @@ public class MixingBowlBlockEntity extends BlockEntity {
 
     public void add(ItemStack stack) {
         ingredients.add(ItemStackTemplate.fromNonEmptyStack(stack, 1));
+        stirs = 0;
+        changed();
+    }
+
+    /** Some ingredients were scooped back out (a measuring tool or jar: Pantry/StationPantry). */
+    public void scooped() {
         stirs = 0;
         changed();
     }

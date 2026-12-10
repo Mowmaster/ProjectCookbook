@@ -177,6 +177,24 @@ public final class CooktopInteractions {
             return InteractionResult.SUCCESS;
         }
 
+        // A measuring tool or spice jar over a pot: pours what's in it in, a unit at a time
+        if (cooktop.isPot() && com.mowmaster.projectcookbook.Pantry.StationPantry.isMeasure(stack)) {
+            ItemStack first = com.mowmaster.projectcookbook.Pantry.StationPantry.pourable(stack);
+            if (first.isEmpty() || !cooktop.canAddToPot(first)) return InteractionResult.FAIL;
+            if (!level.isClientSide()) {
+                int poured = com.mowmaster.projectcookbook.Pantry.StationPantry.pour(player, stack, one -> {
+                    if (!cooktop.canAddToPot(one)) return false;
+                    cooktop.addToPot(one);
+                    return true;
+                });
+                if (poured > 0) {
+                    holder.changed();
+                    level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.5F, 1.6F);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         // Add to the pot
         if (cooktop.canAddToPot(stack)) {
             if (!level.isClientSide()) {

@@ -416,6 +416,9 @@
       "fruit": 0.6,
       "sugar": 0.4
     },
+    "projectcookbook:mozzarella": {
+      "dairy": 1.0
+    },
     "projectcookbook:mutton_chop": {
       "protein": 1.0
     },
@@ -495,6 +498,9 @@
     "projectcookbook:rice": {
       "grain": 1.0
     },
+    "projectcookbook:ricotta": {
+      "dairy": 1.0
+    },
     "projectcookbook:roast_lamb_shoulder": {
       "protein": 1.0
     },
@@ -512,6 +518,9 @@
     },
     "projectcookbook:roasted_pine_nuts": {
       "protein": 1.0
+    },
+    "projectcookbook:romano_wedge": {
+      "dairy": 1.0
     },
     "projectcookbook:salmon_belly": {
       "protein": 1.0

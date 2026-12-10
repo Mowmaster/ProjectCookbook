@@ -25,8 +25,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A cheese press's contents: up to MAX_CURDS curds of one milk, and salt (a pinch salts the next wheel). Pressing
- * (PRESSES clicks) with at least PER_WHEEL curds in makes a cheese wheel from them, dated today.
+ * A cheese press's contents: up to MAX_CURDS curds of one milk, and salt (a pinch salts the next wheel; a second makes it
+ * a Romano, a hard, salty cheese whose wedges are Romano: CheeseWheelItem.isRomano). Pressing (PRESSES clicks) with at
+ * least PER_WHEEL curds in makes a cheese wheel from them, dated today.
  */
 public class CheesePressBlockEntity extends BlockEntity {
     public static final int MAX_CURDS = 8;
@@ -37,6 +38,8 @@ public class CheesePressBlockEntity extends BlockEntity {
     private MilkKind kind = MilkKind.COW;
     private int qualitySum;
     private boolean salted;
+    /** A second pinch of salt: the next wheel is a Romano. */
+    private boolean doubleSalted;
     private int pressed;
 
     public CheesePressBlockEntity(BlockPos pos, BlockState state) {
@@ -59,12 +62,18 @@ public class CheesePressBlockEntity extends BlockEntity {
     }
 
     public boolean canSalt() {
-        return !salted && curds > 0;
+        return !doubleSalted && curds > 0;
     }
 
+    /** A pinch of salt: salted, then (a second) a Romano. */
     public void salt() {
+        if (salted) doubleSalted = true;
         salted = true;
         changed();
+    }
+
+    public boolean doubleSalted() {
+        return doubleSalted;
     }
 
     public int curds() {
@@ -85,6 +94,8 @@ public class CheesePressBlockEntity extends BlockEntity {
         }
         int quality = quality();
         ItemStack wheel = CheeseWheelItem.of(new Cheese(kind, today, salted, Math.min(quality, cap)));
+        if (doubleSalted) wheel.set(PCDataComponents.ROMANO.get(), net.minecraft.util.Unit.INSTANCE);
+        doubleSalted = false;
         curds -= PER_WHEEL;
         qualitySum = quality * curds;
         salted = false;
@@ -101,6 +112,7 @@ public class CheesePressBlockEntity extends BlockEntity {
         curds = 0;
         qualitySum = 0;
         salted = false;
+        doubleSalted = false;
         pressed = 0;
         changed();
         return out;
@@ -121,7 +133,7 @@ public class CheesePressBlockEntity extends BlockEntity {
             return lines;
         }
         lines.add(Component.translatable(key + "curds", kind.displayName(), curds, MAX_CURDS).withStyle(ChatFormatting.GOLD));
-        lines.add(Component.translatable(key + (salted ? "salted" : "unsalted")).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(key + (doubleSalted ? "romano" : salted ? "salted" : "unsalted")).withStyle(ChatFormatting.GRAY));
         if (curds < PER_WHEEL) lines.add(Component.translatable(key + "needs_curds", PER_WHEEL).withStyle(ChatFormatting.YELLOW));
         else lines.add(Component.translatable(key + "progress", Math.round(progress() * 100)).withStyle(ChatFormatting.YELLOW));
         lines.add(QualityTier.describe(quality()));
@@ -142,6 +154,7 @@ public class CheesePressBlockEntity extends BlockEntity {
         kind = input.read("kind", MilkKind.CODEC).orElse(MilkKind.COW);
         qualitySum = input.getIntOr("quality", 0);
         salted = input.getBooleanOr("salted", false);
+        doubleSalted = input.getBooleanOr("double_salted", false);
         pressed = input.getIntOr("pressed", 0);
     }
 
@@ -152,6 +165,7 @@ public class CheesePressBlockEntity extends BlockEntity {
         output.store("kind", MilkKind.CODEC, kind);
         output.putInt("quality", qualitySum);
         output.putBoolean("salted", salted);
+        output.putBoolean("double_salted", doubleSalted);
         output.putInt("pressed", pressed);
     }
 

@@ -705,10 +705,21 @@ public class Cooktop {
         return filled;
     }
 
+    /** Whether ingredients can still go in or come out: a pot whose dish isn't cooked yet. */
+    public boolean potOpen() {
+        return isPot() && potServings == 0 && (potResult == null || potProgress < potCookTicks);
+    }
+
+    /** The pot's ingredients were changed from outside (scooped back out): it looks again at what it's making. */
+    public void ingredientsChanged() {
+        rematchPot();
+    }
+
     /** Ingredients can go in until the dish is done cooking, while there's room for them (fitsInPot). */
     public boolean canAddToPot(ItemStack stack) {
         CookwareType type = type();
-        return type != null && type.isPot() && !stack.isEmpty() && potServings == 0 && (potResult == null || potProgress < potCookTicks)
+        return type != null && type.isPot() && !stack.isEmpty() && !com.mowmaster.projectcookbook.Pantry.StationPantry.isKitchenware(stack)
+                && potServings == 0 && (potResult == null || potProgress < potCookTicks)
                 && (stack.has(DataComponents.FOOD) || isPotIngredient(stack)) && fitsInPot(stack);
     }
 

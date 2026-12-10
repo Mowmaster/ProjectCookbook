@@ -43,6 +43,11 @@ public class CheeseWheelItem extends Item {
         return stack.has(PCDataComponents.BLUE_VEINED.get());
     }
 
+    /** A Romano: pressed with a double pinch of salt; its wedges are Romano. */
+    public static boolean isRomano(ItemStack stack) {
+        return stack.has(PCDataComponents.ROMANO.get());
+    }
+
     /** Blue mould rubbed in, not yet pierced. */
     public static boolean isInoculated(ItemStack stack) {
         return stack.has(PCDataComponents.CHEESE_INOCULATED.get());
@@ -67,7 +72,7 @@ public class CheeseWheelItem extends Item {
         if (label != null && label.text().isPresent()) return Component.literal(label.text().get());
         Cheese cheese = cheese(stack);
         if (cheese == null) return super.getName(stack);
-        return Component.translatable("item." + PCReferences.MODID + ".cheese_wheel.named" + (isBlue(stack) ? "_blue" : ""), cheese.kind().displayName());
+        return Component.translatable("item." + PCReferences.MODID + ".cheese_wheel.named" + (isRomano(stack) ? "_romano" : isBlue(stack) ? "_blue" : ""), cheese.kind().displayName());
     }
 
     // ---- Placing, cutting, waxing, dyeing and labelling ----
@@ -114,6 +119,7 @@ public class CheeseWheelItem extends Item {
 
     /** The wedges it cuts into: blue cheese wedges from a blue cheese. */
     public static Item wedgeItem(ItemStack wheel) {
+        if (isRomano(wheel)) return PCDairy.ROMANO_WEDGE.get();
         return isBlue(wheel) ? PCDairy.BLUE_CHEESE_WEDGE.get() : PCDairy.CHEESE_WEDGE.get();
     }
 

@@ -387,6 +387,25 @@
         }
       ]
     },
+    "projectcookbook:mozzarella": {
+      "category": "sides",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 16
+      },
+      "servings": 4,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 4,
+          "ingredient": "projectcookbook:curds"
+        },
+        {
+          "ingredient": "projectcookbook:basic_salt"
+        }
+      ],
+      "unlock": "italian"
+    },
     "projectcookbook:noodle_dough": {
       "category": "pasta",
       "servings": 2,
@@ -425,6 +444,25 @@
           "ingredient": "minecraft:sugar"
         }
       ]
+    },
+    "projectcookbook:ricotta": {
+      "category": "sides",
+      "liquid": {
+        "id": "minecraft:milk",
+        "units": 16
+      },
+      "seconds": 40,
+      "servings": 4,
+      "station": "pot",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:vinegar"
+        },
+        {
+          "ingredient": "projectcookbook:basic_salt"
+        }
+      ],
+      "unlock": "italian"
     },
     "projectcookbook:shark_fin_soup": {
       "category": "soups",

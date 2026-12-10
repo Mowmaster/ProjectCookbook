@@ -85,6 +85,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.Map<Identifier, Float>>> DISH_STRENGTH = COMPONENTS.registerComponentType("dish_strength",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Cookbook.DishStrength.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Cookbook.DishStrength.CODEC)));
 
+    /** A Romano cheese wheel: pressed double-salted (Dairy/CheeseWheelItem.isRomano). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> ROMANO = COMPONENTS.registerComponentType("romano",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
     /** What a compost adds to the soil. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompostContents>> COMPOST = COMPONENTS.registerComponentType("compost",
             builder -> builder.persistent(CompostContents.CODEC).networkSynchronized(CompostContents.STREAM_CODEC));

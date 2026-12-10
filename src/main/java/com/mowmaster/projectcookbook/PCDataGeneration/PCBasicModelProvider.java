@@ -222,7 +222,7 @@ public class PCBasicModelProvider extends ModelProvider {
         for (var item : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS, com.mowmaster.projectcookbook.Registry.PCDairy.KEFIR_GRAINS,
                 com.mowmaster.projectcookbook.Registry.PCDairy.RENNET, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER, com.mowmaster.projectcookbook.Registry.PCDairy.CULTURED_BUTTER,
                 com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE, com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE,
-                com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_MOULD)) {
+                com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_MOULD, com.mowmaster.projectcookbook.Registry.PCDairy.ROMANO_WEDGE, com.mowmaster.projectcookbook.Registry.PCDairy.MOZZARELLA, com.mowmaster.projectcookbook.Registry.PCDairy.RICOTTA)) {
             itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
         }
         itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCDairy.DAIRY_THERMOMETER.get(), ModelTemplates.FLAT_ITEM);

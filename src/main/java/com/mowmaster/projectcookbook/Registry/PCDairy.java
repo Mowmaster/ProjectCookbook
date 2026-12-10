@@ -94,6 +94,12 @@ public class PCDairy {
     /** From a blue cheese wheel. */
     public static final DeferredItem<Item> BLUE_CHEESE_WEDGE = ITEMS.registerSimpleItem("blue_cheese_wedge", properties -> properties.food(nourishes(3, 0.7F), food()));
     /** Blue mould spores (from bread and a brown mushroom, or crumbled blue cheese): rubbed into a young wheel, then pierced, makes blue cheese. */
+    // Italian cheeses: Romano wedges (from a double-salted wheel), mozzarella (curds stretched in hot water), and
+    // ricotta (milk curdled with vinegar), the last two made in a pot from the Italian cookbook
+    public static final DeferredItem<Item> ROMANO_WEDGE = ITEMS.registerSimpleItem("romano_wedge", properties -> properties.food(nourishes(3, 0.7F), food()));
+    public static final DeferredItem<Item> MOZZARELLA = ITEMS.registerSimpleItem("mozzarella", properties -> properties.food(nourishes(3, 0.5F), food()));
+    public static final DeferredItem<Item> RICOTTA = ITEMS.registerSimpleItem("ricotta", properties -> properties.food(nourishes(3, 0.4F), food()));
+
     public static final DeferredItem<Item> BLUE_MOULD = ITEMS.registerSimpleItem("blue_mould");
 
     /** Reads jars of milk or cream, the churn and the press (Dairy/DairyThermometerItem). */
@@ -114,7 +120,7 @@ public class PCDairy {
     /** Every dairy item, for the creative tab. */
     public static List<DeferredItem<? extends Item>> all() {
         return List.of(DAIRY_THERMOMETER, BUTTER_CHURN_ITEM, CHEESE_PRESS_ITEM, CREAM, KEFIR_GRAINS, RENNET, YOGURT, SKYR, LABNEH, SOUR_CREAM, CREME_FRAICHE, QUARK, COTTAGE_CHEESE,
-                KEFIR, FILMJOLK, AMASI, KUMIS, BUTTERMILK, LASSI, AYRAN, BUTTER, CULTURED_BUTTER, CURDS, CHEESE_WHEEL, CHEESE_WEDGE, BLUE_MOULD, BLUE_CHEESE_WEDGE);
+                KEFIR, FILMJOLK, AMASI, KUMIS, BUTTERMILK, LASSI, AYRAN, BUTTER, CULTURED_BUTTER, CURDS, CHEESE_WHEEL, CHEESE_WEDGE, BLUE_MOULD, BLUE_CHEESE_WEDGE, ROMANO_WEDGE, MOZZARELLA, RICOTTA);
     }
 
     public static void register(IEventBus eventBus) {
