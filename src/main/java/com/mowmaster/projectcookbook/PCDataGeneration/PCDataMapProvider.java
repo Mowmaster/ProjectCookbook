@@ -406,6 +406,11 @@ public class PCDataMapProvider extends DataMapProvider {
                 com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
         pantry.add(com.mowmaster.projectcookbook.Registry.PCPantry.COCOA_POWDER, new com.mowmaster.projectcookbook.Pantry.PantryIngredient(0x6B4429, "c",
                 com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        // Herbs: crushed, a spice (their colour and label letter)
+        for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
+            pantry.add(com.mowmaster.projectcookbook.Registry.PCHerbs.CRUSHED.get(herb), new com.mowmaster.projectcookbook.Pantry.PantryIngredient(herb.color(), herb.label(),
+                    com.mowmaster.projectcookbook.Pantry.PantryIngredient.Kind.SPICE), false);
+        }
         // The quern: what it grinds, and how many units one gives at each quality (grain 1/4/8/16/32, herbs and spices 1/2/4/6/8)
         var milling = builder(PCDataMaps.MILLING);
         milling.add(Items.WHEAT.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Milling.MillingRecipe(
@@ -414,6 +419,10 @@ public class PCDataMapProvider extends DataMapProvider {
                 new ItemStackTemplate(Items.SUGAR), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
         milling.add(com.mowmaster.projectcookbook.Registry.PCPantry.DRIED_HERBS, new com.mowmaster.projectcookbook.Milling.MillingRecipe(
                 new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPantry.GROUND_HERBS.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
+        for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
+            milling.add(com.mowmaster.projectcookbook.Registry.PCHerbs.DRIED.get(herb), new com.mowmaster.projectcookbook.Milling.MillingRecipe(
+                    new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCHerbs.CRUSHED.get(herb).get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
+        }
         milling.add(Items.COCOA_BEANS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Milling.MillingRecipe(
                 new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPantry.COCOA_POWDER.get()), com.mowmaster.projectcookbook.Milling.MillingRecipe.SPICE), false);
         // Wild plants a knife cuts food from: block -> food, how many, days to regrow
@@ -543,6 +552,10 @@ public class PCDataMapProvider extends DataMapProvider {
         }
         for (var kind : com.mowmaster.projectcookbook.Aquaculture.FishKind.values()) {
             small.put(com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, com.mowmaster.projectcookbook.Aquaculture.FishCut.HEAD).get(), 16);
+        }
+        for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
+            small.put(com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(herb).get(), 8);
+            small.put(com.mowmaster.projectcookbook.Registry.PCHerbs.DRIED.get(herb).get(), 4);
         }
         for (var entry : small.entrySet()) units.add(entry.getKey().builtInRegistryHolder(), new com.mowmaster.projectcookbook.Cookbook.IngredientUnits(entry.getValue()), false);
 
@@ -712,6 +725,10 @@ public class PCDataMapProvider extends DataMapProvider {
         curing.add(Items.APPLE.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_APPLE.get()), 300), false);
         curing.add(Items.SWEET_BERRIES.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_SWEET_BERRIES.get()), 240), false);
         curing.add(Items.GLOW_BERRIES.builtInRegistryHolder(), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_GLOW_BERRIES.get()), 240), false);
+        // Fresh herbs dry on the rack (and gain a star, as everything dried there)
+        for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
+            curing.add(com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(herb), CuringRecipe.drying(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCHerbs.DRIED.get(herb).get()), 120), false);
+        }
         // Greens dry into herbs for the quern
         for (var greens : List.of(com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS, com.mowmaster.projectcookbook.Registry.PCForaging.DANDELION_GREENS,
                 com.mowmaster.projectcookbook.Registry.PCForaging.FIDDLEHEADS)) {

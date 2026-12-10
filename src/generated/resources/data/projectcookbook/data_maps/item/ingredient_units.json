@@ -42,6 +42,54 @@
     "projectcookbook:crushed_malt": {
       "units": 8
     },
+    "projectcookbook:dried_basil": {
+      "units": 4
+    },
+    "projectcookbook:dried_fennel": {
+      "units": 4
+    },
+    "projectcookbook:dried_marjoram": {
+      "units": 4
+    },
+    "projectcookbook:dried_oregano": {
+      "units": 4
+    },
+    "projectcookbook:dried_parsley": {
+      "units": 4
+    },
+    "projectcookbook:dried_rosemary": {
+      "units": 4
+    },
+    "projectcookbook:dried_sage": {
+      "units": 4
+    },
+    "projectcookbook:dried_thyme": {
+      "units": 4
+    },
+    "projectcookbook:fresh_basil": {
+      "units": 8
+    },
+    "projectcookbook:fresh_fennel": {
+      "units": 8
+    },
+    "projectcookbook:fresh_marjoram": {
+      "units": 8
+    },
+    "projectcookbook:fresh_oregano": {
+      "units": 8
+    },
+    "projectcookbook:fresh_parsley": {
+      "units": 8
+    },
+    "projectcookbook:fresh_rosemary": {
+      "units": 8
+    },
+    "projectcookbook:fresh_sage": {
+      "units": 8
+    },
+    "projectcookbook:fresh_thyme": {
+      "units": 8
+    },
     "projectcookbook:pufferfish_head": {
       "units": 16
     },

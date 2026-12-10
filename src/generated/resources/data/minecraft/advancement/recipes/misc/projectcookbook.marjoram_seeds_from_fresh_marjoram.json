@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fresh_marjoram": {
+      "conditions": {
+        "items": [
+          {
+            "items": "projectcookbook:fresh_marjoram"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:projectcookbook.marjoram_seeds_from_fresh_marjoram"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fresh_marjoram"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:projectcookbook.marjoram_seeds_from_fresh_marjoram"
+    ]
+  }
+}

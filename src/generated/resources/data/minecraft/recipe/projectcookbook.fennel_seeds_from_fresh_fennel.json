@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:fresh_fennel"
+  ],
+  "result": {
+    "id": "projectcookbook:fennel_seeds"
+  }
+}

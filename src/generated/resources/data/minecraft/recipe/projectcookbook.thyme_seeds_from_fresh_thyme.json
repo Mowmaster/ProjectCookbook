@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:fresh_thyme"
+  ],
+  "result": {
+    "id": "projectcookbook:thyme_seeds"
+  }
+}

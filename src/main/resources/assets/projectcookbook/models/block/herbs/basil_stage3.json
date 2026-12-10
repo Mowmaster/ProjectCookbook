@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "projectcookbook:block/herbs/basil_stage3"
+  }
+}

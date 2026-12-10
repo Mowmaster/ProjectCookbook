@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:fresh_rosemary"
+  ],
+  "result": {
+    "id": "projectcookbook:rosemary_seeds"
+  }
+}

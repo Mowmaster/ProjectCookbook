@@ -72,6 +72,62 @@
       "salt": false,
       "seconds": 180
     },
+    "projectcookbook:fresh_basil": {
+      "result": {
+        "id": "projectcookbook:dried_basil"
+      },
+      "salt": false,
+      "seconds": 120
+    },
+    "projectcookbook:fresh_fennel": {
+      "result": {
+        "id": "projectcookbook:dried_fennel"
+      },
+      "salt": false,
+      "seconds": 120
+    },
+    "projectcookbook:fresh_marjoram": {
+      "result": {
+        "id": "projectcookbook:dried_marjoram"
+      },
+      "salt": false,
+      "seconds": 120
+    },
+    "projectcookbook:fresh_oregano": {
+      "result": {
+        "id": "projectcookbook:dried_oregano"
+      },
+      "salt": false,
+      "seconds": 120
+    },
+    "projectcookbook:fresh_parsley": {
+      "result": {
+        "id": "projectcookbook:dried_parsley"
+      },
+      "salt": false,
+      "seconds": 120
+    },
+    "projectcookbook:fresh_rosemary": {
+      "result": {
+        "id": "projectcookbook:dried_rosemary"
+      },
+      "salt": false,
+      "seconds": 120
+    },
+    "projectcookbook:fresh_sage": {
+      "result": {
+        "id": "projectcookbook:dried_sage"
+      },
+      "salt": false,
+      "seconds": 120
+    },
+    "projectcookbook:fresh_thyme": {
+      "result": {
+        "id": "projectcookbook:dried_thyme"
+      },
+      "salt": false,
+      "seconds": 120
+    },
     "projectcookbook:syrup_apple": {
       "result": {
         "id": "projectcookbook:candied_apple"

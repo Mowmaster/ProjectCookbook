@@ -13,6 +13,38 @@
       "color": 7029801,
       "icon": "c"
     },
+    "projectcookbook:crushed_basil": {
+      "color": 4099642,
+      "icon": "b"
+    },
+    "projectcookbook:crushed_fennel": {
+      "color": 10205290,
+      "icon": "fn"
+    },
+    "projectcookbook:crushed_marjoram": {
+      "color": 8297050,
+      "icon": "m"
+    },
+    "projectcookbook:crushed_oregano": {
+      "color": 6127419,
+      "icon": "o"
+    },
+    "projectcookbook:crushed_parsley": {
+      "color": 4170573,
+      "icon": "p"
+    },
+    "projectcookbook:crushed_rosemary": {
+      "color": 5140058,
+      "icon": "r"
+    },
+    "projectcookbook:crushed_sage": {
+      "color": 9084034,
+      "icon": "sg"
+    },
+    "projectcookbook:crushed_thyme": {
+      "color": 7044942,
+      "icon": "t"
+    },
     "projectcookbook:flour_wheat_whole": {
       "color": 15260864,
       "icon": "f",

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "projectcookbook:block/herbs/oregano_stage0"
+    },
+    "age=1": {
+      "model": "projectcookbook:block/herbs/oregano_stage1"
+    },
+    "age=2": {
+      "model": "projectcookbook:block/herbs/oregano_stage2"
+    },
+    "age=3": {
+      "model": "projectcookbook:block/herbs/oregano_stage3"
+    },
+    "age=4": {
+      "model": "projectcookbook:block/herbs/oregano_stage4"
+    }
+  }
+}

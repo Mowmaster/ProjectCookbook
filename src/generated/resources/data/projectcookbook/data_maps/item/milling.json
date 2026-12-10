@@ -36,9 +36,105 @@
         32
       ]
     },
+    "projectcookbook:dried_basil": {
+      "result": {
+        "id": "projectcookbook:crushed_basil"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:dried_fennel": {
+      "result": {
+        "id": "projectcookbook:crushed_fennel"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
     "projectcookbook:dried_herbs": {
       "result": {
         "id": "projectcookbook:ground_herbs"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:dried_marjoram": {
+      "result": {
+        "id": "projectcookbook:crushed_marjoram"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:dried_oregano": {
+      "result": {
+        "id": "projectcookbook:crushed_oregano"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:dried_parsley": {
+      "result": {
+        "id": "projectcookbook:crushed_parsley"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:dried_rosemary": {
+      "result": {
+        "id": "projectcookbook:crushed_rosemary"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:dried_sage": {
+      "result": {
+        "id": "projectcookbook:crushed_sage"
+      },
+      "yields": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "projectcookbook:dried_thyme": {
+      "result": {
+        "id": "projectcookbook:crushed_thyme"
       },
       "yields": [
         1,

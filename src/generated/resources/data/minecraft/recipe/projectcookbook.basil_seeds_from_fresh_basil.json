@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:fresh_basil"
+  ],
+  "result": {
+    "id": "projectcookbook:basil_seeds"
+  }
+}

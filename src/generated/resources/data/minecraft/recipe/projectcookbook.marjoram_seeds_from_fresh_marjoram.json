@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:fresh_marjoram"
+  ],
+  "result": {
+    "id": "projectcookbook:marjoram_seeds"
+  }
+}

@@ -307,6 +307,15 @@ public class PCBasicModelProvider extends ModelProvider {
             kitchenFurniture(blockModels, furniture.get(), furniture.getId().getPath());
             blockModels.registerSimpleItemModel(furniture.get(), block("storage/" + furniture.getId().getPath()));
         }
+        // Herbs: their plants by age (block/herbs/<herb>_stage<age>, cross models), and flat items
+        for (var herb : com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.values()) {
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCHerbs.PLANTS.get(herb).get())
+                    .with(PropertyDispatch.initial(com.mowmaster.projectcookbook.Farming.HerbBlock.AGE).generate(age -> BlockModelGenerators.plainVariant(block("herbs/" + herb.id() + "_stage" + age)))));
+            itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCHerbs.SEEDS.get(herb).get(), ModelTemplates.FLAT_ITEM);
+            itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(herb).get(), ModelTemplates.FLAT_ITEM);
+            itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCHerbs.DRIED.get(herb).get(), ModelTemplates.FLAT_ITEM);
+            itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCHerbs.CRUSHED.get(herb).get(), ModelTemplates.FLAT_ITEM);
+        }
         // The quern: its base (block/quern_base) and, as top=true (never set in the world), the top and handle
         // (block/quern_top) that Client/QuernRenderer turns; the item shows both. Ground things are flat items.
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(com.mowmaster.projectcookbook.Registry.PCPantry.QUERN.get())

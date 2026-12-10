@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "projectcookbook:fresh_sage"
+  ],
+  "result": {
+    "id": "projectcookbook:sage_seeds"
+  }
+}

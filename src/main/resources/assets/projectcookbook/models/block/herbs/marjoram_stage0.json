@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "projectcookbook:block/herbs/marjoram_stage0"
+  }
+}
