@@ -70,6 +70,7 @@ public class ProjectCookbook {
         modEventBus.addListener(SoilReadings::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Brewing.LabelItem::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Apiarist.HiveReadings::register);
+        modEventBus.addListener(com.mowmaster.projectcookbook.Cookbook.CookbookItem::register);
         PCCreativeTabs.register(modEventBus);
         PCMobEffects.register(modEventBus);
 

@@ -407,7 +407,12 @@ public class Cooktop {
      * with less warm time if the cookware had started to cool (none if it's cold).
      */
     public static ItemStack cooked(ItemStack result, int ingredientLevel, Doneness doneness, Level level, float warmth) {
-        QualityHelper.withLevel(result, Math.max(0, ingredientLevel + doneness.qualityChange()));
+        return cooked(result, ingredientLevel, doneness.qualityChange(), level, warmth);
+    }
+
+    /** As above, with the stars it gains or loses given (food cooked by degrees: CookingSlot.qualityChange). */
+    public static ItemStack cooked(ItemStack result, int ingredientLevel, int qualityChange, Level level, float warmth) {
+        QualityHelper.withLevel(result, Math.max(0, ingredientLevel + qualityChange));
         Freshness.markCooked(result);
         Freshness.update(result, level);
         Freshness.scaleWarmth(result, level, warmth);
@@ -468,7 +473,7 @@ public class Cooktop {
             default -> {
                 // Stuck food is a star worse (torn), greasy food a star worse too
                 int level0 = QualityHelper.getLevel(input) - (slot.stuck() ? 1 : 0) - (slot.greasy() ? 1 : 0);
-                ItemStack result = cooked(slot.result().create(), Math.max(0, level0), slot.doneness(), level, warmth());
+                ItemStack result = slot.cookedResult(Math.max(0, level0), level, warmth());
                 if (slot.greasy()) result.set(PCDataComponents.GREASY.get(), net.minecraft.util.Unit.INSTANCE);
                 yield result;
             }
@@ -766,7 +771,7 @@ public class Cooktop {
             for (int i = 0; i < pan.size(); i++) {
                 CookingSlot slot = pan.get(i);
                 if (i > 0) line.append(Component.literal("  "));
-                line.append(progressBar(slot.ratio(), slot.doneness()));
+                line.append(slot.progressBar());
             }
         } else {
             line.append(liquidStatus(type)).append("  ");

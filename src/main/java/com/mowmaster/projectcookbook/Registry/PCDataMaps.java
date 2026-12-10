@@ -154,6 +154,18 @@ public class PCDataMaps {
             .synced(CuringRecipe.CODEC, false)
             .build();
 
+    /** The cookbook's recipes, keyed by the dish each makes. */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe> COOKBOOK = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "cookbook"), Registries.ITEM, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.CODEC)
+            .synced(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.CODEC, false)
+            .build();
+
+    /** Cuts that cook by degrees (rare, medium, well done), and which they're best at. */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Cooking.CookPreference> COOK_PREFERENCE = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "cook_preference"), Registries.ITEM, com.mowmaster.projectcookbook.Cooking.CookPreference.CODEC)
+            .synced(com.mowmaster.projectcookbook.Cooking.CookPreference.CODEC, false)
+            .build();
+
     /** What a quern grinds things into, and how many units at each quality. */
     public static final DataMapType<Item, com.mowmaster.projectcookbook.Milling.MillingRecipe> MILLING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "milling"), Registries.ITEM, com.mowmaster.projectcookbook.Milling.MillingRecipe.CODEC)
@@ -226,6 +238,8 @@ public class PCDataMaps {
         event.register(BAIT);
         event.register(CURING);
         event.register(MILLING);
+        event.register(COOK_PREFERENCE);
+        event.register(COOKBOOK);
         event.register(LIVESTOCK);
         event.register(CROP_NUTRIENTS);
         event.register(COMPOSTABLES);

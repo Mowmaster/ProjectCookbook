@@ -212,7 +212,7 @@ public final class CooktopInteractions {
         double x = pos.getX() + 0.5, y = pos.getY() + 1.0, z = pos.getZ() + 0.5;
         double top = y + 0.15;
         switch (doneness) {
-            case COOKING -> {
+            case COOKING, RARE, MEDIUM -> {
                 level.addParticle(ParticleTypes.WHITE_SMOKE, x + (random.nextDouble() - 0.5) * 0.3, top, z + (random.nextDouble() - 0.5) * 0.3, 0, 0.03, 0);
                 if (random.nextFloat() < 0.15F) {
                     level.playLocalSound(x, y, z, cooktop.isPot() ? SoundEvents.BUBBLE_COLUMN_BUBBLE_POP : SoundEvents.FURNACE_FIRE_CRACKLE,

@@ -65,6 +65,8 @@ public class PCBasicModelProvider extends ModelProvider {
         }
         itemModels.generateFlatItem(PCCooking.SYN_GAS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.COOKING_OIL.get(), ModelTemplates.FLAT_ITEM);
+        // The cookbook: the vanilla book's model for now
+        itemModels.itemModelOutput.accept(PCCooking.COOKBOOK.get(), ItemModelUtils.plainModel(Identifier.withDefaultNamespace("item/book")));
         itemModels.generateFlatItem(PCCooking.RED_WATER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.BOTTLED_LIGHTNING.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(PCCooking.KITCHEN_KNIFE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);

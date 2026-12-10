@@ -72,6 +72,15 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> GREASY = COMPONENTS.registerComponentType("greasy",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 
+    /** How done a cut cooked by degrees was taken out: rare, medium or well done (CookPreference). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Cooking.CookPreference.Degree>> DONENESS = COMPONENTS.registerComponentType("doneness",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Cooking.CookPreference.Degree.CODEC)
+                    .networkSynchronized(ByteBufCodecs.idMapper(i -> com.mowmaster.projectcookbook.Cooking.CookPreference.Degree.values()[i], Enum::ordinal)));
+
+    /** The recipe chosen in a cookbook (the dish's id), for the cookware to follow. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> SELECTED_RECIPE = COMPONENTS.registerComponentType("selected_recipe",
+            builder -> builder.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
+
     /** What a compost adds to the soil. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompostContents>> COMPOST = COMPONENTS.registerComponentType("compost",
             builder -> builder.persistent(CompostContents.CODEC).networkSynchronized(CompostContents.STREAM_CODEC));

@@ -80,7 +80,7 @@ public class OvenCompartment {
         return switch (slot.doneness()) {
             case COOKING -> input;
             case BURNT -> new ItemStack(PCCooking.BURNT_FOOD.get());
-            default -> Cooktop.cooked(slot.result().create(), QualityHelper.getLevel(input), slot.doneness(), level, 1.0F);
+            default -> slot.cookedResult(QualityHelper.getLevel(input), level, 1.0F);
         };
     }
 

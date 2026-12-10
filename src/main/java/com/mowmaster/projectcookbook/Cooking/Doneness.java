@@ -9,10 +9,14 @@ import net.minecraft.network.chat.Style;
 /**
  * How far along food on the stove is, from cooking progress against the recipe's cook time:
  * cooking until done, then a perfect window (+1 quality star), then overcooking (-1 star), then burnt.
+ * Food with a CookPreference (steaks, chops) cooks by degrees: Rare from half its cook time, Medium from three quarters,
+ * then Well Done (the perfect window); the stars it gains depend on its preferred degree (CookPreference).
  * Left burnt on a lit burner, it catches fire (see Cooktop; poor stoves sooner, StoveTier).
  */
 public enum Doneness {
     COOKING(ChatFormatting.YELLOW, 0),
+    RARE(ChatFormatting.RED, 0),
+    MEDIUM(ChatFormatting.LIGHT_PURPLE, 0),
     PERFECT(ChatFormatting.GREEN, 1),
     OVERCOOKED(ChatFormatting.GOLD, -1),
     BURNT(ChatFormatting.DARK_RED, 0);
@@ -21,6 +25,9 @@ public enum Doneness {
     public static final float PERFECT_UNTIL = 1.35F;
     public static final float OVERCOOKED_UNTIL = 1.75F;
     public static final float FIRE_AT = 2.5F;
+    /** Food cooked by degrees: rare from half the cook time, medium from three quarters. */
+    public static final float RARE_FROM = 0.5F;
+    public static final float MEDIUM_FROM = 0.75F;
 
     private final ChatFormatting color;
     private final int qualityChange;
@@ -31,8 +38,16 @@ public enum Doneness {
     }
 
     public static Doneness of(float progress, int cookTicks) {
+        return of(progress, cookTicks, false);
+    }
+
+    /** byDegrees: food with a CookPreference, which is rare, then medium, before it's done. */
+    public static Doneness of(float progress, int cookTicks, boolean byDegrees) {
         float ratio = cookTicks <= 0 ? 0 : progress / cookTicks;
-        if (ratio < 1.0F) return COOKING;
+        if (ratio < 1.0F) {
+            if (!byDegrees || ratio < RARE_FROM) return COOKING;
+            return ratio < MEDIUM_FROM ? RARE : MEDIUM;
+        }
         if (ratio < PERFECT_UNTIL) return PERFECT;
         if (ratio < OVERCOOKED_UNTIL) return OVERCOOKED;
         return BURNT;
@@ -82,6 +97,7 @@ public enum Doneness {
     public int skillXp() {
         return switch (this) {
             case COOKING, BURNT -> 0;
+            case RARE, MEDIUM -> 3;
             case PERFECT -> 4;
             case OVERCOOKED -> 2;
         };
@@ -93,5 +109,14 @@ public enum Doneness {
 
     public Component displayName() {
         return Component.translatable("doneness." + PCReferences.MODID + "." + name().toLowerCase()).withStyle(color);
+    }
+
+    /** For food cooked by degrees: "Rare", "Medium", "Well Done", the preferred one marked with a star. */
+    public Component displayName(@org.jspecify.annotations.Nullable CookPreference preference) {
+        if (preference == null || CookPreference.Degree.of(this) == null) return displayName();
+        String name = this == PERFECT ? "well_done" : name().toLowerCase();
+        MutableComponent text = Component.translatable("doneness." + PCReferences.MODID + "." + name).withStyle(color);
+        if (preference.prefers(this)) text.append(Component.literal(" ★").withStyle(ChatFormatting.YELLOW));
+        return text;
     }
 }

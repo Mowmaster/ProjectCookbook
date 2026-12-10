@@ -89,7 +89,7 @@ public class PreserversNotebookItem extends Item implements IReadableItem {
         Doneness doneness = cooktop.potDoneness();
         if (doneness != null) {
             String state = switch (doneness) {
-                case COOKING -> "not_set";
+                case COOKING, RARE, MEDIUM -> "not_set";
                 case PERFECT -> "set";
                 case OVERCOOKED -> "stiff";
                 case BURNT -> "burnt";

@@ -70,7 +70,7 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
     private static ItemStack shown(ItemStack raw, ItemStack cooked, Doneness doneness) {
         return switch (doneness) {
             case COOKING -> raw;
-            case PERFECT, OVERCOOKED -> cooked;
+            case RARE, MEDIUM, PERFECT, OVERCOOKED -> cooked;
             case BURNT -> new ItemStack(PCCooking.BURNT_FOOD.get());
         };
     }

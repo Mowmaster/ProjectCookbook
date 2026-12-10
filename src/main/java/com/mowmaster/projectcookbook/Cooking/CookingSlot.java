@@ -33,7 +33,34 @@ public record CookingSlot(ItemStackTemplate input, float progress, int cookTicks
     }
 
     public Doneness doneness() {
-        return Doneness.of(progress, cookTicks);
+        return Doneness.of(progress, cookTicks, preference() != null);
+    }
+
+    /** How it likes to be cooked (steaks, chops), or null if it just cooks until done. */
+    public @org.jspecify.annotations.Nullable CookPreference preference() {
+        return CookPreference.of(input.item());
+    }
+
+    /** Stars gained or lost if taken out now. */
+    public int qualityChange() {
+        CookPreference preference = preference();
+        return preference != null ? preference.qualityChange(doneness()) : doneness().qualityChange();
+    }
+
+    /** Its progress nodes and how done it is ("Medium ★", "✔ Perfect!"). */
+    public net.minecraft.network.chat.Component progressBar() {
+        Doneness doneness = doneness();
+        net.minecraft.network.chat.MutableComponent bar = net.minecraft.network.chat.Component.empty().append(Doneness.progressNodes(ratio()));
+        if (doneness != Doneness.COOKING) bar.append(" ").append(doneness.displayName(preference()));
+        return bar;
+    }
+
+    /** Cooked out of the pan or oven: its result, with its quality changed for how done it is, and (cooked by degrees) its degree. */
+    public net.minecraft.world.item.ItemStack cookedResult(int ingredientLevel, net.minecraft.world.level.Level level, float warmth) {
+        net.minecraft.world.item.ItemStack cooked = Cooktop.cooked(result.create(), ingredientLevel, qualityChange(), level, warmth);
+        CookPreference.Degree degree = preference() != null ? CookPreference.Degree.of(doneness()) : null;
+        if (degree != null) cooked.set(com.mowmaster.projectcookbook.Registry.PCDataComponents.DONENESS.get(), degree);
+        return cooked;
     }
 
     public float ratio() {

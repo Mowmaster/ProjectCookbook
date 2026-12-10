@@ -149,7 +149,7 @@ public class PCTooltipEvents {
                 Level world = event.getEntity() != null ? event.getEntity().level() : null;
                 float heat = world != null ? carried.carriedHeat(world.getGameTime(), cookware.type(), material) : carried.heat();
                 lines.add(Cooktop.heatText(heat));
-                for (var slot : carried.pan()) lines.add(Component.literal("  ").append(slot.input().create().getHoverName()).append(" ").append(Cooktop.progressBar(slot.ratio(), slot.doneness())).withStyle(ChatFormatting.GRAY));
+                for (var slot : carried.pan()) lines.add(Component.literal("  ").append(slot.input().create().getHoverName()).append(" ").append(slot.progressBar()).withStyle(ChatFormatting.GRAY));
                 if (carried.potResult() != null) lines.add(Component.literal("  ").append(carried.potResult().create().getHoverName()).withStyle(ChatFormatting.GRAY));
                 else if (!carried.potIngredients().isEmpty()) lines.add(Component.translatable(PREFIX + "cookware_ingredients", carried.potIngredients().size()).withStyle(ChatFormatting.GRAY));
             }
@@ -160,6 +160,12 @@ public class PCTooltipEvents {
             lines.add(Component.translatable(PREFIX + "compost", com.mowmaster.projectcookbook.Farming.CompostItem.describe(
                     com.mowmaster.projectcookbook.Farming.CompostItem.contents(stack))).withStyle(ChatFormatting.GRAY));
         }
+
+        // Cooked by degrees: rare, medium or well done
+        com.mowmaster.projectcookbook.Cooking.CookPreference.Degree degree = stack.get(PCDataComponents.DONENESS.get());
+        if (degree != null) lines.add(Component.translatable("doneness." + PCReferences.MODID + "." + degree.getSerializedName())
+                .withStyle(degree == com.mowmaster.projectcookbook.Cooking.CookPreference.Degree.RARE ? ChatFormatting.RED
+                        : degree == com.mowmaster.projectcookbook.Cooking.CookPreference.Degree.MEDIUM ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GREEN));
 
         // Cooked in too much oil
         if (stack.has(PCDataComponents.GREASY.get())) lines.add(Component.translatable(PREFIX + "greasy").withStyle(ChatFormatting.GOLD));

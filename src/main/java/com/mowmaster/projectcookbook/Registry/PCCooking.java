@@ -147,6 +147,9 @@ public class PCCooking {
     public static final DeferredItem<BlockItem> CUTTING_BOARD_ITEM = ITEMS.registerSimpleBlockItem("cutting_board", CUTTING_BOARD);
 
     /** Chops on the cutting board; a quality tool (projectcookbook:quality_tools). */
+    /** The cookbook: recipes under bookmarks, read in hand or opened to choose one (Cookbook/). */
+    public static final DeferredItem<com.mowmaster.projectcookbook.Cookbook.CookbookItem> COOKBOOK = ITEMS.registerItem("cookbook",
+            com.mowmaster.projectcookbook.Cookbook.CookbookItem::new, properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> KITCHEN_KNIFE = ITEMS.registerSimpleItem("kitchen_knife", properties -> properties.durability(250));
 
     // Chef's knives: chop on the cutting board and cut cheese wheels (tag projectcookbook:chef_knives), quality tools by

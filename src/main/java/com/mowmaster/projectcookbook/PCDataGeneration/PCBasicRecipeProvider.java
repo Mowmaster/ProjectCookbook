@@ -381,6 +381,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .pattern("SSS").pattern("PCP").pattern("PPP").define('S', Items.SMOOTH_STONE_SLAB).define('P', ItemTags.PLANKS).define('C', Items.CHEST)
                 .unlockedBy(getHasName(Items.CHEST), has(Items.CHEST))
                 .save(output, PCReferences.MODID + ".counter");
+        // The cookbook: a book and a bowl
+        shapeless(RecipeCategory.MISC, PCCooking.COOKBOOK.get(), 1)
+                .requires(Items.BOOK).requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
+                .save(output, PCReferences.MODID + ".cookbook");
         // The quern: a stick handle on two smooth stone millstones, on a cobblestone base
         shaped(RecipeCategory.DECORATIONS, com.mowmaster.projectcookbook.Registry.PCPantry.QUERN_ITEM.get())
                 .pattern(" K ").pattern("SSS").pattern("CCC").define('K', Items.STICK).define('S', Items.SMOOTH_STONE_SLAB).define('C', Items.COBBLESTONE)

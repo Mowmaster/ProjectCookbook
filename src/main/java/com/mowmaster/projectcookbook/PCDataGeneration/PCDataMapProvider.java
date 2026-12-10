@@ -342,6 +342,45 @@ public class PCDataMapProvider extends DataMapProvider {
         fry(frying, PCButchery.CHICKEN_BREAST.get(), PCButchery.COOKED_CHICKEN_BREAST.get(), 22);
         fry(frying, PCButchery.DRUMSTICK.get(), PCButchery.COOKED_DRUMSTICK.get(), 20);
 
+        // Steaks and chops cook by degrees (rare, medium, well done) and are best at one: vanilla meat well done, the
+        // butcher's prime cuts medium. Poultry, fish and slow cuts (brisket, ham, roasts) just cook until done.
+        var preference = builder(PCDataMaps.COOK_PREFERENCE);
+        var wellDone = new com.mowmaster.projectcookbook.Cooking.CookPreference(com.mowmaster.projectcookbook.Cooking.CookPreference.Degree.WELL_DONE);
+        var medium = new com.mowmaster.projectcookbook.Cooking.CookPreference(com.mowmaster.projectcookbook.Cooking.CookPreference.Degree.MEDIUM);
+        for (Item item : List.of(Items.BEEF, Items.PORKCHOP, Items.MUTTON, PCButchery.PORK_LOIN.get(), PCButchery.MUTTON_CHOP.get(), PCButchery.VEAL_CUTLET.get())) {
+            preference.add(item.builtInRegistryHolder(), wellDone, false);
+        }
+        for (Item item : List.of(PCButchery.RIBEYE.get(), PCButchery.SIRLOIN.get(), PCButchery.LAMB_RACK.get(), PCButchery.VEAL_CHOP.get())) {
+            preference.add(item.builtInRegistryHolder(), medium, false);
+        }
+
+        // The cookbook: meat and fish fried in the skillet (the first recipes; more stations follow)
+        var cookbook = builder(PCDataMaps.COOKBOOK);
+        java.util.Map<Item, Item> skilletMeat = new java.util.LinkedHashMap<>();
+        skilletMeat.put(Items.COOKED_BEEF, Items.BEEF);
+        skilletMeat.put(Items.COOKED_PORKCHOP, Items.PORKCHOP);
+        skilletMeat.put(Items.COOKED_MUTTON, Items.MUTTON);
+        skilletMeat.put(Items.COOKED_CHICKEN, Items.CHICKEN);
+        skilletMeat.put(Items.COOKED_RABBIT, Items.RABBIT);
+        skilletMeat.put(PCButchery.COOKED_BACON.get(), PCButchery.RAW_BACON.get());
+        skilletMeat.put(PCButchery.COOKED_RIBEYE.get(), PCButchery.RIBEYE.get());
+        skilletMeat.put(PCButchery.COOKED_SIRLOIN.get(), PCButchery.SIRLOIN.get());
+        skilletMeat.put(PCButchery.COOKED_PORK_LOIN.get(), PCButchery.PORK_LOIN.get());
+        skilletMeat.put(PCButchery.COOKED_LAMB_RACK.get(), PCButchery.LAMB_RACK.get());
+        skilletMeat.put(PCButchery.COOKED_MUTTON_CHOP.get(), PCButchery.MUTTON_CHOP.get());
+        skilletMeat.put(PCButchery.COOKED_VEAL_CHOP.get(), PCButchery.VEAL_CHOP.get());
+        skilletMeat.put(PCButchery.COOKED_VEAL_CUTLET.get(), PCButchery.VEAL_CUTLET.get());
+        skilletMeat.put(PCButchery.COOKED_CHICKEN_BREAST.get(), PCButchery.CHICKEN_BREAST.get());
+        skilletMeat.put(PCButchery.COOKED_DRUMSTICK.get(), PCButchery.DRUMSTICK.get());
+        for (var entry : skilletMeat.entrySet()) {
+            cookbook.add(entry.getKey().builtInRegistryHolder(), new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.MEAT,
+                    com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.SKILLET, List.of(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.of(entry.getValue(), 1)), 1), false);
+        }
+        for (Item[] fish : new Item[][]{{Items.COOKED_COD, Items.COD}, {Items.COOKED_SALMON, Items.SALMON}}) {
+            cookbook.add(fish[0].builtInRegistryHolder(), new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.FISH,
+                    com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.SKILLET, List.of(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.of(fish[1], 1)), 1), false);
+        }
+
         // Foraging: mushroom caps fry (not smoked: added directly, not through fry())
         frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.BROWN_MUSHROOM_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_BROWN_MUSHROOM_CAP.get()), 10), false);
         frying.add(com.mowmaster.projectcookbook.Registry.PCForaging.RED_MUSHROOM_CAP, new FryingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_RED_MUSHROOM_CAP.get()), 12), false);

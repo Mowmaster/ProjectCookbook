@@ -1,0 +1,34 @@
+{
+  "values": {
+    "minecraft:beef": {
+      "preferred": "well_done"
+    },
+    "minecraft:mutton": {
+      "preferred": "well_done"
+    },
+    "minecraft:porkchop": {
+      "preferred": "well_done"
+    },
+    "projectcookbook:lamb_rack": {
+      "preferred": "medium"
+    },
+    "projectcookbook:mutton_chop": {
+      "preferred": "well_done"
+    },
+    "projectcookbook:pork_loin": {
+      "preferred": "well_done"
+    },
+    "projectcookbook:ribeye": {
+      "preferred": "medium"
+    },
+    "projectcookbook:sirloin": {
+      "preferred": "medium"
+    },
+    "projectcookbook:veal_chop": {
+      "preferred": "medium"
+    },
+    "projectcookbook:veal_cutlet": {
+      "preferred": "well_done"
+    }
+  }
+}

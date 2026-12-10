@@ -239,7 +239,7 @@ public class OvenWarmerBlockEntity extends BlockEntity implements CooktopHolder,
         if (hasBox(OvenBox.OVEN)) {
             line.append(Component.translatable(key + "oven", ovenHeat().displayName()).withStyle(ChatFormatting.WHITE));
             if (doorOpen(OvenBox.OVEN)) line.append(" ").append(Component.translatable(key + "door_open").withStyle(ChatFormatting.YELLOW));
-            for (CookingSlot slot : oven.slots()) line.append(" ").append(Cooktop.progressBar(slot.ratio(), slot.doneness()));
+            for (CookingSlot slot : oven.slots()) line.append(" ").append(slot.progressBar());
             line.append("  ");
         }
         if (hasBox(OvenBox.WARMER)) {

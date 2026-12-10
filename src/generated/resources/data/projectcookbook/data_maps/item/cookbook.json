@@ -1,0 +1,157 @@
+{
+  "values": {
+    "minecraft:cooked_beef": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "minecraft:beef"
+        }
+      ]
+    },
+    "minecraft:cooked_chicken": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "minecraft:chicken"
+        }
+      ]
+    },
+    "minecraft:cooked_cod": {
+      "category": "fish",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "minecraft:cod"
+        }
+      ]
+    },
+    "minecraft:cooked_mutton": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "minecraft:mutton"
+        }
+      ]
+    },
+    "minecraft:cooked_porkchop": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "minecraft:porkchop"
+        }
+      ]
+    },
+    "minecraft:cooked_rabbit": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "minecraft:rabbit"
+        }
+      ]
+    },
+    "minecraft:cooked_salmon": {
+      "category": "fish",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "minecraft:salmon"
+        }
+      ]
+    },
+    "projectcookbook:cooked_bacon": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:raw_bacon"
+        }
+      ]
+    },
+    "projectcookbook:cooked_chicken_breast": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:chicken_breast"
+        }
+      ]
+    },
+    "projectcookbook:cooked_drumstick": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:drumstick"
+        }
+      ]
+    },
+    "projectcookbook:cooked_lamb_rack": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:lamb_rack"
+        }
+      ]
+    },
+    "projectcookbook:cooked_mutton_chop": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:mutton_chop"
+        }
+      ]
+    },
+    "projectcookbook:cooked_pork_loin": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:pork_loin"
+        }
+      ]
+    },
+    "projectcookbook:cooked_ribeye": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:ribeye"
+        }
+      ]
+    },
+    "projectcookbook:cooked_sirloin": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:sirloin"
+        }
+      ]
+    },
+    "projectcookbook:cooked_veal_chop": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:veal_chop"
+        }
+      ]
+    },
+    "projectcookbook:cooked_veal_cutlet": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:veal_cutlet"
+        }
+      ]
+    }
+  }
+}
