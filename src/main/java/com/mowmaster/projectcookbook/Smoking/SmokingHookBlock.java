@@ -95,7 +95,7 @@ public class SmokingHookBlock extends BaseEntityBlock implements SmokeLoggable {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof SmokingHookBlockEntity hook)) return InteractionResult.TRY_WITH_EMPTY_HAND;
-        if (!SmokedFood.canSmoke(stack, SmokingRecipe.Kind.MEAT)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!SmokedFood.canSmoke(stack, SmokingRecipe.Kind.MEAT) && HangCuring.of(stack) == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!hook.item().isEmpty()) {
             if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("smoking_hook." + PCReferences.MODID + ".full"));
             return InteractionResult.FAIL;

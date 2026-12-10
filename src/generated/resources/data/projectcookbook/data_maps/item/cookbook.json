@@ -247,6 +247,15 @@
         }
       ]
     },
+    "projectcookbook:cooked_t_bone": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:t_bone"
+        }
+      ]
+    },
     "projectcookbook:cooked_veal_chop": {
       "category": "meat",
       "station": "skillet",
@@ -330,6 +339,17 @@
           "ingredient": "minecraft:sugar"
         }
       ]
+    },
+    "projectcookbook:guanciale": {
+      "category": "meat",
+      "station": "hook",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:seasoned_pork_cheek"
+        }
+      ],
+      "unlock": "italian",
+      "work": 1
     },
     "projectcookbook:italian_seasoning": {
       "category": "sides",
@@ -422,6 +442,17 @@
       ],
       "work": 6
     },
+    "projectcookbook:pancetta": {
+      "category": "meat",
+      "station": "smoker",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:seasoned_pork_belly"
+        }
+      ],
+      "unlock": "italian",
+      "work": 1
+    },
     "projectcookbook:pumpkin_butter": {
       "category": "preserves",
       "liquid": {
@@ -460,6 +491,40 @@
         },
         {
           "ingredient": "projectcookbook:basic_salt"
+        }
+      ],
+      "unlock": "italian"
+    },
+    "projectcookbook:seasoned_pork_belly": {
+      "category": "meat",
+      "station": "mixing_bowl",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:pork_belly"
+        },
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:basic_salt"
+        },
+        {
+          "ingredient": "projectcookbook:ground_black_pepper"
+        }
+      ],
+      "unlock": "italian"
+    },
+    "projectcookbook:seasoned_pork_cheek": {
+      "category": "meat",
+      "station": "mixing_bowl",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:pork_cheek"
+        },
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:basic_salt"
+        },
+        {
+          "ingredient": "projectcookbook:ground_black_pepper"
         }
       ],
       "unlock": "italian"

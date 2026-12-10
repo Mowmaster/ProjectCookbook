@@ -192,6 +192,10 @@
       "seconds": 120,
       "temperature": "hot"
     },
+    "projectcookbook:cooked_t_bone": {
+      "seconds": 150,
+      "temperature": "hot"
+    },
     "projectcookbook:cooked_tropical_fish_belly": {
       "seconds": 120,
       "temperature": "hot"

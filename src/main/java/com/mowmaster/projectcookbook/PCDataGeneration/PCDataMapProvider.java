@@ -187,6 +187,7 @@ public class PCDataMapProvider extends DataMapProvider {
                 PCButchery.LAMB_SHOULDER, PCButchery.ROAST_LAMB_SHOULDER, PCButchery.MUTTON_CHOP, PCButchery.COOKED_MUTTON_CHOP, PCButchery.LEG_OF_MUTTON, PCButchery.ROAST_LEG_OF_MUTTON, PCButchery.VEAL_CHOP, PCButchery.COOKED_VEAL_CHOP, PCButchery.VEAL_CUTLET, PCButchery.COOKED_VEAL_CUTLET, PCButchery.VEAL_SHANK, PCButchery.BRAISED_VEAL_SHANK)) {
             groups.add(meat, FoodGroups.of(PROTEIN), false);
         }
+        for (var meat : PCButchery.italianMeats()) groups.add(meat, FoodGroups.of(PROTEIN), false);
 
         // Conventional tags, so other mods' foods get groups too
         groups.add(Tags.Items.FOODS_BREAD, FoodGroups.of(GRAIN), false);
@@ -290,6 +291,7 @@ public class PCDataMapProvider extends DataMapProvider {
                 PCButchery.ROAST_LAMB_SHOULDER, PCButchery.COOKED_MUTTON_CHOP, PCButchery.ROAST_LEG_OF_MUTTON, PCButchery.COOKED_VEAL_CHOP, PCButchery.COOKED_VEAL_CUTLET, PCButchery.BRAISED_VEAL_SHANK)) {
             temps.add(cooked, ServingTemperature.hot(150), false);
         }
+        temps.add(PCButchery.COOKED_T_BONE, ServingTemperature.hot(150), false);
         temps.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), ServingTemperature.hot(180), false);
         temps.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), ServingTemperature.hot(180), false);
         temps.add(Items.RABBIT_STEW.builtInRegistryHolder(), ServingTemperature.hot(180), false);
@@ -333,6 +335,7 @@ public class PCDataMapProvider extends DataMapProvider {
         fry(frying, PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(), 15);
         fry(frying, PCButchery.BRISKET.get(), PCButchery.COOKED_BRISKET.get(), 40);
         fry(frying, PCButchery.RIBEYE.get(), PCButchery.COOKED_RIBEYE.get(), 35);
+        fry(frying, PCButchery.T_BONE.get(), PCButchery.COOKED_T_BONE.get(), 40);
         fry(frying, PCButchery.SIRLOIN.get(), PCButchery.COOKED_SIRLOIN.get(), 32);
         fry(frying, PCButchery.PORK_LOIN.get(), PCButchery.COOKED_PORK_LOIN.get(), 30);
         fry(frying, PCButchery.RAW_HAM.get(), PCButchery.COOKED_HAM.get(), 40);
@@ -355,7 +358,7 @@ public class PCDataMapProvider extends DataMapProvider {
         for (Item item : List.of(Items.BEEF, Items.PORKCHOP, Items.MUTTON, PCButchery.PORK_LOIN.get(), PCButchery.MUTTON_CHOP.get(), PCButchery.VEAL_CUTLET.get())) {
             preference.add(item.builtInRegistryHolder(), wellDone, false);
         }
-        for (Item item : List.of(PCButchery.RIBEYE.get(), PCButchery.SIRLOIN.get(), PCButchery.LAMB_RACK.get(), PCButchery.VEAL_CHOP.get())) {
+        for (Item item : List.of(PCButchery.RIBEYE.get(), PCButchery.SIRLOIN.get(), PCButchery.LAMB_RACK.get(), PCButchery.VEAL_CHOP.get(), PCButchery.T_BONE.get())) {
             preference.add(item.builtInRegistryHolder(), medium, false);
         }
 
@@ -369,6 +372,7 @@ public class PCDataMapProvider extends DataMapProvider {
         skilletMeat.put(Items.COOKED_RABBIT, Items.RABBIT);
         skilletMeat.put(PCButchery.COOKED_BACON.get(), PCButchery.RAW_BACON.get());
         skilletMeat.put(PCButchery.COOKED_RIBEYE.get(), PCButchery.RIBEYE.get());
+        skilletMeat.put(PCButchery.COOKED_T_BONE.get(), PCButchery.T_BONE.get());
         skilletMeat.put(PCButchery.COOKED_SIRLOIN.get(), PCButchery.SIRLOIN.get());
         skilletMeat.put(PCButchery.COOKED_PORK_LOIN.get(), PCButchery.PORK_LOIN.get());
         skilletMeat.put(PCButchery.COOKED_LAMB_RACK.get(), PCButchery.LAMB_RACK.get());
@@ -479,6 +483,9 @@ public class PCDataMapProvider extends DataMapProvider {
         chopping.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
         // An apple cuts into 4 slices in 2 chops (a stack can go on the board: one is cut at a time)
         chopping.add(Items.APPLE.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(PCCooking.APPLE_SLICE.get(), 4), 2), false);
+        // Beef cut fine into ground beef (12 cuts); pork belly sliced into bacon
+        chopping.add(Items.BEEF.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(PCButchery.GROUND_BEEF.get(), 2), 12), false);
+        chopping.add(PCButchery.PORK_BELLY, new ChoppingRecipe(new ItemStackTemplate(PCButchery.RAW_BACON.get(), 3), 3), false);
         chopping.add(Items.MELON.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(Items.MELON_SLICE, 9), 3), false);
         chopping.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE.get(), com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.WEDGES), 4), false);
 
@@ -576,6 +583,22 @@ public class PCDataMapProvider extends DataMapProvider {
         potBook.add(com.mowmaster.projectcookbook.Registry.PCDairy.RICOTTA, new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SIDES,
                 com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.POT, List.of(step(com.mowmaster.projectcookbook.Registry.PCFermenting.VINEGAR.get(), 1), step(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get(), 1)), 4,
                 Optional.of("italian"), 40, Optional.of(milk), 3), false);
+
+        // Cured pork (taught by the Italian cookbook): cheek and belly seasoned with salt and black pepper in a mixing bowl;
+        // guanciale is the cheek air-cured on a hook out of the smoke, pancetta the belly cured in cold smoke on a hook
+        for (var seasoned : List.of(java.util.Map.entry(PCButchery.SEASONED_PORK_CHEEK, PCButchery.PORK_CHEEK), java.util.Map.entry(PCButchery.SEASONED_PORK_BELLY, PCButchery.PORK_BELLY))) {
+            potBook.add(seasoned.getKey(), com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.prepared(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.MEAT,
+                    com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.MIXING_BOWL, List.of(step(seasoned.getValue().get(), 1), step(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get(), 2),
+                            step(com.mowmaster.projectcookbook.Registry.PCCrops.GROUND_BLACK_PEPPER.get(), 1)), 1, 3, "italian", null), false);
+        }
+        potBook.add(PCButchery.GUANCIALE, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.prepared(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.MEAT,
+                com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.HOOK, List.of(step(PCButchery.SEASONED_PORK_CHEEK.get(), 1)), 1, 1, "italian", null), false);
+        potBook.add(PCButchery.PANCETTA, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.prepared(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.MEAT,
+                com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.SMOKER, List.of(step(PCButchery.SEASONED_PORK_BELLY.get(), 1)), 1, 1, "italian", null), false);
+
+        // Seasoned pork cheek cures in the air on a hook (a day) into guanciale; seasoned belly in smoke (cold is best, a day)
+        builder(PCDataMaps.HANG_CURING).add(PCButchery.SEASONED_PORK_CHEEK, new com.mowmaster.projectcookbook.Smoking.HangCuring(new ItemStackTemplate(PCButchery.GUANCIALE.get()), 1.0F), false);
+        smoking.add(PCButchery.SEASONED_PORK_BELLY, com.mowmaster.projectcookbook.Smoking.SmokingRecipe.meat(PCButchery.PANCETTA.get(), 1.0F), false);
 
         // Wort for beer: 4 crushed malt or grain in a bucket of water, a bucket each (more water and grain: more buckets)
         potBook.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET, pot(BREWS, 1, 60,
@@ -692,14 +715,16 @@ public class PCDataMapProvider extends DataMapProvider {
                 new CutRegion("chuck", 0.0F, 0.2F, new ItemStackTemplate(Items.BEEF, 2), 2),
                 new CutRegion("brisket", 0.2F, 0.4F, new ItemStackTemplate(PCButchery.BRISKET.get()), 1),
                 new CutRegion("ribeye", 0.4F, 0.6F, new ItemStackTemplate(PCButchery.RIBEYE.get()), 2),
-                new CutRegion("sirloin", 0.6F, 0.8F, new ItemStackTemplate(PCButchery.SIRLOIN.get()), 2),
-                new CutRegion("round", 0.8F, 1.0F, new ItemStackTemplate(Items.BEEF, 2), 2)),
+                new CutRegion("sirloin", 0.6F, 0.75F, new ItemStackTemplate(PCButchery.SIRLOIN.get()), 2),
+                new CutRegion("short_loin", 0.75F, 0.85F, new ItemStackTemplate(PCButchery.T_BONE.get()), 1),
+                new CutRegion("round", 0.85F, 1.0F, new ItemStackTemplate(Items.BEEF, 2), 2)),
                 6, List.of(new ItemStackTemplate(Items.BONE, 2)), List.of(Items.COOKED_BEEF.builtInRegistryHolder()), 60, 4, 3, 1.4F);
         carcasses.add(EntityTypes.COW.builtInRegistryHolder(), cow, false);
         carcasses.add(EntityTypes.MOOSHROOM.builtInRegistryHolder(), cow, false);
         carcasses.add(EntityTypes.PIG.builtInRegistryHolder(), new CarcassData(List.of(), List.of(
-                new CutRegion("shoulder", 0.0F, 0.3F, new ItemStackTemplate(Items.PORKCHOP, 2), 2),
-                new CutRegion("belly", 0.3F, 0.55F, new ItemStackTemplate(PCButchery.RAW_BACON.get(), 2), 2),
+                new CutRegion("cheek", 0.0F, 0.1F, new ItemStackTemplate(PCButchery.PORK_CHEEK.get()), 2),
+                new CutRegion("shoulder", 0.1F, 0.3F, new ItemStackTemplate(Items.PORKCHOP, 2), 2),
+                new CutRegion("belly", 0.3F, 0.55F, new ItemStackTemplate(PCButchery.PORK_BELLY.get()), 2),
                 new CutRegion("loin", 0.55F, 0.75F, new ItemStackTemplate(PCButchery.PORK_LOIN.get()), 2),
                 new CutRegion("ham", 0.75F, 1.0F, new ItemStackTemplate(PCButchery.RAW_HAM.get()), 1)),
                 5, List.of(new ItemStackTemplate(Items.BONE, 1)), List.of(Items.COOKED_PORKCHOP.builtInRegistryHolder()), 60, 2, 3, 1.0F), false);

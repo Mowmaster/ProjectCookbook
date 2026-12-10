@@ -294,6 +294,12 @@
       },
       "seconds": 20
     },
+    "projectcookbook:t_bone": {
+      "result": {
+        "id": "projectcookbook:cooked_t_bone"
+      },
+      "seconds": 40
+    },
     "projectcookbook:tropical_fish_belly": {
       "result": {
         "id": "projectcookbook:cooked_tropical_fish_belly"

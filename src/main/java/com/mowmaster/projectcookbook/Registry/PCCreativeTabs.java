@@ -65,6 +65,7 @@ public class PCCreativeTabs {
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_WATER.get());
                 output.accept(PCButchery.RAW_BACON.get());
                 output.accept(PCButchery.RIBEYE.get());
+                for (var meat : PCButchery.italianMeats()) output.accept(meat.get());
                 output.accept(PCButchery.SIRLOIN.get());
                 output.accept(PCButchery.BRISKET.get());
                 output.accept(PCButchery.PORK_LOIN.get());

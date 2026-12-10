@@ -7,6 +7,13 @@
         "id": "projectcookbook:apple_slice"
       }
     },
+    "minecraft:beef": {
+      "chops": 12,
+      "result": {
+        "count": 2,
+        "id": "projectcookbook:ground_beef"
+      }
+    },
     "minecraft:bread": {
       "chops": 4,
       "result": {
@@ -32,6 +39,12 @@
       "result": {
         "count": 7,
         "id": "projectcookbook:cheese_wedge"
+      }
+    },
+    "projectcookbook:pork_belly": {
+      "result": {
+        "count": 3,
+        "id": "projectcookbook:raw_bacon"
       }
     }
   }

@@ -59,8 +59,8 @@ public class CookbookScreen extends Screen {
         CookbookBook.draw(graphics, font, mouseX - left, mouseY - top, CookbookItem.selected(book));
         graphics.pose().popMatrix();
         // A dish's name over its icon in the list
-        ItemStack hovered = CookbookBook.hovered(mouseX - left, mouseY - top);
-        if (hovered != null) graphics.setTooltipForNextFrame(hovered.getHoverName(), mouseX, mouseY);
+        net.minecraft.network.chat.Component hovered = CookbookBook.hovered(mouseX - left, mouseY - top);
+        if (hovered != null) graphics.setTooltipForNextFrame(hovered, mouseX, mouseY);
     }
 
     @Override

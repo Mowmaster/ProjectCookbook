@@ -158,14 +158,22 @@
           "from": 0.6,
           "max_cuts": 2,
           "name": "sirloin",
-          "to": 0.8
+          "to": 0.75
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:t_bone"
+          },
+          "from": 0.75,
+          "name": "short_loin",
+          "to": 0.85
         },
         {
           "cut": {
             "count": 2,
             "id": "minecraft:beef"
           },
-          "from": 0.8,
+          "from": 0.85,
           "max_cuts": 2,
           "name": "round",
           "to": 1.0
@@ -334,14 +342,22 @@
           "from": 0.6,
           "max_cuts": 2,
           "name": "sirloin",
-          "to": 0.8
+          "to": 0.75
+        },
+        {
+          "cut": {
+            "id": "projectcookbook:t_bone"
+          },
+          "from": 0.75,
+          "name": "short_loin",
+          "to": 0.85
         },
         {
           "cut": {
             "count": 2,
             "id": "minecraft:beef"
           },
-          "from": 0.8,
+          "from": 0.85,
           "max_cuts": 2,
           "name": "round",
           "to": 1.0
@@ -395,18 +411,26 @@
       "regions": [
         {
           "cut": {
+            "id": "projectcookbook:pork_cheek"
+          },
+          "from": 0.0,
+          "max_cuts": 2,
+          "name": "cheek",
+          "to": 0.1
+        },
+        {
+          "cut": {
             "count": 2,
             "id": "minecraft:porkchop"
           },
-          "from": 0.0,
+          "from": 0.1,
           "max_cuts": 2,
           "name": "shoulder",
           "to": 0.3
         },
         {
           "cut": {
-            "count": 2,
-            "id": "projectcookbook:raw_bacon"
+            "id": "projectcookbook:pork_belly"
           },
           "from": 0.3,
           "max_cuts": 2,

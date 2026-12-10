@@ -47,7 +47,7 @@ public record CookbookRecipe(CookbookCategory category, Station station, List<St
 
     /** Where a recipe is cooked. */
     public enum Station implements StringRepresentable {
-        SKILLET, POT, STOCK_POT, OVEN, CUTTING_BOARD, CURING_RACK, SMOKER, MIXING_BOWL;
+        SKILLET, POT, STOCK_POT, OVEN, CUTTING_BOARD, CURING_RACK, SMOKER, MIXING_BOWL, HOOK;
 
         public static final Codec<Station> CODEC = StringRepresentable.fromEnum(Station::values);
 

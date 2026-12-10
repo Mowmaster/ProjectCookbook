@@ -114,6 +114,23 @@ public class PCButchery {
     public static final DeferredItem<Item> DRUMSTICK = rawCut("drumstick", 1);
     public static final DeferredItem<Item> COOKED_DRUMSTICK = cookedCut("cooked_drumstick", 4);
 
+    // For Italian cooking: the T-bone (between sirloin and round), pork cheek and belly, ground beef (beef cut 12 times on
+    // the cutting board), and the cured pork made from cheek and belly: seasoned (salt and black pepper, in a mixing
+    // bowl), then guanciale air-cured on a hook out of the smoke, pancetta cured in cold smoke on a hook
+    public static final DeferredItem<Item> T_BONE = rawCut("t_bone", 4);
+    public static final DeferredItem<Item> COOKED_T_BONE = cookedCut("cooked_t_bone", 10);
+    public static final DeferredItem<Item> PORK_CHEEK = rawCut("pork_cheek", 2);
+    public static final DeferredItem<Item> PORK_BELLY = rawCut("pork_belly", 3);
+    public static final DeferredItem<Item> GROUND_BEEF = rawCut("ground_beef", 2);
+    public static final DeferredItem<Item> SEASONED_PORK_CHEEK = rawCut("seasoned_pork_cheek", 2);
+    public static final DeferredItem<Item> SEASONED_PORK_BELLY = rawCut("seasoned_pork_belly", 3);
+    public static final DeferredItem<Item> GUANCIALE = cookedCut("guanciale", 4);
+    public static final DeferredItem<Item> PANCETTA = cookedCut("pancetta", 4);
+
+    public static List<DeferredItem<Item>> italianMeats() {
+        return List.of(T_BONE, COOKED_T_BONE, PORK_CHEEK, PORK_BELLY, GROUND_BEEF, SEASONED_PORK_CHEEK, SEASONED_PORK_BELLY, GUANCIALE, PANCETTA);
+    }
+
     private static DeferredItem<Item> rawCut(String name, int nutrition) {
         return ITEMS.registerSimpleItem(name, properties -> properties.food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(0.3F).build(), qualityFood()));
     }

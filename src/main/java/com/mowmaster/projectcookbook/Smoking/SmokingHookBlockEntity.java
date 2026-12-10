@@ -20,12 +20,17 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-/** A smoking hook's piece of meat, smoked while the hook stands in smoke (SmokedFood). */
+/**
+ * A smoking hook's piece of meat, smoked while the hook stands in smoke (SmokedFood); out of the smoke, something that
+ * cures in the air (HangCuring: seasoned pork cheek) cures, and becomes its result a quality star better.
+ */
 public class SmokingHookBlockEntity extends BlockEntity {
     /** How often the meat takes on smoke, in ticks. */
     public static final int STEP = 20;
 
     private ItemStack item = ItemStack.EMPTY;
+    /** Ticks it has hung curing in the air. */
+    private int airTicks;
 
     public SmokingHookBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.SMOKING_HOOK.get(), pos, state);
@@ -37,13 +42,28 @@ public class SmokingHookBlockEntity extends BlockEntity {
 
     public void setItem(ItemStack stack) {
         item = stack;
+        airTicks = 0;
         changed();
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, SmokingHookBlockEntity hook) {
         if (hook.item.isEmpty() || (level.getGameTime() + pos.asLong()) % STEP != 0) return;
         Smoke.At smoke = Smoke.at(level, pos);
-        if (smoke == null) return;
+        if (smoke == null) {
+            // Out of the smoke: air-curing
+            HangCuring curing = HangCuring.of(hook.item);
+            if (curing == null) return;
+            hook.airTicks += STEP;
+            if (hook.airTicks >= curing.ticks()) {
+                int quality = com.mowmaster.projectcookbook.Quality.QualityHelper.getLevel(hook.item);
+                hook.item = com.mowmaster.projectcookbook.Quality.QualityHelper.withLevel(curing.result().create(), quality + 1);
+                hook.airTicks = 0;
+                hook.changed();
+            } else {
+                hook.setChanged();
+            }
+            return;
+        }
         net.minecraft.world.item.Item before = hook.item.getItem();
         hook.item = SmokedFood.smoke(hook.item, smoke.heat(), smoke.woods(), STEP, Ageing.today(level));
         // Clients redraw it when it changes (cooked through), and now and then for its status
@@ -82,12 +102,14 @@ public class SmokingHookBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         item = input.read("item", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        airTicks = input.getIntOr("air_ticks", 0);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.store("item", ItemStack.OPTIONAL_CODEC, item);
+        output.putInt("air_ticks", airTicks);
     }
 
     @Override

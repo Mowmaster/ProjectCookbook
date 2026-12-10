@@ -36,7 +36,7 @@ import java.util.Map;
  * the recipe asks makes more: by the liquid, or whole copies of the key ingredients.
  */
 public class MixingBowlBlockEntity extends BlockEntity {
-    public static final int SLOTS = 4;
+    public static final int SLOTS = 8;
     public static final int LIQUID_UNITS = PotLiquidSource.BUCKET;
 
     private final List<ItemStackTemplate> ingredients = new ArrayList<>();

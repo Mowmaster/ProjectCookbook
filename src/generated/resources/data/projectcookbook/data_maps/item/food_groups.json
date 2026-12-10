@@ -264,6 +264,9 @@
     "projectcookbook:cooked_squid_tentacles": {
       "protein": 1.0
     },
+    "projectcookbook:cooked_t_bone": {
+      "protein": 1.0
+    },
     "projectcookbook:cooked_tropical_fish_belly": {
       "protein": 1.0
     },
@@ -374,6 +377,12 @@
     "projectcookbook:grilled_nopal": {
       "vegetable": 1.0
     },
+    "projectcookbook:ground_beef": {
+      "protein": 1.0
+    },
+    "projectcookbook:guanciale": {
+      "protein": 1.0
+    },
     "projectcookbook:jerky": {
       "protein": 1.0
     },
@@ -431,6 +440,9 @@
     "projectcookbook:onion": {
       "vegetable": 1.0
     },
+    "projectcookbook:pancetta": {
+      "protein": 1.0
+    },
     "projectcookbook:pickled_beetroot": {
       "vegetable": 1.0
     },
@@ -454,6 +466,12 @@
     },
     "projectcookbook:plate_trencher": {
       "grain": 1.0
+    },
+    "projectcookbook:pork_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:pork_cheek": {
+      "protein": 1.0
     },
     "projectcookbook:pork_loin": {
       "protein": 1.0
@@ -543,6 +561,12 @@
     "projectcookbook:sea_greens": {
       "vegetable": 1.0
     },
+    "projectcookbook:seasoned_pork_belly": {
+      "protein": 1.0
+    },
+    "projectcookbook:seasoned_pork_cheek": {
+      "protein": 1.0
+    },
     "projectcookbook:seaweed_snacks": {
       "vegetable": 1.0
     },
@@ -592,6 +616,9 @@
     "projectcookbook:syrup_melon_rind": {
       "fruit": 0.6,
       "sugar": 0.4
+    },
+    "projectcookbook:t_bone": {
+      "protein": 1.0
     },
     "projectcookbook:tarhana_soup": {
       "dairy": 0.4,

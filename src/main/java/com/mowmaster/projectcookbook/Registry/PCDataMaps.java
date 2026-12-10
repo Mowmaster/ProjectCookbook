@@ -171,6 +171,12 @@ public class PCDataMaps {
             .synced(com.mowmaster.projectcookbook.Cooking.CookPreference.CODEC, false)
             .build();
 
+    /** What cures in the air on a hook, out of the smoke (Smoking/HangCuring). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Smoking.HangCuring> HANG_CURING = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "hang_curing"), Registries.ITEM, com.mowmaster.projectcookbook.Smoking.HangCuring.CODEC)
+            .synced(com.mowmaster.projectcookbook.Smoking.HangCuring.CODEC, false)
+            .build();
+
     /** What a quern grinds things into, and how many units at each quality. */
     public static final DataMapType<Item, com.mowmaster.projectcookbook.Milling.MillingRecipe> MILLING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "milling"), Registries.ITEM, com.mowmaster.projectcookbook.Milling.MillingRecipe.CODEC)
@@ -242,6 +248,7 @@ public class PCDataMaps {
         event.register(BAIT);
         event.register(CURING);
         event.register(MILLING);
+        event.register(HANG_CURING);
         event.register(COOK_PREFERENCE);
         event.register(COOKBOOK);
         event.register(INGREDIENT_UNITS);

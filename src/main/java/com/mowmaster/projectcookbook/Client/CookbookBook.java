@@ -113,16 +113,39 @@ public final class CookbookBook {
         return Math.max(1, (dishes().size() + PER_SPREAD - 1) / PER_SPREAD);
     }
 
-    /** The dish and ingredients, then as many spreads as its steps take. */
+    /** The dish and ingredients, then as many spreads as its steps take (two pages each). */
     private static int recipeSpreads() {
         CookbookRecipe open = recipe == null ? null : CookbookRecipe.of(recipe);
         if (open == null) return 1;
-        int perSpread = 2 * stepsPerPage();
-        return 1 + Math.max(1, (steps(recipe, open).size() + perSpread - 1) / perSpread);
+        int pages = methodPages(Minecraft.getInstance().font, steps(recipe, open)).size();
+        return 1 + Math.max(1, (pages + 1) / 2);
     }
 
-    private static int stepsPerPage() {
-        return (CONTENT_BOTTOM - RIGHT_ROWS_TOP) / STEP_H;
+    /** Text width beside a step's number and icon. */
+    private static final int STEP_TEXT_W = PAGE_W - 36;
+
+    /** A step's height: its text wrapped in full (at least an icon's height). */
+    private static int stepHeight(Font font, MethodStep step) {
+        return Math.max(STEP_H, font.split(step.text(), STEP_TEXT_W).size() * 9 + 4);
+    }
+
+    /** The method laid out on pages: each page the steps that fit down it, every step's text in full. */
+    private static List<List<Integer>> methodPages(Font font, List<MethodStep> steps) {
+        List<List<Integer>> pages = new ArrayList<>();
+        List<Integer> page = new ArrayList<>();
+        int y = RIGHT_ROWS_TOP;
+        for (int i = 0; i < steps.size(); i++) {
+            int height = stepHeight(font, steps.get(i));
+            if (!page.isEmpty() && y + height > CONTENT_BOTTOM) {
+                pages.add(page);
+                page = new ArrayList<>();
+                y = RIGHT_ROWS_TOP;
+            }
+            page.add(i);
+            y += height;
+        }
+        if (!page.isEmpty()) pages.add(page);
+        return pages;
     }
 
     // ---- bookmarks ----
@@ -248,11 +271,26 @@ public final class CookbookBook {
         }
     }
 
-    /** The name of the dish under the mouse in the list (the screen shows it as a tooltip), or null. */
-    public static @Nullable ItemStack hovered(double x, double y) {
-        if (recipe != null) return null;
-        Item dish = entryAt(x, y);
-        return dish == null ? null : new ItemStack(dish);
+    /**
+     * The tooltip for what's under the mouse (the screen shows it), or null: a dish's name in the list, or an ingredient's
+     * whole line on a recipe (cut short on the page when it's long).
+     */
+    public static @Nullable Component hovered(double x, double y) {
+        if (recipe == null) {
+            Item dish = entryAt(x, y);
+            return dish == null ? null : new ItemStack(dish).getHoverName();
+        }
+        CookbookRecipe open = CookbookRecipe.of(recipe);
+        if (open == null || recipeSpread != 0 || x < RIGHT_X || x >= RIGHT_X + PAGE_W) return null;
+        for (int i = 0; i < open.steps().size(); i++) {
+            int sy = RIGHT_ROWS_TOP + i * ROW_H;
+            if (y >= sy && y < sy + ROW_H) {
+                CookbookRecipe.Step step = open.steps().get(i);
+                Component label = Component.translatable(KEY + (step.substitutes() ? "step_any" : "step"), step.count(), step.icon(tick()).getHoverName());
+                return step.key() ? label : Component.translatable(KEY + "optional", label);
+            }
+        }
+        return null;
     }
 
     // ---- drawing ----
@@ -410,6 +448,7 @@ public final class CookbookBook {
         CookPreference preference = open.steps().isEmpty() ? null : CookPreference.of(open.steps().getFirst().icon().typeHolder());
         Component cook = open.station() == CookbookRecipe.Station.CUTTING_BOARD ? Component.translatable(KEY + "method.chop", open.work())
                 : open.station() == CookbookRecipe.Station.MIXING_BOWL ? Component.translatable(KEY + "method.mix", open.work())
+                : open.station() == CookbookRecipe.Station.HOOK || open.station() == CookbookRecipe.Station.SMOKER ? Component.translatable(KEY + "method.hang")
                 : preference != null
                 ? Component.translatable(KEY + "method.cook_to", Component.translatable(KEY + "degree." + preference.preferred().getSerializedName()))
                 : Component.translatable(KEY + "method.cook");
@@ -437,21 +476,22 @@ public final class CookbookBook {
     /** Later spreads: the steps, numbered, down the left page and then the right. */
     private static void drawSteps(GuiGraphicsExtractor graphics, Font font, Item dish, CookbookRecipe open) {
         List<MethodStep> steps = steps(dish, open);
-        int perPage = stepsPerPage();
-        int first = (recipeSpread - 1) * perPage * 2;
+        List<List<Integer>> pages = methodPages(font, steps);
         centred(graphics, font, Component.translatable(KEY + "method"), LEFT_X + PAGE_W / 2, PAGE_TOP + 2, INK);
-        for (int page = 0; page < 2; page++) {
-            int pageX = page == 0 ? LEFT_X : RIGHT_X;
-            for (int i = 0; i < perPage; i++) {
-                int index = first + page * perPage + i;
-                if (index >= steps.size()) return;
+        for (int side = 0; side < 2; side++) {
+            int pageIndex = (recipeSpread - 1) * 2 + side;
+            if (pageIndex >= pages.size()) return;
+            int pageX = side == 0 ? LEFT_X : RIGHT_X;
+            int y = RIGHT_ROWS_TOP;
+            for (int index : pages.get(pageIndex)) {
                 MethodStep step = steps.get(index);
-                int y = RIGHT_ROWS_TOP + i * STEP_H;
+                List<FormattedCharSequence> lines = font.split(step.text(), STEP_TEXT_W);
+                int height = stepHeight(font, step);
                 graphics.text(font, (index + 1) + ".", pageX + 2, y + 5, FADED, false);
                 if (!step.icon().isEmpty()) graphics.item(step.icon(), pageX + 14, y + 1);
-                List<FormattedCharSequence> lines = font.split(step.text(), PAGE_W - 36);
                 int textY = y + (lines.size() > 1 ? 1 : 5);
-                for (int line = 0; line < Math.min(2, lines.size()); line++) graphics.text(font, lines.get(line), pageX + 33, textY + line * 9, INK, false);
+                for (int line = 0; line < lines.size(); line++) graphics.text(font, lines.get(line), pageX + 33, textY + line * 9, INK, false);
+                y += height;
             }
         }
     }
