@@ -191,6 +191,22 @@
     {
       "type": "idle",
       "ticks": 150
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.pantry.furniture.6"
+      },
+      "ticks": 140,
+      "point": [
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 140
     }
   ]
 }

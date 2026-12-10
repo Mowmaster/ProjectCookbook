@@ -295,15 +295,12 @@ public class PCBasicModelProvider extends ModelProvider {
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_CANISTER_SM.get(), "storage_canister_sm");
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_SM.get(), "storage_bag_sm");
         pantryStorage(blockModels, itemModels, com.mowmaster.projectcookbook.Registry.PCPantry.STORAGE_BAG_LG.get(), "storage_bag_lg");
-        // Kitchen furniture: block/storage/<cabinet|counter>, _open with the door swung out, turned to face the placer;
-        // the left of a pair (_left) is mirrored, hinged on the other side, so a pair's doors open out from between them
+        // Kitchen furniture: multipart, by surface (block/storage/parts/<name>_...): the body, a counter's stone top, and the
+        // door (shut or swung out; _left for the left of a pair, hinged on the other side), each _dyed (greyscale, tinted)
+        // once dyed; turned to face the placer. The item is the whole model (block/storage/<name>).
         for (var furniture : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCPantry.CABINET, com.mowmaster.projectcookbook.Registry.PCPantry.COUNTER)) {
-            String name = furniture.getId().getPath();
-            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(furniture.get())
-                    .with(PropertyDispatch.initial(BlockStateProperties.OPEN, BlockStateProperties.CHEST_TYPE).generate((open, type) -> BlockModelGenerators.plainVariant(
-                            block("storage/" + name + (open ? "_open" : "") + (type == net.minecraft.world.level.block.state.properties.ChestType.LEFT ? "_left" : "")))))
-                    .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-            blockModels.registerSimpleItemModel(furniture.get(), block("storage/" + name));
+            kitchenFurniture(blockModels, furniture.get(), furniture.getId().getPath());
+            blockModels.registerSimpleItemModel(furniture.get(), block("storage/" + furniture.getId().getPath()));
         }
         // The quern: its base (block/quern_base) and, as top=true (never set in the world), the top and handle
         // (block/quern_top) that Client/QuernRenderer turns; the item shows both. Ground things are flat items.
@@ -489,6 +486,41 @@ public class PCBasicModelProvider extends ModelProvider {
         java.util.List<net.minecraft.client.renderer.item.RangeSelectItemModel.Entry> others = new java.util.ArrayList<>();
         for (int side = 1; side < sides.length; side++) others.add(ItemModelUtils.override(onSide.apply(sides[side]), side));
         return ItemModelUtils.rangeSelect(new net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty(1), onSide.apply(sides[0]), others);
+    }
+
+    /** A cabinet or counter's multipart blockstate (see the call). */
+    private static void kitchenFurniture(BlockModelGenerators blockModels, com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock block, String name) {
+        var generator = net.minecraft.client.data.models.blockstates.MultiPartGenerator.multiPart(block);
+        var facingProperty = BlockStateProperties.HORIZONTAL_FACING;
+        var type = com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock.TYPE;
+        Map<net.minecraft.core.Direction, net.minecraft.client.renderer.block.dispatch.VariantMutator> turns = Map.of(
+                net.minecraft.core.Direction.NORTH, BlockModelGenerators.NOP, net.minecraft.core.Direction.EAST, BlockModelGenerators.Y_ROT_90,
+                net.minecraft.core.Direction.SOUTH, BlockModelGenerators.Y_ROT_180, net.minecraft.core.Direction.WEST, BlockModelGenerators.Y_ROT_270);
+        boolean counter = block.style() == com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock.Style.COUNTER;
+        for (var facing : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            var turn = turns.get(facing);
+            for (boolean dyed : new boolean[]{false, true}) {
+                String tinted = dyed ? "_dyed" : "";
+                generator.with(new net.minecraft.client.data.models.blockstates.ConditionBuilder().term(facingProperty, facing)
+                                .term(com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock.DYED_BODY, dyed),
+                        BlockModelGenerators.plainVariant(block("storage/parts/" + name + "_body" + tinted)).with(turn));
+                if (counter) {
+                    generator.with(new net.minecraft.client.data.models.blockstates.ConditionBuilder().term(facingProperty, facing)
+                                    .term(com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock.DYED_TOP, dyed),
+                            BlockModelGenerators.plainVariant(block("storage/parts/" + name + "_top" + tinted)).with(turn));
+                }
+                for (boolean open : new boolean[]{false, true}) {
+                    for (boolean left : new boolean[]{false, true}) {
+                        var condition = new net.minecraft.client.data.models.blockstates.ConditionBuilder().term(facingProperty, facing)
+                                .term(com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock.DYED_DOOR, dyed).term(BlockStateProperties.OPEN, open);
+                        if (left) condition.term(type, net.minecraft.world.level.block.state.properties.ChestType.LEFT);
+                        else condition.term(type, net.minecraft.world.level.block.state.properties.ChestType.SINGLE, net.minecraft.world.level.block.state.properties.ChestType.RIGHT);
+                        generator.with(condition, BlockModelGenerators.plainVariant(block("storage/parts/" + name + "_door" + (open ? "_open" : "") + (left ? "_left" : "") + tinted)).with(turn));
+                    }
+                }
+            }
+        }
+        blockModels.blockStateOutput.accept(generator);
     }
 
     /** A pane-like block (as iron bars): post, caps and sides by which sides it joins (block/aquaculture/fish_net_*). */

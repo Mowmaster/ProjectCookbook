@@ -3,6 +3,10 @@ package com.mowmaster.projectcookbook.Pantry;
 import com.mowmaster.mowlib.reading.IReadableBlock;
 import com.mowmaster.mowlib.reading.ReadingContext;
 import com.mowmaster.mowlib.reading.ReadingPaper;
+import com.mowmaster.mowlib.tint.CBTintBlockEntity;
+import com.mowmaster.mowlib.tint.CBTintData;
+import com.mowmaster.mowlib.tint.IColorableBlock;
+import com.mowmaster.mowlib.tint.ITintHolder;
 import com.mowmaster.projectcookbook.Cooking.CookwareItem;
 import com.mowmaster.projectcookbook.PCReferences;
 import com.mowmaster.projectcookbook.Registry.PCBlockEntities;
@@ -34,13 +38,16 @@ import java.util.List;
  * shelf takes 2 of them. Storage bags are too big for it. Which slot is used is where it's clicked
  * (KitchenFurnitureBlock.slotAt). With the reading HUD, looking at a slot shows what's in it and how many.
  */
-public class KitchenFurnitureBlockEntity extends BlockEntity implements IReadableBlock {
+public class KitchenFurnitureBlockEntity extends BlockEntity implements IReadableBlock, ITintHolder {
     public static final int PER_SHELF = 4;
 
     private final List<ItemStack> slots = new ArrayList<>();
+    /** Its colours, by KitchenFurnitureBlock.TintRegion (MowLib tinting). */
+    private final CBTintData tints;
 
     public KitchenFurnitureBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.KITCHEN_FURNITURE.get(), pos, state);
+        this.tints = new CBTintData(this, state.getBlock() instanceof IColorableBlock colorable ? colorable.getTintRegionCount() : 0);
         int shelves = state.getBlock() instanceof KitchenFurnitureBlock furniture ? furniture.style().shelves() : 1;
         for (int i = 0; i < shelves * PER_SHELF; i++) slots.add(ItemStack.EMPTY);
     }
@@ -129,6 +136,43 @@ public class KitchenFurnitureBlockEntity extends BlockEntity implements IReadabl
         return ReadingPaper.of(List.of(Component.translatable(key + "holds", stack.getHoverName(), stack.getCount()).withStyle(ChatFormatting.GOLD)));
     }
 
+    // ---- colours ----
+
+    @Override
+    public int getColor(int region) {
+        return tints.getColor(region);
+    }
+
+    /** Dyed: keeps the colour, and switches that surface to its tintable texture (its DYED_ property). */
+    @Override
+    public void setColor(int region, int color) {
+        KitchenFurnitureBlock.TintRegion[] regions = KitchenFurnitureBlock.TintRegion.values();
+        if (level != null && !level.isClientSide() && region >= 0 && region < regions.length && region < tints.regionCount()) {
+            BlockState state = getBlockState();
+            boolean dyed = color != CBTintBlockEntity.UNDYED;
+            if (state.hasProperty(regions[region].dyed()) && state.getValue(regions[region].dyed()) != dyed) {
+                level.setBlock(worldPosition, state.setValue(regions[region].dyed(), dyed), Block.UPDATE_ALL);
+            }
+        }
+        tints.setColor(region, color);
+    }
+
+    @Override
+    public int getTint(int tintIndex) {
+        return tints.getTint(tintIndex);
+    }
+
+    /** Loads colours only when they changed: CBTintData re-meshes the chunk on clients, and this syncs with every item. */
+    private void loadTints(ValueInput input) {
+        for (int region = 0; region < tints.regionCount(); region++) {
+            int color = input.getIntOr(region == 0 ? "color" : "color" + region, CBTintBlockEntity.UNDYED);
+            if (color != tints.getColor(region)) {
+                tints.load(input);
+                return;
+            }
+        }
+    }
+
     /** Broken: everything inside drops. */
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
@@ -146,6 +190,7 @@ public class KitchenFurnitureBlockEntity extends BlockEntity implements IReadabl
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        loadTints(input.childOrEmpty("tint"));
         slots.replaceAll(stack -> ItemStack.EMPTY);
         List<ItemStack> saved = input.read("slots", ItemStack.OPTIONAL_CODEC.listOf()).orElse(List.of());
         for (int i = 0; i < saved.size() && i < slots.size(); i++) slots.set(i, saved.get(i));
@@ -161,6 +206,7 @@ public class KitchenFurnitureBlockEntity extends BlockEntity implements IReadabl
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
+        tints.save(output.child("tint"));
         output.store("slots", ItemStack.OPTIONAL_CODEC.listOf(), List.copyOf(slots));
     }
 

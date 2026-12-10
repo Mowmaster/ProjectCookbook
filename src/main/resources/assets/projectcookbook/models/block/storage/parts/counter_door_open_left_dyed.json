@@ -1,0 +1,161 @@
+{
+	"textures": {
+		"0": "projectcookbook:block/stations/wood_blade",
+		"1": "projectcookbook:block/stations/wood",
+		"2": "projectcookbook:block/stations/stone2",
+		"particle": "projectcookbook:block/stations/wood_blade",
+		"t1": "projectcookbook:block/storage/furniture_door_tint"
+	},
+	"elements": [
+		{
+			"name": "door",
+			"from": [
+				0,
+				1,
+				-14
+			],
+			"to": [
+				1,
+				11,
+				0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						0,
+						10
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						0,
+						10
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"west": {
+					"uv": [
+						16,
+						0,
+						2,
+						10
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						2,
+						10
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"up": {
+					"uv": [
+						1,
+						0,
+						0,
+						14
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"down": {
+					"uv": [
+						1,
+						0,
+						0,
+						14
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				}
+			}
+		},
+		{
+			"name": "handle",
+			"from": [
+				-0.5,
+				5,
+				-12
+			],
+			"to": [
+				0,
+				7,
+				-10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						0,
+						0,
+						2
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						0,
+						2
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						0,
+						2
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						0,
+						2
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"up": {
+					"uv": [
+						2,
+						0,
+						0,
+						2
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				},
+				"down": {
+					"uv": [
+						2,
+						0,
+						0,
+						2
+					],
+					"texture": "#t1",
+					"tintindex": 1
+				}
+			}
+		}
+	]
+}

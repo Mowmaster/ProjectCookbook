@@ -1,94 +1,536 @@
 {
-  "variants": {
-    "facing=east,open=false,type=left": {
-      "model": "projectcookbook:block/storage/counter_left",
-      "y": 90
+  "multipart": [
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_body"
+      },
+      "when": {
+        "dyed_body": "false",
+        "facing": "north"
+      }
     },
-    "facing=east,open=false,type=right": {
-      "model": "projectcookbook:block/storage/counter",
-      "y": 90
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_top"
+      },
+      "when": {
+        "dyed_top": "false",
+        "facing": "north"
+      }
     },
-    "facing=east,open=false,type=single": {
-      "model": "projectcookbook:block/storage/counter",
-      "y": 90
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door"
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "false",
+        "facing": "north",
+        "open": "false"
+      }
     },
-    "facing=east,open=true,type=left": {
-      "model": "projectcookbook:block/storage/counter_open_left",
-      "y": 90
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_left"
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "false",
+        "facing": "north",
+        "open": "false"
+      }
     },
-    "facing=east,open=true,type=right": {
-      "model": "projectcookbook:block/storage/counter_open",
-      "y": 90
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open"
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "false",
+        "facing": "north",
+        "open": "true"
+      }
     },
-    "facing=east,open=true,type=single": {
-      "model": "projectcookbook:block/storage/counter_open",
-      "y": 90
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_left"
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "false",
+        "facing": "north",
+        "open": "true"
+      }
     },
-    "facing=north,open=false,type=left": {
-      "model": "projectcookbook:block/storage/counter_left"
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_body_dyed"
+      },
+      "when": {
+        "dyed_body": "true",
+        "facing": "north"
+      }
     },
-    "facing=north,open=false,type=right": {
-      "model": "projectcookbook:block/storage/counter"
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_top_dyed"
+      },
+      "when": {
+        "dyed_top": "true",
+        "facing": "north"
+      }
     },
-    "facing=north,open=false,type=single": {
-      "model": "projectcookbook:block/storage/counter"
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_dyed"
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "true",
+        "facing": "north",
+        "open": "false"
+      }
     },
-    "facing=north,open=true,type=left": {
-      "model": "projectcookbook:block/storage/counter_open_left"
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_left_dyed"
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "true",
+        "facing": "north",
+        "open": "false"
+      }
     },
-    "facing=north,open=true,type=right": {
-      "model": "projectcookbook:block/storage/counter_open"
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_dyed"
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "true",
+        "facing": "north",
+        "open": "true"
+      }
     },
-    "facing=north,open=true,type=single": {
-      "model": "projectcookbook:block/storage/counter_open"
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_left_dyed"
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "true",
+        "facing": "north",
+        "open": "true"
+      }
     },
-    "facing=south,open=false,type=left": {
-      "model": "projectcookbook:block/storage/counter_left",
-      "y": 180
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_body",
+        "y": 90
+      },
+      "when": {
+        "dyed_body": "false",
+        "facing": "east"
+      }
     },
-    "facing=south,open=false,type=right": {
-      "model": "projectcookbook:block/storage/counter",
-      "y": 180
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_top",
+        "y": 90
+      },
+      "when": {
+        "dyed_top": "false",
+        "facing": "east"
+      }
     },
-    "facing=south,open=false,type=single": {
-      "model": "projectcookbook:block/storage/counter",
-      "y": 180
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door",
+        "y": 90
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "false",
+        "facing": "east",
+        "open": "false"
+      }
     },
-    "facing=south,open=true,type=left": {
-      "model": "projectcookbook:block/storage/counter_open_left",
-      "y": 180
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_left",
+        "y": 90
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "false",
+        "facing": "east",
+        "open": "false"
+      }
     },
-    "facing=south,open=true,type=right": {
-      "model": "projectcookbook:block/storage/counter_open",
-      "y": 180
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open",
+        "y": 90
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "false",
+        "facing": "east",
+        "open": "true"
+      }
     },
-    "facing=south,open=true,type=single": {
-      "model": "projectcookbook:block/storage/counter_open",
-      "y": 180
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_left",
+        "y": 90
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "false",
+        "facing": "east",
+        "open": "true"
+      }
     },
-    "facing=west,open=false,type=left": {
-      "model": "projectcookbook:block/storage/counter_left",
-      "y": 270
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_body_dyed",
+        "y": 90
+      },
+      "when": {
+        "dyed_body": "true",
+        "facing": "east"
+      }
     },
-    "facing=west,open=false,type=right": {
-      "model": "projectcookbook:block/storage/counter",
-      "y": 270
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_top_dyed",
+        "y": 90
+      },
+      "when": {
+        "dyed_top": "true",
+        "facing": "east"
+      }
     },
-    "facing=west,open=false,type=single": {
-      "model": "projectcookbook:block/storage/counter",
-      "y": 270
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_dyed",
+        "y": 90
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "true",
+        "facing": "east",
+        "open": "false"
+      }
     },
-    "facing=west,open=true,type=left": {
-      "model": "projectcookbook:block/storage/counter_open_left",
-      "y": 270
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_left_dyed",
+        "y": 90
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "true",
+        "facing": "east",
+        "open": "false"
+      }
     },
-    "facing=west,open=true,type=right": {
-      "model": "projectcookbook:block/storage/counter_open",
-      "y": 270
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_dyed",
+        "y": 90
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "true",
+        "facing": "east",
+        "open": "true"
+      }
     },
-    "facing=west,open=true,type=single": {
-      "model": "projectcookbook:block/storage/counter_open",
-      "y": 270
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_left_dyed",
+        "y": 90
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "true",
+        "facing": "east",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_body",
+        "y": 180
+      },
+      "when": {
+        "dyed_body": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_top",
+        "y": 180
+      },
+      "when": {
+        "dyed_top": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door",
+        "y": 180
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "false",
+        "facing": "south",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_left",
+        "y": 180
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "false",
+        "facing": "south",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open",
+        "y": 180
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "false",
+        "facing": "south",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_left",
+        "y": 180
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "false",
+        "facing": "south",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_body_dyed",
+        "y": 180
+      },
+      "when": {
+        "dyed_body": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_top_dyed",
+        "y": 180
+      },
+      "when": {
+        "dyed_top": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_dyed",
+        "y": 180
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "true",
+        "facing": "south",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_left_dyed",
+        "y": 180
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "true",
+        "facing": "south",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_dyed",
+        "y": 180
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "true",
+        "facing": "south",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_left_dyed",
+        "y": 180
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "true",
+        "facing": "south",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_body",
+        "y": 270
+      },
+      "when": {
+        "dyed_body": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_top",
+        "y": 270
+      },
+      "when": {
+        "dyed_top": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door",
+        "y": 270
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "false",
+        "facing": "west",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_left",
+        "y": 270
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "false",
+        "facing": "west",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open",
+        "y": 270
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "false",
+        "facing": "west",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_left",
+        "y": 270
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "false",
+        "facing": "west",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_body_dyed",
+        "y": 270
+      },
+      "when": {
+        "dyed_body": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_top_dyed",
+        "y": 270
+      },
+      "when": {
+        "dyed_top": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_dyed",
+        "y": 270
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "true",
+        "facing": "west",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_left_dyed",
+        "y": 270
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "true",
+        "facing": "west",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_dyed",
+        "y": 270
+      },
+      "when": {
+        "type": "right|single",
+        "dyed_door": "true",
+        "facing": "west",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "projectcookbook:block/storage/parts/counter_door_open_left_dyed",
+        "y": 270
+      },
+      "when": {
+        "type": "left",
+        "dyed_door": "true",
+        "facing": "west",
+        "open": "true"
+      }
     }
-  }
+  ]
 }

@@ -28,6 +28,8 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jspecify.annotations.Nullable;
+import com.mowmaster.mowlib.tint.IColorableBlock;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -42,10 +44,33 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Two of the same placed side by side, facing the same way, join as a pair, as chests do (sneak to place one without
  * joining, or sneak-place against the side of one to join it): their doors hinge on the outside, open out from
  * between them, and open and close together. TYPE says which of a pair it is: LEFT has its partner clockwise of its
- * facing (block/storage/<name>_left, hinged on the other side), RIGHT counter-clockwise.
+ * facing (its door hinged on the other side), RIGHT counter-clockwise.
+ * Dyeable with MowLib's dyeing while the door is shut (KitchenFurnitureBlockEntity keeps the colours): the body, the door
+ * and, on a counter, the stone top, each on its own (TintRegion). Undyed, a surface shows its usual texture; once dyed,
+ * its DYED_ property switches it to a greyscale texture tinted the colour (the blockstate is multipart, by surface:
+ * block/storage/parts/<name>_<body|top|door...>[_dyed]).
  */
-public class KitchenFurnitureBlock extends BaseEntityBlock {
+public class KitchenFurnitureBlock extends BaseEntityBlock implements IColorableBlock {
     public static final EnumProperty<ChestType> TYPE = BlockStateProperties.CHEST_TYPE;
+    /** Whether each surface has been dyed (and so shows its tintable texture). DYED_TOP is only ever set on a counter. */
+    public static final BooleanProperty DYED_BODY = BooleanProperty.create("dyed_body");
+    public static final BooleanProperty DYED_DOOR = BooleanProperty.create("dyed_door");
+    public static final BooleanProperty DYED_TOP = BooleanProperty.create("dyed_top");
+
+    /** The dyeable surfaces; a model face's tintindex is its region's ordinal. */
+    public enum TintRegion {
+        BODY(DYED_BODY), DOOR(DYED_DOOR), TOP(DYED_TOP);
+
+        private final BooleanProperty dyed;
+
+        TintRegion(BooleanProperty dyed) {
+            this.dyed = dyed;
+        }
+
+        public BooleanProperty dyed() {
+            return dyed;
+        }
+    }
 
     public enum Style {
         CABINET(2), COUNTER(1);
@@ -67,7 +92,8 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
         super(properties);
         this.style = style;
         registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
-                .setValue(BlockStateProperties.OPEN, false).setValue(TYPE, ChestType.SINGLE));
+                .setValue(BlockStateProperties.OPEN, false).setValue(TYPE, ChestType.SINGLE)
+                .setValue(DYED_BODY, false).setValue(DYED_DOOR, false).setValue(DYED_TOP, false));
     }
 
     public Style style() {
@@ -76,7 +102,33 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.OPEN, TYPE);
+        builder.add(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.OPEN, TYPE, DYED_BODY, DYED_DOOR, DYED_TOP);
+    }
+
+    // ---- dyeing (MowLib: IColorableBlock, colours in KitchenFurnitureBlockEntity) ----
+
+    @Override
+    public int getTintRegionCount() {
+        return style == Style.COUNTER ? 3 : 2;
+    }
+
+    /** The surface clicked: the shut door's face, a counter's stone top, else the body. */
+    @Override
+    public int getTintRegion(BlockState state, BlockHitResult hit) {
+        Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        Vec3 model = RackLayout.toModel(facing, hit.getBlockPos(), hit.getLocation()).scale(16.0);
+        if (style == Style.COUNTER && model.y >= 12.0) return TintRegion.TOP.ordinal();
+        double doorTop = style == Style.COUNTER ? 11.0 : 15.0;
+        if (!state.getValue(BlockStateProperties.OPEN) && model.z <= 1.01 && model.x >= 1.0 && model.x <= 15.0 && model.y >= 1.0 && model.y <= doorTop) {
+            return TintRegion.DOOR.ordinal();
+        }
+        return TintRegion.BODY.ordinal();
+    }
+
+    /** Its own block entity keeps the colours (with what's inside). */
+    @Override
+    public boolean usesTintBlockEntity() {
+        return false;
     }
 
     // ---- pairs (as ChestBlock) ----
@@ -215,11 +267,14 @@ public class KitchenFurnitureBlock extends BaseEntityBlock {
         return Shapes.block();
     }
 
-    /** Closed: opens it. Open: puts the held stack into the space clicked (if it isn't something that goes in: closes it). */
+    /** Closed: dyes it (with a dye) or opens it. Open: puts the held stack into the space clicked (if it isn't something that goes in: closes it). */
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof KitchenFurnitureBlockEntity furniture)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!state.getValue(BlockStateProperties.OPEN)) {
+            // Shut: a dye colours the surface clicked
+            InteractionResult dyed = tryDyeBlock(stack, state, level, pos, player, hit);
+            if (dyed != InteractionResult.TRY_WITH_EMPTY_HAND) return dyed;
             if (!level.isClientSide()) setOpen(level, pos, state, true);
             return InteractionResult.SUCCESS;
         }

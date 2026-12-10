@@ -1,0 +1,94 @@
+{
+	"textures": {
+		"0": "projectcookbook:block/stations/wood_blade",
+		"1": "projectcookbook:block/stations/wood",
+		"2": "projectcookbook:block/stations/stone2",
+		"particle": "projectcookbook:block/stations/wood_blade",
+		"t2": "projectcookbook:block/storage/furniture_top_tint"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				12,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					0,
+					15,
+					0
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						1,
+						16,
+						5
+					],
+					"texture": "#t2",
+					"tintindex": 2
+				},
+				"east": {
+					"uv": [
+						0,
+						1,
+						16,
+						5
+					],
+					"texture": "#t2",
+					"tintindex": 2
+				},
+				"south": {
+					"uv": [
+						0,
+						1,
+						16,
+						5
+					],
+					"texture": "#t2",
+					"tintindex": 2
+				},
+				"west": {
+					"uv": [
+						0,
+						1,
+						16,
+						5
+					],
+					"texture": "#t2",
+					"tintindex": 2
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#t2",
+					"tintindex": 2
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#t2",
+					"tintindex": 2
+				}
+			}
+		}
+	]
+}
