@@ -2,7 +2,11 @@ package com.mowmaster.projectcookbook.Client;
 
 import com.mowmaster.projectcookbook.Cookbook.CookbookCategory;
 import com.mowmaster.projectcookbook.Cookbook.CookbookRecipe;
+import com.mowmaster.projectcookbook.Cooking.CookPreference;
+import com.mowmaster.projectcookbook.Cooking.CookwareItem;
+import com.mowmaster.projectcookbook.Cooking.CookwareType;
 import com.mowmaster.projectcookbook.PCReferences;
+import com.mowmaster.projectcookbook.Registry.PCCooking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -13,9 +17,11 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 
@@ -24,16 +30,14 @@ import java.util.List;
  * (CookbookScreen), so they look the same. Everything is in "book pixels": (0, 0) is the top-left of the bookmarks and
  * the book is WIDTH x TOTAL_HEIGHT; callers move and scale the drawing.
  *
- *   [all][meat][fish]...                      "All Recipes", then a bookmark per category, along the top
- *   +------------------+------------------+
- *   | the bookmark's   | the open recipe:  |    left: the recipes under the bookmark, a page at a time
- *   | recipes          | where it's cooked,|    right: the dish, its station and servings, and its ingredients (those
- *   |                  | its ingredients   |           you carry ticked, those with their own recipe a link), Back,
- *   | <  1/2  >        | Back    Cook this |           and "Cook this" to choose it for the cookware
- *   +------------------+------------------+
+ *   [all][meat][fish]...      "All Recipes", then a bookmark per category, along the top
+ *   The list: the bookmark's dishes as icons over both pages (hover one for its name), a spread at a time.
+ *   A recipe, first spread: the finished dish and what eating it does (its tooltip) on the left; its ingredients on
+ *     the right (those you carry ticked, those with their own recipe a link). Later spreads: its steps, in order, left
+ *     page then right. Footer: Back (to the recipe followed here from, or the list), the page arrows, "Cook this".
  *
- * What's open (bookmark, list page, recipe, the recipes followed to get there) is kept here, so the side view shows
- * whatever was last opened in the screen.
+ * What's open (bookmark, list spread, recipe and its spread, the recipes followed to get there) is kept here, so the
+ * side view shows whatever was last opened in the screen.
  */
 public final class CookbookBook {
     private CookbookBook() {}
@@ -49,14 +53,24 @@ public final class CookbookBook {
     private static final int LEFT_X = 10;
     private static final int RIGHT_X = WIDTH - 10 - PAGE_W;
     private static final int FOOTER_Y = PAGE_BOTTOM - 12;
+    private static final int CONTENT_BOTTOM = FOOTER_Y - 2;
 
     private static final int TAB_W = 24;
     private static final int TAB_GAP = 2;
     private static final int TABS_X = 12;
 
-    private static final int LIST_TOP = PAGE_TOP + 14;
+    // The list: a grid of icons on each page
+    private static final int CELL = 18;
+    private static final int COLS = PAGE_W / CELL;
+    private static final int GRID_TOP = PAGE_TOP + 14;
+    private static final int ROWS = (CONTENT_BOTTOM - GRID_TOP) / CELL;
+    private static final int PER_PAGE = COLS * ROWS;
+    private static final int PER_SPREAD = PER_PAGE * 2;
+    private static final int GRID_X = (PAGE_W - COLS * CELL) / 2;
+
+    // A recipe's rows (ingredients, steps)
     private static final int ROW_H = 18;
-    private static final int ROWS = (FOOTER_Y - 2 - LIST_TOP) / ROW_H;
+    private static final int RIGHT_ROWS_TOP = PAGE_TOP + 14;
 
     private static final int COVER = 0xFF6B3F1F;
     private static final int COVER_EDGE = 0xFF3F2410;
@@ -64,6 +78,7 @@ public final class CookbookBook {
     private static final int TAB_ON = 0xFFF3E9D2;
     private static final int PAPER = 0xFFF3E9D2;
     private static final int PAPER_EDGE = 0xFFD8C8A4;
+    private static final int SLOT = 0xFFE4D6B6;
     private static final int INK = 0xFF3B2A1A;
     private static final int FADED = 0xFF8B7A63;
     private static final int LINK = 0xFF2F5FA8;
@@ -76,8 +91,10 @@ public final class CookbookBook {
     // ---- what's open ----
     /** The bookmark open: a category, or null for All Recipes (the first bookmark). */
     private static @Nullable CookbookCategory category = null;
-    private static int listPage = 0;
+    private static int listSpread = 0;
     private static @Nullable Item recipe;
+    /** The recipe's spread: 0 the dish and its ingredients, 1 on its steps. */
+    private static int recipeSpread = 0;
     private static final Deque<Item> history = new ArrayDeque<>();
 
     /** The recipe open in the book, or null. */
@@ -85,21 +102,55 @@ public final class CookbookBook {
         return recipe;
     }
 
-    /** The page keys, or scrolling: the recipe list's page. */
+    /** The page keys, or scrolling: the list's spread, or the open recipe's. */
     public static void turn(int direction) {
-        int pages = pages(dishes().size());
-        listPage = Math.floorMod(listPage + direction, pages);
+        if (recipe != null) recipeSpread = Math.floorMod(recipeSpread + direction, recipeSpreads());
+        else listSpread = Math.floorMod(listSpread + direction, listSpreads());
     }
 
-    private static int pages(int count) {
-        return Math.max(1, (count + ROWS - 1) / ROWS);
+    private static int listSpreads() {
+        return Math.max(1, (dishes().size() + PER_SPREAD - 1) / PER_SPREAD);
+    }
+
+    /** The dish and ingredients, then as many spreads as its steps take. */
+    private static int recipeSpreads() {
+        CookbookRecipe open = recipe == null ? null : CookbookRecipe.of(recipe);
+        if (open == null) return 1;
+        int perSpread = 2 * stepsPerPage();
+        return 1 + Math.max(1, (steps(recipe, open).size() + perSpread - 1) / perSpread);
+    }
+
+    private static int stepsPerPage() {
+        return (CONTENT_BOTTOM - RIGHT_ROWS_TOP) / STEP_H;
+    }
+
+    // ---- bookmarks ----
+
+    /** The bookmarks in order: All Recipes (null), then each category. */
+    private static List<@Nullable CookbookCategory> tabs() {
+        List<@Nullable CookbookCategory> tabs = new ArrayList<>();
+        tabs.add(null);
+        tabs.addAll(List.of(CookbookCategory.values()));
+        return tabs;
+    }
+
+    private static ItemStack tabIcon(@Nullable CookbookCategory tab) {
+        return tab == null ? new ItemStack(PCCooking.COOKBOOK.get()) : tab.icon();
+    }
+
+    private static Component tabTitle(@Nullable CookbookCategory tab) {
+        return tab == null ? Component.translatable(KEY + "all") : tab.title();
+    }
+
+    private static List<Item> dishes() {
+        return category == null ? CookbookRecipe.allDishes() : CookbookRecipe.dishes(category);
     }
 
     // ---- what a click hits ----
 
-    public sealed interface Hit permits Tab, Row, Prev, Next, Link, Back, Choose {}
+    public sealed interface Hit permits Tab, Entry, Prev, Next, Link, Back, Choose {}
     public record Tab(@Nullable CookbookCategory category) implements Hit {}
-    public record Row(Item dish) implements Hit {}
+    public record Entry(Item dish) implements Hit {}
     public record Prev() implements Hit {}
     public record Next() implements Hit {}
     public record Link(Item dish) implements Hit {}
@@ -113,33 +164,54 @@ public final class CookbookBook {
             int tx = TABS_X + i * (TAB_W + TAB_GAP);
             if (x >= tx && x < tx + TAB_W && y >= 0 && y < TABS_H) return new Tab(tabs.get(i));
         }
-        List<Item> dishes = dishes();
-        int first = listPage * ROWS;
-        for (int i = 0; i < ROWS && first + i < dishes.size(); i++) {
-            int ry = LIST_TOP + i * ROW_H;
-            if (x >= LEFT_X && x < LEFT_X + PAGE_W && y >= ry && y < ry + ROW_H) return new Row(dishes.get(first + i));
-        }
         if (y >= FOOTER_Y && y < FOOTER_Y + 10) {
-            if (x >= LEFT_X && x < LEFT_X + 12) return new Prev();
-            if (x >= LEFT_X + PAGE_W - 12 && x < LEFT_X + PAGE_W) return new Next();
-            if (recipe != null && !history.isEmpty() && x >= RIGHT_X && x < RIGHT_X + 40) return new Back();
-            if (recipe != null && x >= RIGHT_X + PAGE_W - 56 && x < RIGHT_X + PAGE_W) return new Choose(recipe);
+            if (recipe == null) {
+                if (listSpreads() > 1 && x >= LEFT_X && x < LEFT_X + 12) return new Prev();
+                if (listSpreads() > 1 && x >= RIGHT_X + PAGE_W - 12 && x < RIGHT_X + PAGE_W) return new Next();
+                return null;
+            }
+            if (x >= LEFT_X && x < LEFT_X + 40) return new Back();
+            if (recipeSpread > 0 && x >= LEFT_X + PAGE_W - 12 && x < LEFT_X + PAGE_W) return new Prev();
+            if (recipeSpread < recipeSpreads() - 1 && x >= RIGHT_X && x < RIGHT_X + (recipeSpread == 0 ? 50 : 12)) return new Next();
+            if (x >= RIGHT_X + PAGE_W - 56 && x < RIGHT_X + PAGE_W) return new Choose(recipe);
+            return null;
         }
-        if (recipe != null) {
-            CookbookRecipe open = CookbookRecipe.of(recipe);
-            if (open != null) {
-                int top = stepsTop(font);
-                for (int i = 0; i < open.steps().size(); i++) {
-                    int sy = top + i * ROW_H;
-                    if (sy + ROW_H > FOOTER_Y) break;
-                    if (x >= RIGHT_X && x < RIGHT_X + PAGE_W && y >= sy && y < sy + ROW_H) {
-                        ItemStack icon = open.steps().get(i).icon();
-                        if (!icon.isEmpty() && CookbookRecipe.of(icon.getItem()) != null && icon.getItem() != recipe) return new Link(icon.getItem());
-                    }
+        if (recipe == null) {
+            Item dish = entryAt(x, y);
+            return dish != null ? new Entry(dish) : null;
+        }
+        CookbookRecipe open = CookbookRecipe.of(recipe);
+        if (open == null) return null;
+        if (recipeSpread == 0) {
+            for (int i = 0; i < open.steps().size(); i++) {
+                int sy = RIGHT_ROWS_TOP + i * ROW_H;
+                if (sy + ROW_H > CONTENT_BOTTOM) break;
+                if (x >= RIGHT_X && x < RIGHT_X + PAGE_W && y >= sy && y < sy + ROW_H) {
+                    Item link = linkOf(open.steps().get(i));
+                    if (link != null) return new Link(link);
                 }
             }
         }
         return null;
+    }
+
+    /** The dish whose icon is at this point in the list, or null. */
+    private static @Nullable Item entryAt(double x, double y) {
+        List<Item> dishes = dishes();
+        int first = listSpread * PER_SPREAD;
+        for (int page = 0; page < 2; page++) {
+            int pageX = (page == 0 ? LEFT_X : RIGHT_X) + GRID_X;
+            if (x < pageX || x >= pageX + COLS * CELL || y < GRID_TOP || y >= GRID_TOP + ROWS * CELL) continue;
+            int index = first + page * PER_PAGE + (int) ((y - GRID_TOP) / CELL) * COLS + (int) ((x - pageX) / CELL);
+            return index < dishes.size() ? dishes.get(index) : null;
+        }
+        return null;
+    }
+
+    /** The dish an ingredient's own recipe makes, if it has one (a link), or null. */
+    private static @Nullable Item linkOf(CookbookRecipe.Step step) {
+        ItemStack icon = step.icon();
+        return !icon.isEmpty() && icon.getItem() != recipe && CookbookRecipe.of(icon.getItem()) != null ? icon.getItem() : null;
     }
 
     /** Does what a click hit (on the client). The screen sends Choose to the server itself. */
@@ -147,10 +219,13 @@ public final class CookbookBook {
         switch (hit) {
             case Tab tab -> {
                 category = tab.category();
-                listPage = 0;
+                listSpread = 0;
+                recipe = null;
+                history.clear();
             }
-            case Row row -> {
-                recipe = row.dish();
+            case Entry entry -> {
+                recipe = entry.dish();
+                recipeSpread = 0;
                 history.clear();
             }
             case Prev prev -> turn(-1);
@@ -158,10 +233,21 @@ public final class CookbookBook {
             case Link link -> {
                 if (recipe != null) history.push(recipe);
                 recipe = link.dish();
+                recipeSpread = 0;
             }
-            case Back back -> recipe = history.isEmpty() ? recipe : history.pop();
+            case Back back -> {
+                recipe = history.isEmpty() ? null : history.pop();
+                recipeSpread = 0;
+            }
             case Choose choose -> {}
         }
+    }
+
+    /** The name of the dish under the mouse in the list (the screen shows it as a tooltip), or null. */
+    public static @Nullable ItemStack hovered(double x, double y) {
+        if (recipe != null) return null;
+        Item dish = entryAt(x, y);
+        return dish == null ? null : new ItemStack(dish);
     }
 
     // ---- drawing ----
@@ -174,33 +260,21 @@ public final class CookbookBook {
         paper(graphics, LEFT_X - 2, PAGE_TOP - 4, PAGE_W + 4, PAGE_BOTTOM - PAGE_TOP + 6);
         paper(graphics, RIGHT_X - 2, PAGE_TOP - 4, PAGE_W + 4, PAGE_BOTTOM - PAGE_TOP + 6);
         Hit hover = mouseX < 0 ? null : hit(font, mouseX, mouseY);
-        drawList(graphics, font, hover);
-        drawRecipe(graphics, font, hover, chosen);
+        CookbookRecipe open = recipe == null ? null : CookbookRecipe.of(recipe);
+        if (recipe == null || open == null) {
+            recipe = null;
+            drawList(graphics, font, hover);
+        } else {
+            if (recipeSpread >= recipeSpreads()) recipeSpread = 0;
+            if (recipeSpread == 0) drawDish(graphics, font, recipe, open, hover);
+            else drawSteps(graphics, font, recipe, open);
+            drawRecipeFooter(graphics, font, recipe, hover, chosen);
+        }
     }
 
     private static void paper(GuiGraphicsExtractor graphics, int x, int y, int w, int h) {
         graphics.fill(x, y, x + w, y + h, PAPER_EDGE);
         graphics.fill(x + 1, y + 1, x + w - 1, y + h - 1, PAPER);
-    }
-
-    /** The bookmarks in order: All Recipes (null), then each category. */
-    private static List<@Nullable CookbookCategory> tabs() {
-        List<@Nullable CookbookCategory> tabs = new java.util.ArrayList<>();
-        tabs.add(null);
-        tabs.addAll(List.of(CookbookCategory.values()));
-        return tabs;
-    }
-
-    private static ItemStack tabIcon(@Nullable CookbookCategory tab) {
-        return tab == null ? new ItemStack(com.mowmaster.projectcookbook.Registry.PCCooking.COOKBOOK.get()) : tab.icon();
-    }
-
-    private static Component tabTitle(@Nullable CookbookCategory tab) {
-        return tab == null ? Component.translatable(KEY + "all") : tab.title();
-    }
-
-    private static List<Item> dishes() {
-        return category == null ? CookbookRecipe.allDishes() : CookbookRecipe.dishes(category);
     }
 
     private static void drawTabs(GuiGraphicsExtractor graphics) {
@@ -217,72 +291,159 @@ public final class CookbookBook {
 
     private static void drawList(GuiGraphicsExtractor graphics, Font font, @Nullable Hit hover) {
         List<Item> dishes = dishes();
-        int pages = pages(dishes.size());
-        if (listPage >= pages) listPage = pages - 1;
+        int spreads = listSpreads();
+        if (listSpread >= spreads) listSpread = spreads - 1;
         centred(graphics, font, tabTitle(category), LEFT_X + PAGE_W / 2, PAGE_TOP + 2, INK);
-        if (dishes.isEmpty()) {
-            graphics.textWithWordWrap(font, Component.translatable(KEY + "none"), LEFT_X + 4, LIST_TOP + 4, PAGE_W - 8, FADED, false);
+        centred(graphics, font, Component.translatable(KEY + "count", dishes.size()), RIGHT_X + PAGE_W / 2, PAGE_TOP + 2, FADED);
+        if (dishes.isEmpty()) graphics.textWithWordWrap(font, Component.translatable(KEY + "none"), LEFT_X + 4, GRID_TOP + 4, PAGE_W - 8, FADED, false);
+        int first = listSpread * PER_SPREAD;
+        for (int page = 0; page < 2; page++) {
+            int pageX = (page == 0 ? LEFT_X : RIGHT_X) + GRID_X;
+            for (int i = 0; i < PER_PAGE; i++) {
+                int index = first + page * PER_PAGE + i;
+                if (index >= dishes.size()) break;
+                int x = pageX + (i % COLS) * CELL, y = GRID_TOP + (i / COLS) * CELL;
+                Item dish = dishes.get(index);
+                graphics.fill(x, y, x + CELL - 1, y + CELL - 1, SLOT);
+                if (hover instanceof Entry entry && entry.dish() == dish) graphics.fill(x, y, x + CELL - 1, y + CELL - 1, HOVER);
+                graphics.item(new ItemStack(dish), x + 1, y + 1);
+            }
         }
-        int first = listPage * ROWS;
-        for (int i = 0; i < ROWS && first + i < dishes.size(); i++) {
-            Item dish = dishes.get(first + i);
-            int y = LIST_TOP + i * ROW_H;
-            if (hover instanceof Row row && row.dish() == dish || dish == recipe) graphics.fill(LEFT_X, y, LEFT_X + PAGE_W, y + ROW_H, HOVER);
-            ItemStack stack = new ItemStack(dish);
-            graphics.item(stack, LEFT_X + 2, y + 1);
-            graphics.text(font, clip(font, stack.getHoverName(), PAGE_W - 24), LEFT_X + 21, y + 5, INK, false);
-        }
-        if (pages > 1) {
-            centred(graphics, font, Component.translatable(KEY + "page", listPage + 1, pages), LEFT_X + PAGE_W / 2, FOOTER_Y + 1, FADED);
+        if (spreads > 1) {
+            centred(graphics, font, Component.translatable(KEY + "page", listSpread + 1, spreads), WIDTH / 2, FOOTER_Y + 1, FADED);
             graphics.text(font, "<", LEFT_X + 3, FOOTER_Y + 1, hover instanceof Prev ? LINK : INK, false);
-            graphics.text(font, ">", LEFT_X + PAGE_W - 8, FOOTER_Y + 1, hover instanceof Next ? LINK : INK, false);
+            graphics.text(font, ">", RIGHT_X + PAGE_W - 8, FOOTER_Y + 1, hover instanceof Next ? LINK : INK, false);
         }
     }
 
-    /** Where the ingredient rows start on the recipe page, under the name, station and servings. */
-    private static int stepsTop(Font font) {
-        if (recipe == null) return PAGE_TOP;
-        int nameLines = Math.min(2, font.split(new ItemStack(recipe).getHoverName(), PAGE_W - 24).size());
-        return PAGE_TOP + 2 + Math.max(18, nameLines * 9 + 2) + 22 + 11;
-    }
-
-    private static void drawRecipe(GuiGraphicsExtractor graphics, Font font, @Nullable Hit hover, @Nullable Identifier chosen) {
-        CookbookRecipe open = recipe == null ? null : CookbookRecipe.of(recipe);
-        if (recipe == null || open == null) {
-            graphics.textWithWordWrap(font, Component.translatable(KEY + "pick"), RIGHT_X + 4, PAGE_TOP + 4, PAGE_W - 8, FADED, false);
-            return;
+    /** First spread: the dish and what it does on the left, its ingredients on the right. */
+    private static void drawDish(GuiGraphicsExtractor graphics, Font font, Item item, CookbookRecipe open, @Nullable Hit hover) {
+        ItemStack dish = new ItemStack(item);
+        // The dish, drawn large
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(LEFT_X + PAGE_W / 2.0F - 16, PAGE_TOP + 2);
+        graphics.pose().scale(2.0F, 2.0F);
+        graphics.item(dish, 0, 0);
+        graphics.pose().popMatrix();
+        int y = PAGE_TOP + 38;
+        for (FormattedCharSequence line : font.split(dish.getHoverName(), PAGE_W - 6)) {
+            graphics.text(font, line, LEFT_X + PAGE_W / 2 - font.width(line) / 2, y, INK, false);
+            y += 9;
         }
-        // The dish
-        ItemStack dish = new ItemStack(recipe);
-        graphics.item(dish, RIGHT_X + 2, PAGE_TOP + 2);
-        List<FormattedCharSequence> name = font.split(dish.getHoverName(), PAGE_W - 24);
-        for (int i = 0; i < Math.min(2, name.size()); i++) graphics.text(font, name.get(i), RIGHT_X + 21, PAGE_TOP + 3 + i * 9, INK, false);
-        int y = PAGE_TOP + 2 + Math.max(18, Math.min(2, name.size()) * 9 + 2);
-        graphics.text(font, Component.translatable(KEY + "station", open.station().displayName()), RIGHT_X + 3, y, FADED, false);
-        graphics.text(font, Component.translatable(KEY + "servings", open.servings()), RIGHT_X + 3, y + 10, FADED, false);
-        graphics.text(font, Component.translatable(KEY + "ingredients"), RIGHT_X + 3, y + 22, INK, false);
+        y += 2;
+        graphics.text(font, Component.translatable(KEY + "station", open.station().displayName()), LEFT_X + 3, y, FADED, false);
+        graphics.text(font, Component.translatable(KEY + "servings", open.servings()), LEFT_X + 3, y + 10, FADED, false);
+        y += 22;
+        // What eating it does: its tooltip below the name
+        for (Component line : effects(dish)) {
+            for (FormattedCharSequence part : font.split(line, PAGE_W - 6)) {
+                if (y + 9 > CONTENT_BOTTOM) break;
+                graphics.text(font, part, LEFT_X + 3, y, INK, false);
+                y += 9;
+            }
+        }
 
         // The ingredients: ticked if you carry enough, a link if they have their own recipe
+        graphics.text(font, Component.translatable(KEY + "ingredients"), RIGHT_X + 3, PAGE_TOP + 2, INK, false);
         Player player = Minecraft.getInstance().player;
-        int top = stepsTop(font);
         for (int i = 0; i < open.steps().size(); i++) {
             CookbookRecipe.Step step = open.steps().get(i);
-            int sy = top + i * ROW_H;
-            if (sy + ROW_H > FOOTER_Y) break;
+            int sy = RIGHT_ROWS_TOP + i * ROW_H;
+            if (sy + ROW_H > CONTENT_BOTTOM) break;
             ItemStack icon = step.icon();
-            boolean link = !icon.isEmpty() && CookbookRecipe.of(icon.getItem()) != null && icon.getItem() != recipe;
-            if (hover instanceof Link hit && hit.dish() == icon.getItem()) graphics.fill(RIGHT_X, sy, RIGHT_X + PAGE_W, sy + ROW_H, HOVER);
+            Item link = linkOf(step);
+            if (link != null && hover instanceof Link hit && hit.dish() == link) graphics.fill(RIGHT_X, sy, RIGHT_X + PAGE_W, sy + ROW_H, HOVER);
             graphics.item(icon, RIGHT_X + 2, sy + 1);
             Component label = Component.translatable(KEY + "step", step.count(), icon.getHoverName());
             if (!step.key()) label = Component.translatable(KEY + "optional", label);
-            int color = link ? LINK : step.key() ? INK : FADED;
-            graphics.text(font, clip(font, label, PAGE_W - 34), RIGHT_X + 21, sy + 5, color, false);
+            graphics.text(font, clip(font, label, PAGE_W - 34), RIGHT_X + 21, sy + 5, link != null ? LINK : step.key() ? INK : FADED, false);
             if (player != null && carried(player, step) >= step.count()) graphics.text(font, "✔", RIGHT_X + PAGE_W - 9, sy + 5, HAVE, false);
         }
+    }
 
-        // Back, and choosing it to cook
-        if (!history.isEmpty()) graphics.text(font, Component.translatable(KEY + "back"), RIGHT_X + 3, FOOTER_Y + 1, hover instanceof Back ? LINK : INK, false);
-        boolean isChosen = chosen != null && chosen.equals(BuiltInRegistries.ITEM.getKey(recipe));
+    /** What eating it does: its tooltip, without its name. */
+    private static List<Component> effects(ItemStack dish) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null) return List.of();
+        List<Component> lines = new ArrayList<>(dish.getTooltipLines(Item.TooltipContext.of(minecraft.level), minecraft.player, TooltipFlag.NORMAL));
+        if (!lines.isEmpty()) lines.removeFirst();
+        return lines;
+    }
+
+    // ---- steps ----
+
+    private static final int STEP_H = 20;
+
+    /** One step of the method: what to use (an icon, or empty) and what to do. */
+    private record MethodStep(ItemStack icon, Component text) {}
+
+    /** The method, in order: get the cookware ready, add each ingredient, cook, take it out. */
+    private static List<MethodStep> steps(Item dish, CookbookRecipe open) {
+        List<MethodStep> steps = new ArrayList<>();
+        String station = open.station().getSerializedName();
+        steps.add(new MethodStep(stationIcon(open.station()), Component.translatable(KEY + "method.ready." + station)));
+        for (CookbookRecipe.Step step : open.steps()) {
+            ItemStack icon = step.icon();
+            Component text = Component.translatable(KEY + "method.add", step.count(), icon.getHoverName());
+            if (!step.key()) text = Component.translatable(KEY + "optional", text);
+            steps.add(new MethodStep(icon, text));
+        }
+        // How long: food cooked by degrees says which it's best at
+        CookPreference preference = open.steps().isEmpty() ? null : CookPreference.of(open.steps().getFirst().icon().typeHolder());
+        Component cook = preference != null
+                ? Component.translatable(KEY + "method.cook_to", Component.translatable(KEY + "degree." + preference.preferred().getSerializedName()))
+                : Component.translatable(KEY + "method.cook");
+        steps.add(new MethodStep(ItemStack.EMPTY, cook));
+        steps.add(new MethodStep(new ItemStack(dish), Component.translatable(KEY + "method.serve")));
+        return steps;
+    }
+
+    private static ItemStack stationIcon(CookbookRecipe.Station station) {
+        CookwareType type = switch (station) {
+            case SKILLET -> CookwareType.PAN;
+            case POT -> CookwareType.POT;
+            case STOCK_POT -> CookwareType.STOCK_POT;
+            default -> null;
+        };
+        if (type == null) return ItemStack.EMPTY;
+        for (var cookware : PCCooking.allCookware()) {
+            if (cookware.get() instanceof CookwareItem item && item.type() == type) return new ItemStack(item);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /** Later spreads: the steps, numbered, down the left page and then the right. */
+    private static void drawSteps(GuiGraphicsExtractor graphics, Font font, Item dish, CookbookRecipe open) {
+        List<MethodStep> steps = steps(dish, open);
+        int perPage = stepsPerPage();
+        int first = (recipeSpread - 1) * perPage * 2;
+        centred(graphics, font, Component.translatable(KEY + "method"), LEFT_X + PAGE_W / 2, PAGE_TOP + 2, INK);
+        for (int page = 0; page < 2; page++) {
+            int pageX = page == 0 ? LEFT_X : RIGHT_X;
+            for (int i = 0; i < perPage; i++) {
+                int index = first + page * perPage + i;
+                if (index >= steps.size()) return;
+                MethodStep step = steps.get(index);
+                int y = RIGHT_ROWS_TOP + i * STEP_H;
+                graphics.text(font, (index + 1) + ".", pageX + 2, y + 5, FADED, false);
+                if (!step.icon().isEmpty()) graphics.item(step.icon(), pageX + 14, y + 1);
+                List<FormattedCharSequence> lines = font.split(step.text(), PAGE_W - 36);
+                int textY = y + (lines.size() > 1 ? 1 : 5);
+                for (int line = 0; line < Math.min(2, lines.size()); line++) graphics.text(font, lines.get(line), pageX + 33, textY + line * 9, INK, false);
+            }
+        }
+    }
+
+    private static void drawRecipeFooter(GuiGraphicsExtractor graphics, Font font, Item dish, @Nullable Hit hover, @Nullable Identifier chosen) {
+        graphics.text(font, Component.translatable(KEY + "back"), LEFT_X + 3, FOOTER_Y + 1, hover instanceof Back ? LINK : INK, false);
+        int spreads = recipeSpreads();
+        if (recipeSpread > 0) graphics.text(font, "<", LEFT_X + PAGE_W - 8, FOOTER_Y + 1, hover instanceof Prev ? LINK : INK, false);
+        if (recipeSpread < spreads - 1) graphics.text(font, ">", RIGHT_X + 3, FOOTER_Y + 1, hover instanceof Next ? LINK : INK, false);
+        if (recipeSpread == 0 && spreads > 1) {
+            Component method = Component.translatable(KEY + "to_method");
+            graphics.text(font, method, RIGHT_X + 12, FOOTER_Y + 1, hover instanceof Next ? LINK : FADED, false);
+        }
+        boolean isChosen = chosen != null && chosen.equals(BuiltInRegistries.ITEM.getKey(dish));
         Component choose = Component.translatable(KEY + (isChosen ? "chosen" : "choose"));
         graphics.text(font, choose, RIGHT_X + PAGE_W - 3 - font.width(choose), FOOTER_Y + 1, isChosen ? CHOSEN : hover instanceof Choose ? LINK : INK, false);
     }

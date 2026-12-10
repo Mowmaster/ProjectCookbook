@@ -13,8 +13,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import java.util.Optional;
 
 /**
- * The cookbook opened for clicking (right-click it): bookmarks, the recipe list (scroll or the arrows for its pages), a
- * recipe's page, its ingredients' own recipes and Back, and "Cook this" to choose it (sent to the server: the book in
+ * The cookbook opened for clicking (right-click it): bookmarks, the recipe list (icons, named on hover; scroll or the
+ * arrows for its spreads), a recipe's spreads (scroll or the arrows), its ingredients' own recipes and Back, and "Cook this" to choose it (sent to the server: the book in
  * this hand keeps it; click again to un-choose). Drawn by CookbookBook, as the side view is. The game keeps running.
  */
 public class CookbookScreen extends Screen {
@@ -58,6 +58,9 @@ public class CookbookScreen extends Screen {
         graphics.pose().translate(left, top);
         CookbookBook.draw(graphics, font, mouseX - left, mouseY - top, CookbookItem.selected(book));
         graphics.pose().popMatrix();
+        // A dish's name over its icon in the list
+        ItemStack hovered = CookbookBook.hovered(mouseX - left, mouseY - top);
+        if (hovered != null) graphics.setTooltipForNextFrame(hovered.getHoverName(), mouseX, mouseY);
     }
 
     @Override
