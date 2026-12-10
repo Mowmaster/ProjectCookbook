@@ -831,6 +831,10 @@ public class Cooktop {
         MutableComponent line = Component.empty();
         CookwareType type = type();
         if (type == null) return line.append(Component.translatable(key + "no_cookware").withStyle(ChatFormatting.GRAY));
+        // The cookbook recipe followed here
+        if (guide != null) {
+            BuiltInRegistries.ITEM.get(guide).ifPresent(item -> line.append(Component.translatable(key + "guide_status", new ItemStack(item).getHoverName()).withStyle(ChatFormatting.GOLD)).append("  "));
+        }
         line.append(heatText()).append("  ");
         if (type == CookwareType.PAN) {
             line.append(seasoningText(material(), seasoning())).append("  ");

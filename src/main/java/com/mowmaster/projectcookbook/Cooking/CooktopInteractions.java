@@ -52,6 +52,13 @@ public final class CooktopInteractions {
             message(player, "guide_wrong_station", recipe.station().displayName());
             return;
         }
+        // One recipe to a pan or pot at a time: clear the one it's following first
+        net.minecraft.resources.Identifier following = cooktop.guide();
+        if (following != null) {
+            Component name = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(following).map(item -> new ItemStack(item).getHoverName()).orElse(Component.literal(following.toString()));
+            message(player, following.equals(dish) ? "guide_already" : "guide_busy", name);
+            return;
+        }
         cooktop.setGuide(dish);
         net.minecraft.core.registries.BuiltInRegistries.ITEM.get(dish).ifPresent(item -> message(player, "guide_following", new ItemStack(item).getHoverName()));
     }
@@ -233,7 +240,25 @@ public final class CooktopInteractions {
     private static ItemStack cooked(Cooktop cooktop, ItemStack food, Player player) {
         Doneness doneness = cooktop.takeLastDoneness();
         if (doneness != null) Skills.award(player, Skill.COOKING, doneness.skillXp());
+        if (doneness != null && doneness != Doneness.COOKING && doneness != Doneness.BURNT) completeRecipe(cooktop, food, player);
         return Skills.cap(food, player, Skill.COOKING);
+    }
+
+    /**
+     * The dish of the cookbook recipe followed here came out cooked: the recipe is done. The cookware stops following it,
+     * and the cook's cookbooks that had it chosen let it go.
+     */
+    private static void completeRecipe(Cooktop cooktop, ItemStack food, Player player) {
+        net.minecraft.resources.Identifier guide = cooktop.guide();
+        if (guide == null || food.isEmpty() || !guide.equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(food.getItem()))) return;
+        cooktop.setGuide(null);
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            ItemStack book = player.getInventory().getItem(slot);
+            if (book.getItem() instanceof com.mowmaster.projectcookbook.Cookbook.CookbookItem && guide.equals(com.mowmaster.projectcookbook.Cookbook.CookbookItem.selected(book))) {
+                book.remove(com.mowmaster.projectcookbook.Registry.PCDataComponents.SELECTED_RECIPE.get());
+            }
+        }
+        message(player, "guide_complete", food.getHoverName());
     }
 
     /** Steam, sparkles or smoke from the food depending on how it's doing; sizzling and bubbling. A well seasoned pan glints. */
