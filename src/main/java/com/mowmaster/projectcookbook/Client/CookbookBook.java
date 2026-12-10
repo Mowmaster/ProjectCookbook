@@ -364,6 +364,15 @@ public final class CookbookBook {
             graphics.text(font, clip(font, label, PAGE_W - 34), RIGHT_X + 21, sy + 5, link != null ? LINK : step.key() ? INK : FADED, false);
             if (player != null && carried(player, step) >= step.count()) graphics.text(font, "✔", RIGHT_X + PAGE_W - 9, sy + 5, HAVE, false);
         }
+        // The liquid it cooks in, after the ingredients
+        if (open.liquid().isPresent()) {
+            int sy = RIGHT_ROWS_TOP + open.steps().size() * ROW_H;
+            if (sy + ROW_H <= CONTENT_BOTTOM) {
+                var liquid = open.liquid().get();
+                graphics.item(com.mowmaster.projectcookbook.Cooking.Cooktop.liquidItem(liquid.id()), RIGHT_X + 2, sy + 1);
+                graphics.text(font, clip(font, Component.translatable(KEY + "liquid", liquid.units(), liquid.name()), PAGE_W - 24), RIGHT_X + 21, sy + 5, INK, false);
+            }
+        }
     }
 
     /** What eating it does: its tooltip, without its name. */
@@ -393,6 +402,9 @@ public final class CookbookBook {
             if (!step.key()) text = Component.translatable(KEY + "optional", text);
             steps.add(new MethodStep(icon, text));
         }
+        // The liquid
+        open.liquid().ifPresent(liquid -> steps.add(new MethodStep(com.mowmaster.projectcookbook.Cooking.Cooktop.liquidItem(liquid.id()),
+                Component.translatable(KEY + "method.pour", liquid.units(), liquid.name()))));
         // How long: food cooked by degrees says which it's best at
         CookPreference preference = open.steps().isEmpty() ? null : CookPreference.of(open.steps().getFirst().icon().typeHolder());
         Component cook = preference != null

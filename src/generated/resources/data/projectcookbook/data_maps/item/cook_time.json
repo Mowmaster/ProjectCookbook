@@ -1,0 +1,43 @@
+{
+  "values": {
+    "minecraft:dried_kelp": {
+      "multiplier": 1.5
+    },
+    "projectcookbook:apple_butter": {
+      "multiplier": 0.75
+    },
+    "projectcookbook:dried_apple": {
+      "multiplier": 1.5
+    },
+    "projectcookbook:dried_glow_berries": {
+      "multiplier": 1.5
+    },
+    "projectcookbook:dried_herbs": {
+      "multiplier": 1.5
+    },
+    "projectcookbook:dried_melon": {
+      "multiplier": 1.5
+    },
+    "projectcookbook:dried_sweet_berries": {
+      "multiplier": 1.5
+    },
+    "projectcookbook:fermented_carrots": {
+      "multiplier": 0.75
+    },
+    "projectcookbook:pickled_beetroot": {
+      "multiplier": 0.75
+    },
+    "projectcookbook:pickled_carrots": {
+      "multiplier": 0.75
+    },
+    "projectcookbook:pickled_mushrooms": {
+      "multiplier": 0.75
+    },
+    "projectcookbook:sweet_berry_jam": {
+      "multiplier": 0.75
+    },
+    "projectcookbook:tarhana": {
+      "multiplier": 1.5
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
   "values": {
     "minecraft:water_bucket": {
-      "levels": 3,
       "liquid": "minecraft:water",
       "remainder": {
         "id": "minecraft:bucket"
-      }
+      },
+      "units": 16
     },
     "projectcookbook:blood_bottle": {
       "liquid": "projectcookbook:blood",
@@ -14,11 +14,11 @@
       }
     },
     "projectcookbook:blood_bucket": {
-      "levels": 3,
       "liquid": "projectcookbook:blood",
       "remainder": {
         "id": "minecraft:bucket"
-      }
+      },
+      "units": 16
     }
   }
 }

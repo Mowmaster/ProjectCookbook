@@ -138,7 +138,10 @@ public class PCTooltipEvents {
             CookwareMaterial material = cookware.material();
             lines.add(Component.translatable(PREFIX + "cookware_heat_up", material.heatUpTicks() / 20).withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(PREFIX + "cookware_retention", material.retentionTicks(0) * cookware.type().retentionMultiplier() / 20).withStyle(ChatFormatting.GRAY));
-            if (cookware.type().maxBatch() > 1) lines.add(Component.translatable(PREFIX + "stock_pot_batches", cookware.type().maxBatch()).withStyle(ChatFormatting.GRAY));
+            // Room: slots (and how much each holds), and liquid for pots
+            lines.add(Component.translatable(PREFIX + "cookware_slots", cookware.type().slots(material), cookware.type().slotUnits()).withStyle(ChatFormatting.GRAY));
+            if (cookware.type().isPot()) lines.add(Component.translatable(PREFIX + "cookware_liquid", cookware.type().liquidUnits(material),
+                    cookware.type().liquidUnits(material) / com.mowmaster.projectcookbook.Cooking.PotLiquidSource.BUCKET).withStyle(ChatFormatting.GRAY));
             if (!material.canBurnFood()) lines.add(Component.translatable(PREFIX + "cookware_never_burns").withStyle(ChatFormatting.DARK_PURPLE));
             if (cookware.type() == CookwareType.PAN) {
                 lines.add(Cooktop.seasoningText(material, Cooktop.seasoningOf(stack)));
@@ -166,6 +169,14 @@ public class PCTooltipEvents {
         if (degree != null) lines.add(Component.translatable("doneness." + PCReferences.MODID + "." + degree.getSerializedName())
                 .withStyle(degree == com.mowmaster.projectcookbook.Cooking.CookPreference.Degree.RARE ? ChatFormatting.RED
                         : degree == com.mowmaster.projectcookbook.Cooking.CookPreference.Degree.MEDIUM ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GREEN));
+
+        // A pot dish made stronger or weaker than its recipe (Cookbook/DishStrength)
+        Map<Identifier, Float> strength = stack.get(PCDataComponents.DISH_STRENGTH.get());
+        if (strength != null && !strength.isEmpty()) {
+            float overall = com.mowmaster.projectcookbook.Cookbook.DishStrength.overall(strength);
+            lines.add(Component.translatable(PREFIX + (overall >= 1.0F ? "dish_hearty" : "dish_watery"), Math.round(overall * 100))
+                    .withStyle(overall >= 1.0F ? ChatFormatting.GREEN : ChatFormatting.BLUE));
+        }
 
         // Cooked in too much oil
         if (stack.has(PCDataComponents.GREASY.get())) lines.add(Component.translatable(PREFIX + "greasy").withStyle(ChatFormatting.GOLD));

@@ -77,7 +77,7 @@
           "pot": [],
           "heat": 1.0,
           "pot_liquid": "minecraft:water",
-          "pot_liquid_levels": 3
+          "pot_liquid_units": 16
         }
       }
     },
@@ -85,192 +85,6 @@
       "type": "text",
       "text": {
         "translate": "guide.projectcookbook.cooking.pots.1"
-      },
-      "ticks": 110,
-      "point": [
-        2.5,
-        2.05,
-        2.5
-      ]
-    },
-    {
-      "type": "idle",
-      "ticks": 110
-    },
-    {
-      "type": "click",
-      "point": [
-        2.5,
-        2.05,
-        2.5
-      ],
-      "button": "right",
-      "ticks": 40,
-      "item": "minecraft:brown_mushroom"
-    },
-    {
-      "type": "idle",
-      "ticks": 4
-    },
-    {
-      "type": "data",
-      "pos": [
-        2,
-        1,
-        2
-      ],
-      "data": {
-        "cooktop": {
-          "cookware": {
-            "id": "projectcookbook:cooking_pot_iron"
-          },
-          "pot": [
-            {
-              "id": "minecraft:brown_mushroom"
-            }
-          ],
-          "heat": 1.0,
-          "pot_liquid": "minecraft:water",
-          "pot_liquid_levels": 3
-        }
-      }
-    },
-    {
-      "type": "click",
-      "point": [
-        2.5,
-        2.05,
-        2.5
-      ],
-      "button": "right",
-      "ticks": 40,
-      "item": "minecraft:red_mushroom"
-    },
-    {
-      "type": "idle",
-      "ticks": 4
-    },
-    {
-      "type": "data",
-      "pos": [
-        2,
-        1,
-        2
-      ],
-      "data": {
-        "cooktop": {
-          "cookware": {
-            "id": "projectcookbook:cooking_pot_iron"
-          },
-          "pot": [
-            {
-              "id": "minecraft:brown_mushroom"
-            },
-            {
-              "id": "minecraft:red_mushroom"
-            }
-          ],
-          "heat": 1.0,
-          "pot_liquid": "minecraft:water",
-          "pot_liquid_levels": 3
-        }
-      }
-    },
-    {
-      "type": "click",
-      "point": [
-        2.5,
-        2.05,
-        2.5
-      ],
-      "button": "right",
-      "ticks": 40,
-      "item": "minecraft:brown_mushroom"
-    },
-    {
-      "type": "idle",
-      "ticks": 4
-    },
-    {
-      "type": "data",
-      "pos": [
-        2,
-        1,
-        2
-      ],
-      "data": {
-        "cooktop": {
-          "cookware": {
-            "id": "projectcookbook:cooking_pot_iron"
-          },
-          "pot": [
-            {
-              "id": "minecraft:brown_mushroom"
-            },
-            {
-              "id": "minecraft:red_mushroom"
-            },
-            {
-              "id": "minecraft:brown_mushroom"
-            }
-          ],
-          "heat": 1.0,
-          "pot_liquid": "minecraft:water",
-          "pot_liquid_levels": 3
-        }
-      }
-    },
-    {
-      "type": "click",
-      "point": [
-        2.5,
-        2.05,
-        2.5
-      ],
-      "button": "right",
-      "ticks": 40,
-      "item": "minecraft:red_mushroom"
-    },
-    {
-      "type": "idle",
-      "ticks": 4
-    },
-    {
-      "type": "data",
-      "pos": [
-        2,
-        1,
-        2
-      ],
-      "data": {
-        "cooktop": {
-          "cookware": {
-            "id": "projectcookbook:cooking_pot_iron"
-          },
-          "pot": [
-            {
-              "id": "minecraft:brown_mushroom"
-            },
-            {
-              "id": "minecraft:red_mushroom"
-            },
-            {
-              "id": "minecraft:brown_mushroom"
-            },
-            {
-              "id": "minecraft:red_mushroom"
-            }
-          ],
-          "heat": 1.0,
-          "pot_liquid": "minecraft:water",
-          "pot_liquid_levels": 3
-        }
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "translate": "guide.projectcookbook.cooking.pots.2"
       },
       "ticks": 130,
       "point": [
@@ -282,6 +96,192 @@
     {
       "type": "idle",
       "ticks": 130
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "type": "idle",
+      "ticks": 4
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:cooking_pot_iron"
+          },
+          "pot": [
+            {
+              "id": "minecraft:brown_mushroom"
+            }
+          ],
+          "heat": 1.0,
+          "pot_liquid": "minecraft:water",
+          "pot_liquid_units": 16
+        }
+      }
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "type": "idle",
+      "ticks": 4
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:cooking_pot_iron"
+          },
+          "pot": [
+            {
+              "id": "minecraft:brown_mushroom"
+            },
+            {
+              "id": "minecraft:red_mushroom"
+            }
+          ],
+          "heat": 1.0,
+          "pot_liquid": "minecraft:water",
+          "pot_liquid_units": 16
+        }
+      }
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "type": "idle",
+      "ticks": 4
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:cooking_pot_iron"
+          },
+          "pot": [
+            {
+              "id": "minecraft:brown_mushroom"
+            },
+            {
+              "id": "minecraft:red_mushroom"
+            },
+            {
+              "id": "minecraft:brown_mushroom"
+            }
+          ],
+          "heat": 1.0,
+          "pot_liquid": "minecraft:water",
+          "pot_liquid_units": 16
+        }
+      }
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ],
+      "button": "right",
+      "ticks": 40,
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "type": "idle",
+      "ticks": 4
+    },
+    {
+      "type": "data",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "data": {
+        "cooktop": {
+          "cookware": {
+            "id": "projectcookbook:cooking_pot_iron"
+          },
+          "pot": [
+            {
+              "id": "minecraft:brown_mushroom"
+            },
+            {
+              "id": "minecraft:red_mushroom"
+            },
+            {
+              "id": "minecraft:brown_mushroom"
+            },
+            {
+              "id": "minecraft:red_mushroom"
+            }
+          ],
+          "heat": 1.0,
+          "pot_liquid": "minecraft:water",
+          "pot_liquid_units": 16
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.pots.2"
+      },
+      "ticks": 160,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 160
     },
     {
       "type": "text",
@@ -303,6 +303,22 @@
       "type": "text",
       "text": {
         "translate": "guide.projectcookbook.cooking.pots.4"
+      },
+      "ticks": 130,
+      "point": [
+        2.5,
+        2.05,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 130
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.projectcookbook.cooking.pots.5"
       },
       "ticks": 140
     },

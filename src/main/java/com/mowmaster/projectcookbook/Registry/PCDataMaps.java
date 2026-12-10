@@ -11,7 +11,6 @@ import com.mowmaster.projectcookbook.Cooking.ChoppingRecipe;
 import net.minecraft.world.entity.EntityType;
 import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
 import com.mowmaster.projectcookbook.Cooking.PotLiquidSource;
-import com.mowmaster.projectcookbook.Cooking.PotRecipe;
 import com.mowmaster.projectcookbook.Cooking.StoveFuel;
 import com.mowmaster.projectcookbook.Food.ServingTemperature;
 import com.mowmaster.projectcookbook.Nutrition.FoodGroups;
@@ -72,12 +71,6 @@ public class PCDataMaps {
     public static final DataMapType<Item, ChoppingRecipe> CHOPPING = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "chopping"), Registries.ITEM, ChoppingRecipe.CODEC)
             .synced(ChoppingRecipe.CODEC, false)
-            .build();
-
-    /** Cooking pot dishes, keyed by the dish made. */
-    public static final DataMapType<Item, PotRecipe> POT_RECIPES = DataMapType
-            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "pot_recipes"), Registries.ITEM, PotRecipe.CODEC)
-            .synced(PotRecipe.CODEC, false)
             .build();
 
     /** Items that pour a liquid into a cooking pot. */
@@ -160,6 +153,18 @@ public class PCDataMaps {
             .synced(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.CODEC, false)
             .build();
 
+    /** How many units of room an ingredient takes in a pan or pot (Cookbook/IngredientUnits). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Cookbook.IngredientUnits> INGREDIENT_UNITS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "ingredient_units"), Registries.ITEM, com.mowmaster.projectcookbook.Cookbook.IngredientUnits.CODEC)
+            .synced(com.mowmaster.projectcookbook.Cookbook.IngredientUnits.CODEC, false)
+            .build();
+
+    /** How much faster or slower an ingredient makes cooking (Cooking/CookTime). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Cooking.CookTime> COOK_TIME = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "cook_time"), Registries.ITEM, com.mowmaster.projectcookbook.Cooking.CookTime.CODEC)
+            .synced(com.mowmaster.projectcookbook.Cooking.CookTime.CODEC, false)
+            .build();
+
     /** Cuts that cook by degrees (rare, medium, well done), and which they're best at. */
     public static final DataMapType<Item, com.mowmaster.projectcookbook.Cooking.CookPreference> COOK_PREFERENCE = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "cook_preference"), Registries.ITEM, com.mowmaster.projectcookbook.Cooking.CookPreference.CODEC)
@@ -229,7 +234,6 @@ public class PCDataMaps {
         event.register(PANTRY);
         event.register(BAKING);
         event.register(CHOPPING);
-        event.register(POT_RECIPES);
         event.register(STOVE_FUELS);
         event.register(POT_LIQUIDS);
         event.register(CARCASSES);
@@ -240,6 +244,8 @@ public class PCDataMaps {
         event.register(MILLING);
         event.register(COOK_PREFERENCE);
         event.register(COOKBOOK);
+        event.register(INGREDIENT_UNITS);
+        event.register(COOK_TIME);
         event.register(LIVESTOCK);
         event.register(CROP_NUTRIENTS);
         event.register(COMPOSTABLES);

@@ -71,7 +71,7 @@ public class Cooktop {
             CookingSlot.CODEC.listOf().optionalFieldOf("pan", List.of()).forGetter(c -> List.copyOf(c.pan)),
             ItemStackTemplate.CODEC.listOf().optionalFieldOf("pot", List.of()).forGetter(c -> List.copyOf(c.potIngredients)),
             Identifier.CODEC.optionalFieldOf("pot_liquid").forGetter(c -> Optional.ofNullable(c.potLiquid)),
-            Codec.INT.optionalFieldOf("pot_liquid_levels", 0).forGetter(c -> c.potLiquidLevels),
+            Codec.INT.optionalFieldOf("pot_liquid_units", 0).forGetter(c -> c.potLiquidUnits),
             ItemStackTemplate.CODEC.optionalFieldOf("pot_result").forGetter(c -> Optional.ofNullable(c.potResult)),
             Codec.FLOAT.optionalFieldOf("pot_progress", 0.0F).forGetter(c -> c.potProgress),
             Codec.INT.optionalFieldOf("pot_cook_ticks", 0).forGetter(c -> c.potCookTicks),
@@ -103,7 +103,7 @@ public class Cooktop {
     private final List<CookingSlot> pan = new ArrayList<>();
     private final List<ItemStackTemplate> potIngredients = new ArrayList<>();
     private @Nullable Identifier potLiquid;
-    private int potLiquidLevels;
+    private int potLiquidUnits;
     private @Nullable ItemStackTemplate potResult;
     private float potProgress;
     private int potCookTicks;
@@ -127,7 +127,7 @@ public class Cooktop {
     }
 
     private Cooktop(Optional<ItemStackTemplate> cookwareItem, Direction handle, List<CookingSlot> pan, List<ItemStackTemplate> potIngredients,
-                    Optional<Identifier> potLiquid, int potLiquidLevels, Optional<ItemStackTemplate> potResult, float potProgress,
+                    Optional<Identifier> potLiquid, int potLiquidUnits, Optional<ItemStackTemplate> potResult, float potProgress,
                     int potCookTicks, int potServings, int potBatch, float heat, int heatedTicks, long pickedUpAt, boolean batchSeasoned,
                     List<BrewAddition> brewAdditions) {
         this.cookwareItem = cookwareItem.orElse(null);
@@ -135,7 +135,7 @@ public class Cooktop {
         this.pan.addAll(pan);
         this.potIngredients.addAll(potIngredients);
         this.potLiquid = potLiquid.orElse(null);
-        this.potLiquidLevels = potLiquidLevels;
+        this.potLiquidUnits = potLiquidUnits;
         this.potResult = potResult.orElse(null);
         this.potProgress = potProgress;
         this.potCookTicks = potCookTicks;
@@ -157,7 +157,7 @@ public class Cooktop {
         potIngredients.clear();
         potIngredients.addAll(other.potIngredients);
         potLiquid = other.potLiquid;
-        potLiquidLevels = other.potLiquidLevels;
+        potLiquidUnits = other.potLiquidUnits;
         potResult = other.potResult;
         potProgress = other.potProgress;
         potCookTicks = other.potCookTicks;
@@ -222,7 +222,25 @@ public class Cooktop {
                 return icon;
             }
         }
+        // Then its liquid
+        if (recipe.liquid().isPresent()) {
+            var liquid = recipe.liquid().get();
+            if (!liquid.id().equals(potLiquid) || potLiquidUnits < liquid.units()) return liquidItem(liquid.id());
+        }
         return ItemStack.EMPTY;
+    }
+
+    /** Something that pours this liquid in (the one that pours the most: a bucket over a bottle), or empty. */
+    public static ItemStack liquidItem(Identifier liquid) {
+        Item best = null;
+        int units = 0;
+        for (var entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.POT_LIQUIDS).entrySet()) {
+            if (entry.getValue().liquid().equals(liquid) && entry.getValue().units() > units) {
+                units = entry.getValue().units();
+                best = BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey());
+            }
+        }
+        return best == null ? ItemStack.EMPTY : new ItemStack(best);
     }
 
     // ---- Reading ----
@@ -272,8 +290,8 @@ public class Cooktop {
         return potLiquid;
     }
 
-    public int potLiquidLevels() {
-        return potLiquidLevels;
+    public int potLiquidUnits() {
+        return potLiquidUnits;
     }
 
     public float heat() {
@@ -350,7 +368,7 @@ public class Cooktop {
     public ItemStack takeCookware(Level level) {
         if (cookwareItem == null) return ItemStack.EMPTY;
         ItemStack item = cookwareItem.create();
-        if (!isEmpty() || potLiquidLevels > 0 || heat > 0.0F) {
+        if (!isEmpty() || potLiquidUnits > 0 || heat > 0.0F) {
             pickedUpAt = level.getGameTime();
             Cooktop carried = new Cooktop();
             carried.copyFrom(this);
@@ -391,7 +409,7 @@ public class Cooktop {
         pan.clear();
         potIngredients.clear();
         potLiquid = null;
-        potLiquidLevels = 0;
+        potLiquidUnits = 0;
         potResult = null;
         potProgress = 0;
         potCookTicks = 0;
@@ -452,7 +470,7 @@ public class Cooktop {
         if (potResult != null) {
             potProgress = advance(potProgress, potCookTicks, speed, burner, material, hold, 1.0F);
             // Done: the servings are ready
-            if (potProgress >= potCookTicks && potServings == 0) potServings = recipeServings() * potBatch;
+            if (potProgress >= potCookTicks && potServings == 0) potServings = recipeServings();
         }
     }
 
@@ -497,7 +515,8 @@ public class Cooktop {
     }
 
     public boolean canFry(ItemStack stack) {
-        return type() == CookwareType.PAN && pan.size() < CookwareType.PAN_SLOTS && fryingRecipe(stack) != null;
+        CookwareType type = type();
+        return type == CookwareType.PAN && pan.size() < type.slots(material()) && fryingRecipe(stack) != null;
     }
 
     /**
@@ -511,7 +530,8 @@ public class Cooktop {
         if (pan.isEmpty()) batchSeasoned = material.isNonStick() || seasoning() > 0;
         boolean stuck = !batchSeasoned && random.nextFloat() < material.stickChance();
         boolean greasy = batchSeasoned && random.nextFloat() < material.greasyChance();
-        pan.add(new CookingSlot(ItemStackTemplate.fromNonEmptyStack(stack, 1), 0, recipe.ticks(), recipe.result(), stuck, greasy));
+        int ticks = Math.max(1, Math.round(recipe.ticks() * CookTime.of(stack)));
+        pan.add(new CookingSlot(ItemStackTemplate.fromNonEmptyStack(stack, 1), 0, ticks, recipe.result(), stuck, greasy));
     }
 
     /**
@@ -626,7 +646,7 @@ public class Cooktop {
         if (stack.isEmpty()) return null;
         PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
         if (stack.is(Items.POTION) && potion != null && potion.is(Potions.WATER)) {
-            return new PotLiquidSource(PotRecipe.WATER, 1, Optional.of(new ItemStackTemplate(Items.GLASS_BOTTLE)));
+            return new PotLiquidSource(PotLiquidSource.WATER, PotLiquidSource.BOTTLE, Optional.of(new ItemStackTemplate(Items.GLASS_BOTTLE)));
         }
         return stack.typeHolder().getData(PCDataMaps.POT_LIQUIDS);
     }
@@ -639,7 +659,7 @@ public class Cooktop {
         CookwareType type = type();
         PotLiquidSource source = liquidSource(stack);
         return source != null && type != null && potAcceptsLiquid() && (potLiquid == null || potLiquid.equals(source.liquid()))
-                && potLiquidLevels + source.levels() <= type.maxLiquid();
+                && potLiquidUnits + source.units() <= type.liquidUnits(material());
     }
 
     /** Pours the item's liquid in; returns what's left in hand (empty bucket, glass bottle). */
@@ -647,46 +667,74 @@ public class Cooktop {
         PotLiquidSource source = liquidSource(stack);
         if (source == null) return ItemStack.EMPTY;
         potLiquid = source.liquid();
-        potLiquidLevels += source.levels();
+        potLiquidUnits += source.units();
         rematchPot();
         return source.remainder().map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
     }
 
-    /** Scoops water back out before cooking starts: an empty bucket takes 3 levels, a glass bottle 1. */
+    /** Scoops water back out before cooking starts: an empty bucket takes a bucket's units, a glass bottle a bottle's. */
     public ItemStack scoopOut(ItemStack container) {
-        if (!potAcceptsLiquid() || !PotRecipe.WATER.equals(potLiquid) || (potResult != null && potProgress > 0)) return ItemStack.EMPTY;
+        if (!potAcceptsLiquid() || !PotLiquidSource.WATER.equals(potLiquid) || (potResult != null && potProgress > 0)) return ItemStack.EMPTY;
         ItemStack filled;
         int levels;
         if (container.is(Items.BUCKET)) {
             filled = new ItemStack(Items.WATER_BUCKET);
-            levels = PotRecipe.MAX_LIQUID;
+            levels = PotLiquidSource.BUCKET;
         } else if (container.is(Items.GLASS_BOTTLE)) {
             filled = PotionContents.createItemStack(Items.POTION, Potions.WATER);
-            levels = 1;
+            levels = PotLiquidSource.BOTTLE;
         } else {
             return ItemStack.EMPTY;
         }
-        if (potLiquidLevels < levels) return ItemStack.EMPTY;
-        potLiquidLevels -= levels;
-        if (potLiquidLevels == 0) potLiquid = null;
+        if (potLiquidUnits < levels) return ItemStack.EMPTY;
+        potLiquidUnits -= levels;
+        if (potLiquidUnits == 0) potLiquid = null;
         rematchPot();
         return filled;
     }
 
-    /** Ingredients can go in until the dish is done cooking. */
+    /** Ingredients can go in until the dish is done cooking, while there's room for them (fitsInPot). */
     public boolean canAddToPot(ItemStack stack) {
         CookwareType type = type();
-        return type != null && type.isPot() && !stack.isEmpty() && potIngredients.size() < type.maxIngredients()
-                && potServings == 0 && (potResult == null || potProgress < potCookTicks)
-                && (stack.has(DataComponents.FOOD) || isPotIngredient(stack));
+        return type != null && type.isPot() && !stack.isEmpty() && potServings == 0 && (potResult == null || potProgress < potCookTicks)
+                && (stack.has(DataComponents.FOOD) || isPotIngredient(stack)) && fitsInPot(stack);
+    }
+
+    /**
+     * Room for one more of this: ingredients of a kind share a slot (up to the slot's units: IngredientUnits), and a new
+     * kind needs a free slot.
+     */
+    public boolean fitsInPot(ItemStack stack) {
+        CookwareType type = type();
+        if (type == null) return false;
+        int units = com.mowmaster.projectcookbook.Cookbook.IngredientUnits.of(stack);
+        Map<Item, Integer> slots = potSlots();
+        Integer used = slots.get(stack.getItem());
+        if (used != null) return used + units <= type.slotUnits();
+        return slots.size() < type.slots(material()) && units <= type.slotUnits();
+    }
+
+    /** The pot's slots: each kind of ingredient in it and the units it takes. */
+    public Map<Item, Integer> potSlots() {
+        Map<Item, Integer> slots = new java.util.LinkedHashMap<>();
+        for (ItemStackTemplate ingredient : potIngredients) {
+            ItemStack stack = ingredient.create();
+            slots.merge(stack.getItem(), com.mowmaster.projectcookbook.Cookbook.IngredientUnits.of(stack), Integer::sum);
+        }
+        return slots;
+    }
+
+    /** The cookbook's pot recipes. */
+    private static List<Map.Entry<ResourceKey<Item>, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe>> potRecipes() {
+        List<Map.Entry<ResourceKey<Item>, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe>> recipes = new ArrayList<>();
+        for (var entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.COOKBOOK).entrySet()) {
+            if (entry.getValue().inPot()) recipes.add(entry);
+        }
+        return recipes;
     }
 
     private static boolean isPotIngredient(ItemStack stack) {
-        for (PotRecipe recipe : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.POT_RECIPES).values()) {
-            for (var ingredient : recipe.ingredients()) {
-                if (ingredient.test(stack)) return true;
-            }
-        }
+        for (var entry : potRecipes()) if (entry.getValue().uses(stack)) return true;
         return false;
     }
 
@@ -736,20 +784,28 @@ public class Cooktop {
         if (id != null) brewAdditions.add(new BrewAddition(id, timing));
     }
 
+    /**
+     * Finds the cookbook recipe the pot holds now: everything in it is one of the recipe's ingredients, it has at least
+     * as many of each key ingredient as the recipe asks, and enough of the recipe's liquid (and no other). Of those that
+     * fit, the one with the most key ingredients. A stock pot recipe needs a stock pot; a pot recipe cooks in either.
+     */
     private void rematchPot() {
         CookwareType type = type();
-        int maxBatch = type != null ? type.maxBatch() : 1;
         List<ItemStack> items = potIngredients.stream().map(ItemStackTemplate::create).toList();
         ItemStackTemplate result = null;
-        int batch = 0;
-        int cookTicks = 0;
-        for (Map.Entry<ResourceKey<Item>, PotRecipe> entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.POT_RECIPES).entrySet()) {
-            int copies = entry.getValue().batches(items, maxBatch);
-            if (copies > 0 && entry.getValue().hasLiquid(potLiquid, potLiquidLevels, copies)) {
-                result = new ItemStackTemplate(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
-                batch = copies;
-                cookTicks = entry.getValue().ticks();
-                break;
+        com.mowmaster.projectcookbook.Cookbook.CookbookRecipe best = null;
+        int bestKeys = -1;
+        if (type != null && type.isPot() && !items.isEmpty()) {
+            for (var entry : potRecipes()) {
+                var recipe = entry.getValue();
+                if (recipe.station() == com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.STOCK_POT && type != CookwareType.STOCK_POT) continue;
+                if (!potMatches(recipe, items)) continue;
+                int keys = (int) recipe.steps().stream().filter(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step::key).count();
+                if (keys > bestKeys) {
+                    bestKeys = keys;
+                    best = recipe;
+                    result = new ItemStackTemplate(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
+                }
             }
         }
         if (result == null) {
@@ -761,15 +817,71 @@ public class Cooktop {
         }
         if (potResult == null || !potResult.equals(result)) potProgress = 0;
         potResult = result;
-        potCookTicks = cookTicks;
-        potBatch = batch;
+        potCookTicks = Math.max(1, Math.round(best.ticks() * CookTime.average(items)));
+        potBatch = Math.max(1, (int) Math.floor(potScale(best, items)));
         potServings = 0;
     }
 
+    private boolean potMatches(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe recipe, List<ItemStack> items) {
+        for (ItemStack item : items) if (!recipe.uses(item)) return false;
+        for (var step : recipe.steps()) {
+            if (step.key() && count(step, items) < step.count()) return false;
+        }
+        if (recipe.liquid().isPresent()) {
+            var liquid = recipe.liquid().get();
+            return liquid.id().equals(potLiquid) && potLiquidUnits >= liquid.units();
+        }
+        return potLiquidUnits == 0;
+    }
+
+    private static int count(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step step, List<ItemStack> items) {
+        int count = 0;
+        for (ItemStack item : items) if (step.ingredient().test(item)) count++;
+        return count;
+    }
+
+    /**
+     * How many times the recipe the pot holds: by its liquid (twice the broth, twice the servings), or without one by
+     * its key ingredients (whole copies of the recipe).
+     */
+    private float potScale(com.mowmaster.projectcookbook.Cookbook.CookbookRecipe recipe, List<ItemStack> items) {
+        if (recipe.liquid().isPresent()) return Math.max(1.0F, (float) potLiquidUnits / recipe.liquid().get().units());
+        int copies = Integer.MAX_VALUE;
+        for (var step : recipe.steps()) {
+            if (step.key()) copies = Math.min(copies, count(step, items) / step.count());
+        }
+        return copies == Integer.MAX_VALUE ? 1.0F : Math.max(1, copies);
+    }
+
+    private com.mowmaster.projectcookbook.Cookbook.@Nullable CookbookRecipe potRecipe() {
+        return potResult == null ? null : com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.of(potResult.item());
+    }
+
+    /** The servings the pot makes: the recipe's, times how many times the recipe it holds. */
     private int recipeServings() {
-        if (potResult == null) return 0;
-        PotRecipe recipe = potResult.typeHolder().getData(PCDataMaps.POT_RECIPES);
-        return recipe != null ? recipe.servings() : 1;
+        var recipe = potRecipe();
+        if (recipe == null) return 1;
+        List<ItemStack> items = potIngredients.stream().map(ItemStackTemplate::create).toList();
+        return Math.max(1, Math.min(64, Math.round(recipe.servings() * potScale(recipe, items))));
+    }
+
+    /**
+     * How strong each serving is in each key ingredient: what went in against what the recipe asks, for each time the
+     * recipe the pot holds (twice the chicken in one batch: 2; twice the broth: everything 0.5).
+     */
+    private Map<Identifier, Float> potStrength() {
+        var recipe = potRecipe();
+        Map<Identifier, Float> strength = new java.util.LinkedHashMap<>();
+        if (recipe == null) return strength;
+        List<ItemStack> items = potIngredients.stream().map(ItemStackTemplate::create).toList();
+        float scale = potScale(recipe, items);
+        for (var step : recipe.steps()) {
+            if (!step.key()) continue;
+            ItemStack icon = step.icon();
+            if (icon.isEmpty()) continue;
+            strength.merge(BuiltInRegistries.ITEM.getKey(icon.getItem()), (float) count(step, items) / step.count() / scale, Float::sum);
+        }
+        return strength;
     }
 
     public boolean isPotReady() {
@@ -805,6 +917,7 @@ public class Cooktop {
             for (ItemStackTemplate ingredient : potIngredients) sum += QualityHelper.getLevel(ingredient.create());
             int average = potIngredients.isEmpty() ? 0 : Math.round((float) sum / potIngredients.size());
             served = cooked(potResult.create(), average, doneness, level, warmth());
+            com.mowmaster.projectcookbook.Cookbook.DishStrength.apply(served, potStrength());
             potServings--;
         }
         if (potServings <= 0) clearContents();
@@ -847,7 +960,7 @@ public class Cooktop {
         } else {
             line.append(liquidStatus(type)).append("  ");
             if (potResult == null) {
-                line.append(Component.translatable(key + "pot_ingredients", potIngredients.size(), type.maxIngredients()).withStyle(ChatFormatting.GRAY));
+                line.append(Component.translatable(key + "pot_slots", potSlots().size(), type.slots(material())).withStyle(ChatFormatting.GRAY));
             } else {
                 line.append(potResult.create().getHoverName());
                 if (potBatch > 1) line.append(Component.literal(" x" + potBatch).withStyle(ChatFormatting.GRAY));
@@ -872,15 +985,14 @@ public class Cooktop {
         return Component.translatable(key + "searing", String.format("%.1f", heat)).withStyle(ChatFormatting.RED);
     }
 
-    /** "Water ▮▮▯" or "No liquid". */
+    /** "Water 16/32" (units) or "No liquid". */
     private Component liquidStatus(CookwareType type) {
-        if (potLiquid == null || potLiquidLevels <= 0) {
+        if (potLiquid == null || potLiquidUnits <= 0) {
             return Component.translatable("stove." + PCReferences.MODID + ".no_liquid").withStyle(ChatFormatting.GRAY);
         }
         return Component.empty()
                 .append(Component.translatable(potLiquid.toLanguageKey("liquid")).withStyle(ChatFormatting.AQUA))
-                .append(Component.literal(" " + "▮".repeat(potLiquidLevels)).withStyle(ChatFormatting.AQUA))
-                .append(Component.literal("▯".repeat(Math.max(0, type.maxLiquid() - potLiquidLevels))).withStyle(ChatFormatting.DARK_GRAY));
+                .append(Component.literal(" " + potLiquidUnits + "/" + type.liquidUnits(material())).withStyle(ChatFormatting.AQUA));
     }
 
     public static Component progressBar(float ratio, @Nullable Doneness doneness) {

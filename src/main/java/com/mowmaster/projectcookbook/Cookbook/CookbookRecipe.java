@@ -22,11 +22,28 @@ import java.util.Optional;
 
 /**
  * Data map value (projectcookbook:cookbook), keyed by the dish it makes: a recipe in the cookbook. Which bookmark it's
- * filed under, where it's cooked, its steps (each an ingredient and how many units; key ingredients must go in for the
- * dish to come out, the rest are optional), how many servings it gives, and what unlocks it: nothing (every cook knows
- * it), or a group a cookbook of regional dishes or a single recipe page adds (CookbookUnlocks, later).
+ * filed under, where it's cooked, its steps (each an ingredient and how many of it; key ingredients must go in for the
+ * dish to come out, the rest are optional), how many servings it gives, what unlocks it (nothing: every cook knows it;
+ * or a group a cookbook of regional dishes or a single recipe page adds, later), and for a pot its cook time and the
+ * liquid it cooks in (in units: a bucket is 16, a bottle 4).
+ *
+ * In a pot more of something than the recipe asks still makes the dish (Cooktop): more liquid makes more servings,
+ * each weaker; more of an ingredient makes each serving stronger in it (DishStrength).
  */
-public record CookbookRecipe(CookbookCategory category, Station station, List<Step> steps, int servings, Optional<String> unlock) {
+public record CookbookRecipe(CookbookCategory category, Station station, List<Step> steps, int servings, Optional<String> unlock,
+                             int seconds, Optional<Liquid> liquid) {
+    /** A liquid a pot recipe cooks in, and how many units of it (Cooktop.BUCKET_UNITS a bucket). */
+    public record Liquid(Identifier id, int units) {
+        public static final Codec<Liquid> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Identifier.CODEC.fieldOf("id").forGetter(Liquid::id),
+                Codec.intRange(1, 1024).fieldOf("units").forGetter(Liquid::units)
+        ).apply(instance, Liquid::new));
+
+        public Component name() {
+            return Component.translatable(id.toLanguageKey("liquid"));
+        }
+    }
+
     /** Where a recipe is cooked. */
     public enum Station implements StringRepresentable {
         SKILLET, POT, STOCK_POT, OVEN, CUTTING_BOARD, CURING_RACK, SMOKER;
@@ -70,11 +87,33 @@ public record CookbookRecipe(CookbookCategory category, Station station, List<St
             Station.CODEC.fieldOf("station").forGetter(CookbookRecipe::station),
             Step.CODEC.listOf().fieldOf("steps").forGetter(CookbookRecipe::steps),
             Codec.intRange(1, 64).optionalFieldOf("servings", 1).forGetter(CookbookRecipe::servings),
-            Codec.STRING.optionalFieldOf("unlock").forGetter(CookbookRecipe::unlock)
+            Codec.STRING.optionalFieldOf("unlock").forGetter(CookbookRecipe::unlock),
+            Codec.intRange(1, 3600).optionalFieldOf("seconds", 30).forGetter(CookbookRecipe::seconds),
+            Liquid.CODEC.optionalFieldOf("liquid").forGetter(CookbookRecipe::liquid)
     ).apply(instance, CookbookRecipe::new));
 
     public CookbookRecipe(CookbookCategory category, Station station, List<Step> steps, int servings) {
-        this(category, station, steps, servings, Optional.empty());
+        this(category, station, steps, servings, Optional.empty(), 30, Optional.empty());
+    }
+
+    /** A pot recipe: its cook time, and the liquid it cooks in (null: none). */
+    public static CookbookRecipe pot(CookbookCategory category, List<Step> steps, int servings, int seconds, @Nullable Liquid liquid) {
+        return new CookbookRecipe(category, Station.POT, steps, servings, Optional.empty(), seconds, Optional.ofNullable(liquid));
+    }
+
+    public int ticks() {
+        return seconds * 20;
+    }
+
+    /** Whether it's cooked in a pot (a stock pot too). */
+    public boolean inPot() {
+        return station == Station.POT || station == Station.STOCK_POT;
+    }
+
+    /** Whether an item could go into it: it matches one of its steps. */
+    public boolean uses(ItemStack stack) {
+        for (Step step : steps) if (step.ingredient().test(stack)) return true;
+        return false;
     }
 
     public static @Nullable CookbookRecipe of(Holder<Item> dish) {

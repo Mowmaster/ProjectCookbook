@@ -81,6 +81,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> SELECTED_RECIPE = COMPONENTS.registerComponentType("selected_recipe",
             builder -> builder.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
 
+    /** How strong a pot dish's serving is in each key ingredient (Cookbook/DishStrength). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.Map<Identifier, Float>>> DISH_STRENGTH = COMPONENTS.registerComponentType("dish_strength",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Cookbook.DishStrength.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Cookbook.DishStrength.CODEC)));
+
     /** What a compost adds to the soil. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompostContents>> COMPOST = COMPONENTS.registerComponentType("compost",
             builder -> builder.persistent(CompostContents.CODEC).networkSynchronized(CompostContents.STREAM_CODEC));

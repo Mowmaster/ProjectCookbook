@@ -1,5 +1,20 @@
 {
   "values": {
+    "minecraft:beetroot_soup": {
+      "category": "soups",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 6,
+          "ingredient": "minecraft:beetroot"
+        }
+      ]
+    },
     "minecraft:cooked_beef": {
       "category": "meat",
       "station": "skillet",
@@ -60,6 +75,92 @@
       "steps": [
         {
           "ingredient": "minecraft:salmon"
+        }
+      ]
+    },
+    "minecraft:mushroom_stew": {
+      "category": "soups",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": "minecraft:brown_mushroom"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:red_mushroom"
+        }
+      ]
+    },
+    "minecraft:rabbit_stew": {
+      "category": "soups",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 40,
+      "servings": 2,
+      "station": "pot",
+      "steps": [
+        {
+          "ingredient": "minecraft:cooked_rabbit"
+        },
+        {
+          "ingredient": "minecraft:carrot"
+        },
+        {
+          "ingredient": "minecraft:baked_potato"
+        },
+        {
+          "ingredient": [
+            "minecraft:brown_mushroom",
+            "minecraft:red_mushroom"
+          ]
+        }
+      ]
+    },
+    "projectcookbook:apple_butter": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 120,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 4,
+          "ingredient": "minecraft:apple"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:apple_jelly": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 50,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 3,
+          "ingredient": "minecraft:apple"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
         }
       ]
     },
@@ -150,6 +251,246 @@
       "steps": [
         {
           "ingredient": "projectcookbook:veal_cutlet"
+        }
+      ]
+    },
+    "projectcookbook:fish_head_soup": {
+      "category": "soups",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 40,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": [
+            "projectcookbook:cod_head",
+            "projectcookbook:salmon_head",
+            "projectcookbook:tropical_fish_head",
+            "projectcookbook:pufferfish_head"
+          ]
+        },
+        {
+          "ingredient": [
+            "minecraft:kelp",
+            "minecraft:dried_kelp"
+          ]
+        }
+      ]
+    },
+    "projectcookbook:glow_berry_jam": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 40,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 4,
+          "ingredient": "minecraft:glow_berries"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:melon_jam": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 40,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 4,
+          "ingredient": "minecraft:melon_slice"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:pumpkin_butter": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 120,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "ingredient": "minecraft:pumpkin"
+        },
+        {
+          "ingredient": "minecraft:apple"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:shark_fin_soup": {
+      "category": "soups",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 50,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:shark_fin"
+        },
+        {
+          "ingredient": [
+            "minecraft:brown_mushroom",
+            "minecraft:red_mushroom"
+          ]
+        }
+      ]
+    },
+    "projectcookbook:sweet_berry_jam": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 40,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 4,
+          "ingredient": "minecraft:sweet_berries"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:syrup_apple": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "servings": 4,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": "minecraft:apple"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:syrup_chorus_fruit": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "servings": 4,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": "minecraft:chorus_fruit"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:syrup_melon_rind": {
+      "category": "preserves",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "servings": 4,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 3,
+          "ingredient": "minecraft:melon_slice"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:sugar"
+        }
+      ]
+    },
+    "projectcookbook:tarhana_soup": {
+      "category": "soups",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:tarhana"
+        }
+      ]
+    },
+    "projectcookbook:turtle_soup": {
+      "category": "soups",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 45,
+      "servings": 3,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:turtle_meat"
+        },
+        {
+          "ingredient": "minecraft:seagrass"
+        }
+      ]
+    },
+    "projectcookbook:wort_bucket": {
+      "category": "brews",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 16
+      },
+      "seconds": 60,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 4,
+          "ingredient": [
+            "projectcookbook:crushed_malt",
+            "projectcookbook:crushed_grain"
+          ]
         }
       ]
     }

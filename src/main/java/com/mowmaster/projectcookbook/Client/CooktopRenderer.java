@@ -29,8 +29,10 @@ import org.jspecify.annotations.Nullable;
  * showing how it's doing: raw while cooking, the cooked item once done, darker while overcooking, burnt food once burnt.
  */
 public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements BlockEntityRenderer<T, CooktopRenderer.State> {
-    private static final int MAX_FOOD = 6;
-    private static final float[][] PAN_SPOTS = {{-0.12F, -0.12F}, {0.12F, -0.12F}, {-0.12F, 0.12F}, {0.12F, 0.12F}};
+    private static final int MAX_FOOD = 8;
+    /** Where food sits in a pan: four round the middle, then four more between them (a netherite pan holds 8). */
+    private static final float[][] PAN_SPOTS = {{-0.12F, -0.12F}, {0.12F, -0.12F}, {-0.12F, 0.12F}, {0.12F, 0.12F},
+            {0.0F, -0.17F}, {0.17F, 0.0F}, {0.0F, 0.17F}, {-0.17F, 0.0F}};
     private static final float[][] POT_SPOTS = {{0.0F, 0.0F}, {-0.1F, -0.08F}, {0.1F, -0.08F}, {-0.1F, 0.08F}, {0.1F, 0.08F}, {0.0F, 0.1F}};
     /** Within this many blocks, the progress bar floats over the cookware. */
     private static final double PROGRESS_DISTANCE = 10.0;
@@ -122,7 +124,7 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
 
         if (state.type == CookwareType.PAN) {
             for (CookingSlot slot : cooktop.pan()) {
-                if (state.foodCount >= CookwareType.PAN_SLOTS) break;
+                if (state.foodCount >= PAN_SPOTS.length) break;
                 Doneness doneness = slot.doneness();
                 addFood(state, holder, shown(slot.input().create(), slot.result().create(), doneness), doneness == Doneness.OVERCOOKED, seed);
             }
@@ -132,7 +134,7 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
                 addFood(state, holder, shown(cooktop.potResult().create(), cooktop.potResult().create(), doneness), doneness == Doneness.OVERCOOKED, seed);
             } else {
                 for (var ingredient : cooktop.potIngredients()) {
-                    if (state.foodCount >= MAX_FOOD) break;
+                    if (state.foodCount >= POT_SPOTS.length) break;
                     addFood(state, holder, ingredient.create(), false, seed);
                 }
             }

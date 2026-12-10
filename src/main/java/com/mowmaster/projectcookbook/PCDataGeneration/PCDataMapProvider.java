@@ -18,7 +18,6 @@ import com.mowmaster.projectcookbook.Registry.PCButchery;
 import net.minecraft.world.entity.EntityTypes;
 import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
 import com.mowmaster.projectcookbook.Cooking.PotLiquidSource;
-import com.mowmaster.projectcookbook.Cooking.PotRecipe;
 import com.mowmaster.projectcookbook.Cooking.StoveFuel;
 import com.mowmaster.projectcookbook.Food.ServingTemperature;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
@@ -455,34 +454,25 @@ public class PCDataMapProvider extends DataMapProvider {
         chopping.add(Items.MELON.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(Items.MELON_SLICE, 9), 3), false);
         chopping.add(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL, new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE.get(), com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.WEDGES), 4), false);
 
-        // Cooking pot: more servings than crafting the same dish by hand
-        var pot = builder(PCDataMaps.POT_RECIPES);
+        // Cooking pot recipes, in the cookbook: ingredients (key unless optional), servings, seconds, and the liquid (units:
+        // a bucket 16, a bottle 4). More liquid makes more, weaker servings; more of an ingredient, stronger ones.
+        var potBook = builder(PCDataMaps.COOKBOOK);
+        var water = new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Liquid(PotLiquidSource.WATER, PotLiquidSource.BOTTLE);
         // Preserving: jams and jellies (fruit and 2 sugar, 3 jars), fruit butters (cooked down long and slow), and fruit
         // simmered in syrup for candying (taken by hand). Jars are served into glass bottles (their use remainder).
-        Ingredient sugar = Ingredient.of(Items.SUGAR);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SWEET_BERRY_JAM, new PotRecipe(List.of(Ingredient.of(Items.SWEET_BERRIES), Ingredient.of(Items.SWEET_BERRIES),
-                Ingredient.of(Items.SWEET_BERRIES), Ingredient.of(Items.SWEET_BERRIES), sugar, sugar), 40, 3), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.GLOW_BERRY_JAM, new PotRecipe(List.of(Ingredient.of(Items.GLOW_BERRIES), Ingredient.of(Items.GLOW_BERRIES),
-                Ingredient.of(Items.GLOW_BERRIES), Ingredient.of(Items.GLOW_BERRIES), sugar, sugar), 40, 3), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_JELLY, new PotRecipe(List.of(Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE),
-                Ingredient.of(Items.APPLE), sugar, sugar), 50, 3), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.MELON_JAM, new PotRecipe(List.of(Ingredient.of(Items.MELON_SLICE), Ingredient.of(Items.MELON_SLICE),
-                Ingredient.of(Items.MELON_SLICE), Ingredient.of(Items.MELON_SLICE), sugar, sugar), 40, 3), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_BUTTER, new PotRecipe(List.of(Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE),
-                Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE), sugar, sugar), 120, 3), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.PUMPKIN_BUTTER, new PotRecipe(List.of(Ingredient.of(Items.PUMPKIN), Ingredient.of(Items.APPLE),
-                sugar, sugar), 120, 3), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_APPLE, new PotRecipe(List.of(Ingredient.of(Items.APPLE), Ingredient.of(Items.APPLE), sugar, sugar), 30, 4), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_MELON_RIND, new PotRecipe(List.of(Ingredient.of(Items.MELON_SLICE), Ingredient.of(Items.MELON_SLICE),
-                Ingredient.of(Items.MELON_SLICE), sugar, sugar), 30, 4), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_CHORUS_FRUIT, new PotRecipe(List.of(Ingredient.of(Items.CHORUS_FRUIT), Ingredient.of(Items.CHORUS_FRUIT),
-                sugar, sugar), 30, 4), false);
-        pot.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.BROWN_MUSHROOM), Ingredient.of(Items.RED_MUSHROOM),
-                Ingredient.of(Items.BROWN_MUSHROOM), Ingredient.of(Items.RED_MUSHROOM)), 30, 3), false);
-        pot.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT),
-                Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT), Ingredient.of(Items.BEETROOT)), 30, 3), false);
-        pot.add(Items.RABBIT_STEW.builtInRegistryHolder(), new PotRecipe(List.of(Ingredient.of(Items.COOKED_RABBIT), Ingredient.of(Items.CARROT),
-                Ingredient.of(Items.BAKED_POTATO), Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 40, 2), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SWEET_BERRY_JAM, pot(PRESERVES, 3, 40, water, step(Items.SWEET_BERRIES, 4), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.GLOW_BERRY_JAM, pot(PRESERVES, 3, 40, water, step(Items.GLOW_BERRIES, 4), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_JELLY, pot(PRESERVES, 3, 50, water, step(Items.APPLE, 3), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.MELON_JAM, pot(PRESERVES, 3, 40, water, step(Items.MELON_SLICE, 4), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_BUTTER, pot(PRESERVES, 3, 120, water, step(Items.APPLE, 4), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.PUMPKIN_BUTTER, pot(PRESERVES, 3, 120, water, step(Items.PUMPKIN, 1), step(Items.APPLE, 1), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_APPLE, pot(PRESERVES, 4, 30, water, step(Items.APPLE, 2), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_MELON_RIND, pot(PRESERVES, 4, 30, water, step(Items.MELON_SLICE, 3), step(Items.SUGAR, 2)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_CHORUS_FRUIT, pot(PRESERVES, 4, 30, water, step(Items.CHORUS_FRUIT, 2), step(Items.SUGAR, 2)), false);
+        potBook.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), pot(SOUPS, 3, 30, water, step(Items.BROWN_MUSHROOM, 2), step(Items.RED_MUSHROOM, 2)), false);
+        potBook.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), pot(SOUPS, 3, 30, water, step(Items.BEETROOT, 6)), false);
+        potBook.add(Items.RABBIT_STEW.builtInRegistryHolder(), pot(SOUPS, 2, 40, water, step(Items.COOKED_RABBIT, 1), step(Items.CARROT, 1), step(Items.BAKED_POTATO, 1),
+                new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step(Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM), 1, true)), false);
 
         // Bait for our fishing rods: how much sooner fish bite (ticks), and luck
         var bait = builder(PCDataMaps.BAIT);
@@ -513,24 +503,37 @@ public class PCDataMapProvider extends DataMapProvider {
         // Fish head soup (any fish's heads, with kelp) and turtle soup (with seagrass)
         List<net.minecraft.world.level.ItemLike> heads = new java.util.ArrayList<>();
         for (var kind : com.mowmaster.projectcookbook.Aquaculture.FishKind.values()) heads.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, com.mowmaster.projectcookbook.Aquaculture.FishCut.HEAD).get());
-        pot.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, new PotRecipe(List.of(Ingredient.of(heads.toArray(net.minecraft.world.level.ItemLike[]::new)),
-                Ingredient.of(heads.toArray(net.minecraft.world.level.ItemLike[]::new)), Ingredient.of(Items.KELP, Items.DRIED_KELP)), 40, 3), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN_SOUP, new PotRecipe(List.of(Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get()), Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get()),
-                Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)), 50, 3), false);
-        pot.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, new PotRecipe(List.of(Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get()), Ingredient.of(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get()),
-                Ingredient.of(Items.SEAGRASS)), 45, 3), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, pot(SOUPS, 3, 40, water,
+                new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step(Ingredient.of(heads.toArray(net.minecraft.world.level.ItemLike[]::new)), 2, true),
+                new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step(Ingredient.of(Items.KELP, Items.DRIED_KELP), 1, true)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN_SOUP, pot(SOUPS, 3, 50, water, step(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get(), 2),
+                new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step(Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM), 1, true)), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, pot(SOUPS, 3, 45, water, step(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get(), 2), step(Items.SEAGRASS, 1)), false);
 
         // Tarhana soup: dried tarhana simmered in water
-        pot.add(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP, new PotRecipe(List.of(Ingredient.of(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get()),
-                Ingredient.of(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get())), 30, 3), false);
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP, pot(SOUPS, 3, 30, water, step(com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get(), 2)), false);
 
-        // Wort for beer: 4 crushed malt or grain in a full pot of water (3 levels), a bucket each
-        Ingredient grain = Ingredient.of(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GRAIN.get());
-        pot.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET, new PotRecipe(List.of(grain, grain, grain, grain), 60, 1, PotRecipe.WATER, PotRecipe.MAX_LIQUID), false);
+        // Wort for beer: 4 crushed malt or grain in a bucket of water, a bucket each (more water and grain: more buckets)
+        potBook.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET, pot(BREWS, 1, 60,
+                new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Liquid(PotLiquidSource.WATER, PotLiquidSource.BUCKET),
+                new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step(Ingredient.of(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_GRAIN.get()), 4, true)), false);
 
-        // Pot liquids (water bottles are handled in code)
+        // Pot liquids, in units (water bottles are handled in code)
         var liquids = builder(PCDataMaps.POT_LIQUIDS);
-        liquids.add(Items.WATER_BUCKET.builtInRegistryHolder(), new PotLiquidSource(PotRecipe.WATER, PotRecipe.MAX_LIQUID, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
+        liquids.add(Items.WATER_BUCKET.builtInRegistryHolder(), new PotLiquidSource(PotLiquidSource.WATER, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
+
+        // Cook time: dried fruit and herbs take longer to soften; jarred (pickled, preserved) things are soft already
+        var cookTime = builder(PCDataMaps.COOK_TIME);
+        for (Item dried : List.of(com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_APPLE.get(), com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_SWEET_BERRIES.get(),
+                com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_GLOW_BERRIES.get(), com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_MELON.get(),
+                com.mowmaster.projectcookbook.Registry.PCPantry.DRIED_HERBS.get(), Items.DRIED_KELP, com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get())) {
+            cookTime.add(dried.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Cooking.CookTime(1.5F), false);
+        }
+        for (Item jarred : List.of(com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_BEETROOT.get(), com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_CARROTS.get(),
+                com.mowmaster.projectcookbook.Registry.PCFermenting.FERMENTED_CARROTS.get(), com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MUSHROOMS.get(),
+                com.mowmaster.projectcookbook.Registry.PCPreserving.SWEET_BERRY_JAM.get(), com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_BUTTER.get())) {
+            cookTime.add(jarred.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Cooking.CookTime(0.75F), false);
+        }
 
         // Stove fuel, in seconds
         var fuels = builder(PCDataMaps.STOVE_FUELS);
@@ -676,8 +679,8 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Blood: a cooking pot liquid
         var liquids = builder(PCDataMaps.POT_LIQUIDS);
-        liquids.add(PCButchery.BLOOD_BUCKET, new PotLiquidSource(BLOOD, PotRecipe.MAX_LIQUID, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
-        liquids.add(PCButchery.BLOOD_BOTTLE, new PotLiquidSource(BLOOD, 1, Optional.of(new ItemStackTemplate(Items.GLASS_BOTTLE))), false);
+        liquids.add(PCButchery.BLOOD_BUCKET, new PotLiquidSource(BLOOD, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
+        liquids.add(PCButchery.BLOOD_BOTTLE, new PotLiquidSource(BLOOD, PotLiquidSource.BOTTLE, Optional.of(new ItemStackTemplate(Items.GLASS_BOTTLE))), false);
 
         // Curing rack: raw -> cured, seconds
         var curing = builder(PCDataMaps.CURING);
@@ -830,6 +833,21 @@ public class PCDataMapProvider extends DataMapProvider {
     }
 
     private static Builder<com.mowmaster.projectcookbook.Smoking.SmokingRecipe, Item> smoking;
+
+    private static final com.mowmaster.projectcookbook.Cookbook.CookbookCategory PRESERVES = com.mowmaster.projectcookbook.Cookbook.CookbookCategory.PRESERVES;
+    private static final com.mowmaster.projectcookbook.Cookbook.CookbookCategory SOUPS = com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SOUPS;
+    private static final com.mowmaster.projectcookbook.Cookbook.CookbookCategory BREWS = com.mowmaster.projectcookbook.Cookbook.CookbookCategory.BREWS;
+
+    private static com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step step(Item item, int count) {
+        return com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.of(item, count);
+    }
+
+    /** A cookbook pot recipe. */
+    private static com.mowmaster.projectcookbook.Cookbook.CookbookRecipe pot(com.mowmaster.projectcookbook.Cookbook.CookbookCategory category, int servings, int seconds,
+                                                                       com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Liquid liquid,
+                                                                       com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step... steps) {
+        return com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.pot(category, List.of(steps), servings, seconds, liquid);
+    }
 
     private static void fry(Builder<FryingRecipe, Item> builder, Item raw, Item cooked, int seconds) {
         builder.add(raw.builtInRegistryHolder(), new FryingRecipe(new ItemStackTemplate(cooked), seconds), false);
