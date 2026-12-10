@@ -8,7 +8,14 @@ import com.mowmaster.projectcookbook.Pantry.PantryStorageItem;
 import com.mowmaster.projectcookbook.Pantry.RackLayout;
 import com.mowmaster.projectcookbook.Pantry.SpiceJarItem;
 import com.mowmaster.projectcookbook.Registry.PCPantry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import com.mowmaster.projectcookbook.Pantry.KitchenFurnitureBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -22,6 +29,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -29,6 +37,8 @@ import java.util.List;
 /**
  * Draws what's kept in a cabinet or counter, one of each stack, in its slots (KitchenFurnitureBlockEntity): 4 to a shelf,
  * left and right, front and back; big things (cookware, spice jars, canisters) one to a side, near the front. Jars,
+ * While it's open, the slot the crosshair is on (what a click would put into or take from) is outlined: its quarter of
+ * the shelf, or the whole side for a big thing.
  * measuring tools and canisters stand (canisters and large jars smaller to fit); anything else lies as on the ground.
  */
 public class KitchenFurnitureRenderer implements BlockEntityRenderer<KitchenFurnitureBlockEntity, KitchenFurnitureRenderer.State> {
@@ -53,6 +63,8 @@ public class KitchenFurnitureRenderer implements BlockEntityRenderer<KitchenFurn
         public final boolean[] standing = new boolean[MAX];
         public int count;
         public float yRot;
+        /** The outline of the slot looked at, or null. */
+        public @Nullable VoxelShape highlight;
 
         public State() {
             for (int i = 0; i < MAX; i++) items[i] = new ItemStackRenderState();
@@ -69,6 +81,7 @@ public class KitchenFurnitureRenderer implements BlockEntityRenderer<KitchenFurn
         BlockEntityRenderer.super.extractRenderState(furniture, state, partialTick, cameraPosition, breakProgress);
         state.yRot = RackLayout.yRotation(furniture.getBlockState().getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH));
         List<ItemStack> slots = furniture.slots();
+        state.highlight = highlight(furniture);
         state.count = 0;
         for (int slot = 0; slot < slots.size() && state.count < MAX; slot++) {
             ItemStack stack = slots.get(slot);
@@ -87,8 +100,43 @@ public class KitchenFurnitureRenderer implements BlockEntityRenderer<KitchenFurn
         }
     }
 
+
+    /** The slot the player is looking at in this open cabinet or counter, as a shape in the block (null if none). */
+    private static @Nullable VoxelShape highlight(KitchenFurnitureBlockEntity furniture) {
+        BlockState block = furniture.getBlockState();
+        if (!block.getOptionalValue(BlockStateProperties.OPEN).orElse(false)) return null;
+        if (!(Minecraft.getInstance().hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
+                || !hit.getBlockPos().equals(furniture.getBlockPos())) return null;
+        int slot = KitchenFurnitureBlock.slotAt(block, furniture.getBlockPos(), hit.getLocation());
+        if (furniture.holder(slot) < 0) return null;
+        int shelf = slot / KitchenFurnitureBlockEntity.PER_SHELF, column = (slot / 2) % 2, depth = slot % 2;
+        boolean cabinet = block.getBlock() instanceof KitchenFurnitureBlock kitchen && kitchen.style() == KitchenFurnitureBlock.Style.CABINET;
+        float bottom = FLOORS[Math.min(shelf, FLOORS.length - 1)];
+        float top = !cabinet ? 11.0F : shelf == 0 ? 7.5F : 15.0F;
+        float x0 = column == 0 ? 1.0F : 8.0F;
+        // A big thing fills the side, front to back
+        boolean whole = KitchenFurnitureBlockEntity.big(furniture.at(slot));
+        float z0 = whole || depth == 0 ? 1.0F : 8.0F, z1 = whole || depth == 1 ? 15.0F : 8.0F;
+        Direction facing = block.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH);
+        return RackLayout.shape(facing, x0, bottom, z0, x0 + 7.0F, top, z1);
+    }
+
+    private static final int HIGHLIGHT_COLOR = 0xFFFFD84A;
+    private static final float HIGHLIGHT_WIDTH = 2.5F;
+
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.highlight != null) {
+            // As MowLib's OutlineRenderer: shape outlines became a render feature in 26.2; before that, ShapeRenderer
+            // drew the lines straight into the game's line buffer
+            //? if >=26.2 {
+            collector.submitShapeOutline(poseStack, state.highlight, RenderTypes.lines(), HIGHLIGHT_COLOR, HIGHLIGHT_WIDTH, false);
+            //?} else {
+            /*com.mojang.blaze3d.vertex.VertexConsumer lines = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderTypes.lines());
+            net.minecraft.client.renderer.ShapeRenderer.renderShape(poseStack, lines, state.highlight, 0, 0, 0, HIGHLIGHT_COLOR, HIGHLIGHT_WIDTH);
+            *///?}
+        }
+
         for (int n = 0; n < state.count; n++) {
             if (state.items[n].isEmpty()) continue;
             float[] at = state.at[n];
