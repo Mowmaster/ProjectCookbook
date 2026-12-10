@@ -28,6 +28,8 @@ import java.util.List;
  * A cutting board. Right-click with something choppable (projectcookbook:chopping) to put it on the board (a stack of
  * it: as many as you hold), then with a kitchen knife to chop the top one; its pieces pop off when it's done, and the
  * next is cut. The knife is a quality tool, so chopping can raise quality. Empty-handed takes what's left back.
+ * Right-click it with a cookbook to cut the stack for the cutting board recipe chosen in it (noodle dough: spaghetti,
+ * tagliatelle or lasagna sheets, by the number of cuts), until the stack is gone (sneak-right-click: stop).
  */
 public class CuttingBoardBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = box(1, 0, 3, 15, 1.5, 13);
@@ -50,19 +52,35 @@ public class CuttingBoardBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity board)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
+        // A cookbook: cut the stack for its chosen recipe (sneaking: stop)
+        if (stack.getItem() instanceof com.mowmaster.projectcookbook.Cookbook.CookbookItem) {
+            if (!level.isClientSide()) {
+                if (player.isShiftKeyDown()) {
+                    board.setGuide(null);
+                    player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("stove." + com.mowmaster.projectcookbook.PCReferences.MODID + ".guide_cleared"));
+                } else {
+                    net.minecraft.resources.Identifier dish = com.mowmaster.projectcookbook.Cookbook.CookbookItem.chosenFor(player, stack,
+                            com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.CUTTING_BOARD);
+                    if (dish != null) board.setGuide(dish);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         // Chop
-        if (stack.is(PCCooking.CHEF_KNIVES) && board.item() != null && board.recipe() != null) {
+        if (stack.is(PCCooking.CHEF_KNIVES) && board.item() != null && board.cut() != null) {
             if (level instanceof ServerLevel serverLevel) {
                 ItemStack item = board.item().create().copyWithCount(1);
                 serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, board.item()), pos.getX() + 0.5, pos.getY() + 0.15, pos.getZ() + 0.5, 5, 0.1, 0.02, 0.1, 0.05);
                 serverLevel.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8F, 1.3F + level.getRandom().nextFloat() * 0.3F);
-                ChoppingRecipe recipe = board.recipe();
+                CuttingBoardBlockEntity.Cut cut = board.cut();
+                net.minecraft.resources.Identifier guide = board.guide();
                 if (board.chop()) {
                     // A cheese wheel's quality follows its age (it may have sat in a chest)
                     com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.refresh(item, com.mowmaster.projectcookbook.Brewing.Ageing.today(level));
                     // The knife counts as a quality tool for the pieces (QualityHelper.computeCraftedLevel)
                     int quality = QualityHelper.computeCraftedLevel(List.of(item, stack));
-                    ItemStack pieces = recipe.result().create();
+                    ItemStack pieces = cut.result().copy();
                     // A cheese wheel already cut where it stood gives only the wedges left
                     // (blue cheese wedges from a blue cheese)
                     if (item.getItem() instanceof com.mowmaster.projectcookbook.Dairy.CheeseWheelItem) {
@@ -72,13 +90,15 @@ public class CuttingBoardBlock extends BaseEntityBlock {
                     board.cutOne();
                     Block.popResource(level, pos.above(), pieces);
                     stack.hurtAndBreak(1, player, hand);
+                    // The last of the stack cut for a followed recipe: it's done
+                    if (cut.followed() && guide != null && board.item() == null) com.mowmaster.projectcookbook.Cookbook.CookbookItem.completed(player, guide, pieces);
                 }
             }
             return InteractionResult.SUCCESS;
         }
 
         // Put something on the board (or more of what's on it)
-        if (stack.typeHolder().getData(com.mowmaster.projectcookbook.Registry.PCDataMaps.CHOPPING) != null
+        if (CuttingBoardBlockEntity.choppable(stack)
                 && (board.item() == null || ItemStack.isSameItemSameComponents(board.item().create(), stack))) {
             if (!level.isClientSide()) {
                 int moved = board.add(stack);

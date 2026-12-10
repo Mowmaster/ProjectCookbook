@@ -146,6 +146,24 @@ public class PCCooking {
             properties -> properties.mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED));
     public static final DeferredItem<BlockItem> CUTTING_BOARD_ITEM = ITEMS.registerSimpleBlockItem("cutting_board", CUTTING_BOARD);
 
+    /** A mixing bowl: doughs and seasoning blends, stirred by hand (MixingBowlBlock). */
+    public static final DeferredBlock<com.mowmaster.projectcookbook.Cooking.MixingBowlBlock> MIXING_BOWL = BLOCKS.registerBlock("mixing_bowl",
+            com.mowmaster.projectcookbook.Cooking.MixingBowlBlock::new,
+            properties -> properties.mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED));
+    public static final DeferredItem<BlockItem> MIXING_BOWL_ITEM = ITEMS.registerSimpleBlockItem("mixing_bowl", MIXING_BOWL);
+
+    // Mixed in the bowl, and cut on the board: dough, noodle dough and the pastas cut from it; Italian seasoning
+    public static final DeferredItem<Item> DOUGH = ITEMS.registerSimpleItem("dough");
+    public static final DeferredItem<Item> NOODLE_DOUGH = ITEMS.registerSimpleItem("noodle_dough");
+    public static final DeferredItem<Item> SPAGHETTI = ITEMS.registerSimpleItem("spaghetti");
+    public static final DeferredItem<Item> TAGLIATELLE = ITEMS.registerSimpleItem("tagliatelle");
+    public static final DeferredItem<Item> LASAGNA_SHEETS = ITEMS.registerSimpleItem("lasagna_sheets");
+    public static final DeferredItem<Item> ITALIAN_SEASONING = ITEMS.registerSimpleItem("italian_seasoning");
+
+    public static List<DeferredItem<Item>> preparedItems() {
+        return List.of(DOUGH, NOODLE_DOUGH, SPAGHETTI, TAGLIATELLE, LASAGNA_SHEETS, ITALIAN_SEASONING);
+    }
+
     /** Chops on the cutting board; a quality tool (projectcookbook:quality_tools). */
     /** The cookbook: recipes under bookmarks, read in hand or opened to choose one (Cookbook/). */
     public static final DeferredItem<com.mowmaster.projectcookbook.Cookbook.CookbookItem> COOKBOOK = ITEMS.registerItem("cookbook",

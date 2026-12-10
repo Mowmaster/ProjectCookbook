@@ -408,7 +408,8 @@ public final class CookbookBook {
                 Component.translatable(KEY + "method.pour", liquid.units(), liquid.name()))));
         // How long: food cooked by degrees says which it's best at
         CookPreference preference = open.steps().isEmpty() ? null : CookPreference.of(open.steps().getFirst().icon().typeHolder());
-        Component cook = open.station() == CookbookRecipe.Station.CUTTING_BOARD ? Component.translatable(KEY + "method.chop")
+        Component cook = open.station() == CookbookRecipe.Station.CUTTING_BOARD ? Component.translatable(KEY + "method.chop", open.work())
+                : open.station() == CookbookRecipe.Station.MIXING_BOWL ? Component.translatable(KEY + "method.mix", open.work())
                 : preference != null
                 ? Component.translatable(KEY + "method.cook_to", Component.translatable(KEY + "degree." + preference.preferred().getSerializedName()))
                 : Component.translatable(KEY + "method.cook");
@@ -424,6 +425,8 @@ public final class CookbookBook {
             case STOCK_POT -> CookwareType.STOCK_POT;
             default -> null;
         };
+        if (station == CookbookRecipe.Station.CUTTING_BOARD) return new ItemStack(PCCooking.CUTTING_BOARD_ITEM.get());
+        if (station == CookbookRecipe.Station.MIXING_BOWL) return new ItemStack(PCCooking.MIXING_BOWL_ITEM.get());
         if (type == null) return ItemStack.EMPTY;
         for (var cookware : PCCooking.allCookware()) {
             if (cookware.get() instanceof CookwareItem item && item.type() == type) return new ItemStack(item);

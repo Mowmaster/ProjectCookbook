@@ -12,6 +12,9 @@
     "minecraft:dried_kelp": {
       "units": 8
     },
+    "minecraft:egg": {
+      "units": 16
+    },
     "minecraft:glow_berries": {
       "units": 8
     },
@@ -108,6 +111,9 @@
     "projectcookbook:garlic": {
       "units": 8
     },
+    "projectcookbook:lasagna_sheets": {
+      "units": 16
+    },
     "projectcookbook:onion": {
       "units": 16
     },
@@ -121,6 +127,12 @@
       "units": 16
     },
     "projectcookbook:shark_fin": {
+      "units": 16
+    },
+    "projectcookbook:spaghetti": {
+      "units": 16
+    },
+    "projectcookbook:tagliatelle": {
       "units": 16
     },
     "projectcookbook:tarhana": {

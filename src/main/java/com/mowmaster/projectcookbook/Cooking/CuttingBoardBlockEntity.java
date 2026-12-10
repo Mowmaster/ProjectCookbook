@@ -24,6 +24,8 @@ import org.jspecify.annotations.Nullable;
 public class CuttingBoardBlockEntity extends BlockEntity {
     private @Nullable ItemStackTemplate item;
     private int chops;
+    /** The cookbook recipe the stack is being cut for (spaghetti from noodle dough...), or null: until the stack is gone. */
+    private net.minecraft.resources.@Nullable Identifier guide;
 
     public CuttingBoardBlockEntity(BlockPos pos, BlockState state) {
         super(PCBlockEntities.CUTTING_BOARD.get(), pos, state);
@@ -39,6 +41,45 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 
     public @Nullable ChoppingRecipe recipe() {
         return item == null ? null : item.typeHolder().getData(PCDataMaps.CHOPPING);
+    }
+
+    public net.minecraft.resources.@Nullable Identifier guide() {
+        return guide;
+    }
+
+    public void setGuide(net.minecraft.resources.@Nullable Identifier guide) {
+        this.guide = guide;
+        chops = 0;
+        changed();
+    }
+
+    /** What cutting the top one makes, and in how many chops. */
+    public record Cut(ItemStack result, int chops, boolean followed) {}
+
+    /**
+     * How the top one is cut: for the cookbook recipe the board follows, if it's made from it (its servings, in its
+     * work's chops); otherwise as projectcookbook:chopping says; or null.
+     */
+    public @Nullable Cut cut() {
+        if (item == null) return null;
+        ItemStack top = item.create().copyWithCount(1);
+        if (guide != null) {
+            com.mowmaster.projectcookbook.Cookbook.CookbookRecipe recipe = com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.of(guide);
+            if (recipe != null && recipe.uses(top)) {
+                return new Cut(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(guide), recipe.servings()), recipe.work(), true);
+            }
+        }
+        ChoppingRecipe chopping = recipe();
+        return chopping != null ? new Cut(chopping.result().create(), chopping.chops(), false) : null;
+    }
+
+    /** Whether something could go on the board: it chops, or a cutting board recipe is made from it. */
+    public static boolean choppable(ItemStack stack) {
+        if (stack.typeHolder().getData(PCDataMaps.CHOPPING) != null) return true;
+        for (var recipe : net.minecraft.core.registries.BuiltInRegistries.ITEM.getDataMap(PCDataMaps.COOKBOOK).values()) {
+            if (recipe.station() == com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.CUTTING_BOARD && recipe.uses(stack)) return true;
+        }
+        return false;
     }
 
     public void setItem(ItemStack stack) {
@@ -80,6 +121,8 @@ public class CuttingBoardBlockEntity extends BlockEntity {
         if (item == null) return;
         int left = item.count() - 1;
         item = left > 0 ? ItemStackTemplate.fromNonEmptyStack(item.create(), left) : null;
+        // The stack's gone: so is the recipe it was cut for
+        if (item == null) guide = null;
         chops = 0;
         changed();
     }
@@ -94,11 +137,11 @@ public class CuttingBoardBlockEntity extends BlockEntity {
 
     /** One chop; returns true when the item is fully cut. */
     public boolean chop() {
-        ChoppingRecipe recipe = recipe();
-        if (recipe == null) return false;
+        Cut cut = cut();
+        if (cut == null) return false;
         chops++;
         changed();
-        return chops >= recipe.chops();
+        return chops >= cut.chops();
     }
 
     /** Breaking the board drops what's on it. */
@@ -118,6 +161,7 @@ public class CuttingBoardBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         item = input.read("item", ItemStackTemplate.CODEC).orElse(null);
         chops = input.getIntOr("chops", 0);
+        guide = input.read("guide", net.minecraft.resources.Identifier.CODEC).orElse(null);
     }
 
     @Override
@@ -125,6 +169,7 @@ public class CuttingBoardBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.storeNullable("item", ItemStackTemplate.CODEC, item);
         output.putInt("chops", chops);
+        output.storeNullable("guide", net.minecraft.resources.Identifier.CODEC, guide);
     }
 
     @Override

@@ -172,7 +172,8 @@
         {
           "ingredient": "minecraft:apple"
         }
-      ]
+      ],
+      "work": 2
     },
     "projectcookbook:cooked_bacon": {
       "category": "meat",
@@ -264,6 +265,25 @@
         }
       ]
     },
+    "projectcookbook:dough": {
+      "category": "baking",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "servings": 2,
+      "station": "mixing_bowl",
+      "steps": [
+        {
+          "count": 4,
+          "ingredient": "projectcookbook:flour_wheat_whole"
+        },
+        {
+          "ingredient": "projectcookbook:basic_salt"
+        }
+      ],
+      "work": 6
+    },
     "projectcookbook:fish_head_soup": {
       "category": "soups",
       "liquid": {
@@ -311,6 +331,42 @@
         }
       ]
     },
+    "projectcookbook:italian_seasoning": {
+      "category": "sides",
+      "servings": 5,
+      "station": "mixing_bowl",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:crushed_basil"
+        },
+        {
+          "ingredient": "projectcookbook:crushed_oregano"
+        },
+        {
+          "ingredient": "projectcookbook:crushed_rosemary"
+        },
+        {
+          "ingredient": "projectcookbook:crushed_thyme"
+        },
+        {
+          "ingredient": "projectcookbook:crushed_marjoram"
+        }
+      ],
+      "unlock": "italian",
+      "work": 4
+    },
+    "projectcookbook:lasagna_sheets": {
+      "category": "pasta",
+      "servings": 2,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:noodle_dough"
+        }
+      ],
+      "unlock": "italian",
+      "work": 2
+    },
     "projectcookbook:melon_jam": {
       "category": "preserves",
       "liquid": {
@@ -330,6 +386,22 @@
           "ingredient": "minecraft:sugar"
         }
       ]
+    },
+    "projectcookbook:noodle_dough": {
+      "category": "pasta",
+      "servings": 2,
+      "station": "mixing_bowl",
+      "steps": [
+        {
+          "count": 3,
+          "ingredient": "projectcookbook:flour_wheat_whole"
+        },
+        {
+          "count": 2,
+          "ingredient": "minecraft:egg"
+        }
+      ],
+      "work": 6
     },
     "projectcookbook:pumpkin_butter": {
       "category": "preserves",
@@ -375,6 +447,18 @@
           ]
         }
       ]
+    },
+    "projectcookbook:spaghetti": {
+      "category": "pasta",
+      "servings": 2,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:noodle_dough"
+        }
+      ],
+      "unlock": "italian",
+      "work": 8
     },
     "projectcookbook:sweet_berry_jam": {
       "category": "preserves",
@@ -452,6 +536,18 @@
           "ingredient": "minecraft:sugar"
         }
       ]
+    },
+    "projectcookbook:tagliatelle": {
+      "category": "pasta",
+      "servings": 2,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:noodle_dough"
+        }
+      ],
+      "unlock": "italian",
+      "work": 4
     },
     "projectcookbook:tarhana_soup": {
       "category": "soups",

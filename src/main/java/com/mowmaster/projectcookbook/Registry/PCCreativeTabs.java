@@ -57,6 +57,7 @@ public class PCCreativeTabs {
             .displayItems((parameters, output) -> {
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get());
                 for (var milled : PCPantry.millingItems()) output.accept(milled.get());
+                for (var prepared : PCCooking.preparedItems()) output.accept(prepared.get());
                 for (var herb : PCHerbs.items()) output.accept(herb.get());
                 for (var crop : PCCrops.items()) output.accept(crop.get());
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_YEAST_PRIMITIVE.get());
@@ -175,6 +176,7 @@ public class PCCreativeTabs {
                 output.accept(PCCooking.COOKBOOK.get());
                 output.accept(PCCooking.ITALIAN_COOKBOOK.get());
                 output.accept(PCCooking.CUTTING_BOARD_ITEM.get());
+                output.accept(PCCooking.MIXING_BOWL_ITEM.get());
                 output.accept(PCCooking.KITCHEN_KNIFE.get());
                 for (var knife : PCCooking.chefKnives()) output.accept(knife.get());
                 for (var tool : PCPantry.measuringTools()) output.accept(tool.get());

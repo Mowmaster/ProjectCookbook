@@ -55,9 +55,13 @@ public class StationStatusOverlay {
             status = stove.status();
         } else if (blockEntity instanceof OvenWarmerBlockEntity unit) {
             status = unit.status();
-        } else if (blockEntity instanceof CuttingBoardBlockEntity board && board.item() != null && board.recipe() != null) {
+        } else if (blockEntity instanceof CuttingBoardBlockEntity board && board.item() != null && board.cut() != null) {
+            var cut = board.cut();
             status = Component.empty().append(board.item().create().getHoverName()).append("  ")
-                    .append(Component.translatable("cutting_board." + PCReferences.MODID + ".chops", board.chops(), board.recipe().chops()).withStyle(ChatFormatting.GRAY));
+                    .append(Component.translatable("cutting_board." + PCReferences.MODID + ".chops", board.chops(), cut.chops()).withStyle(ChatFormatting.GRAY));
+            if (cut.followed()) status = status.copy().append("  ").append(Component.literal("\u25B6 ").append(cut.result().getHoverName()).withStyle(ChatFormatting.GOLD));
+        } else if (blockEntity instanceof com.mowmaster.projectcookbook.Cooking.MixingBowlBlockEntity bowl && !bowl.isEmpty()) {
+            status = bowl.status();
         } else if (blockEntity instanceof com.mowmaster.projectcookbook.Farming.CompostBinBlockEntity bin) {
             status = bin.status();
         } else if (blockEntity instanceof CuringRackBlockEntity rack) {

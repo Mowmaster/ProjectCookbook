@@ -25,13 +25,14 @@ import java.util.Optional;
  * filed under, where it's cooked, its steps (each an ingredient and how many of it; key ingredients must go in for the
  * dish to come out, the rest are optional), how many servings it gives, what unlocks it (nothing: every cook knows it;
  * or a group a cookbook of regional dishes or a single recipe page adds, later), and for a pot its cook time and the
- * liquid it cooks in (in units: a bucket is 16, a bottle 4).
+ * liquid it cooks in (in units: a bucket is 16, a bottle 4), and for one made by hand how much work it takes (cuts on a
+ * cutting board, stirs in a mixing bowl).
  *
  * In a pot more of something than the recipe asks still makes the dish (Cooktop): more liquid makes more servings,
  * each weaker; more of an ingredient makes each serving stronger in it (DishStrength).
  */
 public record CookbookRecipe(CookbookCategory category, Station station, List<Step> steps, int servings, Optional<String> unlock,
-                             int seconds, Optional<Liquid> liquid) {
+                             int seconds, Optional<Liquid> liquid, int work) {
     /** A liquid a pot recipe cooks in, and how many units of it (Cooktop.BUCKET_UNITS a bucket). */
     public record Liquid(Identifier id, int units) {
         public static final Codec<Liquid> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -46,7 +47,7 @@ public record CookbookRecipe(CookbookCategory category, Station station, List<St
 
     /** Where a recipe is cooked. */
     public enum Station implements StringRepresentable {
-        SKILLET, POT, STOCK_POT, OVEN, CUTTING_BOARD, CURING_RACK, SMOKER;
+        SKILLET, POT, STOCK_POT, OVEN, CUTTING_BOARD, CURING_RACK, SMOKER, MIXING_BOWL;
 
         public static final Codec<Station> CODEC = StringRepresentable.fromEnum(Station::values);
 
@@ -101,16 +102,26 @@ public record CookbookRecipe(CookbookCategory category, Station station, List<St
             Codec.intRange(1, 64).optionalFieldOf("servings", 1).forGetter(CookbookRecipe::servings),
             Codec.STRING.optionalFieldOf("unlock").forGetter(CookbookRecipe::unlock),
             Codec.intRange(1, 3600).optionalFieldOf("seconds", 30).forGetter(CookbookRecipe::seconds),
-            Liquid.CODEC.optionalFieldOf("liquid").forGetter(CookbookRecipe::liquid)
+            Liquid.CODEC.optionalFieldOf("liquid").forGetter(CookbookRecipe::liquid),
+            Codec.intRange(1, 64).optionalFieldOf("work", 3).forGetter(CookbookRecipe::work)
     ).apply(instance, CookbookRecipe::new));
 
     public CookbookRecipe(CookbookCategory category, Station station, List<Step> steps, int servings) {
-        this(category, station, steps, servings, Optional.empty(), 30, Optional.empty());
+        this(category, station, steps, servings, Optional.empty(), 30, Optional.empty(), 3);
+    }
+
+    /**
+     * A prepared recipe, made by hand: cuts on a cutting board or stirs in a mixing bowl (work), unlocked by a group
+     * (null: every cook knows it), and the liquid it takes (null: none).
+     */
+    public static CookbookRecipe prepared(CookbookCategory category, Station station, List<Step> steps, int servings, int work,
+                                          @Nullable String unlock, @Nullable Liquid liquid) {
+        return new CookbookRecipe(category, station, steps, servings, Optional.ofNullable(unlock), 30, Optional.ofNullable(liquid), work);
     }
 
     /** A pot recipe: its cook time, and the liquid it cooks in (null: none). */
     public static CookbookRecipe pot(CookbookCategory category, List<Step> steps, int servings, int seconds, @Nullable Liquid liquid) {
-        return new CookbookRecipe(category, Station.POT, steps, servings, Optional.empty(), seconds, Optional.ofNullable(liquid));
+        return new CookbookRecipe(category, Station.POT, steps, servings, Optional.empty(), seconds, Optional.ofNullable(liquid), 3);
     }
 
     public int ticks() {

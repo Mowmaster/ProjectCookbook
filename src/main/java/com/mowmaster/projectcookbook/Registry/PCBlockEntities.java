@@ -32,6 +32,9 @@ public class PCBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CuttingBoardBlockEntity>> CUTTING_BOARD = BLOCK_ENTITIES.register("cutting_board",
             () -> new BlockEntityType<>(CuttingBoardBlockEntity::new, Set.of(PCCooking.CUTTING_BOARD.get())));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.mowmaster.projectcookbook.Cooking.MixingBowlBlockEntity>> MIXING_BOWL = BLOCK_ENTITIES.register("mixing_bowl",
+            () -> new BlockEntityType<>(com.mowmaster.projectcookbook.Cooking.MixingBowlBlockEntity::new, Set.of(PCCooking.MIXING_BOWL.get())));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CuringRackBlockEntity>> CURING_RACK = BLOCK_ENTITIES.register("curing_rack",
             () -> new BlockEntityType<>(CuringRackBlockEntity::new, Set.of(PCButchery.CURING_RACK.get())));
 

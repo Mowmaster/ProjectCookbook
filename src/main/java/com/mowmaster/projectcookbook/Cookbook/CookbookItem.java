@@ -58,6 +58,40 @@ public class CookbookItem extends Item implements IPageable {
                 Component.translatable("cookbook." + PCReferences.MODID + ".cooking", new ItemStack(item).getHoverName()).withStyle(ChatFormatting.GOLD)));
     }
 
+    // ---- following a recipe at a station (cutting board, mixing bowl...) ----
+
+    private static void message(Player player, String key, Object... args) {
+        player.sendOverlayMessage(Component.translatable("stove." + PCReferences.MODID + "." + key, args));
+    }
+
+    /**
+     * The recipe chosen in this book, if it's made at this station and the player knows it (server side; tells them
+     * otherwise), or null.
+     */
+    public static @Nullable Identifier chosenFor(Player player, ItemStack book, CookbookRecipe.Station station) {
+        Identifier dish = selected(book);
+        CookbookRecipe recipe = dish == null ? null : CookbookRecipe.of(dish);
+        if (dish == null || recipe == null || !recipe.knownBy(player, dish)) {
+            message(player, "guide_choose");
+            return null;
+        }
+        if (recipe.station() != station) {
+            message(player, "guide_wrong_station", recipe.station().displayName());
+            return null;
+        }
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.get(dish).ifPresent(item -> message(player, "guide_following", new ItemStack(item).getHoverName()));
+        return dish;
+    }
+
+    /** A followed recipe was made: the cook's cookbooks that had it chosen let it go. */
+    public static void completed(Player player, Identifier dish, ItemStack made) {
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            ItemStack book = player.getInventory().getItem(slot);
+            if (book.getItem() instanceof CookbookItem && dish.equals(selected(book))) book.remove(PCDataComponents.SELECTED_RECIPE.get());
+        }
+        message(player, "guide_complete", made.getHoverName());
+    }
+
     // ---- page keys: they turn the book's open pages, which are kept on the client ----
 
     @Override

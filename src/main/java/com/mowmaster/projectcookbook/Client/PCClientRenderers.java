@@ -21,6 +21,7 @@ public class PCClientRenderers {
         event.registerBlockEntityRenderer(PCBlockEntities.STOVE.get(), CooktopRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.OVEN_WARMER.get(), CooktopRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.CUTTING_BOARD.get(), CuttingBoardRenderer::new);
+        event.registerBlockEntityRenderer(PCBlockEntities.MIXING_BOWL.get(), MixingBowlRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.BUTTER_CHURN.get(), ButterChurnRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.SMOKER_BOX.get(), SmokerBoxRenderer::new);
         event.registerBlockEntityRenderer(PCBlockEntities.PANTRY_STORAGE.get(), PantryStorageRenderer::new);

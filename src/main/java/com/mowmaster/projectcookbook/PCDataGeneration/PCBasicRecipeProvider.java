@@ -381,6 +381,11 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .pattern("SSS").pattern("PCP").pattern("PPP").define('S', Items.SMOOTH_STONE_SLAB).define('P', ItemTags.PLANKS).define('C', Items.CHEST)
                 .unlockedBy(getHasName(Items.CHEST), has(Items.CHEST))
                 .save(output, PCReferences.MODID + ".counter");
+        // The mixing bowl: a bowl and a stick to stir with, on planks
+        shaped(RecipeCategory.MISC, PCCooking.MIXING_BOWL_ITEM.get())
+                .pattern(" S ").pattern("PBP").define('S', Items.STICK).define('P', ItemTags.PLANKS).define('B', Items.BOWL)
+                .unlockedBy(getHasName(Items.BOWL), has(Items.BOWL))
+                .save(output, PCReferences.MODID + ".mixing_bowl");
         // The cookbook: a book and a bowl
         shapeless(RecipeCategory.MISC, PCCooking.COOKBOOK.get(), 1)
                 .requires(Items.BOOK).requires(Items.BOWL)

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:bowl",
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " S ",
+    "PBP"
+  ],
+  "result": {
+    "id": "projectcookbook:mixing_bowl"
+  }
+}
