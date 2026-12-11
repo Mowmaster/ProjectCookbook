@@ -1584,7 +1584,7 @@
   "cheese.projectcookbook.turn_soon": "Turn it soon! %s days before it goes mouldy",
   "cheese.projectcookbook.turned": "Turned the cheese",
   "guide.projectcookbook.dairy.milk.title": "Milk and Cream",
-  "guide.projectcookbook.dairy.milk.1": "Dairy starts with milk. Cows give cow's milk, goats give goat's milk, and a tame, grown horse or donkey gives a bucket of mare's milk once a day.",
+  "guide.projectcookbook.dairy.milk.1": "Dairy starts with milk. Cows give cow's milk, goats give goat's milk, a tame, grown horse or donkey gives a bucket of mare's milk once a day, and a grown sheep a bucket of sheep's milk once a day.",
   "guide.projectcookbook.dairy.milk.2": "Pour milk buckets into a fermenting jar or a clay jar. Keep to one kind of milk per jar.",
   "guide.projectcookbook.dairy.milk.3": "While it's fresh, a glass bottle skims off its cream: one bottle per bucket of milk. Cream goes into the butter churn, or into a jar of its own for sour cream.",
   "guide.projectcookbook.dairy.milk.4": "Hold a dairy thermometer (a glass pane, redstone and an iron nugget) and look at the jar to see what it's doing.",
@@ -1606,7 +1606,7 @@
   "guide.projectcookbook.dairy.butter.4": "The buttermilk stays behind: a bottle for every cream. Take it with glass bottles before churning again. Churning trains your Ranching skill, which caps the butter.",
   "guide.projectcookbook.dairy.cheese.title": "Pressing Cheese",
   "guide.projectcookbook.dairy.cheese.1": "A cheese press: planks, sticks and a piston for the screw.",
-  "guide.projectcookbook.dairy.cheese.2": "Put in curds (one kind of milk at a time, up to 8) and a pinch of salt for a salted wheel.",
+  "guide.projectcookbook.dairy.cheese.2": "Put in curds (one kind of milk at a time, up to 8) and a pinch of salt for a salted wheel; a second pinch makes a Romano. Romano prefers sheep's milk: pressed from it, it's a star better.",
   "guide.projectcookbook.dairy.cheese.3": "Right-click it empty-handed to turn the screw until a wheel is pressed from 4 curds. Left-click to take the curds back out. Pressing trains Ranching.",
   "guide.projectcookbook.dairy.ageing_cheese.title": "Ageing Cheese",
   "guide.projectcookbook.dairy.ageing_cheese.1": "A cheese wheel ages as you keep it, a quality star better at each step: fresh, young at 3 days, aged at 12, mature at 30. Unsalted wheels are a star worse.",
@@ -2149,5 +2149,8 @@
   "effect.projectcookbook.keen": "Keen",
   "effect.projectcookbook.fiery": "Fiery",
   "effect.projectcookbook.forceful": "Forceful",
-  "effect.projectcookbook.gilded": "Gilded"
+  "effect.projectcookbook.gilded": "Gilded",
+  "milk.projectcookbook.sheep": "Sheep's",
+  "mixing_bowl.projectcookbook.cant_scoop": "There isn't enough of that liquid in the bowl to fill it",
+  "press.projectcookbook.romano_sheep": "Sheep's milk: the Romano comes out a star better"
 }

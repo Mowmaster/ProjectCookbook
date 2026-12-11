@@ -105,6 +105,21 @@ public class MixingBowlBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
 
+        // An empty bucket or bottle: scoops its liquid back out
+        if ((stack.is(net.minecraft.world.item.Items.BUCKET) || stack.is(net.minecraft.world.item.Items.GLASS_BOTTLE)) && bowl.liquidUnits() > 0) {
+            if (!level.isClientSide()) {
+                ItemStack filled = bowl.scoopOut(stack);
+                if (filled.isEmpty()) {
+                    message(player, "cant_scoop");
+                    return InteractionResult.FAIL;
+                }
+                stack.consume(1, player);
+                CooktopInteractions.give(player, filled, level, pos);
+                level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.6F, 1.2F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         // An ingredient
         if (bowl.accepts(stack)) {
             if (!bowl.fits(stack)) {

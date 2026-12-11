@@ -36,6 +36,8 @@ public class CheesePressBlockEntity extends BlockEntity {
 
     private int curds;
     private MilkKind kind = MilkKind.COW;
+    /** Quality levels a Romano of sheep's milk gains (one star). */
+    public static final int ROMANO_SHEEP_BONUS = 1;
     private int qualitySum;
     private boolean salted;
     /** A second pinch of salt: the next wheel is a Romano. */
@@ -93,7 +95,9 @@ public class CheesePressBlockEntity extends BlockEntity {
             return ItemStack.EMPTY;
         }
         int quality = quality();
-        ItemStack wheel = CheeseWheelItem.of(new Cheese(kind, today, salted, Math.min(quality, cap)));
+        // Romano prefers sheep's milk: pressed from it, a star better (other milks make it too)
+        int made = doubleSalted && kind == MilkKind.SHEEP ? QualityTier.clampLevel(quality + ROMANO_SHEEP_BONUS) : quality;
+        ItemStack wheel = CheeseWheelItem.of(new Cheese(kind, today, salted, Math.min(made, cap)));
         if (doubleSalted) wheel.set(PCDataComponents.ROMANO.get(), net.minecraft.util.Unit.INSTANCE);
         doubleSalted = false;
         curds -= PER_WHEEL;
@@ -134,6 +138,7 @@ public class CheesePressBlockEntity extends BlockEntity {
         }
         lines.add(Component.translatable(key + "curds", kind.displayName(), curds, MAX_CURDS).withStyle(ChatFormatting.GOLD));
         lines.add(Component.translatable(key + (doubleSalted ? "romano" : salted ? "salted" : "unsalted")).withStyle(ChatFormatting.GRAY));
+        if (doubleSalted && kind == MilkKind.SHEEP) lines.add(Component.translatable(key + "romano_sheep").withStyle(ChatFormatting.GREEN));
         if (curds < PER_WHEEL) lines.add(Component.translatable(key + "needs_curds", PER_WHEEL).withStyle(ChatFormatting.YELLOW));
         else lines.add(Component.translatable(key + "progress", Math.round(progress() * 100)).withStyle(ChatFormatting.YELLOW));
         lines.add(QualityTier.describe(quality()));

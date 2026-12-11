@@ -137,6 +137,35 @@ public class MixingBowlBlockEntity extends BlockEntity {
         changed();
     }
 
+    /**
+     * Scoops liquid back out: an empty container takes what a full one of this liquid pours in (an empty bucket a bucket
+     * of water, milk or broth; a glass bottle a bottle of water or blood), if there's that much. Empty if it can't.
+     */
+    public ItemStack scoopOut(ItemStack container) {
+        if (liquid == null || liquidUnits <= 0 || container.isEmpty()) return ItemStack.EMPTY;
+        ItemStack filled = ItemStack.EMPTY;
+        int units = 0;
+        if (container.is(net.minecraft.world.item.Items.GLASS_BOTTLE) && PotLiquidSource.WATER.equals(liquid)) {
+            filled = net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION, net.minecraft.world.item.alchemy.Potions.WATER);
+            units = PotLiquidSource.BOTTLE;
+        } else {
+            // The item that pours this liquid in and leaves this container behind
+            for (Map.Entry<net.minecraft.resources.ResourceKey<Item>, PotLiquidSource> entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.POT_LIQUIDS).entrySet()) {
+                PotLiquidSource source = entry.getValue();
+                if (!source.liquid().equals(liquid) || source.remainder().isEmpty() || !source.remainder().get().item().value().equals(container.getItem())) continue;
+                filled = new ItemStack(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
+                units = source.units();
+                break;
+            }
+        }
+        if (filled.isEmpty() || liquidUnits < units) return ItemStack.EMPTY;
+        liquidUnits -= units;
+        if (liquidUnits == 0) liquid = null;
+        stirs = 0;
+        changed();
+        return filled;
+    }
+
     // ---- what it makes ----
 
     /** The recipe it makes now (its dish's id and the recipe), or null. */
