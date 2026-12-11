@@ -19,6 +19,12 @@
     },
     "projectcookbook:bread_sourdough": {
       "portions": 3
+    },
+    "projectcookbook:lasagna": {
+      "portions": 4
+    },
+    "projectcookbook:neapolitan_pizza": {
+      "portions": 4
     }
   }
 }

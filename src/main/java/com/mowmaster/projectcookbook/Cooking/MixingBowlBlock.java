@@ -113,7 +113,10 @@ public class MixingBowlBlock extends BaseEntityBlock {
             }
             if (!level.isClientSide()) {
                 bowl.add(stack);
+                // A bottle or bowl it came in comes back (tomato sauce's bottle)
+                net.minecraft.world.item.ItemStackTemplate container = stack.getCraftingRemainder();
                 stack.consume(1, player);
+                if (container != null) CooktopInteractions.give(player, container.create(), level, pos);
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.6F, 1.2F);
             }
             return InteractionResult.SUCCESS;

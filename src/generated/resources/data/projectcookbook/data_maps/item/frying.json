@@ -270,6 +270,12 @@
       },
       "seconds": 15
     },
+    "projectcookbook:seasoned_t_bone": {
+      "result": {
+        "id": "projectcookbook:bistecca_alla_fiorentina"
+      },
+      "seconds": 40
+    },
     "projectcookbook:shark_meat": {
       "result": {
         "id": "projectcookbook:cooked_shark_meat"

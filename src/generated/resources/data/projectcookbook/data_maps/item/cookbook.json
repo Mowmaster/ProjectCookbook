@@ -175,6 +175,52 @@
       ],
       "work": 2
     },
+    "projectcookbook:bistecca_alla_fiorentina": {
+      "category": "meat",
+      "station": "skillet",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:seasoned_t_bone"
+        }
+      ],
+      "unlock": "italian"
+    },
+    "projectcookbook:broth_bucket": {
+      "category": "soups",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 16
+      },
+      "seconds": 90,
+      "station": "pot",
+      "steps": [
+        {
+          "ingredient": [
+            "minecraft:chicken",
+            "minecraft:beef",
+            "projectcookbook:chicken_breast",
+            "projectcookbook:drumstick"
+          ]
+        },
+        {
+          "ingredient": "minecraft:carrot"
+        },
+        {
+          "ingredient": "projectcookbook:celery"
+        },
+        {
+          "ingredient": "projectcookbook:onion"
+        },
+        {
+          "ingredient": "projectcookbook:fresh_thyme",
+          "key": false
+        },
+        {
+          "ingredient": "projectcookbook:fresh_parsley",
+          "key": false
+        }
+      ]
+    },
     "projectcookbook:cooked_bacon": {
       "category": "meat",
       "station": "skillet",
@@ -375,6 +421,16 @@
       "unlock": "italian",
       "work": 4
     },
+    "projectcookbook:lasagna": {
+      "category": "pasta",
+      "station": "oven",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:raw_lasagna"
+        }
+      ],
+      "unlock": "italian"
+    },
     "projectcookbook:lasagna_sheets": {
       "category": "pasta",
       "servings": 2,
@@ -422,6 +478,16 @@
         },
         {
           "ingredient": "projectcookbook:basic_salt"
+        }
+      ],
+      "unlock": "italian"
+    },
+    "projectcookbook:neapolitan_pizza": {
+      "category": "baking",
+      "station": "oven",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:raw_pizza"
         }
       ],
       "unlock": "italian"
@@ -476,6 +542,87 @@
         }
       ]
     },
+    "projectcookbook:ragu_alla_bolognese": {
+      "category": "pasta",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 120,
+      "servings": 2,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:tagliatelle"
+        },
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:ground_beef"
+        },
+        {
+          "ingredient": "projectcookbook:tomato_sauce"
+        },
+        {
+          "ingredient": "projectcookbook:onion"
+        },
+        {
+          "ingredient": "projectcookbook:celery"
+        },
+        {
+          "ingredient": "minecraft:carrot"
+        }
+      ],
+      "unlock": "italian"
+    },
+    "projectcookbook:raw_lasagna": {
+      "category": "pasta",
+      "station": "mixing_bowl",
+      "steps": [
+        {
+          "count": 3,
+          "ingredient": "projectcookbook:lasagna_sheets"
+        },
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:ground_beef"
+        },
+        {
+          "ingredient": "projectcookbook:ricotta"
+        },
+        {
+          "ingredient": [
+            "projectcookbook:mozzarella",
+            "projectcookbook:romano_wedge",
+            "projectcookbook:cheese_wedge"
+          ]
+        },
+        {
+          "ingredient": "projectcookbook:tomato_sauce"
+        }
+      ],
+      "unlock": "italian",
+      "work": 4
+    },
+    "projectcookbook:raw_pizza": {
+      "category": "baking",
+      "station": "mixing_bowl",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:dough"
+        },
+        {
+          "ingredient": "projectcookbook:tomato_sauce"
+        },
+        {
+          "ingredient": "projectcookbook:mozzarella"
+        },
+        {
+          "ingredient": "projectcookbook:fresh_basil"
+        }
+      ],
+      "unlock": "italian"
+    },
     "projectcookbook:ricotta": {
       "category": "sides",
       "liquid": {
@@ -491,6 +638,38 @@
         },
         {
           "ingredient": "projectcookbook:basic_salt"
+        }
+      ],
+      "unlock": "italian"
+    },
+    "projectcookbook:risotto": {
+      "category": "sides",
+      "liquid": {
+        "id": "projectcookbook:broth",
+        "units": 16
+      },
+      "seconds": 60,
+      "servings": 2,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 4,
+          "ingredient": "projectcookbook:rice"
+        },
+        {
+          "ingredient": "projectcookbook:onion"
+        },
+        {
+          "ingredient": "projectcookbook:romano_wedge",
+          "key": false
+        },
+        {
+          "ingredient": "minecraft:brown_mushroom",
+          "key": false
+        },
+        {
+          "ingredient": "projectcookbook:saffron",
+          "key": false
         }
       ],
       "unlock": "italian"
@@ -529,6 +708,24 @@
       ],
       "unlock": "italian"
     },
+    "projectcookbook:seasoned_t_bone": {
+      "category": "meat",
+      "station": "mixing_bowl",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:t_bone"
+        },
+        {
+          "ingredient": "projectcookbook:italian_seasoning"
+        },
+        {
+          "ingredient": "projectcookbook:basic_salt",
+          "key": false
+        }
+      ],
+      "unlock": "italian",
+      "work": 2
+    },
     "projectcookbook:shark_fin_soup": {
       "category": "soups",
       "liquid": {
@@ -562,6 +759,35 @@
       ],
       "unlock": "italian",
       "work": 8
+    },
+    "projectcookbook:spaghetti_carbonara": {
+      "category": "pasta",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 16
+      },
+      "seconds": 40,
+      "servings": 2,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 2,
+          "ingredient": "projectcookbook:spaghetti"
+        },
+        {
+          "ingredient": "projectcookbook:guanciale"
+        },
+        {
+          "ingredient": "minecraft:egg"
+        },
+        {
+          "ingredient": "projectcookbook:romano_wedge"
+        },
+        {
+          "ingredient": "projectcookbook:ground_black_pepper"
+        }
+      ],
+      "unlock": "italian"
     },
     "projectcookbook:sweet_berry_jam": {
       "category": "preserves",
@@ -664,6 +890,35 @@
         {
           "count": 2,
           "ingredient": "projectcookbook:tarhana"
+        }
+      ]
+    },
+    "projectcookbook:tomato_sauce": {
+      "category": "sides",
+      "liquid": {
+        "id": "minecraft:water",
+        "units": 4
+      },
+      "seconds": 60,
+      "servings": 4,
+      "station": "pot",
+      "steps": [
+        {
+          "count": 8,
+          "ingredient": "projectcookbook:tomato"
+        },
+        {
+          "ingredient": "projectcookbook:garlic"
+        },
+        {
+          "ingredient": "projectcookbook:onion"
+        },
+        {
+          "ingredient": "projectcookbook:basic_salt"
+        },
+        {
+          "ingredient": "projectcookbook:fresh_basil",
+          "key": false
         }
       ]
     },

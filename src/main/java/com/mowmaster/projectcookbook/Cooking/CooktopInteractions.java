@@ -199,7 +199,10 @@ public final class CooktopInteractions {
         if (cooktop.canAddToPot(stack)) {
             if (!level.isClientSide()) {
                 cooktop.addToPot(stack);
+                // A bottle or bowl it came in comes back (vinegar's bottle, tomato sauce's)
+                net.minecraft.world.item.ItemStackTemplate container = stack.getCraftingRemainder();
                 stack.consume(1, player);
+                if (container != null) give(player, container.create(), level, pos);
                 holder.changed();
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.3F, 1.4F);
             }

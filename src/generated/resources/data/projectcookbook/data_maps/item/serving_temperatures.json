@@ -72,6 +72,10 @@
       "seconds": 180,
       "temperature": "cold"
     },
+    "projectcookbook:bistecca_alla_fiorentina": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
     "projectcookbook:braised_veal_shank": {
       "seconds": 150,
       "temperature": "hot"
@@ -228,6 +232,22 @@
       "seconds": 120,
       "temperature": "hot"
     },
+    "projectcookbook:lasagna": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "projectcookbook:neapolitan_pizza": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "projectcookbook:ragu_alla_bolognese": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "projectcookbook:risotto": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
     "projectcookbook:roast_lamb_shoulder": {
       "seconds": 150,
       "temperature": "hot"
@@ -241,6 +261,10 @@
       "temperature": "hot"
     },
     "projectcookbook:shark_fin_soup": {
+      "seconds": 180,
+      "temperature": "hot"
+    },
+    "projectcookbook:spaghetti_carbonara": {
       "seconds": 180,
       "temperature": "hot"
     },

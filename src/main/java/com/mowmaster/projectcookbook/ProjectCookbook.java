@@ -22,7 +22,6 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -70,6 +69,7 @@ public class ProjectCookbook {
         com.mowmaster.projectcookbook.Registry.PCPantry.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCHerbs.register(modEventBus);
         com.mowmaster.projectcookbook.Registry.PCCrops.register(modEventBus);
+        com.mowmaster.projectcookbook.Registry.PCItalian.register(modEventBus);
         modEventBus.addListener(SoilReadings::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Brewing.LabelItem::register);
         modEventBus.addListener(com.mowmaster.projectcookbook.Apiarist.HiveReadings::register);

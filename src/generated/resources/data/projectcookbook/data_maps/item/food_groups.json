@@ -98,6 +98,9 @@
     "projectcookbook:beechnuts": {
       "protein": 1.0
     },
+    "projectcookbook:bistecca_alla_fiorentina": {
+      "protein": 1.0
+    },
     "projectcookbook:blue_cheese_wedge": {
       "dairy": 1.0
     },
@@ -408,6 +411,11 @@
     "projectcookbook:lamb_shoulder": {
       "protein": 1.0
     },
+    "projectcookbook:lasagna": {
+      "dairy": 0.3,
+      "grain": 0.35,
+      "protein": 0.35
+    },
     "projectcookbook:lassi": {
       "dairy": 0.7,
       "sugar": 0.3
@@ -433,6 +441,11 @@
     },
     "projectcookbook:nautilus_meat": {
       "protein": 1.0
+    },
+    "projectcookbook:neapolitan_pizza": {
+      "dairy": 0.3,
+      "grain": 0.5,
+      "vegetable": 0.2
     },
     "projectcookbook:nopal": {
       "vegetable": 1.0
@@ -498,6 +511,11 @@
     "projectcookbook:quark": {
       "dairy": 1.0
     },
+    "projectcookbook:ragu_alla_bolognese": {
+      "grain": 0.4,
+      "protein": 0.4,
+      "vegetable": 0.2
+    },
     "projectcookbook:rakfisk": {
       "protein": 1.0
     },
@@ -518,6 +536,10 @@
     },
     "projectcookbook:ricotta": {
       "dairy": 1.0
+    },
+    "projectcookbook:risotto": {
+      "dairy": 0.3,
+      "grain": 0.7
     },
     "projectcookbook:roast_lamb_shoulder": {
       "protein": 1.0
@@ -589,6 +611,11 @@
     "projectcookbook:sourdough_starter": {
       "grain": 1.0
     },
+    "projectcookbook:spaghetti_carbonara": {
+      "dairy": 0.2,
+      "grain": 0.5,
+      "protein": 0.3
+    },
     "projectcookbook:squid_mantle": {
       "protein": 1.0
     },
@@ -625,6 +652,9 @@
       "grain": 0.6
     },
     "projectcookbook:tomato": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:tomato_sauce": {
       "vegetable": 1.0
     },
     "projectcookbook:tropical_fish_belly": {

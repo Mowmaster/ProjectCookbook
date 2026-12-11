@@ -26,6 +26,13 @@
         "id": "minecraft:bucket"
       },
       "units": 16
+    },
+    "projectcookbook:broth_bucket": {
+      "liquid": "projectcookbook:broth",
+      "remainder": {
+        "id": "minecraft:bucket"
+      },
+      "units": 16
     }
   }
 }

@@ -114,6 +114,9 @@
     "projectcookbook:garlic": {
       "units": 8
     },
+    "projectcookbook:ground_beef": {
+      "units": 16
+    },
     "projectcookbook:lasagna_sheets": {
       "units": 16
     },
@@ -142,6 +145,9 @@
       "units": 8
     },
     "projectcookbook:tomato": {
+      "units": 16
+    },
+    "projectcookbook:tomato_sauce": {
       "units": 16
     },
     "projectcookbook:tropical_fish_head": {

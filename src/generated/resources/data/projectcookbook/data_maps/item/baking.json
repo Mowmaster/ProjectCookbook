@@ -192,6 +192,18 @@
       },
       "seconds": 60
     },
+    "projectcookbook:raw_lasagna": {
+      "result": {
+        "id": "projectcookbook:lasagna"
+      },
+      "seconds": 60
+    },
+    "projectcookbook:raw_pizza": {
+      "result": {
+        "id": "projectcookbook:neapolitan_pizza"
+      },
+      "seconds": 40
+    },
     "projectcookbook:salmon_belly": {
       "result": {
         "id": "projectcookbook:cooked_salmon_belly"

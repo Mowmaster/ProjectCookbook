@@ -62,6 +62,7 @@ public class PCBasicModelProvider extends ModelProvider {
         customModelBlock(blockModels, PCCooking.CUTTING_BOARD.get(), "cutting_board");
         customModelBlock(blockModels, PCCooking.MIXING_BOWL.get(), "mixing_bowl");
         for (var prepared : PCCooking.preparedItems()) itemModels.generateFlatItem(prepared.get(), ModelTemplates.FLAT_ITEM);
+        for (var italian : com.mowmaster.projectcookbook.Registry.PCItalian.all()) itemModels.generateFlatItem(italian.get(), ModelTemplates.FLAT_ITEM);
         for (var cookware : PCCooking.allCookware()) {
             itemModels.itemModelOutput.accept(cookware.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + cookware.getId().getPath())));
         }

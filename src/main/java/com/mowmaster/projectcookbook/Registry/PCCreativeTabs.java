@@ -26,6 +26,7 @@ public class PCCreativeTabs {
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
                 output.accept(PCCooking.FRIED_EGG.get());
                 output.accept(PCCooking.APPLE_SLICE.get());
+                for (var italian : PCItalian.all()) output.accept(italian.get());
                 output.accept(PCCooking.FOOD_GOO.get());
                 output.accept(PCButchery.COOKED_BACON.get());
                 output.accept(PCButchery.COOKED_RIBEYE.get());
