@@ -27,6 +27,28 @@ public record PotLiquidSource(Identifier liquid, int units, Optional<ItemStackTe
             LiquidLook.CODEC.optionalFieldOf("look").forGetter(PotLiquidSource::look)
     ).apply(instance, PotLiquidSource::new));
 
+    /** What an empty container scooped out of a pot or bowl becomes, and how many units of the liquid it takes. */
+    public record Scooped(net.minecraft.world.item.ItemStack filled, int units) {}
+
+    /**
+     * Scooping a liquid out with an empty container: whatever pours this liquid in and leaves this container behind (an
+     * empty bucket a bucket of water, milk, broth or blood; a glass bottle a bottle of water or blood). Null if nothing does.
+     */
+    public static @org.jspecify.annotations.Nullable Scooped scoop(@org.jspecify.annotations.Nullable Identifier liquid, net.minecraft.world.item.ItemStack container) {
+        if (liquid == null || container.isEmpty()) return null;
+        // Water bottles are potions, so they're not in the data map
+        if (container.is(net.minecraft.world.item.Items.GLASS_BOTTLE) && WATER.equals(liquid)) {
+            return new Scooped(net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION, net.minecraft.world.item.alchemy.Potions.WATER), BOTTLE);
+        }
+        for (java.util.Map.Entry<net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item>, PotLiquidSource> entry
+                : net.minecraft.core.registries.BuiltInRegistries.ITEM.getDataMap(com.mowmaster.projectcookbook.Registry.PCDataMaps.POT_LIQUIDS).entrySet()) {
+            PotLiquidSource source = entry.getValue();
+            if (!source.liquid().equals(liquid) || source.remainder().isEmpty() || !source.remainder().get().item().value().equals(container.getItem())) continue;
+            return new Scooped(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey())), source.units());
+        }
+        return null;
+    }
+
     public PotLiquidSource(Identifier liquid, int units, Optional<ItemStackTemplate> remainder) {
         this(liquid, units, remainder, Optional.empty());
     }

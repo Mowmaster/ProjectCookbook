@@ -92,6 +92,14 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.Map<Identifier, Integer>>> DISH_SEASONINGS = COMPONENTS.registerComponentType("dish_seasonings",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Food.FoodEffects.SEASONINGS_CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Food.FoodEffects.SEASONINGS_CODEC)));
 
+    /** Whose milk a dish's dairy is (Food/DishMilk; none: cow's). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.mowmaster.projectcookbook.Dairy.MilkKind>> DISH_MILK = COMPONENTS.registerComponentType("dish_milk",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC)));
+
+    /** The liquid a dish was cooked or mixed in, by the bucket that pours it, when it has an effect of its own (Food/DishMilk). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> DISH_LIQUID = COMPONENTS.registerComponentType("dish_liquid",
+            builder -> builder.persistent(Identifier.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(Identifier.CODEC)));
+
     /** A Romano cheese wheel: pressed double-salted (Dairy/CheeseWheelItem.isRomano). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> ROMANO = COMPONENTS.registerComponentType("romano",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));

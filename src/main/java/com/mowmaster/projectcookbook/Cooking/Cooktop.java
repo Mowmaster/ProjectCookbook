@@ -86,9 +86,11 @@ public class Cooktop {
 
     public static final Codec<Cooktop> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             CORE.forGetter(c -> c),
-            Identifier.CODEC.optionalFieldOf("guide").forGetter(c -> Optional.ofNullable(c.guide))
-    ).apply(instance, (cooktop, guide) -> {
+            Identifier.CODEC.optionalFieldOf("guide").forGetter(c -> Optional.ofNullable(c.guide)),
+            com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC.optionalFieldOf("pot_liquid_milk").forGetter(c -> Optional.ofNullable(c.potLiquidMilk))
+    ).apply(instance, (cooktop, guide, milk) -> {
         cooktop.guide = guide.orElse(null);
+        cooktop.potLiquidMilk = milk.orElse(null);
         return cooktop;
     }));
 
@@ -103,6 +105,8 @@ public class Cooktop {
     private final List<CookingSlot> pan = new ArrayList<>();
     private final List<ItemStackTemplate> potIngredients = new ArrayList<>();
     private @Nullable Identifier potLiquid;
+    /** Whose milk the pot's liquid is, if it's milk (Food/DishMilk). */
+    private com.mowmaster.projectcookbook.Dairy.@Nullable MilkKind potLiquidMilk;
     private int potLiquidUnits;
     private @Nullable ItemStackTemplate potResult;
     private float potProgress;
@@ -157,6 +161,7 @@ public class Cooktop {
         potIngredients.clear();
         potIngredients.addAll(other.potIngredients);
         potLiquid = other.potLiquid;
+        potLiquidMilk = other.potLiquidMilk;
         potLiquidUnits = other.potLiquidUnits;
         potResult = other.potResult;
         potProgress = other.potProgress;
@@ -426,6 +431,7 @@ public class Cooktop {
         pan.clear();
         potIngredients.clear();
         potLiquid = null;
+        potLiquidMilk = null;
         potLiquidUnits = 0;
         potResult = null;
         potProgress = 0;
@@ -685,7 +691,9 @@ public class Cooktop {
     public boolean canPourIn(ItemStack stack) {
         CookwareType type = type();
         PotLiquidSource source = liquidSource(stack);
-        return source != null && type != null && potAcceptsLiquid() && (potLiquid == null || potLiquid.equals(source.liquid()))
+        // One liquid at a time, and one milk: cow's and goat's don't mix
+        return source != null && type != null && potAcceptsLiquid()
+                && (potLiquid == null || (potLiquid.equals(source.liquid()) && java.util.Objects.equals(potLiquidMilk, com.mowmaster.projectcookbook.Food.DishMilk.ofLiquid(stack))))
                 && potLiquidUnits + source.units() <= type.liquidUnits(material());
     }
 
@@ -693,29 +701,27 @@ public class Cooktop {
     public ItemStack pourIn(ItemStack stack) {
         PotLiquidSource source = liquidSource(stack);
         if (source == null) return ItemStack.EMPTY;
+        if (potLiquid == null) potLiquidMilk = com.mowmaster.projectcookbook.Food.DishMilk.ofLiquid(stack);
         potLiquid = source.liquid();
         potLiquidUnits += source.units();
         rematchPot();
         return source.remainder().map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
     }
 
-    /** Scoops water back out before cooking starts: an empty bucket takes a bucket's units, a glass bottle a bottle's. */
+    /**
+     * Scoops liquid back out before cooking starts, any liquid: an empty container takes what a full one of it pours in (an
+     * empty bucket a bucket of water, milk, broth or blood; a glass bottle a bottle of water or blood: PotLiquidSource.scoop).
+     */
     public ItemStack scoopOut(ItemStack container) {
-        if (!potAcceptsLiquid() || !PotLiquidSource.WATER.equals(potLiquid) || (potResult != null && potProgress > 0)) return ItemStack.EMPTY;
-        ItemStack filled;
-        int levels;
-        if (container.is(Items.BUCKET)) {
-            filled = new ItemStack(Items.WATER_BUCKET);
-            levels = PotLiquidSource.BUCKET;
-        } else if (container.is(Items.GLASS_BOTTLE)) {
-            filled = PotionContents.createItemStack(Items.POTION, Potions.WATER);
-            levels = PotLiquidSource.BOTTLE;
-        } else {
-            return ItemStack.EMPTY;
+        if (!potAcceptsLiquid() || potLiquid == null || potLiquidUnits <= 0 || (potResult != null && potProgress > 0)) return ItemStack.EMPTY;
+        PotLiquidSource.Scooped scooped = PotLiquidSource.scoop(potLiquid, container);
+        if (scooped == null || potLiquidUnits < scooped.units()) return ItemStack.EMPTY;
+        potLiquidUnits -= scooped.units();
+        ItemStack filled = com.mowmaster.projectcookbook.Food.DishMilk.withMilk(scooped.filled(), potLiquidMilk);
+        if (potLiquidUnits == 0) {
+            potLiquid = null;
+            potLiquidMilk = null;
         }
-        if (potLiquidUnits < levels) return ItemStack.EMPTY;
-        potLiquidUnits -= levels;
-        if (potLiquidUnits == 0) potLiquid = null;
         rematchPot();
         return filled;
     }
@@ -1043,6 +1049,9 @@ public class Cooktop {
                 com.mowmaster.projectcookbook.Cookbook.DishStrength.apply(served, potStrength());
                 Map<Identifier, Integer> seasonings = potSeasonings();
                 if (!seasonings.isEmpty()) served.set(PCDataComponents.DISH_SEASONINGS.get(), Map.copyOf(seasonings));
+                // Whose milk it was made with, and its liquid, for its food effects
+                com.mowmaster.projectcookbook.Food.DishMilk.mark(served,
+                        com.mowmaster.projectcookbook.Food.DishMilk.of(potLiquidMilk, potIngredients.stream().map(ItemStackTemplate::create).toList()), potLiquid);
             }
             potServings--;
         }

@@ -95,9 +95,9 @@ public class MixingBowlBlock extends BaseEntityBlock {
         // Water (or another liquid)
         PotLiquidSource source = Cooktop.liquidSource(stack);
         if (source != null) {
-            if (!bowl.canPour(source)) return InteractionResult.FAIL;
+            if (!bowl.canPour(source, stack)) return InteractionResult.FAIL;
             if (!level.isClientSide()) {
-                bowl.pour(source);
+                bowl.pour(source, stack);
                 stack.consume(1, player);
                 CooktopInteractions.give(player, source.remainder().map(net.minecraft.world.item.ItemStackTemplate::create).orElse(ItemStack.EMPTY), level, pos);
                 level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6F, 1.2F);

@@ -41,6 +41,8 @@ public class MixingBowlBlockEntity extends BlockEntity {
 
     private final List<ItemStackTemplate> ingredients = new ArrayList<>();
     private @Nullable Identifier liquid;
+    /** Whose milk its liquid is, if it's milk (Food/DishMilk). */
+    private com.mowmaster.projectcookbook.Dairy.@Nullable MilkKind liquidMilk;
     private int liquidUnits;
     private int stirs;
     private @Nullable Identifier guide;
@@ -126,11 +128,14 @@ public class MixingBowlBlockEntity extends BlockEntity {
         return stack;
     }
 
-    public boolean canPour(PotLiquidSource source) {
-        return (liquid == null || liquid.equals(source.liquid())) && liquidUnits + source.units() <= LIQUID_UNITS;
+    /** One liquid at a time, and one milk: cow's and goat's don't mix. */
+    public boolean canPour(PotLiquidSource source, ItemStack poured) {
+        return (liquid == null || (liquid.equals(source.liquid()) && java.util.Objects.equals(liquidMilk, com.mowmaster.projectcookbook.Food.DishMilk.ofLiquid(poured))))
+                && liquidUnits + source.units() <= LIQUID_UNITS;
     }
 
-    public void pour(PotLiquidSource source) {
+    public void pour(PotLiquidSource source, ItemStack poured) {
+        if (liquid == null) liquidMilk = com.mowmaster.projectcookbook.Food.DishMilk.ofLiquid(poured);
         liquid = source.liquid();
         liquidUnits += source.units();
         stirs = 0;
@@ -142,25 +147,15 @@ public class MixingBowlBlockEntity extends BlockEntity {
      * of water, milk or broth; a glass bottle a bottle of water or blood), if there's that much. Empty if it can't.
      */
     public ItemStack scoopOut(ItemStack container) {
-        if (liquid == null || liquidUnits <= 0 || container.isEmpty()) return ItemStack.EMPTY;
-        ItemStack filled = ItemStack.EMPTY;
-        int units = 0;
-        if (container.is(net.minecraft.world.item.Items.GLASS_BOTTLE) && PotLiquidSource.WATER.equals(liquid)) {
-            filled = net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION, net.minecraft.world.item.alchemy.Potions.WATER);
-            units = PotLiquidSource.BOTTLE;
-        } else {
-            // The item that pours this liquid in and leaves this container behind
-            for (Map.Entry<net.minecraft.resources.ResourceKey<Item>, PotLiquidSource> entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.POT_LIQUIDS).entrySet()) {
-                PotLiquidSource source = entry.getValue();
-                if (!source.liquid().equals(liquid) || source.remainder().isEmpty() || !source.remainder().get().item().value().equals(container.getItem())) continue;
-                filled = new ItemStack(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
-                units = source.units();
-                break;
-            }
+        if (liquidUnits <= 0) return ItemStack.EMPTY;
+        PotLiquidSource.Scooped scooped = PotLiquidSource.scoop(liquid, container);
+        if (scooped == null || liquidUnits < scooped.units()) return ItemStack.EMPTY;
+        liquidUnits -= scooped.units();
+        ItemStack filled = com.mowmaster.projectcookbook.Food.DishMilk.withMilk(scooped.filled(), liquidMilk);
+        if (liquidUnits == 0) {
+            liquid = null;
+            liquidMilk = null;
         }
-        if (filled.isEmpty() || liquidUnits < units) return ItemStack.EMPTY;
-        liquidUnits -= units;
-        if (liquidUnits == 0) liquid = null;
         stirs = 0;
         changed();
         return filled;
@@ -233,8 +228,11 @@ public class MixingBowlBlockEntity extends BlockEntity {
         int count = Math.max(1, Math.min(64, Math.round(made.getValue().servings() * scale(made.getValue(), items))));
         ItemStack result = new ItemStack(BuiltInRegistries.ITEM.getValue(made.getKey()), count);
         QualityHelper.withLevel(result, QualityHelper.computeCraftedLevel(items));
+        // Whose milk it was made with, and its liquid, for its food effects
+        com.mowmaster.projectcookbook.Food.DishMilk.mark(result, com.mowmaster.projectcookbook.Food.DishMilk.of(liquidMilk, items), liquid);
         ingredients.clear();
         liquid = null;
+        liquidMilk = null;
         liquidUnits = 0;
         stirs = 0;
         changed();
@@ -280,6 +278,7 @@ public class MixingBowlBlockEntity extends BlockEntity {
         ingredients.clear();
         ingredients.addAll(input.read("ingredients", ItemStackTemplate.CODEC.listOf()).orElse(List.of()));
         liquid = input.read("liquid", Identifier.CODEC).orElse(null);
+        liquidMilk = input.read("liquid_milk", com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC).orElse(null);
         liquidUnits = input.getIntOr("liquid_units", 0);
         stirs = input.getIntOr("stirs", 0);
         guide = input.read("guide", Identifier.CODEC).orElse(null);
@@ -290,6 +289,7 @@ public class MixingBowlBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.store("ingredients", ItemStackTemplate.CODEC.listOf(), List.copyOf(ingredients));
         output.storeNullable("liquid", Identifier.CODEC, liquid);
+        output.storeNullable("liquid_milk", com.mowmaster.projectcookbook.Dairy.MilkKind.CODEC, liquidMilk);
         output.putInt("liquid_units", liquidUnits);
         output.putInt("stirs", stirs);
         output.storeNullable("guide", Identifier.CODEC, guide);

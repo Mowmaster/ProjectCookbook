@@ -178,6 +178,10 @@ public class PCTooltipEvents {
                     .withStyle(overall >= 1.0F ? ChatFormatting.GREEN : ChatFormatting.BLUE));
         }
 
+        // Made with goat's (or mare's, or sheep's) milk (Food/DishMilk)
+        com.mowmaster.projectcookbook.Dairy.MilkKind dishMilk = stack.get(PCDataComponents.DISH_MILK.get());
+        if (dishMilk != null) lines.add(Component.translatable(PREFIX + "dish_milk", dishMilk.displayName()).withStyle(ChatFormatting.GRAY));
+
         // What eating it does (Food/FoodEffects)
         Level eatingWorld = event.getEntity() != null ? event.getEntity().level() : null;
         Component foodEffects = com.mowmaster.projectcookbook.Food.FoodEffects.describe(stack, eatingWorld);

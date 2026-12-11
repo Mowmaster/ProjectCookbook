@@ -139,7 +139,7 @@ public final class CooktopInteractions {
             return InteractionResult.SUCCESS;
         }
 
-        // Scoop water back out (empty bucket or glass bottle)
+        // Scoop liquid back out, any liquid (empty bucket or glass bottle)
         if (cooktop.isPot() && (stack.is(Items.BUCKET) || stack.is(Items.GLASS_BOTTLE)) && !cooktop.isPotReady()) {
             if (!level.isClientSide()) {
                 ItemStack filled = cooktop.scoopOut(stack);

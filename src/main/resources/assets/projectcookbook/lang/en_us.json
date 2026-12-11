@@ -2152,5 +2152,6 @@
   "effect.projectcookbook.gilded": "Gilded",
   "milk.projectcookbook.sheep": "Sheep's",
   "mixing_bowl.projectcookbook.cant_scoop": "There isn't enough of that liquid in the bowl to fill it",
-  "press.projectcookbook.romano_sheep": "Sheep's milk: the Romano comes out a star better"
+  "press.projectcookbook.romano_sheep": "Sheep's milk: the Romano comes out a star better",
+  "tooltip.projectcookbook.dish_milk": "Made with %s milk"
 }

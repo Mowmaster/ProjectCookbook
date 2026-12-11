@@ -122,23 +122,29 @@ public final class FoodEffects {
         Map<Identifier, Float> strength = stack.get(PCDataComponents.DISH_STRENGTH.get());
         Map<Identifier, Integer> seasonings = stack.get(PCDataComponents.DISH_SEASONINGS.get());
         boolean potDish = (strength != null && !strength.isEmpty()) || (seasonings != null && !seasonings.isEmpty());
-        if (potDish && entry(stack.getItem()) == null) {
+        // Whose milk its dairy is (goat's milk keeps goat's effect through the pot: DishMilk)
+        MilkKind milk = DishMilk.of(stack);
+        boolean ownEntry = entry(stack.getItem()) != null;
+        if (potDish && !ownEntry) {
             // A pot dish: what went into the pot, as strong as it went into each serving; herbs and spices by the batch
             if (strength != null) {
                 for (Map.Entry<Identifier, Float> part : strength.entrySet()) {
                     Item item = BuiltInRegistries.ITEM.getValue(part.getKey());
-                    add(mix, item, MilkKind.COW, part.getValue(), part.getValue(), 1);
+                    add(mix, item, milk, part.getValue(), part.getValue(), 1);
                 }
             }
             if (seasonings != null) {
                 for (Map.Entry<Identifier, Integer> part : seasonings.entrySet()) {
                     Item item = BuiltInRegistries.ITEM.getValue(part.getKey());
-                    add(mix, item, MilkKind.COW, 1.0F, part.getValue(), 1);
+                    add(mix, item, milk, 1.0F, part.getValue(), 1);
                 }
             }
         } else {
-            add(mix, stack.getItem(), MilkKind.of(stack), 1.0F, 1.0F, 0);
+            add(mix, stack.getItem(), milk, 1.0F, 1.0F, 0);
         }
+        // The liquid it was cooked or mixed in, when that has an effect (milk, broth: projectcookbook:dish_liquid)
+        Identifier liquid = stack.get(PCDataComponents.DISH_LIQUID.get());
+        if (liquid != null && !ownEntry) add(mix, BuiltInRegistries.ITEM.getValue(liquid), milk, 1.0F, 1.0F, 1);
         return mix;
     }
 
@@ -161,7 +167,7 @@ public final class FoodEffects {
                 mix.parts.add(item);
                 mix.aged = Math.max(mix.aged, entry.duration());
             }
-            for (Holder<Item> part : entry.ingredients()) add(mix, part.value(), MilkKind.COW, weight * SUB_DISH, units * SUB_DISH, depth + 1);
+            for (Holder<Item> part : entry.ingredients()) add(mix, part.value(), milk, weight * SUB_DISH, units * SUB_DISH, depth + 1);
             return;
         }
         CookbookRecipe recipe = item.builtInRegistryHolder().getData(PCDataMaps.COOKBOOK);
@@ -172,7 +178,7 @@ public final class FoodEffects {
             if (icon.isEmpty() || icon.getItem() == item) continue;
             float stepShare = share * (step.key() ? 1.0F : OPTIONAL_STEP);
             // A step's count is its units: what an herb or spice step asks for is what the batch gets
-            add(mix, icon.getItem(), MilkKind.COW, weight * stepShare, step.count() * stepShare, depth + 1);
+            add(mix, icon.getItem(), milk, weight * stepShare, step.count() * stepShare, depth + 1);
         }
     }
 
