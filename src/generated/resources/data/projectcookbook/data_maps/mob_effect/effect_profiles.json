@@ -1,0 +1,192 @@
+{
+  "values": {
+    "minecraft:absorption": {
+      "evolved": "minecraft:health_boost",
+      "opposite": "minecraft:hunger"
+    },
+    "minecraft:breath_of_the_nautilus": {
+      "evolved": "minecraft:water_breathing",
+      "opposite": "minecraft:nausea"
+    },
+    "minecraft:conduit_power": {
+      "evolved": "minecraft:dolphins_grace",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "minecraft:dolphins_grace": {
+      "evolved": "minecraft:water_breathing",
+      "opposite": "minecraft:slowness"
+    },
+    "minecraft:fire_resistance": {
+      "evolved": "projectcookbook:cooling",
+      "opposite": "minecraft:weakness"
+    },
+    "minecraft:haste": {
+      "evolved": "projectcookbook:gathering",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "minecraft:health_boost": {
+      "evolved": "minecraft:regeneration",
+      "opposite": "minecraft:wither"
+    },
+    "minecraft:hero_of_the_village": {
+      "evolved": "minecraft:luck",
+      "opposite": "minecraft:unluck"
+    },
+    "minecraft:invisibility": {
+      "evolved": "minecraft:night_vision",
+      "opposite": "minecraft:glowing"
+    },
+    "minecraft:jump_boost": {
+      "evolved": "projectcookbook:featherfoot",
+      "opposite": "minecraft:slowness"
+    },
+    "minecraft:luck": {
+      "evolved": "minecraft:hero_of_the_village",
+      "opposite": "minecraft:unluck"
+    },
+    "minecraft:night_vision": {
+      "evolved": "minecraft:invisibility",
+      "opposite": "minecraft:blindness"
+    },
+    "minecraft:regeneration": {
+      "evolved": "minecraft:absorption",
+      "opposite": "minecraft:poison"
+    },
+    "minecraft:resistance": {
+      "evolved": "projectcookbook:stone_skin",
+      "opposite": "minecraft:weakness"
+    },
+    "minecraft:slow_falling": {
+      "evolved": "minecraft:jump_boost",
+      "opposite": "minecraft:levitation"
+    },
+    "minecraft:speed": {
+      "evolved": "projectcookbook:sure_footing",
+      "opposite": "minecraft:slowness"
+    },
+    "minecraft:strength": {
+      "evolved": "projectcookbook:steadfast",
+      "opposite": "minecraft:weakness"
+    },
+    "minecraft:water_breathing": {
+      "evolved": "minecraft:conduit_power",
+      "opposite": "minecraft:nausea"
+    },
+    "projectcookbook:cooling": {
+      "evolved": "minecraft:fire_resistance",
+      "opposite": "minecraft:nausea"
+    },
+    "projectcookbook:digging": {
+      "evolved": "minecraft:haste",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "projectcookbook:featherfoot": {
+      "evolved": "minecraft:slow_falling",
+      "opposite": "minecraft:slowness"
+    },
+    "projectcookbook:fiery": {
+      "evolved": "minecraft:strength",
+      "opposite": "minecraft:weakness"
+    },
+    "projectcookbook:forceful": {
+      "evolved": "projectcookbook:steadfast",
+      "opposite": "minecraft:weakness"
+    },
+    "projectcookbook:fungal": {
+      "evolved": "minecraft:absorption",
+      "opposite": "minecraft:poison"
+    },
+    "projectcookbook:gathering": {
+      "evolved": "minecraft:haste",
+      "opposite": "minecraft:slowness"
+    },
+    "projectcookbook:gilded": {
+      "evolved": "projectcookbook:hardened",
+      "opposite": "minecraft:weakness"
+    },
+    "projectcookbook:green_thumb": {
+      "evolved": "projectcookbook:photosynthesis",
+      "opposite": "minecraft:hunger"
+    },
+    "projectcookbook:hardened": {
+      "evolved": "minecraft:resistance",
+      "opposite": "minecraft:weakness"
+    },
+    "projectcookbook:hearty": {
+      "evolved": "minecraft:regeneration",
+      "opposite": "minecraft:hunger"
+    },
+    "projectcookbook:insight": {
+      "evolved": "minecraft:luck",
+      "opposite": "minecraft:nausea"
+    },
+    "projectcookbook:keen": {
+      "evolved": "minecraft:strength",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "projectcookbook:lifesteal": {
+      "evolved": "minecraft:strength",
+      "opposite": "minecraft:wither"
+    },
+    "projectcookbook:lumbering": {
+      "evolved": "minecraft:haste",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "projectcookbook:photosynthesis": {
+      "evolved": "minecraft:regeneration",
+      "opposite": "minecraft:hunger"
+    },
+    "projectcookbook:purifying": {
+      "evolved": "minecraft:regeneration",
+      "opposite": "minecraft:poison"
+    },
+    "projectcookbook:quarrying": {
+      "evolved": "minecraft:haste",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "projectcookbook:reach": {
+      "evolved": "minecraft:haste",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "projectcookbook:reaping": {
+      "evolved": "minecraft:haste",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "projectcookbook:satiated": {
+      "evolved": "projectcookbook:hearty",
+      "opposite": "minecraft:hunger"
+    },
+    "projectcookbook:second_wind": {
+      "evolved": "minecraft:absorption",
+      "opposite": "minecraft:wither"
+    },
+    "projectcookbook:steadfast": {
+      "evolved": "minecraft:strength",
+      "opposite": "minecraft:weakness"
+    },
+    "projectcookbook:step_assist": {
+      "evolved": "minecraft:jump_boost",
+      "opposite": "minecraft:slowness"
+    },
+    "projectcookbook:stone_skin": {
+      "evolved": "minecraft:resistance",
+      "opposite": "minecraft:weakness"
+    },
+    "projectcookbook:sure_footing": {
+      "evolved": "minecraft:speed",
+      "opposite": "minecraft:slowness"
+    },
+    "projectcookbook:thorns": {
+      "evolved": "minecraft:resistance",
+      "opposite": "minecraft:poison"
+    },
+    "projectcookbook:tool_sense": {
+      "evolved": "minecraft:haste",
+      "opposite": "minecraft:mining_fatigue"
+    },
+    "projectcookbook:warmed": {
+      "evolved": "minecraft:fire_resistance",
+      "opposite": "minecraft:slowness"
+    }
+  }
+}

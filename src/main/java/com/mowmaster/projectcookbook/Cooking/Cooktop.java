@@ -957,6 +957,8 @@ public class Cooktop {
         // were filled with: three fruits for two, each a share); extras (optional steps and the cook's own touches)
         // against one apiece
         for (ItemStack item : items) {
+            // Herbs and spices go by the batch, not the serving (potSeasonings)
+            if (com.mowmaster.projectcookbook.Food.FoodEffects.isSeasoning(item.getItem())) continue;
             float asked = 1.0F;
             for (var step : recipe.steps()) {
                 if (step.key() && step.ingredient().test(item)) {
@@ -967,6 +969,20 @@ public class Cooktop {
             strength.merge(BuiltInRegistries.ITEM.getKey(item.getItem()), 1.0F / asked / scale, Float::sum);
         }
         return strength;
+    }
+
+    /**
+     * The herbs and spices in the pot, in units, for the whole batch (Food/FoodEffects): a pinch flavours every serving, so
+     * a bigger batch doesn't thin them out.
+     */
+    private Map<Identifier, Integer> potSeasonings() {
+        Map<Identifier, Integer> seasonings = new java.util.LinkedHashMap<>();
+        for (ItemStackTemplate ingredient : potIngredients) {
+            ItemStack item = ingredient.create();
+            if (!com.mowmaster.projectcookbook.Food.FoodEffects.isSeasoning(item.getItem())) continue;
+            seasonings.merge(BuiltInRegistries.ITEM.getKey(item.getItem()), com.mowmaster.projectcookbook.Cookbook.IngredientUnits.of(item), Integer::sum);
+        }
+        return seasonings;
     }
 
     public boolean isPotReady() {
@@ -1010,6 +1026,8 @@ public class Cooktop {
             } else {
                 served = cooked(potResult.create(), average, doneness, level, warmth());
                 com.mowmaster.projectcookbook.Cookbook.DishStrength.apply(served, potStrength());
+                Map<Identifier, Integer> seasonings = potSeasonings();
+                if (!seasonings.isEmpty()) served.set(PCDataComponents.DISH_SEASONINGS.get(), Map.copyOf(seasonings));
             }
             potServings--;
         }

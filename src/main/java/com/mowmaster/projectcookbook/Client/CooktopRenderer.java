@@ -73,7 +73,7 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
     }
 
     /** What a food looks like at its doneness: raw, cooked, or burnt food. */
-    private static ItemStack shown(ItemStack raw, ItemStack cooked, Doneness doneness) {
+    static ItemStack shown(ItemStack raw, ItemStack cooked, Doneness doneness) {
         return switch (doneness) {
             case COOKING -> raw;
             case RARE, MEDIUM, PERFECT, OVERCOOKED -> cooked;
@@ -141,7 +141,7 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
         }
     }
 
-    private static int darken(int light) {
+    static int darken(int light) {
         return LightCoordsUtil.pack(Math.round(LightCoordsUtil.block(light) * OVERCOOKED_BRIGHTNESS), Math.round(LightCoordsUtil.sky(light) * OVERCOOKED_BRIGHTNESS));
     }
 

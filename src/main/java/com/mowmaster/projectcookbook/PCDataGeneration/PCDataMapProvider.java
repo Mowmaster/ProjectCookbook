@@ -19,7 +19,13 @@ import net.minecraft.world.entity.EntityTypes;
 import com.mowmaster.projectcookbook.Cooking.FryingRecipe;
 import com.mowmaster.projectcookbook.Cooking.PotLiquidSource;
 import com.mowmaster.projectcookbook.Cooking.StoveFuel;
+import com.mowmaster.projectcookbook.Food.EffectProfile;
+import com.mowmaster.projectcookbook.Food.FoodEffect;
 import com.mowmaster.projectcookbook.Food.ServingTemperature;
+import com.mowmaster.projectcookbook.Registry.PCMobEffects;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
 import com.mowmaster.projectcookbook.Registry.PCCooking;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -56,6 +62,8 @@ public class PCDataMapProvider extends DataMapProvider {
     protected void gather(HolderLookup.Provider provider) {
         qualityTools();
         foodGroups();
+        foodEffects();
+        effectProfiles();
         dishes();
         garnishes();
         servingTemperatures();
@@ -90,21 +98,22 @@ public class PCDataMapProvider extends DataMapProvider {
         pressing.add(com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_WHITE_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewSugar(com.mowmaster.projectcookbook.Brewing.BrewKind.WHITE_WINE, 100, 23), false);
         // Spices boiled with a beer's wort: a flavour note, and an effect
         var spices = builder(PCDataMaps.BREW_SPICES);
-        spices.add(Items.COCOA_BEANS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("chocolate", Optional.of(net.minecraft.world.effect.MobEffects.SPEED)), false);
+        spices.add(Items.COCOA_BEANS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("chocolate", Optional.of(MobEffects.SPEED)), false);
         spices.add(Items.SUGAR.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("caramel", Optional.empty()), false);
         spices.add(Items.PUMPKIN_SEEDS.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("nutty", Optional.empty()), false);
-        spices.add(Items.HONEYCOMB.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("honey", Optional.of(net.minecraft.world.effect.MobEffects.REGENERATION)), false);
-        spices.add(Items.GLOW_LICHEN.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("earthy", Optional.of(net.minecraft.world.effect.MobEffects.NIGHT_VISION)), false);
-        // Fruit to flavour a brew after primary fermentation: volume, sugar, colour
+        spices.add(Items.HONEYCOMB.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("honey", Optional.of(MobEffects.REGENERATION)), false);
+        spices.add(Items.GLOW_LICHEN.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewSpice("earthy", Optional.of(MobEffects.NIGHT_VISION)), false);
+        // Fruit to flavour a brew after primary fermentation: volume, sugar, colour, and its effect (the fruit's own food
+        // effect, Food/FoodEffects, so a fruit drink builds on what the fruit gave)
         var fruits = builder(PCDataMaps.BREW_FRUITS);
-        fruits.add(com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 5, 0x6A1A3A, Optional.of(net.minecraft.world.effect.MobEffects.HEALTH_BOOST)), false);
-        fruits.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 5, 0xD8D070, Optional.of(net.minecraft.world.effect.MobEffects.SPEED)), false);
-        fruits.add(Items.SWEET_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 3, 0xA0223A, Optional.of(net.minecraft.world.effect.MobEffects.RESISTANCE)), false);
-        fruits.add(Items.GLOW_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 4, 0xF0A030, Optional.of(net.minecraft.world.effect.MobEffects.NIGHT_VISION)), false);
-        fruits.add(Items.APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 6, 0xD8C060, Optional.of(net.minecraft.world.effect.MobEffects.SPEED)), false);
-        fruits.add(Items.MELON_SLICE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(40, 3, 0xE85A5A, Optional.of(net.minecraft.world.effect.MobEffects.HEALTH_BOOST)), false);
-        fruits.add(Items.CHORUS_FRUIT.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 3, 0x9A6AB0, Optional.of(net.minecraft.world.effect.MobEffects.SLOW_FALLING)), false);
-        fruits.add(Items.GOLDEN_APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 10, 0xF2D24A, Optional.of(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)), false);
+        fruits.add(com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 5, 0x6A1A3A, Optional.of(MobEffects.JUMP_BOOST)), false);
+        fruits.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPES, new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 5, 0xD8D070, Optional.of(MobEffects.SLOW_FALLING)), false);
+        fruits.add(Items.SWEET_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 3, 0xA0223A, Optional.of(com.mowmaster.projectcookbook.Food.FoodEffects.registered(PCMobEffects.SURE_FOOTING))), false);
+        fruits.add(Items.GLOW_BERRIES.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(25, 4, 0xF0A030, Optional.of(com.mowmaster.projectcookbook.Food.FoodEffects.registered(PCMobEffects.FEATHERFOOT))), false);
+        fruits.add(Items.APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 6, 0xD8C060, Optional.of(MobEffects.SPEED)), false);
+        fruits.add(Items.MELON_SLICE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(40, 3, 0xE85A5A, Optional.of(MobEffects.DOLPHINS_GRACE)), false);
+        fruits.add(Items.CHORUS_FRUIT.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(30, 3, 0x9A6AB0, Optional.of(com.mowmaster.projectcookbook.Food.FoodEffects.registered(PCMobEffects.STEP_ASSIST))), false);
+        fruits.add(Items.GOLDEN_APPLE.builtInRegistryHolder(), new com.mowmaster.projectcookbook.Brewing.BrewFruit(50, 10, 0xF2D24A, Optional.of(MobEffects.FIRE_RESISTANCE)), false);
     }
 
     private void qualityTools() {
@@ -848,7 +857,7 @@ public class PCDataMapProvider extends DataMapProvider {
                 new CutRegion("fins", 0.2F, 0.5F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get()), 3),
                 new CutRegion("body", 0.5F, 0.85F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_MEAT.get(), 2), 2),
                 new CutRegion("tail", 0.85F, 1.0F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get()), 1)),
-                4, List.of(new ItemStackTemplate(Items.BONE_MEAL, 1)), List.<net.minecraft.core.Holder<Item>>of(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN), 30, 2, 2, 1.6F), false);
+                4, List.of(new ItemStackTemplate(Items.BONE_MEAL, 1)), List.<Holder<Item>>of(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_MEAT, com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN), 30, 2, 2, 1.6F), false);
 
         // Fish: no bleeding or skinning to speak of (a stroke to scale it); 2 cuts, and up to 3 more from fattening.
         // Head at the bottom (0), tail at the top (1): head, belly, caviar, back (fillet), tail.
@@ -1122,6 +1131,307 @@ public class PCDataMapProvider extends DataMapProvider {
                 new CutRegion("tail", 0.75F, 1.0F, new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, com.mowmaster.projectcookbook.Aquaculture.FishCut.TAIL).get()), 2)),
                 2, List.of(new ItemStackTemplate(Items.BONE_MEAL, 1)), List.of(raw.builtInRegistryHolder(), cooked.builtInRegistryHolder(), Items.BONE_MEAL.builtInRegistryHolder()),
                 0, 1, 0, length), false);
+    }
+
+    // ---- Food effects (Food/FoodEffects) ----
+    // Proteins strengthen, dairy makes you resilient, vegetables help with the world around you, fruit helps you get
+    // around, grains help you get what you're after (one tool each), herbs heal, spices boost your attributes. Every cut of a creature shares its effect (potency by cut: raw less, prime cuts more);
+    // dairy goes by its milk; each vegetable, grain and fruit has its own. Aged, cured and fermented things last longer.
+    private void foodEffects() {
+        var effects = builder(PCDataMaps.FOOD_EFFECTS);
+
+        // ---- Proteins ----
+        // Cow (and veal): Strength
+        effect(effects, MobEffects.STRENGTH, 0.75F, 1.0F, Items.BEEF, PCButchery.BRISKET.get(), PCButchery.RIBEYE.get(), PCButchery.SIRLOIN.get(), PCButchery.T_BONE.get(),
+                PCButchery.VEAL_CHOP.get(), PCButchery.VEAL_CUTLET.get(), PCButchery.VEAL_SHANK.get(), PCButchery.GROUND_BEEF.get());
+        effect(effects, MobEffects.STRENGTH, 1.0F, 1.0F, Items.COOKED_BEEF, PCButchery.COOKED_BRISKET.get(), PCButchery.COOKED_VEAL_CHOP.get(), PCButchery.COOKED_VEAL_CUTLET.get(), PCButchery.BRAISED_VEAL_SHANK.get());
+        effect(effects, MobEffects.STRENGTH, 1.25F, 1.0F, PCButchery.COOKED_RIBEYE.get(), PCButchery.COOKED_SIRLOIN.get(), PCButchery.COOKED_T_BONE.get());
+        effect(effects, MobEffects.STRENGTH, 1.0F, 1.5F, PCButchery.JERKY.get());
+        // Pig: Health Boost
+        effect(effects, MobEffects.HEALTH_BOOST, 0.75F, 1.0F, Items.PORKCHOP, PCButchery.RAW_BACON.get(), PCButchery.PORK_LOIN.get(), PCButchery.RAW_HAM.get(),
+                PCButchery.PORK_CHEEK.get(), PCButchery.PORK_BELLY.get());
+        effect(effects, MobEffects.HEALTH_BOOST, 1.0F, 1.0F, Items.COOKED_PORKCHOP, PCButchery.COOKED_PORK_LOIN.get(), PCButchery.COOKED_HAM.get());
+        effect(effects, MobEffects.HEALTH_BOOST, 1.0F, 1.25F, PCButchery.COOKED_BACON.get());
+        effect(effects, MobEffects.HEALTH_BOOST, 1.0F, 1.5F, PCButchery.SALT_PORK.get());
+        effect(effects, MobEffects.HEALTH_BOOST, 1.25F, 2.0F, PCButchery.GUANCIALE.get(), PCButchery.PANCETTA.get());
+        // Chicken (and its eggs): Absorption
+        effect(effects, MobEffects.ABSORPTION, 0.75F, 1.0F, Items.CHICKEN, PCButchery.CHICKEN_BREAST.get(), PCButchery.DRUMSTICK.get(), Items.EGG);
+        effect(effects, MobEffects.ABSORPTION, 1.0F, 1.0F, Items.COOKED_CHICKEN, PCButchery.COOKED_CHICKEN_BREAST.get(), PCButchery.COOKED_DRUMSTICK.get(), PCCooking.FRIED_EGG.get());
+        effect(effects, MobEffects.ABSORPTION, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_EGG.get());
+        // Sheep: Steadfast
+        effect(effects, PCMobEffects.STEADFAST, 0.75F, 1.0F, Items.MUTTON, PCButchery.LAMB_RACK.get(), PCButchery.LEG_OF_LAMB.get(), PCButchery.LAMB_SHOULDER.get(),
+                PCButchery.MUTTON_CHOP.get(), PCButchery.LEG_OF_MUTTON.get());
+        effect(effects, PCMobEffects.STEADFAST, 1.0F, 1.0F, Items.COOKED_MUTTON, PCButchery.COOKED_MUTTON_CHOP.get(), PCButchery.ROAST_LEG_OF_MUTTON.get(), PCButchery.ROAST_LAMB_SHOULDER.get());
+        effect(effects, PCMobEffects.STEADFAST, 1.25F, 1.0F, PCButchery.COOKED_LAMB_RACK.get(), PCButchery.ROAST_LEG_OF_LAMB.get());
+        // Rabbit: Regeneration
+        effect(effects, MobEffects.REGENERATION, 0.75F, 1.0F, Items.RABBIT);
+        effect(effects, MobEffects.REGENERATION, 1.0F, 1.0F, Items.COOKED_RABBIT);
+        // Fish, by kind: cod and tropical fish Regeneration, salmon Lifesteal, pufferfish (prepared on the hook) Thorns
+        fish(effects, com.mowmaster.projectcookbook.Aquaculture.FishKind.COD, MobEffects.REGENERATION, Items.COD, Items.COOKED_COD);
+        fish(effects, com.mowmaster.projectcookbook.Aquaculture.FishKind.SALMON, PCMobEffects.LIFESTEAL, Items.SALMON, Items.COOKED_SALMON);
+        fish(effects, com.mowmaster.projectcookbook.Aquaculture.FishKind.TROPICAL, MobEffects.REGENERATION, Items.TROPICAL_FISH, null);
+        fish(effects, com.mowmaster.projectcookbook.Aquaculture.FishKind.PUFFER, PCMobEffects.THORNS, null, null);
+        effect(effects, MobEffects.REGENERATION, 1.0F, 1.5F, PCButchery.DRIED_FISH.get(), com.mowmaster.projectcookbook.Registry.PCFermenting.RAKFISK.get(),
+                com.mowmaster.projectcookbook.Registry.PCFermenting.SURSTROMMING.get());
+        effect(effects, MobEffects.REGENERATION, 0.5F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.FISH_SAUCE.get());
+        // Other sea creatures
+        creature(effects, MobEffects.REGENERATION, com.mowmaster.projectcookbook.Registry.PCAquaculture.SQUID_MANTLE.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_SQUID_MANTLE.get(),
+                com.mowmaster.projectcookbook.Registry.PCAquaculture.SQUID_TENTACLES.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_SQUID_TENTACLES.get(),
+                com.mowmaster.projectcookbook.Registry.PCAquaculture.GLOW_SQUID_MANTLE.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_GLOW_SQUID_MANTLE.get(),
+                com.mowmaster.projectcookbook.Registry.PCAquaculture.GLOW_SQUID_TENTACLES.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_GLOW_SQUID_TENTACLES.get(),
+                com.mowmaster.projectcookbook.Registry.PCAquaculture.AXOLOTL_MEAT.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_AXOLOTL_MEAT.get(),
+                com.mowmaster.projectcookbook.Registry.PCAquaculture.FROG_LEGS.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_FROG_LEGS.get());
+        creature(effects, MobEffects.STRENGTH, com.mowmaster.projectcookbook.Registry.PCAquaculture.DOLPHIN_MEAT.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_DOLPHIN_MEAT.get());
+        creature(effects, MobEffects.ABSORPTION, com.mowmaster.projectcookbook.Registry.PCAquaculture.NAUTILUS_MEAT.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_NAUTILUS_MEAT.get());
+        creature(effects, MobEffects.HEALTH_BOOST, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_TURTLE_MEAT.get());
+        creature(effects, PCMobEffects.LIFESTEAL, com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_MEAT.get(), com.mowmaster.projectcookbook.Registry.PCAquaculture.COOKED_SHARK_MEAT.get());
+        effect(effects, PCMobEffects.LIFESTEAL, 1.0F, 1.25F, com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get());
+        // Nuts: Absorption
+        effect(effects, MobEffects.ABSORPTION, 0.5F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.ACORNS.get(), com.mowmaster.projectcookbook.Registry.PCForaging.PINE_NUTS.get(),
+                com.mowmaster.projectcookbook.Registry.PCForaging.BEECHNUTS.get());
+        effect(effects, MobEffects.ABSORPTION, 0.75F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.ROASTED_ACORNS.get(), com.mowmaster.projectcookbook.Registry.PCForaging.ROASTED_PINE_NUTS.get(),
+                com.mowmaster.projectcookbook.Registry.PCForaging.ROASTED_BEECHNUTS.get());
+
+        // ---- Dairy: by milk (cow Resistance, goat Fire Resistance, mare Fungal), stronger the more refined ----
+        dairy(effects, 0.5F, 1.0F, Items.MILK_BUCKET);
+        dairy(effects, 0.75F, 1.0F, com.mowmaster.projectcookbook.Registry.PCDairy.CREAM.get(), com.mowmaster.projectcookbook.Registry.PCDairy.BUTTERMILK.get(),
+                com.mowmaster.projectcookbook.Registry.PCDairy.LASSI.get(), com.mowmaster.projectcookbook.Registry.PCDairy.AYRAN.get());
+        dairy(effects, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCDairy.BUTTER.get(), com.mowmaster.projectcookbook.Registry.PCDairy.RICOTTA.get(),
+                com.mowmaster.projectcookbook.Registry.PCDairy.CURDS.get());
+        dairy(effects, 1.0F, 1.25F, com.mowmaster.projectcookbook.Registry.PCDairy.CULTURED_BUTTER.get(), com.mowmaster.projectcookbook.Registry.PCDairy.YOGURT.get(),
+                com.mowmaster.projectcookbook.Registry.PCDairy.SOUR_CREAM.get(), com.mowmaster.projectcookbook.Registry.PCDairy.CREME_FRAICHE.get(),
+                com.mowmaster.projectcookbook.Registry.PCDairy.KEFIR.get(), com.mowmaster.projectcookbook.Registry.PCDairy.FILMJOLK.get(),
+                com.mowmaster.projectcookbook.Registry.PCDairy.AMASI.get(), com.mowmaster.projectcookbook.Registry.PCDairy.KUMIS.get(),
+                com.mowmaster.projectcookbook.Registry.PCDairy.SKYR.get(), com.mowmaster.projectcookbook.Registry.PCDairy.LABNEH.get(),
+                com.mowmaster.projectcookbook.Registry.PCDairy.QUARK.get(), com.mowmaster.projectcookbook.Registry.PCDairy.COTTAGE_CHEESE.get());
+        dairy(effects, 1.25F, 1.0F, com.mowmaster.projectcookbook.Registry.PCDairy.MOZZARELLA.get());
+        dairy(effects, 1.5F, 1.5F, com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WHEEL.get(), com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE.get());
+        dairy(effects, 1.5F, 2.0F, com.mowmaster.projectcookbook.Registry.PCDairy.BLUE_CHEESE_WEDGE.get());
+        dairy(effects, 2.0F, 2.0F, com.mowmaster.projectcookbook.Registry.PCDairy.ROMANO_WEDGE.get());
+
+        // ---- Vegetables: the world around you ----
+        effect(effects, MobEffects.NIGHT_VISION, 1.0F, 1.0F, Items.CARROT, com.mowmaster.projectcookbook.Registry.PCCrops.DICED_CARROT.get());
+        effect(effects, MobEffects.NIGHT_VISION, 2.0F, 1.0F, Items.GOLDEN_CARROT);
+        effect(effects, MobEffects.NIGHT_VISION, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_CARROTS.get(), com.mowmaster.projectcookbook.Registry.PCFermenting.FERMENTED_CARROTS.get());
+        effect(effects, PCMobEffects.GATHERING, 0.75F, 1.0F, Items.POTATO);
+        effect(effects, PCMobEffects.GATHERING, 1.0F, 1.0F, Items.BAKED_POTATO);
+        effect(effects, MobEffects.LUCK, 1.0F, 1.0F, Items.BEETROOT);
+        effect(effects, MobEffects.LUCK, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_BEETROOT.get());
+        effect(effects, PCMobEffects.INSIGHT, 1.0F, 1.0F, Items.PUMPKIN);
+        effect(effects, MobEffects.WATER_BREATHING, 0.5F, 1.0F, Items.KELP, Items.SEAGRASS);
+        effect(effects, MobEffects.WATER_BREATHING, 0.75F, 1.0F, Items.DRIED_KELP);
+        effect(effects, MobEffects.WATER_BREATHING, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.FERMENTED_KELP.get());
+        effect(effects, MobEffects.CONDUIT_POWER, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.SEA_GREENS.get());
+        effect(effects, MobEffects.CONDUIT_POWER, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCAquaculture.PICKLED_SEA_PICKLES.get());
+        effect(effects, MobEffects.BREATH_OF_THE_NAUTILUS, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.LILY_PAD_STEM.get());
+        // Mushrooms: brown Gathering, red Reach, crimson Fire Resistance, warped Invisibility
+        effect(effects, PCMobEffects.GATHERING, 0.75F, 1.0F, Items.BROWN_MUSHROOM, com.mowmaster.projectcookbook.Registry.PCForaging.BROWN_MUSHROOM_CAP.get());
+        effect(effects, PCMobEffects.GATHERING, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_BROWN_MUSHROOM_CAP.get());
+        effect(effects, PCMobEffects.REACH, 0.75F, 1.0F, Items.RED_MUSHROOM, com.mowmaster.projectcookbook.Registry.PCForaging.RED_MUSHROOM_CAP.get());
+        effect(effects, PCMobEffects.REACH, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_RED_MUSHROOM_CAP.get());
+        effect(effects, MobEffects.FIRE_RESISTANCE, 0.75F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.CRIMSON_CAP.get());
+        effect(effects, MobEffects.FIRE_RESISTANCE, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_CRIMSON_CAP.get());
+        effect(effects, MobEffects.INVISIBILITY, 0.75F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.WARPED_CAP.get());
+        effect(effects, MobEffects.INVISIBILITY, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_WARPED_CAP.get());
+        effect(effects, PCMobEffects.GATHERING, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MUSHROOMS.get());
+        // Crops (whole and cut share their crop's effect; fresh peppers are vegetables, dried and ground ones spices below)
+        var crops = com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE;
+        effect(effects, MobEffects.HERO_OF_THE_VILLAGE, 1.0F, 1.0F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.GARLIC).get(), com.mowmaster.projectcookbook.Registry.PCCrops.MINCED_GARLIC.get());
+        effect(effects, PCMobEffects.GREEN_THUMB, 1.0F, 1.0F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.ONION).get(), com.mowmaster.projectcookbook.Registry.PCCrops.SLICED_ONION.get(),
+                com.mowmaster.projectcookbook.Registry.PCCrops.DICED_ONION.get());
+        effect(effects, PCMobEffects.COOLING, 1.0F, 1.0F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CELERY).get(), com.mowmaster.projectcookbook.Registry.PCCrops.CHOPPED_CELERY.get());
+        effect(effects, PCMobEffects.PHOTOSYNTHESIS, 1.0F, 1.0F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.TOMATO).get(), com.mowmaster.projectcookbook.Registry.PCCrops.TOMATO_SLICES.get(),
+                com.mowmaster.projectcookbook.Registry.PCCrops.DICED_TOMATOES.get());
+        effect(effects, PCMobEffects.WARMED, 1.0F, 1.0F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CHILI_PEPPER).get());
+        effect(effects, MobEffects.FIRE_RESISTANCE, 1.0F, 1.0F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CAYENNE_PEPPER).get());
+
+        // ---- Herbs: health. Seasonings, by the unit for the whole batch (Food/FoodEffect.seasoning): potency per unit so
+        // one of any form is about a pinch's worth (fresh 8 units, dried 4, crushed 1); dried keeps longer ----
+        herb(effects, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.BASIL, MobEffects.REGENERATION);
+        herb(effects, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.OREGANO, PCMobEffects.PURIFYING);
+        herb(effects, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.ROSEMARY, MobEffects.HEALTH_BOOST);
+        herb(effects, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.THYME, MobEffects.ABSORPTION);
+        herb(effects, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.PARSLEY, PCMobEffects.SECOND_WIND);
+        herb(effects, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.SAGE, PCMobEffects.HEARTY);
+        herb(effects, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.MARJORAM, PCMobEffects.LIFESTEAL);
+        herb(effects, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.FENNEL, PCMobEffects.FUNGAL);
+        // Mixed herbs from the pantry
+        seasoning(effects, MobEffects.REGENERATION, 0.5F, 1.25F, com.mowmaster.projectcookbook.Registry.PCPantry.DRIED_HERBS.get());
+        seasoning(effects, MobEffects.REGENERATION, 1.0F, 1.25F, com.mowmaster.projectcookbook.Registry.PCPantry.GROUND_HERBS.get());
+        // Italian seasoning: its herbs, a share of each per unit
+        effects.add(PCCooking.ITALIAN_SEASONING, FoodEffect.blend(List.of(com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.BASIL, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.OREGANO,
+                com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.ROSEMARY, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.THYME, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.MARJORAM)
+                .stream().<Holder<Item>>map(herb -> com.mowmaster.projectcookbook.Registry.PCHerbs.CRUSHED.get(herb).get().builtInRegistryHolder()).toList()), false);
+
+        // ---- Spices: attributes for you and your gear. Seasonings too (whole peppers count by the unit like the rest) ----
+        // Salt: Hardened (armour)
+        seasoning(effects, PCMobEffects.HARDENED, 1.0F, 1.25F, FirstDraftItemRegistry.FIRSTDRAFT_SALT.get());
+        // Black pepper: Keen (attack speed)
+        seasoning(effects, PCMobEffects.KEEN, 0.5F, 1.25F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.BLACK_PEPPER).get());
+        seasoning(effects, PCMobEffects.KEEN, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCCrops.GROUND_BLACK_PEPPER.get());
+        // Dried chili: Fiery (attack damage)
+        seasoning(effects, PCMobEffects.FIERY, 0.5F, 1.25F, com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CHILI_PEPPER.get());
+        seasoning(effects, PCMobEffects.FIERY, 1.25F, 1.25F, com.mowmaster.projectcookbook.Registry.PCCrops.CRUSHED_RED_PEPPER.get());
+        // Dried cayenne: Forceful (knockback)
+        seasoning(effects, PCMobEffects.FORCEFUL, 0.5F, 1.25F, com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CAYENNE_PEPPER.get());
+        seasoning(effects, PCMobEffects.FORCEFUL, 1.25F, 1.25F, com.mowmaster.projectcookbook.Registry.PCCrops.CAYENNE_POWDER.get());
+        // Saffron: Gilded (armour toughness)
+        seasoning(effects, PCMobEffects.GILDED, 1.5F, 1.25F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.SAFFRON).get());
+        // Wild greens and shoots
+        effect(effects, PCMobEffects.PHOTOSYNTHESIS, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.WILD_GREENS.get());
+        effect(effects, PCMobEffects.REACH, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.FIDDLEHEADS.get());
+        effect(effects, PCMobEffects.GATHERING, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.DANDELION_GREENS.get());
+        effect(effects, PCMobEffects.GREEN_THUMB, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.EDIBLE_FLOWERS.get());
+        effect(effects, PCMobEffects.REACH, 0.75F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.BAMBOO_SHOOT.get());
+        effect(effects, PCMobEffects.REACH, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.COOKED_BAMBOO_SHOOT.get());
+        effect(effects, PCMobEffects.COOLING, 0.75F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.NOPAL.get());
+        effect(effects, PCMobEffects.COOLING, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.GRILLED_NOPAL.get());
+        effect(effects, MobEffects.LUCK, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCForaging.SUGAR_CANE_ROOT.get());
+
+        // ---- Grains: getting what you're after. Each speeds one kind of tool (Haste only as an evolved effect) ----
+        // Wheat: Quarrying (pickaxes)
+        effect(effects, PCMobEffects.QUARRYING, 0.5F, 1.0F, Items.WHEAT, FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get());
+        effect(effects, PCMobEffects.QUARRYING, 1.0F, 1.0F, Items.BREAD, PCBlocks.PLATE_ITEMS.get(PlateTier.TRENCHER).get());
+        effect(effects, PCMobEffects.QUARRYING, 1.0F, 1.25F, FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
+        effect(effects, PCMobEffects.QUARRYING, 0.75F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA.get());
+        // Rice: Digging (shovels)
+        effect(effects, PCMobEffects.DIGGING, 1.0F, 1.0F, crops.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.RICE).get());
+        // Barley malt: Lumbering (axes)
+        effect(effects, PCMobEffects.LUMBERING, 0.75F, 1.0F, com.mowmaster.projectcookbook.Registry.PCBrewing.MALT.get(), com.mowmaster.projectcookbook.Registry.PCBrewing.CRUSHED_MALT.get());
+        // Millet (boza): Reaping (hoes)
+        effect(effects, PCMobEffects.REAPING, 0.75F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.BOZA.get());
+        // Rye (kvass): Tool Sense (the right tool comes to hand)
+        effect(effects, PCMobEffects.TOOL_SENSE, 0.75F, 1.5F, com.mowmaster.projectcookbook.Registry.PCFermenting.KVASS.get());
+
+        // ---- Fruit: getting around ----
+        effect(effects, MobEffects.SPEED, 1.0F, 1.0F, Items.APPLE, PCCooking.APPLE_SLICE.get());
+        effect(effects, MobEffects.SPEED, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_APPLE.get(), com.mowmaster.projectcookbook.Registry.PCPreserving.CANDIED_APPLE.get());
+        effect(effects, PCMobEffects.SURE_FOOTING, 1.0F, 1.0F, Items.SWEET_BERRIES);
+        effect(effects, PCMobEffects.SURE_FOOTING, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_SWEET_BERRIES.get());
+        effect(effects, PCMobEffects.FEATHERFOOT, 1.0F, 1.0F, Items.GLOW_BERRIES);
+        effect(effects, PCMobEffects.FEATHERFOOT, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_GLOW_BERRIES.get());
+        effect(effects, MobEffects.DOLPHINS_GRACE, 1.0F, 1.0F, Items.MELON_SLICE);
+        effect(effects, MobEffects.DOLPHINS_GRACE, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCPreserving.DRIED_MELON.get(), com.mowmaster.projectcookbook.Registry.PCPreserving.CANDIED_MELON_RIND.get(),
+                com.mowmaster.projectcookbook.Registry.PCFermenting.PICKLED_MELON_RIND.get());
+        effect(effects, PCMobEffects.STEP_ASSIST, 1.0F, 1.0F, Items.CHORUS_FRUIT);
+        effect(effects, PCMobEffects.STEP_ASSIST, 1.0F, 1.5F, com.mowmaster.projectcookbook.Registry.PCPreserving.CANDIED_CHORUS_FRUIT.get());
+        effect(effects, MobEffects.JUMP_BOOST, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCBrewing.RED_GRAPES.get());
+        effect(effects, MobEffects.SLOW_FALLING, 1.0F, 1.0F, com.mowmaster.projectcookbook.Registry.PCBrewing.WHITE_GRAPES.get());
+
+        // ---- Dishes without a cookbook recipe: what they're made of ----
+        effects.add(Items.CAKE.builtInRegistryHolder(), FoodEffect.madeOf(List.of(Items.WHEAT.builtInRegistryHolder(), Items.MILK_BUCKET.builtInRegistryHolder(), Items.EGG.builtInRegistryHolder())), false);
+        effects.add(Items.PUMPKIN_PIE.builtInRegistryHolder(), FoodEffect.madeOf(List.of(Items.PUMPKIN.builtInRegistryHolder(), Items.EGG.builtInRegistryHolder(), Items.WHEAT.builtInRegistryHolder())), false);
+        effects.add(Items.COOKIE.builtInRegistryHolder(), FoodEffect.madeOf(List.of(Items.WHEAT.builtInRegistryHolder())), false);
+
+        // ---- Poisonous: they turn a dish's effects into their opposites ----
+        for (Item poison : new Item[] {Items.SPIDER_EYE, Items.FERMENTED_SPIDER_EYE, Items.POISONOUS_POTATO, Items.PUFFERFISH, Items.ROTTEN_FLESH}) {
+            effects.add(poison.builtInRegistryHolder(), FoodEffect.poison(), false);
+        }
+    }
+
+    private static void effect(Builder<FoodEffect, Item> builder, Holder<MobEffect> effect, float potency, float duration, Item... items) {
+        for (Item item : items) builder.add(item.builtInRegistryHolder(), FoodEffect.of(effect, potency, duration), false);
+    }
+
+    private static void dairy(Builder<FoodEffect, Item> builder, float potency, float duration, Item... items) {
+        for (Item item : items) builder.add(item.builtInRegistryHolder(), FoodEffect.dairy(potency, duration), false);
+    }
+
+    /** A creature's raw and cooked meats, in pairs (raw at three quarters). */
+    private static void creature(Builder<FoodEffect, Item> builder, Holder<MobEffect> effect, Item... rawThenCooked) {
+        for (int i = 0; i < rawThenCooked.length; i++) effect(builder, effect, i % 2 == 0 ? 0.75F : 1.0F, 1.0F, rawThenCooked[i]);
+    }
+
+    /** A fish's cuts (and its vanilla raw and cooked fish): raw at three quarters, cooked whole, caviar strongest (a pufferfish's head and caviar poison). */
+    private static void fish(Builder<FoodEffect, Item> builder, com.mowmaster.projectcookbook.Aquaculture.FishKind kind, Holder<MobEffect> effect,
+                             @org.jspecify.annotations.Nullable Item raw, @org.jspecify.annotations.Nullable Item cooked) {
+        if (raw != null) effect(builder, effect, 0.75F, 1.0F, raw);
+        if (cooked != null) effect(builder, effect, 1.0F, 1.0F, cooked);
+        for (var cut : com.mowmaster.projectcookbook.Aquaculture.FishCut.values()) {
+            var rawCut = com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, cut);
+            // A pufferfish's head and caviar are poisonous (fugu)
+            boolean poison = kind == com.mowmaster.projectcookbook.Aquaculture.FishKind.PUFFER
+                    && (cut == com.mowmaster.projectcookbook.Aquaculture.FishCut.HEAD || cut == com.mowmaster.projectcookbook.Aquaculture.FishCut.CAVIAR);
+            if (rawCut != null && poison) builder.add(rawCut.get().builtInRegistryHolder(), FoodEffect.poison(), false);
+            else if (rawCut != null) effect(builder, effect, cut == com.mowmaster.projectcookbook.Aquaculture.FishCut.CAVIAR ? 1.5F : 0.75F, 1.0F, rawCut.get());
+            var cookedCut = com.mowmaster.projectcookbook.Registry.PCAquaculture.cooked(kind, cut);
+            if (cookedCut != null) effect(builder, effect, 1.0F, 1.0F, cookedCut.get());
+        }
+    }
+
+    /** Herbs and spices: by the unit, for the whole batch (Food/FoodEffect.seasoning). */
+    private static void seasoning(Builder<FoodEffect, Item> builder, Holder<MobEffect> effect, float potency, float duration, Item... items) {
+        for (Item item : items) builder.add(item.builtInRegistryHolder(), FoodEffect.seasoning(effect, potency, duration), false);
+    }
+
+    /** An herb fresh (8 units, a quarter each), dried (4 units, a half each, keeps longer) and crushed (1 unit, stronger). */
+    private static void herb(Builder<FoodEffect, Item> builder, com.mowmaster.projectcookbook.Registry.PCHerbs.Herb herb, Holder<MobEffect> effect) {
+        seasoning(builder, effect, 0.25F, 1.0F, com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(herb).get());
+        seasoning(builder, effect, 0.5F, 1.25F, com.mowmaster.projectcookbook.Registry.PCHerbs.DRIED.get(herb).get());
+        seasoning(builder, effect, 1.25F, 1.25F, com.mowmaster.projectcookbook.Registry.PCHerbs.CRUSHED.get(herb).get());
+    }
+
+    // What each effect grows into in exquisite and masterwork food, and what it turns into in poisoned food
+    private void effectProfiles() {
+        var profiles = builder(PCDataMaps.EFFECT_PROFILES);
+        // Proteins
+        profile(profiles, MobEffects.STRENGTH, PCMobEffects.STEADFAST, MobEffects.WEAKNESS);
+        profile(profiles, MobEffects.HEALTH_BOOST, MobEffects.REGENERATION, MobEffects.WITHER);
+        profile(profiles, MobEffects.ABSORPTION, MobEffects.HEALTH_BOOST, MobEffects.HUNGER);
+        profile(profiles, PCMobEffects.STEADFAST, MobEffects.STRENGTH, MobEffects.WEAKNESS);
+        profile(profiles, MobEffects.REGENERATION, MobEffects.ABSORPTION, MobEffects.POISON);
+        profile(profiles, PCMobEffects.LIFESTEAL, MobEffects.STRENGTH, MobEffects.WITHER);
+        profile(profiles, PCMobEffects.THORNS, MobEffects.RESISTANCE, MobEffects.POISON);
+        // Dairy
+        profile(profiles, MobEffects.RESISTANCE, PCMobEffects.STONE_SKIN, MobEffects.WEAKNESS);
+        profile(profiles, MobEffects.FIRE_RESISTANCE, PCMobEffects.COOLING, MobEffects.WEAKNESS);
+        profile(profiles, PCMobEffects.FUNGAL, MobEffects.ABSORPTION, MobEffects.POISON);
+        profile(profiles, PCMobEffects.STONE_SKIN, MobEffects.RESISTANCE, MobEffects.WEAKNESS);
+        profile(profiles, PCMobEffects.WARMED, MobEffects.FIRE_RESISTANCE, MobEffects.SLOWNESS);
+        profile(profiles, PCMobEffects.COOLING, MobEffects.FIRE_RESISTANCE, MobEffects.NAUSEA);
+        // Vegetables
+        profile(profiles, MobEffects.NIGHT_VISION, MobEffects.INVISIBILITY, MobEffects.BLINDNESS);
+        profile(profiles, MobEffects.HASTE, PCMobEffects.GATHERING, MobEffects.MINING_FATIGUE);
+        profile(profiles, MobEffects.LUCK, MobEffects.HERO_OF_THE_VILLAGE, MobEffects.UNLUCK);
+        profile(profiles, PCMobEffects.INSIGHT, MobEffects.LUCK, MobEffects.NAUSEA);
+        profile(profiles, MobEffects.WATER_BREATHING, MobEffects.CONDUIT_POWER, MobEffects.NAUSEA);
+        profile(profiles, MobEffects.CONDUIT_POWER, MobEffects.DOLPHINS_GRACE, MobEffects.MINING_FATIGUE);
+        profile(profiles, MobEffects.BREATH_OF_THE_NAUTILUS, MobEffects.WATER_BREATHING, MobEffects.NAUSEA);
+        profile(profiles, PCMobEffects.GATHERING, MobEffects.HASTE, MobEffects.SLOWNESS);
+        profile(profiles, PCMobEffects.REACH, MobEffects.HASTE, MobEffects.MINING_FATIGUE);
+        profile(profiles, MobEffects.HERO_OF_THE_VILLAGE, MobEffects.LUCK, MobEffects.UNLUCK);
+        profile(profiles, MobEffects.INVISIBILITY, MobEffects.NIGHT_VISION, MobEffects.GLOWING);
+        profile(profiles, PCMobEffects.PHOTOSYNTHESIS, MobEffects.REGENERATION, MobEffects.HUNGER);
+        profile(profiles, PCMobEffects.GREEN_THUMB, PCMobEffects.PHOTOSYNTHESIS, MobEffects.HUNGER);
+        // Grains: all grow into Haste
+        profile(profiles, PCMobEffects.QUARRYING, MobEffects.HASTE, MobEffects.MINING_FATIGUE);
+        profile(profiles, PCMobEffects.DIGGING, MobEffects.HASTE, MobEffects.MINING_FATIGUE);
+        profile(profiles, PCMobEffects.LUMBERING, MobEffects.HASTE, MobEffects.MINING_FATIGUE);
+        profile(profiles, PCMobEffects.REAPING, MobEffects.HASTE, MobEffects.MINING_FATIGUE);
+        profile(profiles, PCMobEffects.TOOL_SENSE, MobEffects.HASTE, MobEffects.MINING_FATIGUE);
+        // Herbs (Regeneration, Health Boost, Absorption, Lifesteal and Fungal are above)
+        profile(profiles, PCMobEffects.PURIFYING, MobEffects.REGENERATION, MobEffects.POISON);
+        profile(profiles, PCMobEffects.SECOND_WIND, MobEffects.ABSORPTION, MobEffects.WITHER);
+        profile(profiles, PCMobEffects.HEARTY, MobEffects.REGENERATION, MobEffects.HUNGER);
+        profile(profiles, PCMobEffects.SATIATED, PCMobEffects.HEARTY, MobEffects.HUNGER);
+        // Spices
+        profile(profiles, PCMobEffects.HARDENED, MobEffects.RESISTANCE, MobEffects.WEAKNESS);
+        profile(profiles, PCMobEffects.KEEN, MobEffects.STRENGTH, MobEffects.MINING_FATIGUE);
+        profile(profiles, PCMobEffects.FIERY, MobEffects.STRENGTH, MobEffects.WEAKNESS);
+        profile(profiles, PCMobEffects.FORCEFUL, PCMobEffects.STEADFAST, MobEffects.WEAKNESS);
+        profile(profiles, PCMobEffects.GILDED, PCMobEffects.HARDENED, MobEffects.WEAKNESS);
+        // Fruit
+        profile(profiles, MobEffects.SPEED, PCMobEffects.SURE_FOOTING, MobEffects.SLOWNESS);
+        profile(profiles, PCMobEffects.SURE_FOOTING, MobEffects.SPEED, MobEffects.SLOWNESS);
+        profile(profiles, PCMobEffects.FEATHERFOOT, MobEffects.SLOW_FALLING, MobEffects.SLOWNESS);
+        profile(profiles, MobEffects.DOLPHINS_GRACE, MobEffects.WATER_BREATHING, MobEffects.SLOWNESS);
+        profile(profiles, PCMobEffects.STEP_ASSIST, MobEffects.JUMP_BOOST, MobEffects.SLOWNESS);
+        profile(profiles, MobEffects.JUMP_BOOST, PCMobEffects.FEATHERFOOT, MobEffects.SLOWNESS);
+        profile(profiles, MobEffects.SLOW_FALLING, MobEffects.JUMP_BOOST, MobEffects.LEVITATION);
+    }
+
+    private static void profile(Builder<EffectProfile, MobEffect> builder, Holder<MobEffect> effect, Holder<MobEffect> evolved, Holder<MobEffect> opposite) {
+        builder.add(com.mowmaster.projectcookbook.Food.FoodEffects.registered(effect), EffectProfile.of(evolved, opposite), false);
     }
 
     private static void add(Builder<FoodGroups, Item> builder, Item item, FoodGroups groups) {

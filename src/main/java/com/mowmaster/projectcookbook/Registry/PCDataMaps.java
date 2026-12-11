@@ -27,6 +27,18 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 /** Item data maps, so packs and other mods can add their foods and tools. Synced so tooltips work on clients. */
 public class PCDataMaps {
+    /** What an ingredient or food brings to what it's eaten in (Food/FoodEffects). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Food.FoodEffect> FOOD_EFFECTS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "food_effects"), Registries.ITEM, com.mowmaster.projectcookbook.Food.FoodEffect.CODEC)
+            .synced(com.mowmaster.projectcookbook.Food.FoodEffect.CODEC, false)
+            .build();
+
+    /** On a mob effect: what it evolves into in fine food, and its opposite in poisoned food (Food/FoodEffects). */
+    public static final DataMapType<net.minecraft.world.effect.MobEffect, com.mowmaster.projectcookbook.Food.EffectProfile> EFFECT_PROFILES = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "effect_profiles"), Registries.MOB_EFFECT, com.mowmaster.projectcookbook.Food.EffectProfile.CODEC)
+            .synced(com.mowmaster.projectcookbook.Food.EffectProfile.CODEC, false)
+            .build();
+
     public static final DataMapType<Item, FoodGroups> FOOD_GROUPS = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "food_groups"), Registries.ITEM, FoodGroups.CODEC)
             .synced(FoodGroups.CODEC, false)
@@ -225,6 +237,8 @@ public class PCDataMaps {
 
     private static void registerDataMaps(RegisterDataMapTypesEvent event) {
         event.register(FOOD_GROUPS);
+        event.register(FOOD_EFFECTS);
+        event.register(EFFECT_PROFILES);
         event.register(BREW_SUGARS);
         event.register(CRUSHING);
         event.register(PRESSING);

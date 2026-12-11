@@ -78,6 +78,14 @@ public enum BrewKind implements StringRepresentable {
         return name;
     }
 
+    /**
+     * Whether its effects build on the effects food gave (Food/FoodEffects.enhance): fruit and grain drinks and their
+     * spirits do; mead and honey spirit keep their flower's effects as they are.
+     */
+    public boolean enhancesFood() {
+        return this != MEAD && this != HONEY_SPIRIT;
+    }
+
     public int primaryMinDays() {
         return primaryMinDays;
     }

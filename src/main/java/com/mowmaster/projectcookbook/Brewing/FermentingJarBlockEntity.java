@@ -504,6 +504,8 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
     }
 
     public boolean canAddFruit(Identifier item) {
+        // Mead keeps to its honey's flower: no fruit in it (its effects come from the flower, as a suspicious stew's do)
+        if (kind == BrewKind.MEAD) return false;
         if (stage == Stage.PRIMARY) return primaryDone();
         return stage == Stage.FRUIT && item.equals(fruit) && fruitCount < MAX_FRUIT;
     }

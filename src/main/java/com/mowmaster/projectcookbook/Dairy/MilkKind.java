@@ -29,6 +29,19 @@ public enum MilkKind implements StringRepresentable {
         return Component.translatable("milk." + PCReferences.MODID + "." + name);
     }
 
+    /**
+     * What dairy from this milk does when eaten (Food/FoodEffects): butter, cheese and the rest from one milk all share it,
+     * stronger the more refined. Cow's milk toughens you (Resistance), goat's keeps out fire (Fire Resistance), mare's
+     * keeps out sickness (Fungal).
+     */
+    public net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> foodEffect() {
+        return switch (this) {
+            case COW -> net.minecraft.world.effect.MobEffects.RESISTANCE;
+            case GOAT -> net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE;
+            case MARE -> com.mowmaster.projectcookbook.Registry.PCMobEffects.FUNGAL;
+        };
+    }
+
     public static MilkKind of(ItemStack stack) {
         return stack.getOrDefault(PCDataComponents.MILK_KIND.get(), COW);
     }

@@ -1,0 +1,1055 @@
+{
+  "values": {
+    "minecraft:apple": {
+      "effect": "minecraft:speed"
+    },
+    "minecraft:baked_potato": {
+      "effect": "projectcookbook:gathering"
+    },
+    "minecraft:beef": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "minecraft:beetroot": {
+      "effect": "minecraft:luck"
+    },
+    "minecraft:bread": {
+      "effect": "projectcookbook:quarrying"
+    },
+    "minecraft:brown_mushroom": {
+      "effect": "projectcookbook:gathering",
+      "potency": 0.75
+    },
+    "minecraft:cake": {
+      "ingredients": [
+        "minecraft:wheat",
+        "minecraft:milk_bucket",
+        "minecraft:egg"
+      ]
+    },
+    "minecraft:carrot": {
+      "effect": "minecraft:night_vision"
+    },
+    "minecraft:chicken": {
+      "effect": "minecraft:absorption",
+      "potency": 0.75
+    },
+    "minecraft:chorus_fruit": {
+      "effect": "projectcookbook:step_assist"
+    },
+    "minecraft:cod": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "minecraft:cooked_beef": {
+      "effect": "minecraft:strength"
+    },
+    "minecraft:cooked_chicken": {
+      "effect": "minecraft:absorption"
+    },
+    "minecraft:cooked_cod": {
+      "effect": "minecraft:regeneration"
+    },
+    "minecraft:cooked_mutton": {
+      "effect": "projectcookbook:steadfast"
+    },
+    "minecraft:cooked_porkchop": {
+      "effect": "minecraft:health_boost"
+    },
+    "minecraft:cooked_rabbit": {
+      "effect": "minecraft:regeneration"
+    },
+    "minecraft:cooked_salmon": {
+      "effect": "projectcookbook:lifesteal"
+    },
+    "minecraft:cookie": {
+      "ingredients": [
+        "minecraft:wheat"
+      ]
+    },
+    "minecraft:dried_kelp": {
+      "effect": "minecraft:water_breathing",
+      "potency": 0.75
+    },
+    "minecraft:egg": {
+      "effect": "minecraft:absorption",
+      "potency": 0.75
+    },
+    "minecraft:fermented_spider_eye": {
+      "poisonous": true
+    },
+    "minecraft:glow_berries": {
+      "effect": "projectcookbook:featherfoot"
+    },
+    "minecraft:golden_carrot": {
+      "effect": "minecraft:night_vision",
+      "potency": 2.0
+    },
+    "minecraft:kelp": {
+      "effect": "minecraft:water_breathing",
+      "potency": 0.5
+    },
+    "minecraft:melon_slice": {
+      "effect": "minecraft:dolphins_grace"
+    },
+    "minecraft:milk_bucket": {
+      "milk": true,
+      "potency": 0.5
+    },
+    "minecraft:mutton": {
+      "effect": "projectcookbook:steadfast",
+      "potency": 0.75
+    },
+    "minecraft:poisonous_potato": {
+      "poisonous": true
+    },
+    "minecraft:porkchop": {
+      "effect": "minecraft:health_boost",
+      "potency": 0.75
+    },
+    "minecraft:potato": {
+      "effect": "projectcookbook:gathering",
+      "potency": 0.75
+    },
+    "minecraft:pufferfish": {
+      "poisonous": true
+    },
+    "minecraft:pumpkin": {
+      "effect": "projectcookbook:insight"
+    },
+    "minecraft:pumpkin_pie": {
+      "ingredients": [
+        "minecraft:pumpkin",
+        "minecraft:egg",
+        "minecraft:wheat"
+      ]
+    },
+    "minecraft:rabbit": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "minecraft:red_mushroom": {
+      "effect": "projectcookbook:reach",
+      "potency": 0.75
+    },
+    "minecraft:rotten_flesh": {
+      "poisonous": true
+    },
+    "minecraft:salmon": {
+      "effect": "projectcookbook:lifesteal",
+      "potency": 0.75
+    },
+    "minecraft:seagrass": {
+      "effect": "minecraft:water_breathing",
+      "potency": 0.5
+    },
+    "minecraft:spider_eye": {
+      "poisonous": true
+    },
+    "minecraft:sweet_berries": {
+      "effect": "projectcookbook:sure_footing"
+    },
+    "minecraft:tropical_fish": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "minecraft:wheat": {
+      "effect": "projectcookbook:quarrying",
+      "potency": 0.5
+    },
+    "projectcookbook:acorns": {
+      "effect": "minecraft:absorption",
+      "potency": 0.5
+    },
+    "projectcookbook:amasi": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:apple_slice": {
+      "effect": "minecraft:speed"
+    },
+    "projectcookbook:axolotl_meat": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:ayran": {
+      "milk": true,
+      "potency": 0.75
+    },
+    "projectcookbook:bamboo_shoot": {
+      "effect": "projectcookbook:reach",
+      "potency": 0.75
+    },
+    "projectcookbook:basic_salt": {
+      "duration": 1.25,
+      "effect": "projectcookbook:hardened",
+      "seasoning": true
+    },
+    "projectcookbook:beechnuts": {
+      "effect": "minecraft:absorption",
+      "potency": 0.5
+    },
+    "projectcookbook:blue_cheese_wedge": {
+      "duration": 2.0,
+      "milk": true,
+      "potency": 1.5
+    },
+    "projectcookbook:boza": {
+      "duration": 1.5,
+      "effect": "projectcookbook:reaping",
+      "potency": 0.75
+    },
+    "projectcookbook:braised_veal_shank": {
+      "effect": "minecraft:strength"
+    },
+    "projectcookbook:bread_sourdough": {
+      "duration": 1.25,
+      "effect": "projectcookbook:quarrying"
+    },
+    "projectcookbook:brisket": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:brown_mushroom_cap": {
+      "effect": "projectcookbook:gathering",
+      "potency": 0.75
+    },
+    "projectcookbook:butter": {
+      "milk": true
+    },
+    "projectcookbook:buttermilk": {
+      "milk": true,
+      "potency": 0.75
+    },
+    "projectcookbook:candied_apple": {
+      "duration": 1.5,
+      "effect": "minecraft:speed"
+    },
+    "projectcookbook:candied_chorus_fruit": {
+      "duration": 1.5,
+      "effect": "projectcookbook:step_assist"
+    },
+    "projectcookbook:candied_melon_rind": {
+      "duration": 1.5,
+      "effect": "minecraft:dolphins_grace"
+    },
+    "projectcookbook:cayenne_pepper": {
+      "effect": "minecraft:fire_resistance"
+    },
+    "projectcookbook:cayenne_powder": {
+      "duration": 1.25,
+      "effect": "projectcookbook:forceful",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:celery": {
+      "effect": "projectcookbook:cooling"
+    },
+    "projectcookbook:cheese_wedge": {
+      "duration": 1.5,
+      "milk": true,
+      "potency": 1.5
+    },
+    "projectcookbook:cheese_wheel": {
+      "duration": 1.5,
+      "milk": true,
+      "potency": 1.5
+    },
+    "projectcookbook:chicken_breast": {
+      "effect": "minecraft:absorption",
+      "potency": 0.75
+    },
+    "projectcookbook:chili_pepper": {
+      "effect": "projectcookbook:warmed"
+    },
+    "projectcookbook:chopped_celery": {
+      "effect": "projectcookbook:cooling"
+    },
+    "projectcookbook:cod_belly": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:cod_caviar": {
+      "effect": "minecraft:regeneration",
+      "potency": 1.5
+    },
+    "projectcookbook:cod_fillet": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:cod_head": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:cod_tail": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:cooked_axolotl_meat": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_bacon": {
+      "duration": 1.25,
+      "effect": "minecraft:health_boost"
+    },
+    "projectcookbook:cooked_bamboo_shoot": {
+      "effect": "projectcookbook:reach"
+    },
+    "projectcookbook:cooked_brisket": {
+      "effect": "minecraft:strength"
+    },
+    "projectcookbook:cooked_brown_mushroom_cap": {
+      "effect": "projectcookbook:gathering"
+    },
+    "projectcookbook:cooked_chicken_breast": {
+      "effect": "minecraft:absorption"
+    },
+    "projectcookbook:cooked_cod_belly": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_cod_fillet": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_cod_tail": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_crimson_cap": {
+      "effect": "minecraft:fire_resistance"
+    },
+    "projectcookbook:cooked_dolphin_meat": {
+      "effect": "minecraft:strength"
+    },
+    "projectcookbook:cooked_drumstick": {
+      "effect": "minecraft:absorption"
+    },
+    "projectcookbook:cooked_frog_legs": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_glow_squid_mantle": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_glow_squid_tentacles": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_ham": {
+      "effect": "minecraft:health_boost"
+    },
+    "projectcookbook:cooked_lamb_rack": {
+      "effect": "projectcookbook:steadfast",
+      "potency": 1.25
+    },
+    "projectcookbook:cooked_mutton_chop": {
+      "effect": "projectcookbook:steadfast"
+    },
+    "projectcookbook:cooked_nautilus_meat": {
+      "effect": "minecraft:absorption"
+    },
+    "projectcookbook:cooked_pork_loin": {
+      "effect": "minecraft:health_boost"
+    },
+    "projectcookbook:cooked_pufferfish_belly": {
+      "effect": "projectcookbook:thorns"
+    },
+    "projectcookbook:cooked_pufferfish_fillet": {
+      "effect": "projectcookbook:thorns"
+    },
+    "projectcookbook:cooked_pufferfish_tail": {
+      "effect": "projectcookbook:thorns"
+    },
+    "projectcookbook:cooked_red_mushroom_cap": {
+      "effect": "projectcookbook:reach"
+    },
+    "projectcookbook:cooked_ribeye": {
+      "effect": "minecraft:strength",
+      "potency": 1.25
+    },
+    "projectcookbook:cooked_salmon_belly": {
+      "effect": "projectcookbook:lifesteal"
+    },
+    "projectcookbook:cooked_salmon_fillet": {
+      "effect": "projectcookbook:lifesteal"
+    },
+    "projectcookbook:cooked_salmon_tail": {
+      "effect": "projectcookbook:lifesteal"
+    },
+    "projectcookbook:cooked_shark_meat": {
+      "effect": "projectcookbook:lifesteal"
+    },
+    "projectcookbook:cooked_sirloin": {
+      "effect": "minecraft:strength",
+      "potency": 1.25
+    },
+    "projectcookbook:cooked_squid_mantle": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_squid_tentacles": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_t_bone": {
+      "effect": "minecraft:strength",
+      "potency": 1.25
+    },
+    "projectcookbook:cooked_tropical_fish_belly": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_tropical_fish_fillet": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_tropical_fish_tail": {
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:cooked_turtle_meat": {
+      "effect": "minecraft:health_boost"
+    },
+    "projectcookbook:cooked_veal_chop": {
+      "effect": "minecraft:strength"
+    },
+    "projectcookbook:cooked_veal_cutlet": {
+      "effect": "minecraft:strength"
+    },
+    "projectcookbook:cooked_warped_cap": {
+      "effect": "minecraft:invisibility"
+    },
+    "projectcookbook:cottage_cheese": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:cream": {
+      "milk": true,
+      "potency": 0.75
+    },
+    "projectcookbook:creme_fraiche": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:crimson_cap": {
+      "effect": "minecraft:fire_resistance",
+      "potency": 0.75
+    },
+    "projectcookbook:crushed_basil": {
+      "duration": 1.25,
+      "effect": "minecraft:regeneration",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:crushed_fennel": {
+      "duration": 1.25,
+      "effect": "projectcookbook:fungal",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:crushed_malt": {
+      "effect": "projectcookbook:lumbering",
+      "potency": 0.75
+    },
+    "projectcookbook:crushed_marjoram": {
+      "duration": 1.25,
+      "effect": "projectcookbook:lifesteal",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:crushed_oregano": {
+      "duration": 1.25,
+      "effect": "projectcookbook:purifying",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:crushed_parsley": {
+      "duration": 1.25,
+      "effect": "projectcookbook:second_wind",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:crushed_red_pepper": {
+      "duration": 1.25,
+      "effect": "projectcookbook:fiery",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:crushed_rosemary": {
+      "duration": 1.25,
+      "effect": "minecraft:health_boost",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:crushed_sage": {
+      "duration": 1.25,
+      "effect": "projectcookbook:hearty",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:crushed_thyme": {
+      "duration": 1.25,
+      "effect": "minecraft:absorption",
+      "potency": 1.25,
+      "seasoning": true
+    },
+    "projectcookbook:cultured_butter": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:curds": {
+      "milk": true
+    },
+    "projectcookbook:dandelion_greens": {
+      "effect": "projectcookbook:gathering"
+    },
+    "projectcookbook:diced_carrot": {
+      "effect": "minecraft:night_vision"
+    },
+    "projectcookbook:diced_onion": {
+      "effect": "projectcookbook:green_thumb"
+    },
+    "projectcookbook:diced_tomatoes": {
+      "effect": "projectcookbook:photosynthesis"
+    },
+    "projectcookbook:dolphin_meat": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:dried_apple": {
+      "duration": 1.5,
+      "effect": "minecraft:speed"
+    },
+    "projectcookbook:dried_basil": {
+      "duration": 1.25,
+      "effect": "minecraft:regeneration",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_cayenne_pepper": {
+      "duration": 1.25,
+      "effect": "projectcookbook:forceful",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_chili_pepper": {
+      "duration": 1.25,
+      "effect": "projectcookbook:fiery",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_fennel": {
+      "duration": 1.25,
+      "effect": "projectcookbook:fungal",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_fish": {
+      "duration": 1.5,
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:dried_glow_berries": {
+      "duration": 1.5,
+      "effect": "projectcookbook:featherfoot"
+    },
+    "projectcookbook:dried_herbs": {
+      "duration": 1.25,
+      "effect": "minecraft:regeneration",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_marjoram": {
+      "duration": 1.25,
+      "effect": "projectcookbook:lifesteal",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_melon": {
+      "duration": 1.5,
+      "effect": "minecraft:dolphins_grace"
+    },
+    "projectcookbook:dried_oregano": {
+      "duration": 1.25,
+      "effect": "projectcookbook:purifying",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_parsley": {
+      "duration": 1.25,
+      "effect": "projectcookbook:second_wind",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_rosemary": {
+      "duration": 1.25,
+      "effect": "minecraft:health_boost",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_sage": {
+      "duration": 1.25,
+      "effect": "projectcookbook:hearty",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:dried_sweet_berries": {
+      "duration": 1.5,
+      "effect": "projectcookbook:sure_footing"
+    },
+    "projectcookbook:dried_thyme": {
+      "duration": 1.25,
+      "effect": "minecraft:absorption",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:drumstick": {
+      "effect": "minecraft:absorption",
+      "potency": 0.75
+    },
+    "projectcookbook:edible_flowers": {
+      "effect": "projectcookbook:green_thumb"
+    },
+    "projectcookbook:fermented_carrots": {
+      "duration": 1.5,
+      "effect": "minecraft:night_vision"
+    },
+    "projectcookbook:fermented_kelp": {
+      "duration": 1.5,
+      "effect": "minecraft:water_breathing"
+    },
+    "projectcookbook:fiddleheads": {
+      "effect": "projectcookbook:reach"
+    },
+    "projectcookbook:filmjolk": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:fish_sauce": {
+      "duration": 1.5,
+      "effect": "minecraft:regeneration",
+      "potency": 0.5
+    },
+    "projectcookbook:flour_wheat_whole": {
+      "effect": "projectcookbook:quarrying",
+      "potency": 0.5
+    },
+    "projectcookbook:fresh_basil": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.25,
+      "seasoning": true
+    },
+    "projectcookbook:fresh_fennel": {
+      "effect": "projectcookbook:fungal",
+      "potency": 0.25,
+      "seasoning": true
+    },
+    "projectcookbook:fresh_marjoram": {
+      "effect": "projectcookbook:lifesteal",
+      "potency": 0.25,
+      "seasoning": true
+    },
+    "projectcookbook:fresh_oregano": {
+      "effect": "projectcookbook:purifying",
+      "potency": 0.25,
+      "seasoning": true
+    },
+    "projectcookbook:fresh_parsley": {
+      "effect": "projectcookbook:second_wind",
+      "potency": 0.25,
+      "seasoning": true
+    },
+    "projectcookbook:fresh_rosemary": {
+      "effect": "minecraft:health_boost",
+      "potency": 0.25,
+      "seasoning": true
+    },
+    "projectcookbook:fresh_sage": {
+      "effect": "projectcookbook:hearty",
+      "potency": 0.25,
+      "seasoning": true
+    },
+    "projectcookbook:fresh_thyme": {
+      "effect": "minecraft:absorption",
+      "potency": 0.25,
+      "seasoning": true
+    },
+    "projectcookbook:fried_egg": {
+      "effect": "minecraft:absorption"
+    },
+    "projectcookbook:frog_legs": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:garlic": {
+      "effect": "minecraft:hero_of_the_village"
+    },
+    "projectcookbook:glow_squid_mantle": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:glow_squid_tentacles": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:grilled_nopal": {
+      "effect": "projectcookbook:cooling"
+    },
+    "projectcookbook:ground_beef": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:ground_black_pepper": {
+      "effect": "projectcookbook:keen",
+      "seasoning": true
+    },
+    "projectcookbook:ground_herbs": {
+      "duration": 1.25,
+      "effect": "minecraft:regeneration",
+      "seasoning": true
+    },
+    "projectcookbook:guanciale": {
+      "duration": 2.0,
+      "effect": "minecraft:health_boost",
+      "potency": 1.25
+    },
+    "projectcookbook:italian_seasoning": {
+      "ingredients": [
+        "projectcookbook:crushed_basil",
+        "projectcookbook:crushed_oregano",
+        "projectcookbook:crushed_rosemary",
+        "projectcookbook:crushed_thyme",
+        "projectcookbook:crushed_marjoram"
+      ],
+      "seasoning": true
+    },
+    "projectcookbook:jerky": {
+      "duration": 1.5,
+      "effect": "minecraft:strength"
+    },
+    "projectcookbook:kefir": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:kumis": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:kvass": {
+      "duration": 1.5,
+      "effect": "projectcookbook:tool_sense",
+      "potency": 0.75
+    },
+    "projectcookbook:labneh": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:lamb_rack": {
+      "effect": "projectcookbook:steadfast",
+      "potency": 0.75
+    },
+    "projectcookbook:lamb_shoulder": {
+      "effect": "projectcookbook:steadfast",
+      "potency": 0.75
+    },
+    "projectcookbook:lassi": {
+      "milk": true,
+      "potency": 0.75
+    },
+    "projectcookbook:leg_of_lamb": {
+      "effect": "projectcookbook:steadfast",
+      "potency": 0.75
+    },
+    "projectcookbook:leg_of_mutton": {
+      "effect": "projectcookbook:steadfast",
+      "potency": 0.75
+    },
+    "projectcookbook:lily_pad_stem": {
+      "effect": "minecraft:breath_of_the_nautilus"
+    },
+    "projectcookbook:malt": {
+      "effect": "projectcookbook:lumbering",
+      "potency": 0.75
+    },
+    "projectcookbook:minced_garlic": {
+      "effect": "minecraft:hero_of_the_village"
+    },
+    "projectcookbook:mozzarella": {
+      "milk": true,
+      "potency": 1.25
+    },
+    "projectcookbook:mutton_chop": {
+      "effect": "projectcookbook:steadfast",
+      "potency": 0.75
+    },
+    "projectcookbook:nautilus_meat": {
+      "effect": "minecraft:absorption",
+      "potency": 0.75
+    },
+    "projectcookbook:nopal": {
+      "effect": "projectcookbook:cooling",
+      "potency": 0.75
+    },
+    "projectcookbook:onion": {
+      "effect": "projectcookbook:green_thumb"
+    },
+    "projectcookbook:pancetta": {
+      "duration": 2.0,
+      "effect": "minecraft:health_boost",
+      "potency": 1.25
+    },
+    "projectcookbook:peppercorns": {
+      "duration": 1.25,
+      "effect": "projectcookbook:keen",
+      "potency": 0.5,
+      "seasoning": true
+    },
+    "projectcookbook:pickled_beetroot": {
+      "duration": 1.5,
+      "effect": "minecraft:luck"
+    },
+    "projectcookbook:pickled_carrots": {
+      "duration": 1.5,
+      "effect": "minecraft:night_vision"
+    },
+    "projectcookbook:pickled_egg": {
+      "duration": 1.5,
+      "effect": "minecraft:absorption"
+    },
+    "projectcookbook:pickled_melon_rind": {
+      "duration": 1.5,
+      "effect": "minecraft:dolphins_grace"
+    },
+    "projectcookbook:pickled_mushrooms": {
+      "duration": 1.5,
+      "effect": "projectcookbook:gathering"
+    },
+    "projectcookbook:pickled_sea_pickles": {
+      "duration": 1.5,
+      "effect": "minecraft:conduit_power"
+    },
+    "projectcookbook:pine_nuts": {
+      "effect": "minecraft:absorption",
+      "potency": 0.5
+    },
+    "projectcookbook:plate_trencher": {
+      "effect": "projectcookbook:quarrying"
+    },
+    "projectcookbook:pork_belly": {
+      "effect": "minecraft:health_boost",
+      "potency": 0.75
+    },
+    "projectcookbook:pork_cheek": {
+      "effect": "minecraft:health_boost",
+      "potency": 0.75
+    },
+    "projectcookbook:pork_loin": {
+      "effect": "minecraft:health_boost",
+      "potency": 0.75
+    },
+    "projectcookbook:pufferfish_belly": {
+      "effect": "projectcookbook:thorns",
+      "potency": 0.75
+    },
+    "projectcookbook:pufferfish_caviar": {
+      "poisonous": true
+    },
+    "projectcookbook:pufferfish_fillet": {
+      "effect": "projectcookbook:thorns",
+      "potency": 0.75
+    },
+    "projectcookbook:pufferfish_head": {
+      "poisonous": true
+    },
+    "projectcookbook:pufferfish_tail": {
+      "effect": "projectcookbook:thorns",
+      "potency": 0.75
+    },
+    "projectcookbook:quark": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:rakfisk": {
+      "duration": 1.5,
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:raw_bacon": {
+      "effect": "minecraft:health_boost",
+      "potency": 0.75
+    },
+    "projectcookbook:raw_ham": {
+      "effect": "minecraft:health_boost",
+      "potency": 0.75
+    },
+    "projectcookbook:red_grapes": {
+      "effect": "minecraft:jump_boost"
+    },
+    "projectcookbook:red_mushroom_cap": {
+      "effect": "projectcookbook:reach",
+      "potency": 0.75
+    },
+    "projectcookbook:ribeye": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:rice": {
+      "effect": "projectcookbook:digging"
+    },
+    "projectcookbook:ricotta": {
+      "milk": true
+    },
+    "projectcookbook:roast_lamb_shoulder": {
+      "effect": "projectcookbook:steadfast"
+    },
+    "projectcookbook:roast_leg_of_lamb": {
+      "effect": "projectcookbook:steadfast",
+      "potency": 1.25
+    },
+    "projectcookbook:roast_leg_of_mutton": {
+      "effect": "projectcookbook:steadfast"
+    },
+    "projectcookbook:roasted_acorns": {
+      "effect": "minecraft:absorption",
+      "potency": 0.75
+    },
+    "projectcookbook:roasted_beechnuts": {
+      "effect": "minecraft:absorption",
+      "potency": 0.75
+    },
+    "projectcookbook:roasted_pine_nuts": {
+      "effect": "minecraft:absorption",
+      "potency": 0.75
+    },
+    "projectcookbook:romano_wedge": {
+      "duration": 2.0,
+      "milk": true,
+      "potency": 2.0
+    },
+    "projectcookbook:saffron": {
+      "duration": 1.25,
+      "effect": "projectcookbook:gilded",
+      "potency": 1.5,
+      "seasoning": true
+    },
+    "projectcookbook:salmon_belly": {
+      "effect": "projectcookbook:lifesteal",
+      "potency": 0.75
+    },
+    "projectcookbook:salmon_caviar": {
+      "effect": "projectcookbook:lifesteal",
+      "potency": 1.5
+    },
+    "projectcookbook:salmon_fillet": {
+      "effect": "projectcookbook:lifesteal",
+      "potency": 0.75
+    },
+    "projectcookbook:salmon_head": {
+      "effect": "projectcookbook:lifesteal",
+      "potency": 0.75
+    },
+    "projectcookbook:salmon_tail": {
+      "effect": "projectcookbook:lifesteal",
+      "potency": 0.75
+    },
+    "projectcookbook:salt_pork": {
+      "duration": 1.5,
+      "effect": "minecraft:health_boost"
+    },
+    "projectcookbook:sea_greens": {
+      "effect": "minecraft:conduit_power"
+    },
+    "projectcookbook:shark_fin": {
+      "duration": 1.25,
+      "effect": "projectcookbook:lifesteal"
+    },
+    "projectcookbook:shark_meat": {
+      "effect": "projectcookbook:lifesteal",
+      "potency": 0.75
+    },
+    "projectcookbook:sirloin": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:skyr": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:sliced_onion": {
+      "effect": "projectcookbook:green_thumb"
+    },
+    "projectcookbook:sour_cream": {
+      "duration": 1.25,
+      "milk": true
+    },
+    "projectcookbook:squid_mantle": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:squid_tentacles": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:sugar_cane_root": {
+      "effect": "minecraft:luck"
+    },
+    "projectcookbook:surstromming": {
+      "duration": 1.5,
+      "effect": "minecraft:regeneration"
+    },
+    "projectcookbook:t_bone": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:tarhana": {
+      "duration": 1.5,
+      "effect": "projectcookbook:quarrying",
+      "potency": 0.75
+    },
+    "projectcookbook:tomato": {
+      "effect": "projectcookbook:photosynthesis"
+    },
+    "projectcookbook:tomato_slices": {
+      "effect": "projectcookbook:photosynthesis"
+    },
+    "projectcookbook:tropical_fish_belly": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:tropical_fish_caviar": {
+      "effect": "minecraft:regeneration",
+      "potency": 1.5
+    },
+    "projectcookbook:tropical_fish_fillet": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:tropical_fish_head": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:tropical_fish_tail": {
+      "effect": "minecraft:regeneration",
+      "potency": 0.75
+    },
+    "projectcookbook:turtle_meat": {
+      "effect": "minecraft:health_boost",
+      "potency": 0.75
+    },
+    "projectcookbook:veal_chop": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:veal_cutlet": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:veal_shank": {
+      "effect": "minecraft:strength",
+      "potency": 0.75
+    },
+    "projectcookbook:warped_cap": {
+      "effect": "minecraft:invisibility",
+      "potency": 0.75
+    },
+    "projectcookbook:white_grapes": {
+      "effect": "minecraft:slow_falling"
+    },
+    "projectcookbook:wild_greens": {
+      "effect": "projectcookbook:photosynthesis"
+    },
+    "projectcookbook:yogurt": {
+      "duration": 1.25,
+      "milk": true
+    }
+  }
+}

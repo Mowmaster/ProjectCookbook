@@ -126,6 +126,8 @@ public final class PlateEating {
                 effect.apply(level, food, player);
             }
         }
+        // What went into it (Food/FoodEffects)
+        com.mowmaster.projectcookbook.Food.FoodEffects.eat(player, food);
         NutritionEvents.recordMeal(player, food, total.nutrition());
         Freshness.applyEatingBonus(player, food, level, total.saturation());
 
@@ -143,6 +145,8 @@ public final class PlateEating {
             presentation += garnish != null ? garnish.presentation() : 1;
         }
         presentation += varietyBonus(meal);
+        // A garnish with an effect of its own adds it (Food/FoodEffects)
+        meal.garnish().ifPresent(garnish -> com.mowmaster.projectcookbook.Food.FoodEffects.eat(player, garnish.create()));
         Presentation.applyComfort(player, presentation);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, level.getRandom().nextFloat() * 0.1F + 0.9F);
     }

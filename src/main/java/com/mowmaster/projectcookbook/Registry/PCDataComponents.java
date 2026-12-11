@@ -85,6 +85,13 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.Map<Identifier, Float>>> DISH_STRENGTH = COMPONENTS.registerComponentType("dish_strength",
             builder -> builder.persistent(com.mowmaster.projectcookbook.Cookbook.DishStrength.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Cookbook.DishStrength.CODEC)));
 
+    /**
+     * The herbs and spices in the whole batch a pot dish came from, in units (Food/FoodEffects): every serving gets their
+     * full effect, however many servings the batch made.
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.Map<Identifier, Integer>>> DISH_SEASONINGS = COMPONENTS.registerComponentType("dish_seasonings",
+            builder -> builder.persistent(com.mowmaster.projectcookbook.Food.FoodEffects.SEASONINGS_CODEC).networkSynchronized(ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Food.FoodEffects.SEASONINGS_CODEC)));
+
     /** A Romano cheese wheel: pressed double-salted (Dairy/CheeseWheelItem.isRomano). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> ROMANO = COMPONENTS.registerComponentType("romano",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));

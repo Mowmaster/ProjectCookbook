@@ -174,9 +174,14 @@ public class PCTooltipEvents {
         Map<Identifier, Float> strength = stack.get(PCDataComponents.DISH_STRENGTH.get());
         if (strength != null && !strength.isEmpty()) {
             float overall = com.mowmaster.projectcookbook.Cookbook.DishStrength.overall(strength);
-            lines.add(Component.translatable(PREFIX + (overall >= 1.0F ? "dish_hearty" : "dish_watery"), Math.round(overall * 100))
+            if (!com.mowmaster.projectcookbook.Cookbook.DishStrength.isAsAsked(overall)) lines.add(Component.translatable(PREFIX + (overall >= 1.0F ? "dish_hearty" : "dish_watery"), Math.round(overall * 100))
                     .withStyle(overall >= 1.0F ? ChatFormatting.GREEN : ChatFormatting.BLUE));
         }
+
+        // What eating it does (Food/FoodEffects)
+        Level eatingWorld = event.getEntity() != null ? event.getEntity().level() : null;
+        Component foodEffects = com.mowmaster.projectcookbook.Food.FoodEffects.describe(stack, eatingWorld);
+        if (foodEffects != null) lines.add(foodEffects);
 
         // Cooked in too much oil
         if (stack.has(PCDataComponents.GREASY.get())) lines.add(Component.translatable(PREFIX + "greasy").withStyle(ChatFormatting.GOLD));

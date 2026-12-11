@@ -24,6 +24,8 @@ import net.minecraft.world.entity.LivingEntity;
  *     spice its own effect (projectcookbook:brew_spices).</li>
  * </ul>
  * Strong drinks (12% or more) make you dizzy for a moment; a drink that has turned makes you queasy and does little good.
+ * Fruit and grain drinks (not mead) build on effects you already have from food: their level and time are added on, and
+ * an effect you don't have yet comes twice as strong and twice as long (Food/FoodEffects.enhance).
  */
 public final class DrinkEffects {
     private DrinkEffects() {}
@@ -37,7 +39,12 @@ public final class DrinkEffects {
      * Glasses are sipped: no dizziness from strong drinks (nausea false).
      */
     public static void apply(LivingEntity entity, Drink drink, long day, float share, boolean nausea) {
-        for (MobEffectInstance effect : effects(drink, day, share, nausea)) entity.addEffect(effect);
+        // Fruit and grain drinks build on the matching effects food gave (Food/FoodEffects.enhance); mead doesn't
+        boolean enhances = drink.kind().enhancesFood();
+        for (MobEffectInstance effect : effects(drink, day, share, nausea)) {
+            if (enhances && effect.getEffect().value().isBeneficial()) com.mowmaster.projectcookbook.Food.FoodEffects.enhance(entity, effect);
+            else entity.addEffect(effect);
+        }
     }
 
     /** What drinking this share of a bottle of it does (see apply). */
