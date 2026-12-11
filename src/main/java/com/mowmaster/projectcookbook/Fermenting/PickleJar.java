@@ -87,7 +87,7 @@ public final class PickleJar {
         return null;
     }
 
-    /** Empty-handed: takes the next pickle out once they're done. Returns null to let the jar handle it otherwise. */
+    /** Left-click (FermentingJarBlock.take): takes the next pickle out once they're done. Returns null to let the jar handle it otherwise. */
     public static @Nullable InteractionResult useEmpty(FermentingJarBlockEntity jar, Level level, BlockPos pos, Player player) {
         PickleBatch batch = jar.pickles();
         if (player.isShiftKeyDown() || jar.stage() != FermentingJarBlockEntity.Stage.PICKLE || batch == null || batch.items().isEmpty()) return null;

@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  * A bottle set down in the world (any of ours, full or empty): like a cushion it stands exactly where it was put, on
  * whatever it's on (a slab, a trapdoor, the bottom of a shelf block...), so several fit on one block and they can go
  * inside other blocks: display shelves. Full bottles go down with sneak and right-click; empty ones with a right-click.
- * Right-click it empty-handed to pick it up; hit it to knock it off. It falls if what it stands on goes.
+ * Left-click it to pick it up. It falls if what it stands on goes.
  */
 public class BottleEntity extends BlockAttachedEntity {
     private static final EntityDataAccessor<ItemStack> DATA_BOTTLE = SynchedEntityData.defineId(BottleEntity.class, EntityDataSerializers.ITEM_STACK);
@@ -112,16 +112,17 @@ public class BottleEntity extends BlockAttachedEntity {
         return getBottle().copy();
     }
 
-    /** Empty-handed: picks it up. */
+    /** Left-click: picks it up, into the inventory (right-click puts in, left-click takes out). */
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
-        if (hand != InteractionHand.MAIN_HAND || !player.getItemInHand(hand).isEmpty()) return InteractionResult.PASS;
-        if (!level().isClientSide()) {
-            player.setItemInHand(hand, getBottle().copy());
-            level().playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.2F);
+    public boolean skipAttackInteraction(Entity attacker) {
+        if (!(attacker instanceof Player player)) return super.skipAttackInteraction(attacker);
+        if (!level().mayInteract(player, blockPosition())) return true;
+        if (level() instanceof ServerLevel server) {
+            if (!player.getInventory().add(getBottle().copy())) spawnAtLocation(server, getBottle().copy());
+            server.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.2F);
             discard();
         }
-        return InteractionResult.SUCCESS;
+        return true;
     }
 
     // ---- Saving ----

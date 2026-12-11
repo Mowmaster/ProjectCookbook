@@ -33,12 +33,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A fermenting jar (FermentingJarBlockEntity has the brew). Right-click with: a water bucket; honey (or another brew
- * sugar), or a bucket of wort for beer; wheat in plain water to malt it (taken out empty-handed once sprouted); yeast (a yeast log or a fermented spider eye) to start it fermenting; fruit after primary fermentation; a
+ * sugar), or a bucket of wort for beer; wheat in plain water to malt it (taken out with a left-click once sprouted); yeast (a yeast log or a fermented spider eye) to start it fermenting; fruit after primary fermentation; a
  * filter cloth to finish it (and again to refine an aged wine); glass bottles or a bucket to draw it off; a bottle or
  * bucket of a finished drink to pour it in; a clay ball to seal a clay jar over a wine (empty-handed opens it). Sneak empty-handed to pour it all away. A hydrometer reads
  * it. Its liquid is drawn in the brew's colour (MowLib tinting, tintindex 0) at its fill level (LEVEL).
  */
-public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlock {
+public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlock, com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 8);
     private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 14.0, 13.0);
 
@@ -240,36 +240,14 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
-    /** Empty-handed: opens a sealed clay jar, or takes sprouted malt out. Sneak empty-handed: pours the brew away. */
+    /** Empty-handed: opens a sealed clay jar. Sneak empty-handed: pours the brew away. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        // Brined fish out, once it's done
-        if (level.getBlockEntity(pos) instanceof FermentingJarBlockEntity fishJar) {
-            InteractionResult fish = com.mowmaster.projectcookbook.Fermenting.FishJar.useEmpty(fishJar, level, pos, player);
-            if (fish != null) return fish;
-            InteractionResult grain = com.mowmaster.projectcookbook.Fermenting.GrainJar.useEmpty(fishJar, level, pos, player);
-            if (grain != null) return grain;
-            InteractionResult pickles = com.mowmaster.projectcookbook.Fermenting.PickleJar.useEmpty(fishJar, level, pos, player);
-            if (pickles != null) return pickles;
-        }
         if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof FermentingJarBlockEntity sealed && sealed.stage() == FermentingJarBlockEntity.Stage.SEALED) {
             if (!level.isClientSide()) {
                 sealed.unseal();
                 say(player, "unsealed");
                 level.playSound(null, pos, SoundEvents.DECORATED_POT_BREAK, SoundSource.BLOCKS, 0.6F, 1.2F);
-            }
-            return InteractionResult.SUCCESS;
-        }
-        if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof FermentingJarBlockEntity malting && malting.stage() == FermentingJarBlockEntity.Stage.MALTING) {
-            if (!level.isClientSide()) {
-                ItemStack malt = malting.takeMalt();
-                if (malt.isEmpty()) {
-                    say(player, "malt_not_ready");
-                    return InteractionResult.FAIL;
-                }
-                if (!player.getInventory().add(malt)) Block.popResource(level, pos, malt);
-                Skills.award(player, Skill.BREWING, 1);
-                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1.2F);
             }
             return InteractionResult.SUCCESS;
         }
@@ -281,6 +259,33 @@ public class FermentingJarBlock extends BaseEntityBlock implements IColorableBlo
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 0.8F);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    // Left-click takes out what's done: brined fish, tarhana, pickles, malt (or says it isn't ready yet)
+    @Override
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof FermentingJarBlockEntity jar)) return false;
+        FermentingJarBlockEntity.Stage stage = jar.stage();
+        return stage == FermentingJarBlockEntity.Stage.FISH || stage == FermentingJarBlockEntity.Stage.GRAIN
+                || stage == FermentingJarBlockEntity.Stage.PICKLE || stage == FermentingJarBlockEntity.Stage.MALTING;
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof FermentingJarBlockEntity jar)) return;
+        if (com.mowmaster.projectcookbook.Fermenting.FishJar.useEmpty(jar, level, pos, player) != null) return;
+        if (com.mowmaster.projectcookbook.Fermenting.GrainJar.useEmpty(jar, level, pos, player) != null) return;
+        if (com.mowmaster.projectcookbook.Fermenting.PickleJar.useEmpty(jar, level, pos, player) != null) return;
+        if (jar.stage() == FermentingJarBlockEntity.Stage.MALTING) {
+            ItemStack malt = jar.takeMalt();
+            if (malt.isEmpty()) {
+                say(player, "malt_not_ready");
+                return;
+            }
+            if (!player.getInventory().add(malt)) Block.popResource(level, pos, malt);
+            Skills.award(player, Skill.BREWING, 1);
+            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1.2F);
+        }
     }
 
     /** Bubbles while it ferments. */

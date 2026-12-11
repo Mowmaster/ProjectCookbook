@@ -44,14 +44,26 @@ public class PantryEvents {
             return;
         }
         PantryContainer container = null;
+        ItemStack held = player.getMainHandItem();
         if (blockEntity instanceof PantryStorageBlockEntity storage) container = storage;
         else if (blockEntity instanceof SpiceRackBlockEntity rack) {
             HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
             Vec3 at = hit instanceof BlockHitResult blockHit && blockHit.getBlockPos().equals(pos) ? hit.getLocation() : Vec3.atCenterOf(pos);
-            container = rack.container(SpiceRackBlock.slotAt(level.getBlockState(pos), pos, at));
+            int slot = SpiceRackBlock.slotAt(level.getBlockState(pos), pos, at);
+            container = rack.container(slot);
+            // An empty jar empty-handed: take the jar itself down (a jar with spice in it gives the spice first)
+            ItemStack jar = rack.jar(slot);
+            if (held.isEmpty() && !jar.isEmpty() && (container == null || container.contents().isEmpty())) {
+                event.setCanceled(true);
+                if (!level.isClientSide() && com.mowmaster.mowlib.util.LeftClickCooldown.ready(player, level)) {
+                    rack.setJar(slot, ItemStack.EMPTY);
+                    if (!player.getInventory().add(jar.copy())) net.minecraft.world.level.block.Block.popResource(level, pos, jar.copy());
+                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.4F, 1.2F);
+                }
+                return;
+            }
         }
         if (container == null) return;
-        ItemStack held = player.getMainHandItem();
         if (PantryClicks.hit(container, player, held, level, Vec3.atCenterOf(pos))) event.setCanceled(true);
     }
 }

@@ -20,8 +20,8 @@ import net.minecraft.world.level.block.Block;
 /**
  * Right-clicks on a burner, shared by stoves and oven/warmers. With a pan or pot: set it down (hot cookware brings its
  * food back). With food: fry it, or add it to the pot. Water and other liquids pour into the pot (a bucket or bottle
- * scoops water back out); a bowl serves stew. Empty-handed takes food out of the pan, or a pot dish that needs no
- * bowl, or the pot's last ingredient. Sneak empty-handed to pick the pan or pot up, food and all.
+ * scoops water back out); a bowl serves stew. Left-click takes food out of the pan, or a pot dish that needs no
+ * bowl, or the pot's last ingredient. Sneak and left-click to pick the pan or pot up, food and all.
  */
 public final class CooktopInteractions {
     private CooktopInteractions() {}
@@ -211,57 +211,69 @@ public final class CooktopInteractions {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
+    /** Right-click empty-handed: a finished pot that needs a container says so (taking out is a left-click: take). */
     public static InteractionResult useEmpty(CooktopHolder holder, Level level, BlockPos pos, Player player) {
         Cooktop cooktop = holder.cooktop();
         if (!holder.cooktopUsable() || !cooktop.hasCookware()) return InteractionResult.PASS;
+        if (cooktop.type() != CookwareType.PAN && cooktop.isPotReady() && !cooktop.potContainer().isEmpty() && cooktop.potDoneness() != Doneness.BURNT) {
+            if (!level.isClientSide()) message(player, "need_container", cooktop.potContainer().getHoverName());
+            return InteractionResult.FAIL;
+        }
+        return InteractionResult.PASS;
+    }
 
-        // Sneak: pick the pan or pot up, with whatever's in it
+    /** Whether a left-click takes something off this burner: the pan or pot (sneaking), or food from it. */
+    public static boolean canTake(CooktopHolder holder, Player player) {
+        Cooktop cooktop = holder.cooktop();
+        if (!holder.cooktopUsable() || !cooktop.hasCookware()) return false;
+        if (player.isSecondaryUseActive()) return true;
+        if (cooktop.type() == CookwareType.PAN) return !cooktop.pan().isEmpty();
+        return cooktop.isPotReady() || !cooktop.potIngredients().isEmpty();
+    }
+
+    /**
+     * Left-click (server): sneaking picks the pan or pot up, with whatever's in it; otherwise food comes out of the pan, a
+     * finished dish that needs no container (or burnt mess) out of the pot, or before it's done the last ingredient.
+     */
+    public static void take(CooktopHolder holder, Level level, BlockPos pos, Player player) {
+        Cooktop cooktop = holder.cooktop();
+        if (!holder.cooktopUsable() || !cooktop.hasCookware()) return;
+
         if (player.isSecondaryUseActive()) {
-            if (!level.isClientSide()) {
-                give(player, cooktop.takeCookware(level), level, pos);
-                holder.changed();
-                level.playSound(null, pos, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.6F, 1.2F);
-            }
-            return InteractionResult.SUCCESS;
+            give(player, cooktop.takeCookware(level), level, pos);
+            holder.changed();
+            level.playSound(null, pos, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.6F, 1.2F);
+            return;
         }
 
         if (cooktop.type() == CookwareType.PAN) {
-            if (cooktop.pan().isEmpty()) return InteractionResult.PASS;
-            if (!level.isClientSide()) {
-                ItemStack taken = cooktop.takeFromPan(level);
-                holder.changed();
-                if (taken.isEmpty() && cooktop.wasStuck()) {
-                    // Stuck to the pan: it comes loose, but not out
-                    message(player, "stuck");
-                    level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.6F, 1.0F);
-                } else {
-                    give(player, cooked(cooktop, taken, player), level, pos);
-                    level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
-                }
+            if (cooktop.pan().isEmpty()) return;
+            ItemStack taken = cooktop.takeFromPan(level);
+            holder.changed();
+            if (taken.isEmpty() && cooktop.wasStuck()) {
+                // Stuck to the pan: it comes loose, but not out
+                message(player, "stuck");
+                level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.6F, 1.0F);
+            } else {
+                give(player, cooked(cooktop, taken, player), level, pos);
+                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
             }
-            return InteractionResult.SUCCESS;
+            return;
         }
 
-        // Pot: a dish without a container, or burnt mess, is taken by hand; before it's done, the last ingredient comes back out
         if (cooktop.isPotReady()) {
             if (!cooktop.potContainer().isEmpty() && cooktop.potDoneness() != Doneness.BURNT) {
-                if (!level.isClientSide()) message(player, "need_container", cooktop.potContainer().getHoverName());
-                return InteractionResult.FAIL;
+                message(player, "need_container", cooktop.potContainer().getHoverName());
+                return;
             }
-            if (!level.isClientSide()) {
-                give(player, cooked(cooktop, cooktop.servePot(level), player), level, pos);
-                holder.changed();
-            }
-            return InteractionResult.SUCCESS;
+            give(player, cooked(cooktop, cooktop.servePot(level), player), level, pos);
+            holder.changed();
+            return;
         }
         if (!cooktop.potIngredients().isEmpty()) {
-            if (!level.isClientSide()) {
-                give(player, cooktop.takeLastIngredient(), level, pos);
-                holder.changed();
-            }
-            return InteractionResult.SUCCESS;
+            give(player, cooktop.takeLastIngredient(), level, pos);
+            holder.changed();
         }
-        return InteractionResult.PASS;
     }
 
     /** Food off a burner: no better than the cook's Cooking skill allows, and experience for how well it was done. */

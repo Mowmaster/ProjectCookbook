@@ -140,6 +140,21 @@ public class CheeseWheelEntity extends BlockAttachedEntity {
         return getWheel().copy();
     }
 
+    /** Left-click: picks it up, into the inventory (right-click puts in, left-click takes out). */
+    @Override
+    public boolean skipAttackInteraction(Entity attacker) {
+        if (!(attacker instanceof Player player)) return super.skipAttackInteraction(attacker);
+        if (!level().mayInteract(player, blockPosition())) return true;
+        if (level() instanceof ServerLevel server) {
+            ItemStack wheel = getWheel().copy();
+            CheeseWheelItem.refresh(wheel, Ageing.today(server));
+            if (!player.getInventory().add(wheel)) spawnAtLocation(server, wheel);
+            server.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.0F);
+            discard();
+        }
+        return true;
+    }
+
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
@@ -157,15 +172,6 @@ public class CheeseWheelEntity extends BlockAttachedEntity {
                 setWheel(wheel);
                 level.playSound(null, getX(), getY(), getZ(), SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, 0.5F, 1.3F);
                 player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("cheese." + com.mowmaster.projectcookbook.PCReferences.MODID + ".turned"));
-            }
-            return InteractionResult.SUCCESS;
-        }
-        if (held.isEmpty()) {
-            if (server) {
-                CheeseWheelItem.refresh(wheel, today);
-                player.setItemInHand(hand, wheel);
-                level.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.0F);
-                discard();
             }
             return InteractionResult.SUCCESS;
         }

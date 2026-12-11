@@ -28,10 +28,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A smoker box (SmokerBoxBlockEntity): sits on a smoker firebox's grate. Right-click with wood chips to put one in
- * (sneak: as many as fit), empty-handed to take the last one back out. While the fire burns it smoulders them,
+ * (sneak: as many as fit), left-click to take the last one back out. While the fire burns it smoulders them,
  * flavouring the smokehouse's smoke; without one the firebox gives plain smoke.
  */
-public class SmokerBoxBlock extends BaseEntityBlock {
+public class SmokerBoxBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 5.0, 13.0);
 
     public SmokerBoxBlock(Properties properties) {
@@ -83,14 +83,17 @@ public class SmokerBoxBlock extends BaseEntityBlock {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
+    // Left-click takes the last chips back out
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof SmokerBoxBlockEntity box) || box.chipCount() == 0) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            ItemStack chips = box.takeLast();
-            if (!player.getInventory().add(chips)) Block.popResource(level, pos, chips);
-        }
-        return InteractionResult.SUCCESS;
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof SmokerBoxBlockEntity box && box.chipCount() > 0;
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof SmokerBoxBlockEntity box) || box.chipCount() == 0) return;
+        ItemStack chips = box.takeLast();
+        if (!player.getInventory().add(chips)) Block.popResource(level, pos, chips);
     }
 
     /** Smoke curling up while the firebox below burns: thick with chips smouldering, thin without. */

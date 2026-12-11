@@ -29,12 +29,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Ovens and oven/warmers: heated by a stove (OvenWarmerBlockEntity finds it). The doors are on the front:
- * empty-handed, a click opens a shut door, takes food out of an open one, and shuts it once it's empty (sneak to just
- * open or shut it). With the door open, click with food to put it in: something to bake in an oven
- * (projectcookbook:baking), warm food in a warmer. Oven/warmers have a burner on top too.
+ * Ovens and oven/warmers: heated by a stove (OvenWarmerBlockEntity finds it). The doors are on the front: right-click
+ * empty-handed opens or shuts one; with it open, right-click with food to put it in (something to bake in an oven,
+ * projectcookbook:baking; warm food in a warmer) and left-click to take food out. Oven/warmers have a burner on top too
+ * (left-click takes food off it, or the pan or pot sneaking).
  */
-public abstract class OvenWarmerBlock extends BaseEntityBlock {
+public abstract class OvenWarmerBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private final StoveTier tier;
 
     protected OvenWarmerBlock(StoveTier tier, Properties properties) {
@@ -127,31 +127,48 @@ public abstract class OvenWarmerBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof OvenWarmerBlockEntity unit)) return InteractionResult.PASS;
         OvenBox box = frontBox(state, hit, unit);
         if (box != null) {
+            // Open or shut the door
             BooleanProperty door = door(box);
-            boolean open = state.getValue(door);
-            if (level.isClientSide()) return InteractionResult.SUCCESS;
-            if (player.isSecondaryUseActive() || !open) {
-                setDoor(level, pos, state, door, !open);
-                return InteractionResult.SUCCESS;
-            }
-            ItemStack taken = unit.takeOut(box, level);
-            if (taken.isEmpty()) {
-                setDoor(level, pos, state, door, false);
-            } else {
-                // Out of the oven: no better than the baker's skill allows, and experience for how well it was done
-                Doneness doneness = unit.oven().takeLastDoneness();
-                if (doneness != null) {
-                    Skills.award(player, Skill.BAKING, doneness.skillXp());
-                    Skills.cap(taken, player, Skill.BAKING);
-                }
-                CooktopInteractions.give(player, taken, level, pos);
-                unit.changed();
-                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
-            }
+            if (!level.isClientSide()) setDoor(level, pos, state, door, !state.getValue(door));
             return InteractionResult.SUCCESS;
         }
         if (!hasCooktop()) return InteractionResult.PASS;
         return CooktopInteractions.useEmpty(unit, level, pos, player);
+    }
+
+    // Left-click: food out of an open door, or off the burner on top
+    @Override
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof OvenWarmerBlockEntity unit)) return false;
+        OvenBox box = frontBox(state, hit, unit);
+        if (box != null) return state.getValue(door(box)) && hasFood(unit, box);
+        return hasCooktop() && CooktopInteractions.canTake(unit, player);
+    }
+
+    private static boolean hasFood(OvenWarmerBlockEntity unit, OvenBox box) {
+        return box == OvenBox.OVEN ? !unit.oven().slots().isEmpty() : !unit.warmer().stacks().isEmpty();
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof OvenWarmerBlockEntity unit)) return;
+        OvenBox box = frontBox(state, hit, unit);
+        if (box == null) {
+            if (hasCooktop()) CooktopInteractions.take(unit, level, pos, player);
+            return;
+        }
+        if (!state.getValue(door(box))) return;
+        ItemStack taken = unit.takeOut(box, level);
+        if (taken.isEmpty()) return;
+        // Out of the oven: no better than the baker's skill allows, and experience for how well it was done
+        Doneness doneness = unit.oven().takeLastDoneness();
+        if (doneness != null) {
+            Skills.award(player, Skill.BAKING, doneness.skillXp());
+            Skills.cap(taken, player, Skill.BAKING);
+        }
+        CooktopInteractions.give(player, taken, level, pos);
+        unit.changed();
+        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
     }
 
     @Override

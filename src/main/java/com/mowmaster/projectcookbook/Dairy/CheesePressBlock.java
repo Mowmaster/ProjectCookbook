@@ -31,10 +31,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A cheese press (CheesePressBlockEntity). Right-click with curds (one milk at a time, up to eight) and a pinch of salt
- * for a salted wheel; right-click empty-handed to turn the screw until a wheel is pressed from four curds. Sneak
- * empty-handed to take the curds back. Pressing trains Ranching, which caps the wheel.
+ * for a salted wheel; right-click empty-handed to turn the screw until a wheel is pressed from four curds. Left-click
+ * to take the curds back. Pressing trains Ranching, which caps the wheel.
  */
-public class CheesePressBlock extends BaseEntityBlock {
+public class CheesePressBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 16.0, 15.0);
 
     public CheesePressBlock(Properties properties) {
@@ -107,15 +107,22 @@ public class CheesePressBlock extends BaseEntityBlock {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
-    /** Empty-handed: a turn of the screw. Sneaking: takes the curds back. */
+    /** Empty-handed: a turn of the screw. */
+    @Override
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof CheesePressBlockEntity press && press.curds() > 0;
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof CheesePressBlockEntity press) || press.curds() <= 0) return;
+        ItemStack curds = press.takeCurds();
+        if (!player.getInventory().add(curds)) Block.popResource(level, pos.above(), curds);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof CheesePressBlockEntity press)) return InteractionResult.PASS;
-        if (player.isShiftKeyDown()) {
-            if (press.curds() <= 0) return InteractionResult.PASS;
-            if (!level.isClientSide()) Block.popResource(level, pos.above(), press.takeCurds());
-            return InteractionResult.SUCCESS;
-        }
         if (press.curds() < CheesePressBlockEntity.PER_WHEEL) {
             if (!level.isClientSide()) say(player, "needs_curds", CheesePressBlockEntity.PER_WHEEL);
             return InteractionResult.PASS;

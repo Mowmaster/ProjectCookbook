@@ -35,9 +35,9 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A smoking hook (SmokingHookBlockEntity): hangs from a ceiling or a smoking chain and holds a piece of meat to smoke.
- * Right-click with raw meat to hang it, empty-handed to take it down. Smoke spreads through it (SmokeLoggable).
+ * Right-click with raw meat to hang it, left-click to take it down. Smoke spreads through it (SmokeLoggable).
  */
-public class SmokingHookBlock extends BaseEntityBlock implements SmokeLoggable {
+public class SmokingHookBlock extends BaseEntityBlock implements SmokeLoggable, com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = Block.box(5.0, 2.0, 5.0, 11.0, 16.0, 11.0);
 
     public SmokingHookBlock(Properties properties) {
@@ -108,14 +108,18 @@ public class SmokingHookBlock extends BaseEntityBlock implements SmokeLoggable {
         return InteractionResult.SUCCESS;
     }
 
+    // Left-click takes what's hanging off it
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof SmokingHookBlockEntity hook) || hook.item().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            ItemStack taken = hook.item();
-            hook.setItem(ItemStack.EMPTY);
-            if (!player.getInventory().add(taken)) Block.popResource(level, pos, taken);
-        }
-        return InteractionResult.SUCCESS;
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof SmokingHookBlockEntity hook && !hook.item().isEmpty();
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof SmokingHookBlockEntity hook) || hook.item().isEmpty()) return;
+        ItemStack taken = hook.item();
+        hook.setItem(ItemStack.EMPTY);
+        if (!player.getInventory().add(taken)) Block.popResource(level, pos, taken);
+        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
     }
 }

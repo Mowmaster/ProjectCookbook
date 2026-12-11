@@ -25,9 +25,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A serving dish. Right-click with a dish (projectcookbook:dishes) to set it down, then with a plate to serve
- * a portion onto it. Sneak empty-handed to pick the serving dish up with its dish, to set it down elsewhere.
+ * a portion onto it. Sneak and left-click to pick the serving dish up with its dish, to set it down elsewhere.
  */
-public class ServingDishBlock extends BaseEntityBlock {
+public class ServingDishBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 2.5, 15);
 
     public ServingDishBlock(Properties properties) {
@@ -89,17 +89,19 @@ public class ServingDishBlock extends BaseEntityBlock {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
-    /** Sneak empty-handed: pick the serving dish up, dish and all. */
+    // Sneak and left-click: pick the serving dish up, dish and all
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.isSecondaryUseActive() || !(level.getBlockEntity(pos) instanceof ServingDishBlockEntity dish)) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            ItemStack item = new ItemStack(asItem());
-            ServingDishContents contents = dish.toContents();
-            if (contents != null) item.set(PCDataComponents.SERVING_DISH_CONTENTS.get(), contents);
-            level.removeBlock(pos, false);
-            PlateEating.give(player, item, level, pos);
-        }
-        return InteractionResult.SUCCESS;
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return player.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof ServingDishBlockEntity;
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof ServingDishBlockEntity dish)) return;
+        ItemStack item = new ItemStack(asItem());
+        ServingDishContents contents = dish.toContents();
+        if (contents != null) item.set(PCDataComponents.SERVING_DISH_CONTENTS.get(), contents);
+        level.removeBlock(pos, false);
+        PlateEating.give(player, item, level, pos);
     }
 }

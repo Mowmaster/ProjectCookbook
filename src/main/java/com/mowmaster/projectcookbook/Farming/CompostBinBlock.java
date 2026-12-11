@@ -25,9 +25,9 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The compost bin (CompostBinBlockEntity). Right-click with something compostable to add a layer; with a shovel to
- * take a layer of finished compost out; empty-handed to take all of it.
+ * take a layer of finished compost out; left-click to take all of it.
  */
-public class CompostBinBlock extends BaseEntityBlock {
+public class CompostBinBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     public CompostBinBlock(Properties properties) {
         super(properties);
     }
@@ -69,14 +69,17 @@ public class CompostBinBlock extends BaseEntityBlock {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
+    // Left-click takes the finished compost out
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof CompostBinBlockEntity bin) || bin.phase() != CompostBinBlockEntity.Phase.DONE) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            for (ItemStack compost : bin.takeCompost(true)) give(player, compost, level, pos);
-            level.playSound(null, pos, SoundEvents.COMPOSTER_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-        }
-        return InteractionResult.SUCCESS;
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof CompostBinBlockEntity bin && bin.phase() == CompostBinBlockEntity.Phase.DONE;
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof CompostBinBlockEntity bin) || bin.phase() != CompostBinBlockEntity.Phase.DONE) return;
+        for (ItemStack compost : bin.takeCompost(true)) give(player, compost, level, pos);
+        level.playSound(null, pos, SoundEvents.COMPOSTER_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     /** Finished compost sparkles, like a well seasoned pan. */

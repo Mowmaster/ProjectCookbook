@@ -21,9 +21,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A wood chopping block: right-click with logs to stack them on it (up to a stack, one kind at a time); left-click with
- * a Cookbook axe to split one log into 8 staves of its wood (WoodworkingEvents). Empty-handed takes the logs back.
+ * a Cookbook axe to split one log into 8 staves of its wood (WoodworkingEvents). Left-click takes the logs back (one; sneak: all).
  */
-public class ChoppingBlockBlock extends BaseEntityBlock {
+public class ChoppingBlockBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 10.0, 15.0);
 
     public ChoppingBlockBlock(Properties properties) {
@@ -52,10 +52,15 @@ public class ChoppingBlockBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
+    // Left-click takes the logs back off (one, or all sneaking); with an axe it splits them instead (WoodworkingEvents)
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof ChoppingBlockBlockEntity block) || block.logs().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide()) CooktopInteractions.give(player, block.takeAll(), level, pos);
-        return InteractionResult.SUCCESS;
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof ChoppingBlockBlockEntity block && !block.logs().isEmpty();
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof ChoppingBlockBlockEntity block) || block.logs().isEmpty()) return;
+        CooktopInteractions.give(player, player.isShiftKeyDown() ? block.takeAll() : block.takeOne(), level, pos);
     }
 }

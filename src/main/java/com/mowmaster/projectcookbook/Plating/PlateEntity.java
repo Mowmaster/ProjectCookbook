@@ -37,7 +37,8 @@ import org.jspecify.annotations.Nullable;
  * it rests on goes, or when hit.
  *
  * Right-click with food to add it to the meal (up to 4), with a garnish to garnish it, empty-handed for an instant
- * bite, or with silverware in either hand to eat with the eating animation. Sneak empty-handed to pick it up.
+ * bite, or with silverware in either hand to eat with the eating animation. Left-click takes the garnish or the last food back (before eating starts),
+ * or picks the plate up (sneaking, or with nothing to take).
  * The plate item itself (tier, meal, messy) is kept as one synced ItemStack.
  */
 public class PlateEntity extends BlockAttachedEntity {
@@ -121,7 +122,43 @@ public class PlateEntity extends BlockAttachedEntity {
         return true;
     }
 
-    /** Hits don't break a plate; sneak and right-click empty-handed to pick it up. */
+    /**
+     * Left-click takes out (right-click puts in): the garnish first, then the last food added, while no one has started
+     * eating (portions from a serving dish stay). With nothing to take, or sneaking, it picks the plate up, meal and all.
+     */
+    @Override
+    public boolean skipAttackInteraction(Entity attacker) {
+        if (!(attacker instanceof Player player)) return super.skipAttackInteraction(attacker);
+        if (!level().mayInteract(player, blockPosition())) return true;
+        if (level() instanceof ServerLevel server && com.mowmaster.mowlib.util.LeftClickCooldown.ready(player, server)) takeFrom(server, player);
+        return true;
+    }
+
+    private void takeFrom(ServerLevel level, Player player) {
+        PlateContents contents = contents();
+        if (!player.isSecondaryUseActive() && contents != null) {
+            if (contents.garnish().isPresent()) {
+                setContents(new PlateContents(contents.servings(), java.util.Optional.empty()));
+                PlateEating.give(player, contents.garnish().get().create(), level, blockPosition());
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.5F, 1.5F);
+                return;
+            }
+            java.util.List<Serving> servings = contents.servings();
+            Serving last = servings.isEmpty() ? null : servings.get(servings.size() - 1);
+            if (last != null && !contents.isStarted() && !last.portion()) {
+                java.util.List<Serving> left = servings.subList(0, servings.size() - 1);
+                setContents(left.isEmpty() ? null : new PlateContents(left, contents.garnish()));
+                PlateEating.give(player, last.foodStack(), level, blockPosition());
+                level.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.7F, 1.2F);
+                return;
+            }
+        }
+        // Pick the plate up, meal (or mess) and all
+        PlateEating.give(player, getPlate().copy(), level, blockPosition());
+        discard();
+    }
+
+    /** Hits don't break a plate (left-click takes from it or picks it up: skipAttackInteraction). */
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         return false;
@@ -182,15 +219,6 @@ public class PlateEntity extends BlockAttachedEntity {
         ItemStack stack = player.getItemInHand(hand);
         Level level = level();
         PlateContents contents = contents();
-
-        // Sneak empty-handed: pick the plate up, meal (or mess) and all
-        if (player.isSecondaryUseActive() && stack.isEmpty() && hand == InteractionHand.MAIN_HAND) {
-            if (!level.isClientSide()) {
-                PlateEating.give(player, getPlate().copy(), level, blockPosition());
-                discard();
-            }
-            return InteractionResult.SUCCESS;
-        }
 
         // Silverware: eat with the eating animation
         if (stack.getItem() instanceof SilverwareItem) {

@@ -28,9 +28,9 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A curing rack. Right-click with salt to salt it (4 charges per salt), then with raw meat or fish to hang it
- * (one charge each). Empty-handed takes a cured piece, or the last raw one back.
+ * (one charge each). Left-click takes a cured piece, or the last raw one back.
  */
-public class CuringRackBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Smoking.SmokeLoggable {
+public class CuringRackBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Smoking.SmokeLoggable, com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 16, 15);
 
     public CuringRackBlock(Properties properties) {
@@ -105,13 +105,18 @@ public class CuringRackBlock extends BaseEntityBlock implements com.mowmaster.pr
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
+    // Left-click takes the last thing hung on it back down
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof CuringRackBlockEntity rack) || (rack.slots().isEmpty() && rack.smoking().isEmpty())) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            ItemStack taken = rack.take();
-            if (!player.getInventory().add(taken)) Block.popResource(level, pos, taken);
-        }
-        return InteractionResult.SUCCESS;
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof CuringRackBlockEntity rack && !(rack.slots().isEmpty() && rack.smoking().isEmpty());
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof CuringRackBlockEntity rack)) return;
+        ItemStack taken = rack.take();
+        if (taken.isEmpty()) return;
+        if (!player.getInventory().add(taken)) Block.popResource(level, pos, taken);
+        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
     }
 }

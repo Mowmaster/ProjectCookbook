@@ -37,7 +37,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * A spice rack (SpiceRackBlockEntity): hangs against the side of a block (facing away from it) and holds spice jars
  * where they're put (RackLayout: small jars on the small rack, large on the large). Right-click a spot with a jar to
- * put it there; sneak and right-click a jar empty-handed to take it down. A jar on it works as one set down
+ * put it there; left-click an empty jar to take it down (PantryEvents). A jar on it works as one set down
  * (PantryClicks: right-click puts in, left-click takes out). Right-clicked with any other block, it takes that block's
  * colour (MowLib tint).
  */
@@ -160,20 +160,5 @@ public class SpiceRackBlock extends BaseEntityBlock implements IColorableBlock {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
-    }
-
-    /** Sneak and right-click a jar empty-handed: takes it down. */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof SpiceRackBlockEntity rack)) return InteractionResult.PASS;
-        int slot = slotAt(state, pos, hit.getLocation());
-        ItemStack jar = rack.jar(slot);
-        if (jar.isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            rack.setJar(slot, ItemStack.EMPTY);
-            if (!player.getInventory().add(jar.copy())) Block.popResource(level, pos, jar.copy());
-            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.2F);
-        }
-        return InteractionResult.SUCCESS;
     }
 }

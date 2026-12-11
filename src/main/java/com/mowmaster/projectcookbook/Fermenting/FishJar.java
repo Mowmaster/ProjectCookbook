@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * What a fermenting jar or clay jar does with fish (FishBatch): raw fish into an empty jar (fish sauce) or a jar of
- * plain water (brined fish), salt to start it, glass bottles to draw the sauce, and an empty hand to take brined fish
+ * plain water (brined fish), salt to start it, glass bottles to draw the sauce, and a left-click to take brined fish
  * out. Fermenting fish trains Brewing, which caps what comes out. The hydrometer reads it.
  */
 public final class FishJar {
@@ -93,7 +93,7 @@ public final class FishJar {
         return null;
     }
 
-    /** Empty-handed: takes a brined fish out once it's done. Returns null to let the jar handle it otherwise. */
+    /** Left-click (FermentingJarBlock.take): takes a brined fish out once it's done. Returns null to let the jar handle it otherwise. */
     public static @Nullable InteractionResult useEmpty(FermentingJarBlockEntity jar, Level level, BlockPos pos, Player player) {
         FishBatch batch = jar.fish();
         if (player.isShiftKeyDown() || jar.stage() != FermentingJarBlockEntity.Stage.FISH || batch == null || !batch.brine()) return null;

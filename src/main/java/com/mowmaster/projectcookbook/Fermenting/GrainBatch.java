@@ -222,7 +222,7 @@ public final class GrainBatch {
 
     // ---- Taking from it ----
 
-    /** What it's taken out with: a glass bottle (kvass), a bowl (boza), or an empty hand (tarhana dough). */
+    /** What it's taken out with: a glass bottle (kvass), a bowl (boza), or a left-click (tarhana dough). */
     public boolean canTake(ItemStack container, long now) {
         if (!isDone(now) || taken >= servings()) return false;
         return switch (kind) {

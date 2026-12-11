@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * A stove of some tier (StoveTier; the subclasses add the tier's controls). Right-click with fuel to stoke it, then use
  * the burner on top as any cooktop (CooktopInteractions). The front faces whoever placed it.
  */
-public abstract class StoveBlock extends BaseEntityBlock {
+public abstract class StoveBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     /** How full the firebox looks, in quarters (poor and common stoves). */
     public static final IntegerProperty FUEL = IntegerProperty.create("fuel", 0, 4);
 
@@ -108,6 +108,17 @@ public abstract class StoveBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof StoveBlockEntity stove)) return InteractionResult.PASS;
         return CooktopInteractions.useEmpty(stove, level, pos, player);
+    }
+
+    // Left-click takes food off the burner, or (sneaking) the pan or pot itself
+    @Override
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof StoveBlockEntity stove && CooktopInteractions.canTake(stove, player);
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.getBlockEntity(pos) instanceof StoveBlockEntity stove) CooktopInteractions.take(stove, level, pos, player);
     }
 
     /** Flames when lit, and the food on the burner steaming or smoking. */

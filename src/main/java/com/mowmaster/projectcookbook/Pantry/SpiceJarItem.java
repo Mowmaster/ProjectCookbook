@@ -17,8 +17,8 @@ import java.util.function.Consumer;
 
 /**
  * A spice jar (small: 8 units, large: 32): holds one spice (projectcookbook:pantry_contents), and can be labelled
- * (projectcookbook:pantry_label). Set down on a block with a right-click, as a bottle is; sneak and right-click it
- * empty-handed to pick it up. Crafted on its own it's emptied (a label stays, but forgets its spice). Its model shows
+ * (projectcookbook:pantry_label). Set down on a block with a right-click, as a bottle is; left-click it
+ * empty-handed once it's empty to pick it up. Crafted on its own it's emptied (a label stays, but forgets its spice). Its model shows
  * how full it is (custom_model_data's first float: units) in the spice's colour (its first colour).
  */
 public class SpiceJarItem extends Item {

@@ -25,10 +25,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A crushing tub: right-click with fruit to put it in (up to 16 of one kind, projectcookbook:crushing), then crush it:
  * right-click empty-handed, or jump on it (counts double). Each fruit takes 2 crushes, one at a time, and what it
- * crushes into stays in the tub: once all the fruit is crushed, take it out empty-handed (for a fruit press, or a
- * fermenting jar). Sneak empty-handed to take everything out.
+ * crushes into stays in the tub: left-click to take it out (for a fruit press, or a
+ * fermenting jar). Sneak and left-click to take everything out.
  */
-public class CrushingTubBlock extends BaseEntityBlock {
+public class CrushingTubBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 8.0, 15.0);
 
     public CrushingTubBlock(Properties properties) {
@@ -56,22 +56,32 @@ public class CrushingTubBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    /** Empty-handed: crushes the fruit; with none left, takes out what's crushed. Sneak: takes everything out. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof CrushingTubBlockEntity tub) || (tub.fruit().isEmpty() && tub.crushed().isEmpty())) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            if (player.isShiftKeyDown()) {
-                CooktopInteractions.give(player, tub.takeAll(), level, pos);
-                CooktopInteractions.give(player, tub.takeCrushed(), level, pos);
-            } else if (tub.fruit().isEmpty()) {
-                CooktopInteractions.give(player, tub.takeCrushed(), level, pos);
-                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
-            } else {
-                crush(level, pos, tub, 1);
-            }
-        }
+        // Empty-handed: crush the fruit in it
+        if (!(level.getBlockEntity(pos) instanceof CrushingTubBlockEntity tub) || tub.fruit().isEmpty()) return InteractionResult.PASS;
+        if (!level.isClientSide()) crush(level, pos, tub, 1);
         return InteractionResult.SUCCESS;
+    }
+
+    // Left-click takes out what's crushed (sneaking: everything, uncrushed fruit too); with only fruit in it, the fruit
+    @Override
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof CrushingTubBlockEntity tub && !(tub.fruit().isEmpty() && tub.crushed().isEmpty());
+    }
+
+    @Override
+    public void take(BlockState state, ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof CrushingTubBlockEntity tub)) return;
+        if (player.isShiftKeyDown()) {
+            CooktopInteractions.give(player, tub.takeAll(), level, pos);
+            CooktopInteractions.give(player, tub.takeCrushed(), level, pos);
+        } else if (!tub.crushed().isEmpty()) {
+            CooktopInteractions.give(player, tub.takeCrushed(), level, pos);
+        } else {
+            CooktopInteractions.give(player, tub.takeAll(), level, pos);
+        }
+        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
     }
 
     /** Jumping on it crushes it too (counts double). */

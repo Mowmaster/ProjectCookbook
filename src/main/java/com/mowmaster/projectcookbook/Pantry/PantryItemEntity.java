@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
  * A spice jar or measuring tool set down in the world, standing exactly where it was put (as a bottle does: on a slab,
  * a shelf, inside other blocks). Clicks never knock it over, they work with it: a jar is a kitchen container (Pantry:
  * right-click puts in, left-click takes out; measuring tools scoop with a left-click and level and pour back with a
- * right-click). Sneak and right-click it empty-handed to pick it up. It falls if what
+ * right-click). Left-click it empty-handed once there's nothing in it to take, to pick it up. It falls if what
  * it stands on goes.
  */
 public class PantryItemEntity extends BlockAttachedEntity {
@@ -84,34 +84,33 @@ public class PantryItemEntity extends BlockAttachedEntity {
         return InteractionResult.SUCCESS;
     }
 
-    // ---- Right-click: put in, scoop, pour back, label; sneak empty-handed picks it up ----
+    // ---- Right-click: put in, scoop, pour back, label ----
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         ItemStack held = player.getItemInHand(hand);
         boolean server = !level().isClientSide();
-        if (held.isEmpty()) {
-            if (!player.isShiftKeyDown()) return InteractionResult.PASS;
-            if (server) {
-                player.setItemInHand(hand, getItem().copy());
-                level().playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.2F);
-                discard();
-            }
-            return InteractionResult.SUCCESS;
-        }
+        if (held.isEmpty()) return InteractionResult.PASS;
         PantryContainer container = container();
         if (container == null) return InteractionResult.PASS;
         return PantryClicks.use(container, player, held, level(), position(), true) ? InteractionResult.SUCCESS : InteractionResult.PASS;
     }
 
-    // ---- Left-click: take out (an empty measuring tool scoops, heaped; sneaking, level); never knocks it over ----
+    // ---- Left-click: take out (an empty measuring tool scoops, heaped; sneaking, level); empty-handed with nothing left
+    // in it to take, picks it up; never knocks it over ----
 
     @Override
     public boolean skipAttackInteraction(Entity attacker) {
         if (!(attacker instanceof Player player) || level().isClientSide()) return true;
         PantryContainer container = container();
-        if (container != null) PantryClicks.hit(container, player, player.getMainHandItem(), level(), position());
+        ItemStack held = player.getMainHandItem();
+        boolean took = container != null && PantryClicks.hit(container, player, held, level(), position());
+        if (!took && held.isEmpty()) {
+            if (!player.getInventory().add(getItem().copy())) spawnAtLocation((ServerLevel) level(), getItem().copy());
+            level().playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.2F);
+            discard();
+        }
         return true;
     }
 

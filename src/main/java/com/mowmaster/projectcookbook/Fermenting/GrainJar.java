@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * What a fermenting jar or clay jar does with grain (GrainBatch): bread or crushed grain into plain water (kvass,
  * boza), flour into an empty jar (tarhana); sugar, honey or yogurt to start it; a sourdough starter to hurry it; and
- * bottles, bowls or an empty hand to take it out. Trains Brewing, which caps what comes out. The hydrometer reads it.
+ * bottles, bowls or a left-click to take it out. Trains Brewing, which caps what comes out. The hydrometer reads it.
  */
 public final class GrainJar {
     private GrainJar() {}
@@ -119,7 +119,7 @@ public final class GrainJar {
         return null;
     }
 
-    /** Empty-handed: takes tarhana dough out once it's done. Returns null to let the jar handle it otherwise. */
+    /** Left-click (FermentingJarBlock.take): takes tarhana dough out once it's done. Returns null to let the jar handle it otherwise. */
     public static @Nullable InteractionResult useEmpty(FermentingJarBlockEntity jar, Level level, BlockPos pos, Player player) {
         GrainBatch batch = jar.grain();
         if (player.isShiftKeyDown() || jar.stage() != FermentingJarBlockEntity.Stage.GRAIN || batch == null || batch.kind() != GrainBatch.Kind.TARHANA) return null;

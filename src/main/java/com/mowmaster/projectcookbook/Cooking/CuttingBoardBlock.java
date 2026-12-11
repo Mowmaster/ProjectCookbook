@@ -27,11 +27,11 @@ import java.util.List;
 /**
  * A cutting board. Right-click with something choppable (projectcookbook:chopping) to put it on the board (a stack of
  * it: as many as you hold), then with a kitchen knife to chop the top one; its pieces pop off when it's done, and the
- * next is cut. The knife is a quality tool, so chopping can raise quality. Empty-handed takes what's left back.
+ * next is cut. The knife is a quality tool, so chopping can raise quality. Left-click takes what's left back.
  * Right-click it with a cookbook to cut the stack for the cutting board recipe chosen in it (noodle dough: spaghetti,
  * tagliatelle or lasagna sheets, by the number of cuts), until the stack is gone (sneak-right-click: stop).
  */
-public class CuttingBoardBlock extends BaseEntityBlock {
+public class CuttingBoardBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = box(1, 0, 3, 15, 1.5, 13);
 
     public CuttingBoardBlock(Properties properties) {
@@ -112,10 +112,17 @@ public class CuttingBoardBlock extends BaseEntityBlock {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
+    // Left-click takes what's on the board back off
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity board) || board.item() == null) return InteractionResult.PASS;
-        if (!level.isClientSide()) CooktopInteractions.give(player, board.removeItem(), level, pos);
-        return InteractionResult.SUCCESS;
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity board && board.item() != null;
+    }
+
+    @Override
+    public void take(BlockState state, ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity board && board.item() != null) {
+            CooktopInteractions.give(player, board.removeItem(), level, pos);
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.0F);
+        }
     }
 }

@@ -27,9 +27,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A fruit press, set on a fermenting jar. Right-click with crushed fruit to load it (up to 16, projectcookbook:pressing),
  * then empty-handed to turn the screw: each turn presses one, its juice running down into the jar below (the base of a
- * cider) and its pomace (good compost) dropping out. Sneak empty-handed to take the crushed fruit back.
+ * cider) and its pomace (good compost) dropping out. Left-click to take the crushed fruit back (sneak: all of it).
  */
-public class FruitPressBlock extends BaseEntityBlock {
+public class FruitPressBlock extends BaseEntityBlock implements com.mowmaster.projectcookbook.Clicks.LeftClickTakes {
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 16.0, 15.0);
 
     public FruitPressBlock(Properties properties) {
@@ -62,13 +62,20 @@ public class FruitPressBlock extends BaseEntityBlock {
     }
 
     @Override
+    public boolean canTake(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof FruitPressBlockEntity press && !press.crushed().isEmpty();
+    }
+
+    @Override
+    public void take(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof FruitPressBlockEntity press) || press.crushed().isEmpty()) return;
+        CooktopInteractions.give(player, player.isShiftKeyDown() ? press.takeAll() : press.takeOne(), level, pos);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof FruitPressBlockEntity press) || press.crushed().isEmpty()) return InteractionResult.PASS;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (player.isShiftKeyDown()) {
-            CooktopInteractions.give(player, press.takeAll(), level, pos);
-            return InteractionResult.SUCCESS;
-        }
         BrewSugar juice = FruitPressBlockEntity.juice(press.crushed());
         if (juice == null) return InteractionResult.FAIL;
         if (!(level.getBlockEntity(pos.below()) instanceof FermentingJarBlockEntity jar)) {
