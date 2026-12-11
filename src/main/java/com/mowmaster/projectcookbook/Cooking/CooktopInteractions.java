@@ -306,6 +306,30 @@ public final class CooktopInteractions {
         if (cooktop.sparkles() && random.nextFloat() < 0.15F) {
             level.addParticle(ParticleTypes.WAX_ON, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6, pos.getY() + 1.08, pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6, 0, 0.02, 0);
         }
+        // A hot pot of liquid boils: bubbles popping on its surface, and on high heat puffs of steam out of the top
+        if (cooktop.isPot() && cooktop.heatFactor() > 0) {
+            float surface = cooktop.potSurface();
+            CookwareType type = cooktop.type();
+            if (surface > 0.0F && type != null) {
+                double sy = pos.getY() + 1.0 + surface / 16.0 + 0.02;
+                int bubbles = cooktop.heat() >= 1.0F ? 3 : 1;
+                for (int i = 0; i < bubbles; i++) {
+                    if (random.nextFloat() < 0.7F) {
+                        level.addParticle(ParticleTypes.BUBBLE_POP, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.4, sy,
+                                pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.4, 0, 0.01, 0);
+                    }
+                }
+                if (cooktop.heat() > 1.05F && random.nextFloat() < 0.3F) {
+                    double rim = pos.getY() + 1.0 + type.rimHeight() / 16.0;
+                    for (int i = 0; i < 4; i++) {
+                        level.addParticle(ParticleTypes.WHITE_SMOKE, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.3, rim,
+                                pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.3, (random.nextDouble() - 0.5) * 0.02, 0.08 + random.nextDouble() * 0.04, (random.nextDouble() - 0.5) * 0.02);
+                    }
+                    if (random.nextFloat() < 0.3F) level.playLocalSound(pos.getX() + 0.5, rim, pos.getZ() + 0.5, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.15F, 1.8F, false);
+                }
+            }
+        }
+
         Doneness doneness = cooktop.worstDoneness();
         if (doneness == null || cooktop.heatFactor() <= 0) return;
         double x = pos.getX() + 0.5, y = pos.getY() + 1.0, z = pos.getZ() + 0.5;

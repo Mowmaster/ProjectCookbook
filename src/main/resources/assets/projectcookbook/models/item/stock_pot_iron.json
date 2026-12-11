@@ -3,6 +3,7 @@
 	"credit": "Made with Blockbench",
 	"parent": "minecraft:block/block",
 	"ambientocclusion": false,
+	"gui_light": "front",
 	"textures": {
 		"2": "projectcookbook:item/butchery/wood_handle",
 		"3": "projectcookbook:item/butchery/iron_handle",

@@ -1,6 +1,7 @@
 {
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
+	"gui_light": "front",
 	"textures": {
 		"1": "projectcookbook:item/butchery/wood_handle",
 		"2": "projectcookbook:item/butchery/copper_blade",

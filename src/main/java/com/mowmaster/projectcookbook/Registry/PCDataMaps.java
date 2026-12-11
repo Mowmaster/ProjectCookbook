@@ -39,6 +39,12 @@ public class PCDataMaps {
             .synced(com.mowmaster.projectcookbook.Food.EffectProfile.CODEC, false)
             .build();
 
+    /** What a finished pot of a dish looks like: a soup's colour, not the bowl or bottle it's served in (Cooking/LiquidLook). */
+    public static final DataMapType<Item, com.mowmaster.projectcookbook.Cooking.LiquidLook> DISH_LOOKS = DataMapType
+            .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "dish_looks"), Registries.ITEM, com.mowmaster.projectcookbook.Cooking.LiquidLook.CODEC)
+            .synced(com.mowmaster.projectcookbook.Cooking.LiquidLook.CODEC, false)
+            .build();
+
     public static final DataMapType<Item, FoodGroups> FOOD_GROUPS = DataMapType
             .builder(Identifier.fromNamespaceAndPath(PCReferences.MODID, "food_groups"), Registries.ITEM, FoodGroups.CODEC)
             .synced(FoodGroups.CODEC, false)
@@ -237,6 +243,7 @@ public class PCDataMaps {
 
     private static void registerDataMaps(RegisterDataMapTypesEvent event) {
         event.register(FOOD_GROUPS);
+        event.register(DISH_LOOKS);
         event.register(FOOD_EFFECTS);
         event.register(EFFECT_PROFILES);
         event.register(BREW_SUGARS);

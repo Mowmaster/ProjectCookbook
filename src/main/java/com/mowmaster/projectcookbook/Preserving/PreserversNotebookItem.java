@@ -50,7 +50,28 @@ public class PreserversNotebookItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        ReadingPaper target = readTarget(level, player);
+        if (target != null) return target;
         String key = "notebook." + PCReferences.MODID + ".";
+        return ReadingPaper.of(List.of(
+                Component.translatable("item." + PCReferences.MODID + ".preservers_notebook").withStyle(ChatFormatting.BOLD),
+                Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
+                Component.translatable(key + "jam"),
+                Component.translatable(key + "butter"),
+                Component.translatable(key + "set"),
+                Component.translatable(key + "dried"),
+                Component.translatable(key + "candied"),
+                Component.translatable(key + "vinegar"),
+                Component.translatable(key + "fish"),
+                Component.translatable(key + "grain"),
+                Component.translatable(key + "pickles")));
+    }
+
+    /**
+     * What it reads in the block looked at (a fermenting jar, a pot of a preserve, fruit drying on a curing rack), or null
+     * if it isn't looking at one (the cookbook reads these too).
+     */
+    public static @Nullable ReadingPaper readTarget(Level level, Player player) {
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
         if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
             BlockEntity at = level.getBlockEntity(blockHit.getBlockPos());
@@ -66,18 +87,7 @@ public class PreserversNotebookItem extends Item implements IReadableItem {
                 return ReadingPaper.of(lines);
             }
         }
-        return ReadingPaper.of(List.of(
-                Component.translatable("item." + PCReferences.MODID + ".preservers_notebook").withStyle(ChatFormatting.BOLD),
-                Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
-                Component.translatable(key + "jam"),
-                Component.translatable(key + "butter"),
-                Component.translatable(key + "set"),
-                Component.translatable(key + "dried"),
-                Component.translatable(key + "candied"),
-                Component.translatable(key + "vinegar"),
-                Component.translatable(key + "fish"),
-                Component.translatable(key + "grain"),
-                Component.translatable(key + "pickles")));
+        return null;
     }
 
     /** A pot of a preserve: what it is, whether it has set, and the jars it fills. */

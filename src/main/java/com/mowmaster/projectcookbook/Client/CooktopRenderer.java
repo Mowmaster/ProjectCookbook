@@ -18,6 +18,10 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.LightCoordsUtil;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mowmaster.projectcookbook.Cooking.LiquidLook;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -27,6 +31,9 @@ import org.jspecify.annotations.Nullable;
 /**
  * Draws the pan or pot on a burner (stoves and oven/warmers), turned so its handle points the way it was set down, and the food in it
  * showing how it's doing: raw while cooking, the cooked item once done, darker while overcooking, burnt food once burnt.
+ * A pot shows its liquid (Cooking/LiquidLook), rising with how full it is, with its ingredients floating low in it and
+ * swirling round while it cooks; a finished dish shows as its own colour (projectcookbook:dish_looks; a soup served in a
+ * bowl or bottle without one, a plain brown), not as the bowl or bottle it's served in.
  */
 public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements BlockEntityRenderer<T, CooktopRenderer.State> {
     private static final int MAX_FOOD = 8;
@@ -61,6 +68,13 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
         public float guideSpin;
         /** Turn around the vertical axis so the model's handle (+X) points the stored way. */
         public float rotation;
+        /** A pot's liquid surface, in pixels above the burner (0: none), its colour (ARGB) and texture. */
+        public float surface;
+        public int liquidColor;
+        public Identifier liquidTexture = LiquidLook.DEFAULT_TEXTURE;
+        public boolean liquidDarkened;
+        /** How far the ingredients have swirled round, in degrees (while it cooks). */
+        public float swirl;
 
         public State() {
             for (int i = 0; i < MAX_FOOD; i++) food[i] = new ItemStackRenderState();
@@ -98,6 +112,8 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
         state.foodCount = 0;
         state.progress = null;
         state.guide.clear();
+        state.surface = 0.0F;
+        state.swirl = 0.0F;
         if (!holder.cooktopUsable() || cooktop.cookwareItem() == null || state.type == null) return;
 
         // The next ingredient a followed cookbook recipe wants, turning and bobbing over the cookware
@@ -130,15 +146,43 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
             }
         } else {
             Doneness doneness = cooktop.potDoneness();
+            state.surface = cooktop.potSurface();
             if (cooktop.potServings() > 0 && cooktop.potResult() != null && doneness != null) {
-                addFood(state, holder, shown(cooktop.potResult().create(), cooktop.potResult().create(), doneness), doneness == Doneness.OVERCOOKED, seed);
+                // A finished dish: its own colour, filling the pot (burnt mess still shows as burnt food)
+                LiquidLook look = doneness == Doneness.BURNT ? null : LiquidLook.forDish(cooktop.potResult().item().value());
+                if (look == null && doneness != Doneness.BURNT && !cooktop.potContainer().isEmpty()) look = LiquidLook.SOUP;
+                if (look != null) {
+                    setLiquid(state, look, doneness == Doneness.OVERCOOKED);
+                } else {
+                    state.surface = 0.0F;
+                    addFood(state, holder, shown(cooktop.potResult().create(), cooktop.potResult().create(), doneness), doneness == Doneness.OVERCOOKED, seed);
+                }
             } else {
+                if (state.surface > 0.0F) setLiquid(state, LiquidLook.forLiquid(cooktop.potLiquid()), false);
                 for (var ingredient : cooktop.potIngredients()) {
                     if (state.foodCount >= POT_SPOTS.length) break;
                     addFood(state, holder, ingredient.create(), false, seed);
                 }
+                // Cooking: the ingredients swirl round, faster the hotter it is
+                if (doneness == Doneness.COOKING && cooktop.heatFactor() > 0.0F) {
+                    float time = (holder.getLevel() != null ? holder.getLevel().getGameTime() : 0) + partialTick;
+                    state.swirl = (time * 2.0F * Math.min(2.0F, cooktop.heatFactor())) % 360.0F;
+                }
             }
         }
+    }
+
+    private static void setLiquid(State state, LiquidLook look, boolean darkened) {
+        state.liquidColor = look.argb();
+        state.liquidTexture = look.textureOrDefault();
+        state.liquidDarkened = darkened;
+    }
+
+    // The inside of a pot, from its centre, in blocks (the models' insides are pixels 4 to 12)
+    private static final float POT_INSIDE = 3.95F / 16.0F;
+
+    private static void liquidVertex(PoseStack.Pose pose, VertexConsumer consumer, int light, int color, float x, float y, float z, float u, float v) {
+        consumer.addVertex(pose, x, y, z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0, 1, 0);
     }
 
     static int darken(int light) {
@@ -171,11 +215,25 @@ public class CooktopRenderer<T extends BlockEntity & CooktopHolder> implements B
         poseStack.popPose();
 
         boolean pan = state.type == CookwareType.PAN;
+        // A pot's liquid (or finished dish)
+        if (!pan && state.surface > 0.0F && state.liquidColor != 0) {
+            float y = state.surface / 16.0F, lo = -POT_INSIDE, hi = POT_INSIDE;
+            int light = state.liquidDarkened ? darken(state.lightCoords) : state.lightCoords, color = state.liquidColor;
+            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(state.liquidTexture), (pose, consumer) -> {
+                liquidVertex(pose, consumer, light, color, lo, y, hi, 0, 1);
+                liquidVertex(pose, consumer, light, color, hi, y, hi, 1, 1);
+                liquidVertex(pose, consumer, light, color, hi, y, lo, 1, 0);
+                liquidVertex(pose, consumer, light, color, lo, y, lo, 0, 0);
+            });
+        }
+        // In a pot, food lies low: floating just under the liquid's surface, or on the bottom
+        float potFood = (state.surface > 0.0F ? state.surface - 0.6F : CookwareType.POT_FLOOR + 0.3F) / 16.0F;
+        if (!pan && state.swirl != 0.0F) poseStack.rotateDegrees(Axis.YP, state.swirl);
         for (int i = 0; i < state.foodCount; i++) {
             float[] spot = pan ? PAN_SPOTS[i] : POT_SPOTS[i];
             float scale = pan ? 0.3F : (state.foodCount == 1 && i == 0 ? 0.35F : 0.22F);
             poseStack.pushPose();
-            poseStack.translate(spot[0], state.foodHeight + i * 0.003F, spot[1]);
+            poseStack.translate(spot[0], (pan ? state.foodHeight : potFood) + i * 0.003F, spot[1]);
             poseStack.rotateDegrees(Axis.XP, 90.0F);
             poseStack.scale(scale, scale, scale);
             int light = state.darkened[i] ? darken(state.lightCoords) : state.lightCoords;

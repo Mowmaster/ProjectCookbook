@@ -65,6 +65,7 @@ public class PCDataMapProvider extends DataMapProvider {
         foodEffects();
         effectProfiles();
         dishes();
+        dishLooks();
         garnishes();
         servingTemperatures();
         kitchen();
@@ -274,6 +275,45 @@ public class PCDataMapProvider extends DataMapProvider {
         dishes.add(Items.MUSHROOM_STEW.builtInRegistryHolder(), DishData.of(2), false);
         dishes.add(Items.BEETROOT_SOUP.builtInRegistryHolder(), DishData.of(2), false);
         dishes.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, DishData.of(3), false);
+    }
+
+    // What a finished pot of each dish looks like (Cooking/LiquidLook): its colour, and how see-through it is
+    private void dishLooks() {
+        var looks = builder(PCDataMaps.DISH_LOOKS);
+        // Preserves: jams and butters thick, jelly and syrups clearer
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.SWEET_BERRY_JAM, 0xA0223A, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.GLOW_BERRY_JAM, 0xF0A030, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_JELLY, 0xE8C060, 0xD0);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.MELON_JAM, 0xE85A5A, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.APPLE_BUTTER, 0x8A4A1E, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.PUMPKIN_BUTTER, 0xC8701E, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_APPLE, 0xD8A040, 0xC0);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_MELON_RIND, 0xB8D070, 0xC0);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCPreserving.SYRUP_CHORUS_FRUIT, 0x9A6AB0, 0xC0);
+        // Soups and stews
+        look(looks, Items.MUSHROOM_STEW.builtInRegistryHolder(), 0x8A6448, 255);
+        look(looks, Items.BEETROOT_SOUP.builtInRegistryHolder(), 0x9A1E2A, 255);
+        look(looks, Items.RABBIT_STEW.builtInRegistryHolder(), 0xA0683A, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCAquaculture.FISH_HEAD_SOUP, 0xC8B898, 0xE0);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN_SOUP, 0xD8C890, 0xD0);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_SOUP, 0x6A7A3A, 0xE0);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCFermenting.TARHANA_SOUP, 0xD88A4A, 255);
+        // Italian
+        look(looks, com.mowmaster.projectcookbook.Registry.PCItalian.BROTH_BUCKET, 0xC9A35A, 0xD0);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCItalian.TOMATO_SAUCE, 0xB8281E, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCItalian.SPAGHETTI_CARBONARA, 0xF0D890, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCItalian.RISOTTO, 0xEADFB8, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCItalian.RAGU_BOLOGNESE, 0x8A2A1A, 255);
+        // Cheese curds in their whey
+        look(looks, com.mowmaster.projectcookbook.Registry.PCDairy.MOZZARELLA, 0xF4F2EA, 255);
+        look(looks, com.mowmaster.projectcookbook.Registry.PCDairy.RICOTTA, 0xF2EEE0, 255);
+        // Wort, and food goo
+        look(looks, com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET, 0x9A6A2A, 0xE0);
+        look(looks, PCCooking.FOOD_GOO, 0x7A8A3A, 255);
+    }
+
+    private static void look(Builder<com.mowmaster.projectcookbook.Cooking.LiquidLook, Item> builder, Holder<Item> dish, int color, int alpha) {
+        builder.add(dish, com.mowmaster.projectcookbook.Cooking.LiquidLook.of(color, alpha), false);
     }
 
     private void garnishes() {
@@ -699,9 +739,9 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Pot liquids, in units (water bottles are handled in code)
         var liquids = builder(PCDataMaps.POT_LIQUIDS);
-        liquids.add(Items.WATER_BUCKET.builtInRegistryHolder(), new PotLiquidSource(PotLiquidSource.WATER, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
-        liquids.add(com.mowmaster.projectcookbook.Registry.PCItalian.BROTH_BUCKET, new PotLiquidSource(BROTH, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
-        liquids.add(Items.MILK_BUCKET.builtInRegistryHolder(), new PotLiquidSource(MILK, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
+        liquids.add(Items.WATER_BUCKET.builtInRegistryHolder(), new PotLiquidSource(PotLiquidSource.WATER, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET)), Optional.of(com.mowmaster.projectcookbook.Cooking.LiquidLook.WATER)), false);
+        liquids.add(com.mowmaster.projectcookbook.Registry.PCItalian.BROTH_BUCKET, new PotLiquidSource(BROTH, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET)), Optional.of(com.mowmaster.projectcookbook.Cooking.LiquidLook.of(0xC9A35A, 0xD0))), false);
+        liquids.add(Items.MILK_BUCKET.builtInRegistryHolder(), new PotLiquidSource(MILK, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET)), Optional.of(com.mowmaster.projectcookbook.Cooking.LiquidLook.of(0xF5F5EE))), false);
 
         // Ingredient units: small things several of which go in a slot (64 units), so recipes asking for several fit
         var units = builder(PCDataMaps.INGREDIENT_UNITS);
@@ -911,7 +951,7 @@ public class PCDataMapProvider extends DataMapProvider {
 
         // Blood: a cooking pot liquid
         var liquids = builder(PCDataMaps.POT_LIQUIDS);
-        liquids.add(PCButchery.BLOOD_BUCKET, new PotLiquidSource(BLOOD, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET))), false);
+        liquids.add(PCButchery.BLOOD_BUCKET, new PotLiquidSource(BLOOD, PotLiquidSource.BUCKET, Optional.of(new ItemStackTemplate(Items.BUCKET)), Optional.of(com.mowmaster.projectcookbook.Cooking.LiquidLook.of(0x8A0303, 0xE0))), false);
         liquids.add(PCButchery.BLOOD_BOTTLE, new PotLiquidSource(BLOOD, PotLiquidSource.BOTTLE, Optional.of(new ItemStackTemplate(Items.GLASS_BOTTLE))), false);
 
         // Curing rack: raw -> cured, seconds

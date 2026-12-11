@@ -296,6 +296,21 @@ public class Cooktop {
         return potLiquidUnits;
     }
 
+    /**
+     * How high what's in a pot comes, in pixels above the burner (0: nothing liquid in it): its liquid by how full the pot
+     * is, or a finished dish by the servings left. For the renderer and the boiling bubbles.
+     */
+    public float potSurface() {
+        CookwareType type = type();
+        if (type == null || !type.isPot()) return 0.0F;
+        float fill;
+        if (potServings > 0 && potResult != null) fill = (float) potServings / Math.max(1, recipeServings());
+        else if (potLiquidUnits > 0) fill = (float) potLiquidUnits / Math.max(1, type.liquidUnits(material()));
+        else return 0.0F;
+        float low = CookwareType.POT_FLOOR + 0.5F, high = type.rimHeight() - 1.0F;
+        return low + (high - low) * Math.max(0.15F, Math.min(1.0F, fill));
+    }
+
     public float heat() {
         return heat;
     }

@@ -34,7 +34,7 @@ import java.util.function.Consumer;
  * it there: the next ingredient it wants floats over the cookware (Cooktop.nextIngredient); sneak-right-click to stop.
  * What's open in the book is kept on the client (Client/CookbookBook), so the side view shows what was last opened.
  */
-public class CookbookItem extends Item implements IPageable {
+public class CookbookItem extends Item implements IPageable, com.mowmaster.mowlib.reading.IReadableItem {
     public CookbookItem(Properties properties) {
         super(properties);
     }
@@ -143,5 +143,35 @@ public class CookbookItem extends Item implements IPageable {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToServer(Select.TYPE, Select.STREAM_CODEC, Select::handle);
+    }
+
+    // ---- The reading HUD: held, it reads what the cooking tools read (keeping them as they are) ----
+
+    /** Whether a player holds a cookbook (MowLib's ReadingSight condition). */
+    public static boolean isHeld(Player player) {
+        return player.getMainHandItem().getItem() instanceof CookbookItem || player.getOffhandItem().getItem() instanceof CookbookItem;
+    }
+
+    /**
+     * What's looked at, as its tool reads it: a fermenting jar, a pot of a preserve or fruit drying (Preserver's Notebook); a
+     * jar of milk or cream, the churn, the press or a set-down cheese wheel (dairy thermometer); a brewing jar, cask or
+     * still (hydrometer); a kitchen container (measuring tools). Nothing when looking at none of them: the cookbook's own
+     * HUD shows its recipe.
+     */
+    @Override
+    public com.mowmaster.mowlib.reading.@Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        com.mowmaster.mowlib.reading.ReadingPaper paper = com.mowmaster.projectcookbook.Preserving.PreserversNotebookItem.readTarget(level, player);
+        if (paper == null) paper = com.mowmaster.projectcookbook.Dairy.DairyThermometerItem.readTarget(level, player);
+        if (paper == null) paper = com.mowmaster.projectcookbook.Brewing.HydrometerItem.readTarget(level, player);
+        if (paper == null) {
+            com.mowmaster.projectcookbook.Pantry.PantryContainer container = com.mowmaster.projectcookbook.Pantry.MeasuringToolItem.lookedAt(level, player);
+            if (container != null) paper = com.mowmaster.mowlib.reading.ReadingPaper.of(com.mowmaster.projectcookbook.Pantry.Pantry.readings(container));
+        }
+        return paper;
+    }
+
+    @Override
+    public boolean readWhenHeld(ItemStack stack) {
+        return true;
     }
 }

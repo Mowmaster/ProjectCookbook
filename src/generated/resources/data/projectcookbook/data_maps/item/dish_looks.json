@@ -1,0 +1,88 @@
+{
+  "values": {
+    "minecraft:beetroot_soup": {
+      "color": 10100266
+    },
+    "minecraft:mushroom_stew": {
+      "color": 9069640
+    },
+    "minecraft:rabbit_stew": {
+      "color": 10512442
+    },
+    "projectcookbook:apple_butter": {
+      "color": 9062942
+    },
+    "projectcookbook:apple_jelly": {
+      "alpha": 208,
+      "color": 15253600
+    },
+    "projectcookbook:broth_bucket": {
+      "alpha": 208,
+      "color": 13214554
+    },
+    "projectcookbook:fish_head_soup": {
+      "alpha": 224,
+      "color": 13154456
+    },
+    "projectcookbook:food_goo": {
+      "color": 8030778
+    },
+    "projectcookbook:glow_berry_jam": {
+      "color": 15769648
+    },
+    "projectcookbook:melon_jam": {
+      "color": 15227482
+    },
+    "projectcookbook:mozzarella": {
+      "color": 16052970
+    },
+    "projectcookbook:pumpkin_butter": {
+      "color": 13135902
+    },
+    "projectcookbook:ragu_alla_bolognese": {
+      "color": 9054746
+    },
+    "projectcookbook:ricotta": {
+      "color": 15920864
+    },
+    "projectcookbook:risotto": {
+      "color": 15392696
+    },
+    "projectcookbook:shark_fin_soup": {
+      "alpha": 208,
+      "color": 14207120
+    },
+    "projectcookbook:spaghetti_carbonara": {
+      "color": 15784080
+    },
+    "projectcookbook:sweet_berry_jam": {
+      "color": 10494522
+    },
+    "projectcookbook:syrup_apple": {
+      "alpha": 192,
+      "color": 14196800
+    },
+    "projectcookbook:syrup_chorus_fruit": {
+      "alpha": 192,
+      "color": 10119856
+    },
+    "projectcookbook:syrup_melon_rind": {
+      "alpha": 192,
+      "color": 12111984
+    },
+    "projectcookbook:tarhana_soup": {
+      "color": 14191178
+    },
+    "projectcookbook:tomato_sauce": {
+      "color": 12068894
+    },
+    "projectcookbook:turtle_soup": {
+      "alpha": 224,
+      "color": 6978106
+    },
+    "projectcookbook:wort_bucket": {
+      "alpha": 224,
+      "color": 10119722
+    }
+  }
+}

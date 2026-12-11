@@ -34,6 +34,25 @@ public class DairyThermometerItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        ReadingPaper target = readTarget(level, player);
+        if (target != null) return target;
+        String key = "thermometer." + PCReferences.MODID + ".";
+        return ReadingPaper.of(List.of(
+                Component.translatable("item." + PCReferences.MODID + ".dairy_thermometer").withStyle(ChatFormatting.BOLD),
+                Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
+                Component.translatable(key + "milk"),
+                Component.translatable(key + "culture"),
+                Component.translatable(key + "strain"),
+                Component.translatable(key + "butter"),
+                Component.translatable(key + "cheese"),
+                Component.translatable(key + "age")));
+    }
+
+    /**
+     * What it reads where the player looks (a set-down cheese wheel; a jar of milk or cream, the churn or the press), or
+     * null if nothing (the cookbook reads these too).
+     */
+    public static @Nullable ReadingPaper readTarget(Level level, Player player) {
         // A cheese wheel set down (looked at): its age, salt, wax and quality
         net.minecraft.world.phys.Vec3 eye = player.getEyePosition();
         net.minecraft.world.phys.Vec3 look = player.getViewVector(1.0F);
@@ -57,16 +76,7 @@ public class DairyThermometerItem extends Item implements IReadableItem {
             if (at instanceof ButterChurnBlockEntity churn) return ReadingPaper.of(churn.readings());
             if (at instanceof CheesePressBlockEntity press) return ReadingPaper.of(press.readings());
         }
-        String key = "thermometer." + PCReferences.MODID + ".";
-        return ReadingPaper.of(List.of(
-                Component.translatable("item." + PCReferences.MODID + ".dairy_thermometer").withStyle(ChatFormatting.BOLD),
-                Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
-                Component.translatable(key + "milk"),
-                Component.translatable(key + "culture"),
-                Component.translatable(key + "strain"),
-                Component.translatable(key + "butter"),
-                Component.translatable(key + "cheese"),
-                Component.translatable(key + "age")));
+        return null;
     }
 
     @Override

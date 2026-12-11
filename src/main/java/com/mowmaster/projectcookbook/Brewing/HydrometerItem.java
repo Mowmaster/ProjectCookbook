@@ -33,6 +33,24 @@ public class HydrometerItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        ReadingPaper target = readTarget(level, player);
+        if (target != null) return target;
+        String key = "hydrometer." + PCReferences.MODID + ".";
+        return ReadingPaper.of(List.of(
+                Component.translatable("item." + PCReferences.MODID + ".hydrometer").withStyle(ChatFormatting.BOLD),
+                Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
+                Component.translatable(key + "mead"),
+                Component.translatable(key + "cider"),
+                Component.translatable(key + "beer"),
+                Component.translatable(key + "wine"),
+                Component.translatable(key + "still"),
+                Component.translatable(key + "yeast"),
+                Component.translatable(key + "fruit"),
+                Component.translatable(key + "filter")));
+    }
+
+    /** What it reads in the block looked at (a jar, cask or still), or null if it isn't looking at one (the cookbook reads these too). */
+    public static @Nullable ReadingPaper readTarget(Level level, Player player) {
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
         if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
                 && level.getBlockEntity(blockHit.getBlockPos()) instanceof FermentingJarBlockEntity jar) {
@@ -51,18 +69,7 @@ public class HydrometerItem extends Item implements IReadableItem {
                 && level.getBlockEntity(blockHit.getBlockPos()) instanceof AlcoholStillBlockEntity still) {
             return ReadingPaper.of(still.readings());
         }
-        String key = "hydrometer." + PCReferences.MODID + ".";
-        return ReadingPaper.of(List.of(
-                Component.translatable("item." + PCReferences.MODID + ".hydrometer").withStyle(ChatFormatting.BOLD),
-                Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
-                Component.translatable(key + "mead"),
-                Component.translatable(key + "cider"),
-                Component.translatable(key + "beer"),
-                Component.translatable(key + "wine"),
-                Component.translatable(key + "still"),
-                Component.translatable(key + "yeast"),
-                Component.translatable(key + "fruit"),
-                Component.translatable(key + "filter")));
+        return null;
     }
 
     @Override

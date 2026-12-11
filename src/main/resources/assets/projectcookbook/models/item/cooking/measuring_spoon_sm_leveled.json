@@ -1,6 +1,7 @@
 {
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
+	"gui_light": "front",
 	"textures": {
 		"1": "projectcookbook:item/cooking/spices_n_flours",
 		"2": "projectcookbook:item/cooking/metal",

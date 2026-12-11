@@ -2,6 +2,9 @@
   "values": {
     "minecraft:milk_bucket": {
       "liquid": "minecraft:milk",
+      "look": {
+        "color": 16119278
+      },
       "remainder": {
         "id": "minecraft:bucket"
       },
@@ -9,6 +12,10 @@
     },
     "minecraft:water_bucket": {
       "liquid": "minecraft:water",
+      "look": {
+        "alpha": 176,
+        "color": 4159204
+      },
       "remainder": {
         "id": "minecraft:bucket"
       },
@@ -22,6 +29,10 @@
     },
     "projectcookbook:blood_bucket": {
       "liquid": "projectcookbook:blood",
+      "look": {
+        "alpha": 224,
+        "color": 9044739
+      },
       "remainder": {
         "id": "minecraft:bucket"
       },
@@ -29,6 +40,10 @@
     },
     "projectcookbook:broth_bucket": {
       "liquid": "projectcookbook:broth",
+      "look": {
+        "alpha": 208,
+        "color": 13214554
+      },
       "remainder": {
         "id": "minecraft:bucket"
       },

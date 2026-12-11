@@ -104,6 +104,8 @@ public class ProjectCookbook {
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Preserving.PreserversNotebookItem::isHeld);
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Foraging.ForagingKnifeItem::isHeld);
         ReadingSight.addCondition(com.mowmaster.projectcookbook.Pantry.MeasuringToolItem::isHeld);
+        // And the cookbook, which reads what all the cooking tools above read (CookbookItem.read)
+        ReadingSight.addCondition(com.mowmaster.projectcookbook.Cookbook.CookbookItem::isHeld);
         // Dispensers harvest hives and apiaries with their honey kind and some quality
         event.enqueueWork(com.mowmaster.projectcookbook.Apiarist.HiveDispensing::register);
 

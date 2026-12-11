@@ -68,6 +68,17 @@ public enum CookwareType implements StringRepresentable {
     }
 
     /** Height of the food inside, in pixels above the burner (for drawing). */
+    /** A pot's inside, in pixels: its floor, and the top of its walls. */
+    public static final float POT_FLOOR = 1.0F;
+
+    public float rimHeight() {
+        return switch (this) {
+            case PAN -> 1.6F;
+            case POT -> 5.0F;
+            case STOCK_POT -> 12.0F;
+        };
+    }
+
     public float foodHeight() {
         return foodHeight;
     }
