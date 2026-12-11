@@ -165,6 +165,7 @@ public class PCDataMapProvider extends DataMapProvider {
                 com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CHILI_PEPPER, com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CAYENNE_PEPPER)) {
             groups.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(crop), FoodGroups.of(VEGETABLE), false);
         }
+        for (var cut : com.mowmaster.projectcookbook.Registry.PCCrops.cutProduce()) groups.add(cut, FoodGroups.of(VEGETABLE), false);
         groups.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.RICE), FoodGroups.of(GRAIN), false);
         // Aquaculture: fish cuts, soups, turtle meat
         for (var cut : com.mowmaster.projectcookbook.Registry.PCAquaculture.cuts()) groups.add(cut, FoodGroups.of(PROTEIN), false);
@@ -494,6 +495,13 @@ public class PCDataMapProvider extends DataMapProvider {
         chopping.add(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH, new ChoppingRecipe(new ItemStackTemplate(trencher, 2), 4), false);
         // An apple cuts into 4 slices in 2 chops (a stack can go on the board: one is cut at a time)
         chopping.add(Items.APPLE.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(PCCooking.APPLE_SLICE.get(), 4), 2), false);
+        // Produce cut the plain way: tomatoes and onions into slices (2 cuts, 4), garlic minced (3, 6), celery chopped (3, 6),
+        // carrots diced (3, 6); diced tomatoes and onions come from a cookbook recipe set on the board
+        chopping.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.TOMATO), new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.TOMATO_SLICES.get(), 4), 2), false);
+        chopping.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.ONION), new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.SLICED_ONION.get(), 4), 2), false);
+        chopping.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.GARLIC), new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.MINCED_GARLIC.get(), 6), 3), false);
+        chopping.add(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.CELERY), new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.CHOPPED_CELERY.get(), 6), 3), false);
+        chopping.add(Items.CARROT.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_CARROT.get(), 6), 3), false);
         // Beef cut fine into ground beef (12 cuts); pork belly sliced into bacon
         chopping.add(Items.BEEF.builtInRegistryHolder(), new ChoppingRecipe(new ItemStackTemplate(PCButchery.GROUND_BEEF.get(), 2), 12), false);
         chopping.add(PCButchery.PORK_BELLY, new ChoppingRecipe(new ItemStackTemplate(PCButchery.RAW_BACON.get(), 3), 3), false);
@@ -629,12 +637,12 @@ public class PCDataMapProvider extends DataMapProvider {
                 com.mowmaster.projectcookbook.Registry.PCDairy.CHEESE_WEDGE.get()), 1, true);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCItalian.BROTH_BUCKET, new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SOUPS, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.POT,
                 List.of(new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step(Ingredient.of(Items.CHICKEN, Items.BEEF, PCButchery.CHICKEN_BREAST.get(), PCButchery.DRUMSTICK.get()), 1, true),
-                        step(Items.CARROT, 1), step(celery, 1), step(onion, 1),
+                        step(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_CARROT.get(), 2), step(com.mowmaster.projectcookbook.Registry.PCCrops.CHOPPED_CELERY.get(), 2), step(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_ONION.get(), 2),
                         com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.THYME).get(), 1),
                         com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(com.mowmaster.projectcookbook.Registry.PCHerbs.FRESH.get(com.mowmaster.projectcookbook.Registry.PCHerbs.Herb.PARSLEY).get(), 1)),
                 1, Optional.empty(), 90, Optional.of(bucketOfWater), 3), false);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCItalian.TOMATO_SAUCE, new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SIDES, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.POT,
-                List.of(step(tomato, 8), step(garlic, 1), step(onion, 1), step(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get(), 1), com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(basil, 1)),
+                List.of(step(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_TOMATOES.get(), 16), step(com.mowmaster.projectcookbook.Registry.PCCrops.MINCED_GARLIC.get(), 2), step(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_ONION.get(), 4), step(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get(), 1), com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(basil, 1)),
                 4, Optional.empty(), 60, Optional.of(bottleWater), 3), false);
         // Pizza and lasagna: put together raw in a mixing bowl, then baked
         potBook.add(com.mowmaster.projectcookbook.Registry.PCItalian.RAW_PIZZA, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.prepared(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.BAKING, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.MIXING_BOWL,
@@ -651,17 +659,29 @@ public class PCDataMapProvider extends DataMapProvider {
                 List.of(step(PCCooking.SPAGHETTI.get(), 2), step(PCButchery.GUANCIALE.get(), 1), step(Items.EGG, 1), step(com.mowmaster.projectcookbook.Registry.PCDairy.ROMANO_WEDGE.get(), 1), step(pepper, 1)),
                 2, Optional.of("italian"), 40, Optional.of(bucketOfWater), 3), false);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCItalian.RISOTTO, new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SIDES, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.POT,
-                List.of(step(rice, 4), step(onion, 1), com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(com.mowmaster.projectcookbook.Registry.PCDairy.ROMANO_WEDGE.get(), 1),
+                List.of(step(rice, 4), step(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_ONION.get(), 2), com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(com.mowmaster.projectcookbook.Registry.PCDairy.ROMANO_WEDGE.get(), 1),
                         com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(Items.BROWN_MUSHROOM, 1), com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(saffron, 1)),
                 2, Optional.of("italian"), 60, Optional.of(broth), 3), false);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCItalian.RAGU_BOLOGNESE, new com.mowmaster.projectcookbook.Cookbook.CookbookRecipe(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.PASTA, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.POT,
-                List.of(step(PCCooking.TAGLIATELLE.get(), 2), step(PCButchery.GROUND_BEEF.get(), 2), step(com.mowmaster.projectcookbook.Registry.PCItalian.TOMATO_SAUCE.get(), 1), step(onion, 1), step(celery, 1), step(Items.CARROT, 1)),
+                List.of(step(PCCooking.TAGLIATELLE.get(), 2), step(PCButchery.GROUND_BEEF.get(), 2), step(com.mowmaster.projectcookbook.Registry.PCItalian.TOMATO_SAUCE.get(), 1), step(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_ONION.get(), 2), step(com.mowmaster.projectcookbook.Registry.PCCrops.CHOPPED_CELERY.get(), 2), step(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_CARROT.get(), 2)),
                 2, Optional.of("italian"), 120, Optional.of(bottleWater), 3), false);
         // Bistecca alla Fiorentina: a T-bone rubbed with Italian seasoning (mixing bowl), fried, best medium rare (medium here)
         potBook.add(com.mowmaster.projectcookbook.Registry.PCItalian.SEASONED_T_BONE, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.prepared(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.MEAT, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.MIXING_BOWL,
                 List.of(step(PCButchery.T_BONE.get(), 1), step(PCCooking.ITALIAN_SEASONING.get(), 1), com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Step.optional(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get(), 1)), 1, 2, "italian", null), false);
         potBook.add(com.mowmaster.projectcookbook.Registry.PCItalian.BISTECCA, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.prepared(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.MEAT, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.SKILLET,
                 List.of(step(com.mowmaster.projectcookbook.Registry.PCItalian.SEASONED_T_BONE.get(), 1)), 1, 3, "italian", null), false);
+
+        // Cut produce on the cutting board: the plain cut by itself (chopping), the diced one from a cookbook recipe set on
+        // the board; every cook knows them
+        for (var cut : List.of(
+                java.util.Map.entry(com.mowmaster.projectcookbook.Registry.PCCrops.TOMATO_SLICES, new Object[]{tomato, 4, 2}), java.util.Map.entry(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_TOMATOES, new Object[]{tomato, 8, 4}),
+                java.util.Map.entry(com.mowmaster.projectcookbook.Registry.PCCrops.SLICED_ONION, new Object[]{onion, 4, 2}), java.util.Map.entry(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_ONION, new Object[]{onion, 8, 4}),
+                java.util.Map.entry(com.mowmaster.projectcookbook.Registry.PCCrops.MINCED_GARLIC, new Object[]{garlic, 6, 3}), java.util.Map.entry(com.mowmaster.projectcookbook.Registry.PCCrops.CHOPPED_CELERY, new Object[]{celery, 6, 3}),
+                java.util.Map.entry(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_CARROT, new Object[]{Items.CARROT, 6, 3}))) {
+            Object[] made = cut.getValue();
+            potBook.add(cut.getKey(), com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.prepared(com.mowmaster.projectcookbook.Cookbook.CookbookCategory.SIDES, com.mowmaster.projectcookbook.Cookbook.CookbookRecipe.Station.CUTTING_BOARD,
+                    List.of(step((Item) made[0], 1)), (Integer) made[1], (Integer) made[2], null, null), false);
+        }
 
         // Wort for beer: 4 crushed malt or grain in a bucket of water, a bucket each (more water and grain: more buckets)
         potBook.add(com.mowmaster.projectcookbook.Registry.PCBrewing.WORT_BUCKET, pot(BREWS, 1, 60,
@@ -691,6 +711,16 @@ public class PCDataMapProvider extends DataMapProvider {
         }
         small.put(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(com.mowmaster.projectcookbook.Registry.PCCrops.Crop.TOMATO).get(), 16);
         small.put(Items.EGG, 16);
+        // Cut produce: slices 8 to a slot, diced and chopped 16, minced garlic 32; grain by the ear (milled into flour, a
+        // unit each)
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.TOMATO_SLICES.get(), 8);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.SLICED_ONION.get(), 8);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_TOMATOES.get(), 4);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_ONION.get(), 4);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.CHOPPED_CELERY.get(), 4);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.DICED_CARROT.get(), 4);
+        small.put(com.mowmaster.projectcookbook.Registry.PCCrops.MINCED_GARLIC.get(), 2);
+        small.put(Items.WHEAT, 8);
         small.put(PCButchery.GROUND_BEEF.get(), 16);
         small.put(com.mowmaster.projectcookbook.Registry.PCItalian.TOMATO_SAUCE.get(), 16);
         small.put(com.mowmaster.projectcookbook.Registry.PCDairy.CURDS.get(), 16);

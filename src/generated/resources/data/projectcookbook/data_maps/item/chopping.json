@@ -21,6 +21,12 @@
         "id": "projectcookbook:plate_trencher"
       }
     },
+    "minecraft:carrot": {
+      "result": {
+        "count": 6,
+        "id": "projectcookbook:diced_carrot"
+      }
+    },
     "minecraft:melon": {
       "result": {
         "count": 9,
@@ -34,6 +40,12 @@
         "id": "projectcookbook:plate_trencher"
       }
     },
+    "projectcookbook:celery": {
+      "result": {
+        "count": 6,
+        "id": "projectcookbook:chopped_celery"
+      }
+    },
     "projectcookbook:cheese_wheel": {
       "chops": 4,
       "result": {
@@ -41,10 +53,30 @@
         "id": "projectcookbook:cheese_wedge"
       }
     },
+    "projectcookbook:garlic": {
+      "result": {
+        "count": 6,
+        "id": "projectcookbook:minced_garlic"
+      }
+    },
+    "projectcookbook:onion": {
+      "chops": 2,
+      "result": {
+        "count": 4,
+        "id": "projectcookbook:sliced_onion"
+      }
+    },
     "projectcookbook:pork_belly": {
       "result": {
         "count": 3,
         "id": "projectcookbook:raw_bacon"
+      }
+    },
+    "projectcookbook:tomato": {
+      "chops": 2,
+      "result": {
+        "count": 4,
+        "id": "projectcookbook:tomato_slices"
       }
     }
   }

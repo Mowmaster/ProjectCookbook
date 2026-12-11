@@ -203,13 +203,16 @@
           ]
         },
         {
-          "ingredient": "minecraft:carrot"
+          "count": 2,
+          "ingredient": "projectcookbook:diced_carrot"
         },
         {
-          "ingredient": "projectcookbook:celery"
+          "count": 2,
+          "ingredient": "projectcookbook:chopped_celery"
         },
         {
-          "ingredient": "projectcookbook:onion"
+          "count": 2,
+          "ingredient": "projectcookbook:diced_onion"
         },
         {
           "ingredient": "projectcookbook:fresh_thyme",
@@ -218,6 +221,16 @@
         {
           "ingredient": "projectcookbook:fresh_parsley",
           "key": false
+        }
+      ]
+    },
+    "projectcookbook:chopped_celery": {
+      "category": "sides",
+      "servings": 6,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:celery"
         }
       ]
     },
@@ -319,6 +332,38 @@
           "ingredient": "projectcookbook:veal_cutlet"
         }
       ]
+    },
+    "projectcookbook:diced_carrot": {
+      "category": "sides",
+      "servings": 6,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "minecraft:carrot"
+        }
+      ]
+    },
+    "projectcookbook:diced_onion": {
+      "category": "sides",
+      "servings": 8,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:onion"
+        }
+      ],
+      "work": 4
+    },
+    "projectcookbook:diced_tomatoes": {
+      "category": "sides",
+      "servings": 8,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:tomato"
+        }
+      ],
+      "work": 4
     },
     "projectcookbook:dough": {
       "category": "baking",
@@ -463,6 +508,16 @@
         }
       ]
     },
+    "projectcookbook:minced_garlic": {
+      "category": "sides",
+      "servings": 6,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:garlic"
+        }
+      ]
+    },
     "projectcookbook:mozzarella": {
       "category": "sides",
       "liquid": {
@@ -564,13 +619,16 @@
           "ingredient": "projectcookbook:tomato_sauce"
         },
         {
-          "ingredient": "projectcookbook:onion"
+          "count": 2,
+          "ingredient": "projectcookbook:diced_onion"
         },
         {
-          "ingredient": "projectcookbook:celery"
+          "count": 2,
+          "ingredient": "projectcookbook:chopped_celery"
         },
         {
-          "ingredient": "minecraft:carrot"
+          "count": 2,
+          "ingredient": "projectcookbook:diced_carrot"
         }
       ],
       "unlock": "italian"
@@ -657,7 +715,8 @@
           "ingredient": "projectcookbook:rice"
         },
         {
-          "ingredient": "projectcookbook:onion"
+          "count": 2,
+          "ingredient": "projectcookbook:diced_onion"
         },
         {
           "ingredient": "projectcookbook:romano_wedge",
@@ -747,6 +806,17 @@
           ]
         }
       ]
+    },
+    "projectcookbook:sliced_onion": {
+      "category": "sides",
+      "servings": 4,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:onion"
+        }
+      ],
+      "work": 2
     },
     "projectcookbook:spaghetti": {
       "category": "pasta",
@@ -904,14 +974,16 @@
       "station": "pot",
       "steps": [
         {
-          "count": 8,
-          "ingredient": "projectcookbook:tomato"
+          "count": 16,
+          "ingredient": "projectcookbook:diced_tomatoes"
         },
         {
-          "ingredient": "projectcookbook:garlic"
+          "count": 2,
+          "ingredient": "projectcookbook:minced_garlic"
         },
         {
-          "ingredient": "projectcookbook:onion"
+          "count": 4,
+          "ingredient": "projectcookbook:diced_onion"
         },
         {
           "ingredient": "projectcookbook:basic_salt"
@@ -921,6 +993,17 @@
           "key": false
         }
       ]
+    },
+    "projectcookbook:tomato_slices": {
+      "category": "sides",
+      "servings": 4,
+      "station": "cutting_board",
+      "steps": [
+        {
+          "ingredient": "projectcookbook:tomato"
+        }
+      ],
+      "work": 2
     },
     "projectcookbook:turtle_soup": {
       "category": "soups",

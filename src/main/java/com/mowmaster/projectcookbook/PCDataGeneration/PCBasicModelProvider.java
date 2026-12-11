@@ -319,6 +319,7 @@ public class PCBasicModelProvider extends ModelProvider {
             itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCCrops.SEEDS.get(crop).get(), ModelTemplates.FLAT_ITEM);
             itemModels.generateFlatItem(com.mowmaster.projectcookbook.Registry.PCCrops.PRODUCE.get(crop).get(), ModelTemplates.FLAT_ITEM);
         }
+        for (var cut : com.mowmaster.projectcookbook.Registry.PCCrops.cutProduce()) itemModels.generateFlatItem(cut.get(), ModelTemplates.FLAT_ITEM);
         for (var spice : java.util.List.of(com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CHILI_PEPPER, com.mowmaster.projectcookbook.Registry.PCCrops.CRUSHED_RED_PEPPER, com.mowmaster.projectcookbook.Registry.PCCrops.DRIED_CAYENNE_PEPPER, com.mowmaster.projectcookbook.Registry.PCCrops.CAYENNE_POWDER, com.mowmaster.projectcookbook.Registry.PCCrops.GROUND_BLACK_PEPPER)) {
             itemModels.generateFlatItem(spice.get(), ModelTemplates.FLAT_ITEM);
         }

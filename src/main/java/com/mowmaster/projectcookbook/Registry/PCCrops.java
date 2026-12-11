@@ -101,10 +101,31 @@ public class PCCrops {
     public static final DeferredItem<Item> CAYENNE_POWDER = ITEMS.registerSimpleItem("cayenne_powder");
     public static final DeferredItem<Item> GROUND_BLACK_PEPPER = ITEMS.registerSimpleItem("ground_black_pepper");
 
+    // Produce cut on the cutting board, small enough for many to share a pot slot: slices and diced tomato, sliced and diced
+    // onion, minced garlic, chopped celery, diced carrot. A board cuts the plain way by itself (slices; the only way for
+    // garlic, celery and carrot); a cookbook recipe set on it cuts the other (diced).
+    private static DeferredItem<Item> cut(String name, int nutrition) {
+        return ITEMS.registerSimpleItem(name, properties -> properties.food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(0.1F).build(),
+                Consumables.defaultFood().onConsume(QualityScaledEffects.saturationOnly()).build()));
+    }
+
+    public static final DeferredItem<Item> TOMATO_SLICES = cut("tomato_slices", 1);
+    public static final DeferredItem<Item> DICED_TOMATOES = cut("diced_tomatoes", 1);
+    public static final DeferredItem<Item> SLICED_ONION = cut("sliced_onion", 1);
+    public static final DeferredItem<Item> DICED_ONION = cut("diced_onion", 1);
+    public static final DeferredItem<Item> MINCED_GARLIC = cut("minced_garlic", 1);
+    public static final DeferredItem<Item> CHOPPED_CELERY = cut("chopped_celery", 1);
+    public static final DeferredItem<Item> DICED_CARROT = cut("diced_carrot", 1);
+
+    public static List<DeferredItem<Item>> cutProduce() {
+        return List.of(TOMATO_SLICES, DICED_TOMATOES, SLICED_ONION, DICED_ONION, MINCED_GARLIC, CHOPPED_CELERY, DICED_CARROT);
+    }
+
     public static List<DeferredItem<? extends Item>> items() {
         List<DeferredItem<? extends Item>> items = new ArrayList<>();
         for (Crop crop : Crop.values()) items.addAll(List.of(SEEDS.get(crop), PRODUCE.get(crop)));
         items.addAll(List.of(DRIED_CHILI_PEPPER, CRUSHED_RED_PEPPER, DRIED_CAYENNE_PEPPER, CAYENNE_POWDER, GROUND_BLACK_PEPPER));
+        items.addAll(cutProduce());
         return items;
     }
 

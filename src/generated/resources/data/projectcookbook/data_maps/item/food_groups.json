@@ -156,6 +156,9 @@
     "projectcookbook:chili_pepper": {
       "vegetable": 1.0
     },
+    "projectcookbook:chopped_celery": {
+      "vegetable": 1.0
+    },
     "projectcookbook:cod_belly": {
       "protein": 1.0
     },
@@ -312,6 +315,15 @@
     "projectcookbook:dandelion_greens": {
       "vegetable": 1.0
     },
+    "projectcookbook:diced_carrot": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:diced_onion": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:diced_tomatoes": {
+      "vegetable": 1.0
+    },
     "projectcookbook:dolphin_meat": {
       "protein": 1.0
     },
@@ -432,6 +444,9 @@
     "projectcookbook:melon_jam": {
       "fruit": 0.6,
       "sugar": 0.4
+    },
+    "projectcookbook:minced_garlic": {
+      "vegetable": 1.0
     },
     "projectcookbook:mozzarella": {
       "dairy": 1.0
@@ -605,6 +620,9 @@
     "projectcookbook:skyr": {
       "dairy": 1.0
     },
+    "projectcookbook:sliced_onion": {
+      "vegetable": 1.0
+    },
     "projectcookbook:sour_cream": {
       "dairy": 1.0
     },
@@ -655,6 +673,9 @@
       "vegetable": 1.0
     },
     "projectcookbook:tomato_sauce": {
+      "vegetable": 1.0
+    },
+    "projectcookbook:tomato_slices": {
       "vegetable": 1.0
     },
     "projectcookbook:tropical_fish_belly": {
