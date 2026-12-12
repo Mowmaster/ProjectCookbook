@@ -72,7 +72,7 @@ public final class SoilReadings {
 
     /**
      * The top HUD's lines for what's looked at (Hud: compact): advanced soil's from the server (Soil.describeCompact:
-     * nutrients; water with a raindrop, and growth; genes); anything else's paper, without its title.
+     * nutrients; water with a raindrop, and growth; genes); nothing for anything else.
      */
     public static List<com.mowmaster.projectcookbook.Hud.HudLine> lookedAtCompactLines(Player player) {
         BlockPos pos = lookedAtReadable(player);
@@ -90,10 +90,7 @@ public final class SoilReadings {
             }
             return lines;
         }
-        List<Component> paper = lookedAtLines(player);
-        for (int i = 1; i < paper.size() && lines.size() < 3; i++) {
-            if (!paper.get(i).getString().isBlank()) lines.add(com.mowmaster.projectcookbook.Hud.HudLine.of(paper.get(i)));
-        }
+        // Only the soil lines: anything else (a tree, a compost bin) shows nothing here, to keep the top HUD short
         return lines;
     }
 

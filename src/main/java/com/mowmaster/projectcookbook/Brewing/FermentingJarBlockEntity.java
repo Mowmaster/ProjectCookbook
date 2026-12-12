@@ -681,6 +681,30 @@ public class FermentingJarBlockEntity extends BlockEntity implements ITintHolder
         return lines;
     }
 
+    /**
+     * The hydrometer's top HUD lines (Hud: compact): what's in it and how much (out of the most it holds) on one line,
+     * then how long it's aged (or, before it's a drink, its stage).
+     */
+    public List<Component> compactReadings() {
+        String key = "jar." + PCReferences.MODID + ".";
+        List<Component> lines = new ArrayList<>();
+        if (stage == Stage.EMPTY) {
+            lines.add(Component.translatable(key + "empty").withStyle(ChatFormatting.GRAY));
+            return lines;
+        }
+        boolean isDrink = (stage == Stage.FILTERED || stage == Stage.SEALED) && drink != null;
+        Drink shown = isDrink ? (stage == Stage.SEALED ? drink.clayAged(sealedDays()) : drink) : null;
+        Component name = shown != null ? shown.name() : kind != null ? kind.displayName() : Component.translatable(key + "stage." + stage.name().toLowerCase());
+        lines.add(Component.translatable("hydrometer." + PCReferences.MODID + ".compact_contents", name, volume, CAPACITY).withStyle(ChatFormatting.GOLD));
+        if (shown != null) {
+            Component age = shown.compactAge(level != null ? Ageing.today(level) : 0L);
+            if (age != null) lines.add(age);
+        } else if (kind != null) {
+            lines.add(Component.translatable(key + "stage." + stage.name().toLowerCase()).withStyle(ChatFormatting.YELLOW));
+        }
+        return lines;
+    }
+
     public List<Component> readings() {
         String key = "jar." + PCReferences.MODID + ".";
         List<Component> lines = new ArrayList<>();

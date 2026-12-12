@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
  * The cookbook drawn at the side of the screen while held in either hand (main hand first), so you can read a recipe
- * while you cook. Where and how big: client config (cookbookAnchor, cookbookX/Y, cookbookScale; by default the middle of
+ * while you cook. Where and how big: client config (cookbookPosition, cookbookX/Y, cookbookScale; by default the middle of
  * the left edge, at 90%), placed with MowLib's HudAnchor. It has the left side to itself: while it's held, the tools'
  * papers go to the compact top HUD instead (Hud/ToolHud, Client/CompactHud). Hidden while the cookbook screen is open.
  */

@@ -209,6 +209,20 @@ public class AlcoholStillBlockEntity extends BlockEntity {
 
     // ---- The hydrometer's reading ----
 
+    /** The hydrometer's top HUD lines (Hud: compact): the wash and how much (out of the most it holds), or the pomace and water. */
+    public List<Component> compactReadings() {
+        String key = "still." + PCReferences.MODID + ".";
+        List<Component> lines = new ArrayList<>();
+        if (isEmpty()) {
+            lines.add(Component.translatable(key + "empty").withStyle(ChatFormatting.GRAY));
+        } else if (wash != null) {
+            lines.add(Component.translatable("hydrometer." + PCReferences.MODID + ".compact_contents", wash.name(), washVolume, CAPACITY).withStyle(ChatFormatting.GOLD));
+        } else {
+            lines.add(Component.translatable(key + "pomace", pomace, water).withStyle(ChatFormatting.GOLD));
+        }
+        return lines;
+    }
+
     public List<Component> readings() {
         String key = "still." + PCReferences.MODID + ".";
         List<Component> lines = new ArrayList<>();

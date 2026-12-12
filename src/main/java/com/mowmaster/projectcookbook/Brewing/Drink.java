@@ -97,6 +97,13 @@ public record Drink(BrewKind kind, float abv, float sugar, Optional<Identifier> 
         return caskDays + Math.min(clayDays, Ageing.CLAY_MAX_DAYS) + bottleDays(day);
     }
 
+    /** The top HUD's age line (Hud: compact): every day it's aged, cask, clay and bottle together; null if not aged yet. */
+    public @org.jspecify.annotations.Nullable Component compactAge(long day) {
+        float days = totalDays(day);
+        if (days < 1.0F) return null;
+        return Component.translatable("hydrometer." + PCReferences.MODID + ".compact_aged", String.format("%.0f", days)).withStyle(ChatFormatting.DARK_AQUA);
+    }
+
     /** Bottle days up to this day (still counting while bottled). */
     public float bottleDays(long day) {
         return bottledDay >= 0 && day > bottledDay ? bottleDays + (day - bottledDay) : bottleDays;

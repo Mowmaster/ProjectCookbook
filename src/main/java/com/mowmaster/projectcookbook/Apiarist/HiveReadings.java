@@ -110,7 +110,10 @@ public final class HiveReadings {
         for (Component line : linesFor(pos)) {
             if (line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents translatable
                     && (translatable.getKey().equals(key + "smoked") || translatable.getKey().equals(key + "not_smoked"))) {
-                lines.add(com.mowmaster.projectcookbook.Hud.HudLine.of(line));
+                // Just "Smoked" or "Not smoked" here (the paper has the seconds left and the warning)
+                boolean smoked = translatable.getKey().equals(key + "smoked");
+                lines.add(com.mowmaster.projectcookbook.Hud.HudLine.of(Component.translatable(key + (smoked ? "compact_smoked" : "compact_not_smoked"))
+                        .withStyle(smoked ? ChatFormatting.AQUA : ChatFormatting.YELLOW)));
             }
         }
         return lines;

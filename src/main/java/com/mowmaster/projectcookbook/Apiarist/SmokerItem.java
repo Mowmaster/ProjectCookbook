@@ -158,7 +158,8 @@ public class SmokerItem extends Item implements IReadableItem, com.mowmaster.pro
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
-        return true;
+        // Not in compact mode: then nothing of it on the left (not even its tooltip)
+        return com.mowmaster.projectcookbook.Hud.ToolHud.paperShown(HUD_KEY);
     }
 
     // ---- The fuel as a bar ----

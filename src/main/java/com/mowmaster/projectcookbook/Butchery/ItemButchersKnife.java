@@ -131,7 +131,8 @@ public class ItemButchersKnife extends Item implements IReadableItem, IToolHud {
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
-        return true;
+        // Not in compact mode: then nothing of it on the left (not even its tooltip)
+        return ToolHud.paperShown(HUD_KEY);
     }
 
     // ---- Compact HUD ----

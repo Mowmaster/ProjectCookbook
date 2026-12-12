@@ -79,7 +79,8 @@ public class HydrometerItem extends Item implements IReadableItem, com.mowmaster
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
-        return true;
+        // Not in compact mode: then nothing of it on the left (not even its tooltip)
+        return com.mowmaster.projectcookbook.Hud.ToolHud.paperShown(HUD_KEY);
     }
 
     // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
@@ -93,8 +94,26 @@ public class HydrometerItem extends Item implements IReadableItem, com.mowmaster
 
     @Override
     public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
-        // What's in it, how much, and how long it's aged
-        ReadingPaper target = readTarget(level, player);
-        return target == null ? null : com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(target.lines(), 3);
+        // What's in it and how much (out of the most it holds) on one line, then how long it's aged
+        List<Component> lines = compactTarget(level, player);
+        if (lines == null) return null;
+        List<com.mowmaster.projectcookbook.Hud.HudLine> compact = new java.util.ArrayList<>();
+        for (Component line : lines) compact.add(com.mowmaster.projectcookbook.Hud.HudLine.of(line));
+        return compact;
+    }
+
+    /** The compact lines for the jar, cask or still looked at (the cookbook shows these too), or null if it isn't one. */
+    public static @Nullable List<Component> compactTarget(Level level, Player player) {
+        HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return null;
+        net.minecraft.world.level.block.entity.BlockEntity at = level.getBlockEntity(blockHit.getBlockPos());
+        if (at instanceof FermentingJarBlockEntity jar) {
+            // Fermenting (vinegar, fish, grains, pickles) is read with the Preserver's Notebook
+            if (com.mowmaster.projectcookbook.Preserving.PreserversNotebookItem.FERMENTING.contains(jar.stage())) return null;
+            return jar.compactReadings();
+        }
+        if (at instanceof com.mowmaster.projectcookbook.Arborist.CaskBlockEntity cask) return cask.compactReadings();
+        if (at instanceof AlcoholStillBlockEntity still) return still.compactReadings();
+        return null;
     }
 }

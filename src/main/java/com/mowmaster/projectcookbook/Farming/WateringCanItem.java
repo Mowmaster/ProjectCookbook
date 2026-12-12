@@ -173,7 +173,8 @@ public class WateringCanItem extends BlockItem implements IReadableItem, com.mow
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
-        return true;
+        // Not in compact mode: then nothing of it on the left (not even its tooltip)
+        return com.mowmaster.projectcookbook.Hud.ToolHud.paperShown(HUD_KEY);
     }
 
     // ---- The bar under the item: how full it is ----

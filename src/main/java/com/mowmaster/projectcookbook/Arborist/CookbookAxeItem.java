@@ -40,7 +40,8 @@ public class CookbookAxeItem extends Item implements com.mowmaster.mowlib.readin
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
-        return true;
+        // Not in compact mode: then nothing of it on the left (not even its tooltip)
+        return com.mowmaster.projectcookbook.Hud.ToolHud.paperShown(HUD_KEY);
     }
 
     /** The stripped form of a log or wood block (stripped_ + its name, if there is one), or null. */

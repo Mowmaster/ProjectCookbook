@@ -169,8 +169,8 @@ public class CookbookItem extends Item implements IPageable, com.mowmaster.mowli
         if (paper != null) return com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(paper.lines(), 2);
         paper = com.mowmaster.projectcookbook.Dairy.DairyThermometerItem.readTarget(level, player);
         if (paper != null) return com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(paper.lines(), 2);
-        paper = com.mowmaster.projectcookbook.Brewing.HydrometerItem.readTarget(level, player);
-        if (paper != null) return com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(paper.lines(), 3);
+        java.util.List<Component> brewing = com.mowmaster.projectcookbook.Brewing.HydrometerItem.compactTarget(level, player);
+        if (brewing != null) return brewing.stream().map(com.mowmaster.projectcookbook.Hud.HudLine::of).toList();
         com.mowmaster.projectcookbook.Pantry.PantryContainer container = com.mowmaster.projectcookbook.Pantry.MeasuringToolItem.lookedAt(level, player);
         if (container != null) return com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(com.mowmaster.projectcookbook.Pantry.Pantry.readings(container), 1);
         return null;
@@ -178,6 +178,7 @@ public class CookbookItem extends Item implements IPageable, com.mowmaster.mowli
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
-        return true;
+        // Its own HUD (Client/CookbookHud) has the left side: no paper or tooltip there
+        return false;
     }
 }

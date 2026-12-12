@@ -1,3 +1,4 @@
+
 package com.mowmaster.projectcookbook.Foraging;
 
 import com.mowmaster.mowlib.reading.IReadableItem;
@@ -130,7 +131,8 @@ public class ForagingKnifeItem extends Item implements IReadableItem, com.mowmas
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
-        return true;
+        // Not in compact mode: then nothing of it on the left (not even its tooltip)
+        return com.mowmaster.projectcookbook.Hud.ToolHud.paperShown(HUD_KEY);
     }
 
     // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----

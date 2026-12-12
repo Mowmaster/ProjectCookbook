@@ -262,7 +262,7 @@ public final class DairyBatch {
     public List<Component> readings(long now, boolean clay) {
         String key = "dairy." + PCReferences.MODID + ".";
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable(key + (cream ? "cream" : "milk"), kind.displayName(), volume).withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable(key + (cream ? "cream" : "milk"), kind.displayName(), volume, com.mowmaster.projectcookbook.Brewing.FermentingJarBlockEntity.CAPACITY).withStyle(ChatFormatting.GOLD));
         DairyProduct product = product(now, clay);
         DairyCulture setting = culture(now);
         if (product != null) {

@@ -20,6 +20,8 @@ public class ProjectCookbookClient {
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        // The tools ask whether their kind is in compact mode for this player (Hud/ToolHud.paperShown)
+        com.mowmaster.projectcookbook.Hud.ToolHud.clientPlayer = () -> Minecraft.getInstance().player;
     }
 
     @SubscribeEvent

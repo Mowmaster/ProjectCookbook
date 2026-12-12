@@ -32,6 +32,12 @@ public class GuideToFarmingItem extends Item implements IReadableItem, com.mowma
     }
 
     @Override
+    public boolean readWhenHeld(ItemStack stack) {
+        // Not in compact mode: then nothing of it on the left (not even its tooltip)
+        return com.mowmaster.projectcookbook.Hud.ToolHud.paperShown(HUD_KEY);
+    }
+
+    @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
         if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         List<Component> soil = SoilReadings.lookedAtLines(player);

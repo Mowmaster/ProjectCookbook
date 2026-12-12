@@ -54,6 +54,18 @@ public final class ToolHud {
         return cookbookHeld(player) || mode(player, key) == Mode.COMPACT;
     }
 
+    /** The client's player (set by the client, ProjectCookbookClient; nothing on a dedicated server). */
+    public static java.util.function.Supplier<@org.jspecify.annotations.Nullable Player> clientPlayer = () -> null;
+
+    /**
+     * Whether a held tool of this kind shows on MowLib's paper (client: IReadableItem.readWhenHeld). Not in compact mode,
+     * so nothing of it shows on the left, not even its tooltip.
+     */
+    public static boolean paperShown(String key) {
+        Player player = clientPlayer.get();
+        return player == null || !compact(player, key);
+    }
+
     /** Flips a kind of tool's setting (server), with a sound and a message over the hotbar. */
     public static void toggle(ServerPlayer player, String key) {
         Mode next = mode(player, key) == Mode.FULL ? Mode.COMPACT : Mode.FULL;

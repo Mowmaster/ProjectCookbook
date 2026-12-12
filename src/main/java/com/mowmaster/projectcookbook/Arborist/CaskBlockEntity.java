@@ -166,6 +166,20 @@ public class CaskBlockEntity extends BlockEntity implements ITintHolder {
 
     // ---- The hydrometer's reading ----
 
+    /** The hydrometer's top HUD lines (Hud: compact): the drink and how much (out of the most it holds), then how long it's aged. */
+    public List<Component> compactReadings() {
+        List<Component> lines = new ArrayList<>();
+        Drink now = drink();
+        if (now == null) {
+            lines.add(Component.translatable("cask." + PCReferences.MODID + ".empty").withStyle(ChatFormatting.GRAY));
+            return lines;
+        }
+        lines.add(Component.translatable("hydrometer." + PCReferences.MODID + ".compact_contents", now.name(), volume(), CAPACITY).withStyle(ChatFormatting.GOLD));
+        Component age = now.compactAge(level != null ? Ageing.today(level) : 0L);
+        if (age != null) lines.add(age);
+        return lines;
+    }
+
     public List<Component> readings() {
         String key = "cask." + PCReferences.MODID + ".";
         List<Component> lines = new ArrayList<>();
