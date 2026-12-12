@@ -32,6 +32,8 @@ public final class BrewingEvents {
         boolean grass = state.is(net.minecraft.world.level.block.Blocks.SHORT_GRASS) || state.is(net.minecraft.world.level.block.Blocks.TALL_GRASS)
                 || state.is(net.minecraft.world.level.block.Blocks.FERN) || state.is(net.minecraft.world.level.block.Blocks.LARGE_FERN);
         if (!grass || event.getTool().is(net.minecraft.world.item.Items.SHEARS)) return;
+        // Only once the player has found the mod (the cookbook, or one of its tools)
+        if (!com.mowmaster.projectcookbook.Hud.Discovery.foundBy(event.getBreaker())) return;
         net.minecraft.util.RandomSource random = event.getLevel().getRandom();
         float roll = random.nextFloat();
         net.minecraft.world.item.Item found;

@@ -268,6 +268,11 @@ public final class TreeEvents {
     private static void newSapling(BlockDropsEvent event, ServerLevel level) {
         BlockState state = event.getState();
         if (!Trees.isTreeLeaves(state) || level.getRandom().nextInt(NEW_SAPLING_CHANCE) != 0) return;
+        // Only for a player who has found the mod (the cookbook, or one of its tools): who broke them, or for leaves
+        // decaying, the nearest player
+        net.minecraft.world.entity.Entity who = event.getBreaker() != null ? event.getBreaker()
+                : level.getNearestPlayer(event.getPos().getX() + 0.5, event.getPos().getY() + 0.5, event.getPos().getZ() + 0.5, 32.0, false);
+        if (!com.mowmaster.projectcookbook.Hud.Discovery.foundBy(who)) return;
         List<com.mowmaster.projectcookbook.Registry.PCTrees.Tree> kin;
         if (state.is(net.minecraft.world.level.block.Blocks.OAK_LEAVES) || state.is(net.minecraft.world.level.block.Blocks.DARK_OAK_LEAVES)) {
             kin = List.of(com.mowmaster.projectcookbook.Registry.PCTrees.HICKORY, com.mowmaster.projectcookbook.Registry.PCTrees.APPLE,

@@ -29,6 +29,8 @@ public final class HerbEvents {
         BlockState state = event.getState();
         boolean grass = state.is(Blocks.SHORT_GRASS) || state.is(Blocks.TALL_GRASS) || state.is(Blocks.FERN) || state.is(Blocks.LARGE_FERN);
         if (!grass || event.getTool().is(Items.SHEARS)) return;
+        // Only once the player has found the mod (the cookbook, or one of its tools)
+        if (!com.mowmaster.projectcookbook.Hud.Discovery.foundBy(event.getBreaker())) return;
         RandomSource random = event.getLevel().getRandom();
         if (random.nextFloat() >= SEED_CHANCE) return;
         java.util.List<net.minecraft.world.item.Item> seeds = new java.util.ArrayList<>();

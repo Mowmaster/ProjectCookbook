@@ -28,6 +28,14 @@ public final class Discovery {
         return found != null && found;
     }
 
+    /**
+     * Whether what broke a block is a player who has found the mod: our seeds, cuttings and saplings only drop for them
+     * (not for leaves decaying, or anything else breaking it).
+     */
+    public static boolean foundBy(net.minecraft.world.entity.@org.jspecify.annotations.Nullable Entity breaker) {
+        return breaker instanceof Player player && isDiscovered(player);
+    }
+
     /** Whether holding or crafting this finds the mod: the cookbook, or a tool with readings. */
     public static boolean reveals(ItemStack stack) {
         return stack.getItem() instanceof CookbookItem || stack.getItem() instanceof IToolHud;
