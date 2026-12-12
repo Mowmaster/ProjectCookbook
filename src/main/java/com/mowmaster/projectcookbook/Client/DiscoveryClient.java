@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 /**
  * Keeps Discovery.clientDiscovered in step with this player's discovery, and when it changes, has the creative tabs
  * rebuilt (ours are empty, so hidden, until the mod is found): building them with the operator-items setting each way
- * makes sure they rebuild, and the creative screen rebuilds its own (and its search) when it next opens.
+ * makes sure they rebuild; then the creative search is refilled to match.
  */
 @EventBusSubscriber(modid = PCReferences.MODID, value = Dist.CLIENT)
 public final class DiscoveryClient {
@@ -31,5 +31,14 @@ public final class DiscoveryClient {
         var registries = minecraft.level.registryAccess();
         CreativeModeTabs.tryRebuildTabContents(features, true, registries);
         CreativeModeTabs.tryRebuildTabContents(features, false, registries);
+
+        // The creative screen only refills its search when it rebuilds the tabs itself, and they're up to date now, so
+        // refill it here (as the screen does), or searching finds nothing
+        var searchTrees = player.connection.searchTrees();
+        if (searchTrees != null) {
+            java.util.List<net.minecraft.world.item.ItemStack> items = java.util.List.copyOf(CreativeModeTabs.searchTab().getDisplayItems());
+            searchTrees.updateCreativeTooltips(registries, items);
+            searchTrees.updateCreativeTags(items);
+        }
     }
 }
