@@ -192,6 +192,50 @@ public final class TreeEvents {
 
     private static @Nullable Felling felling;
 
+    // ---- Felling takes longer for a bigger tree ----
+
+    /** Trees up to this many logs fell at the axe's own speed. */
+    private static final int EASY_LOGS = 5;
+    /** A tree this big (or bigger) takes as long to fell as obsidian takes to break. */
+    private static final int HARDEST_LOGS = 200;
+
+    /** The last tree each player was chopping at (looking it up is a search, so it's kept for a second). */
+    private record Chopping(BlockPos pos, long time, int logs) {}
+
+    private static final java.util.Map<Player, Chopping> CHOPPING = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    /**
+     * A Cookbook axe felling a tree (not sneaking) chops slower the more logs the tree has: its own speed up to 5 logs,
+     * then slower in a straight line up to 300 logs, which take as long as breaking obsidian (its hardness over the log's).
+     * Runs on both sides, so the crack animation matches.
+     */
+    @SubscribeEvent
+    public static void onBreakSpeed(net.neoforged.neoforge.event.entity.player.PlayerEvent.BreakSpeed event) {
+        Player player = event.getEntity();
+        BlockState state = event.getState();
+        if (player.isShiftKeyDown() || !(player.getMainHandItem().getItem() instanceof CookbookAxeItem) || !Trees.isLog(state)) return;
+        BlockPos pos = event.getPosition().orElse(null);
+        if (pos == null) return;
+        Level level = player.level();
+        long now = level.getGameTime();
+        Chopping last = CHOPPING.get(player);
+        int logs;
+        if (last != null && last.pos().equals(pos) && now - last.time() < 20) {
+            logs = last.logs();
+        } else {
+            logs = Trees.find(level, pos).logs().size();
+            CHOPPING.put(player, new Chopping(pos.immutable(), now, logs));
+        }
+        if (logs <= EASY_LOGS) return;
+        float logHardness = state.getBlock().defaultDestroyTime();
+        if (logHardness <= 0.0F) return;
+        // How many times longer than one log: 1 at EASY_LOGS, obsidian's hardness over the log's at HARDEST_LOGS
+        float hardest = net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultDestroyTime() / logHardness;
+        float share = Math.min(1.0F, (logs - EASY_LOGS) / (float) (HARDEST_LOGS - EASY_LOGS));
+        float slower = 1.0F + (hardest - 1.0F) * share;
+        if (slower > 1.0F) event.setNewSpeed(event.getNewSpeed() / slower);
+    }
+
     /** A Cookbook axe on a log fells the whole tree (sneaking: just that log). */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBreak(BreakBlockEvent event) {

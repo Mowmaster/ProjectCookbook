@@ -23,7 +23,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A Cookbook axe (wood to netherite): no durability, but it chops at half the speed of an ordinary axe. Chopping a
- * log fells the whole tree, leaves and all (sneak to chop just the one log; TreeEvents). Right-click a log to strip it:
+ * log fells the whole tree, leaves and all (sneak to chop just the one log; TreeEvents), taking longer the bigger the
+ * tree: over 5 logs it slows, up to obsidian's breaking time at 300 logs (TreeEvents.onBreakSpeed). Right-click a log to strip it:
  * it gives wood chips of that wood, with the tree's quality.
  */
 public class CookbookAxeItem extends Item implements com.mowmaster.mowlib.reading.IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
