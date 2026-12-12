@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  * (1x1 wood, 3x3 stone, 5x5 copper, 7x7 iron, 9x9 gold and netherite; netherite also adds 5 to each nutrient), skipping
  * soil already full of what the compost adds. Held, it shows the soil being looked at on the reading HUD.
  */
-public class CookbookHoeItem extends Item implements IReadableItem {
+public class CookbookHoeItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     private final int radius;
     private final int bonus;
 
@@ -134,11 +134,27 @@ public class CookbookHoeItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         return ReadingPaper.of(SoilReadings.lookedAtLines(player));
     }
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
         return true;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "farming";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public java.util.@Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        var soil = SoilReadings.lookedAtCompactLines(player);
+        return soil.isEmpty() ? null : soil;
     }
 }

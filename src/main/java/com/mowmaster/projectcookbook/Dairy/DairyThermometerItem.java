@@ -22,7 +22,7 @@ import java.util.List;
  * A dairy thermometer. Held, it reads on MowLib's reading HUD a jar of milk or cream (how it's setting, what it'll be),
  * a butter churn, a cheese press, or a cheese wheel set down. Not looking at one, it explains dairy.
  */
-public class DairyThermometerItem extends Item implements IReadableItem {
+public class DairyThermometerItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     public DairyThermometerItem(Properties properties) {
         super(properties);
     }
@@ -34,10 +34,15 @@ public class DairyThermometerItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
-        ReadingPaper target = readTarget(level, player);
-        if (target != null) return target;
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
+        // Not looking at dairy: nothing (how it's used is in the cookbook's Tools)
+        return readTarget(level, player);
+    }
+
+    /** How it's used (the cookbook's Tools tab). */
+    public static List<Component> howTo() {
         String key = "thermometer." + PCReferences.MODID + ".";
-        return ReadingPaper.of(List.of(
+        return List.of(
                 Component.translatable("item." + PCReferences.MODID + ".dairy_thermometer").withStyle(ChatFormatting.BOLD),
                 Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
                 Component.translatable(key + "milk"),
@@ -45,7 +50,7 @@ public class DairyThermometerItem extends Item implements IReadableItem {
                 Component.translatable(key + "strain"),
                 Component.translatable(key + "butter"),
                 Component.translatable(key + "cheese"),
-                Component.translatable(key + "age")));
+                Component.translatable(key + "age"));
     }
 
     /**
@@ -82,5 +87,21 @@ public class DairyThermometerItem extends Item implements IReadableItem {
     @Override
     public boolean readWhenHeld(ItemStack stack) {
         return true;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "dairy";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        // What's in it, and how it's coming along
+        ReadingPaper target = readTarget(level, player);
+        return target == null ? null : com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(target.lines(), 2);
     }
 }

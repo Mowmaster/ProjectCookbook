@@ -201,12 +201,23 @@ public final class FarmingEvents {
         }
     }
 
+    /** One in this many minute passes, sand or coarse dirt on soil that's wetter than fresh settles a step (DRY_STEP). */
+    private static final int DRY_CHANCE = 10;
+    /** Water a step takes: sand settling to coarse dirt, or coarse dirt to dirt. */
+    private static final int DRY_STEP = 25;
+
     private static void passChunk(ServerLevel level, LevelChunk chunk) {
         PlantedGenes.prune(level, chunk);
         SoilMap map = chunk.getData(PCAttachments.SOIL);
         List<BlockPos> rained = new ArrayList<>();
+        List<BlockPos> drying = new ArrayList<>();
         map.forEach((pos, soil) -> {
             BlockState state = level.getBlockState(pos);
+            // Soil dug up and covered with sand or coarse dirt dries out as it settles back to dirt, down to fresh soil's water
+            if ((state.is(Blocks.SAND) || state.is(Blocks.COARSE_DIRT)) && soil.water() > SoilData.FRESH_WATER && level.getRandom().nextInt(DRY_CHANCE) == 0) {
+                drying.add(pos);
+                return;
+            }
             if (!Soil.isSoil(state)) return;
             if (Soil.isFarmland(state) && state.getValue(FarmlandBlock.MOISTURE) < FarmlandBlock.MAX_MOISTURE) {
                 level.setBlock(pos, state.setValue(FarmlandBlock.MOISTURE, FarmlandBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS);
@@ -214,6 +225,11 @@ public final class FarmingEvents {
             if (level.isRainingAt(pos.above())) rained.add(pos);
         });
         for (BlockPos pos : rained) Soil.update(level, pos, soil -> soil.addWater(1));
+        for (BlockPos pos : drying) {
+            BlockState state = level.getBlockState(pos);
+            level.setBlock(pos, (state.is(Blocks.SAND) ? Blocks.COARSE_DIRT : Blocks.DIRT).defaultBlockState(), Block.UPDATE_ALL);
+            Soil.update(level, pos, soil -> soil.addWater(-Math.min(DRY_STEP, soil.water() - SoilData.FRESH_WATER)));
+        }
     }
 
     // ---- Harvest ----

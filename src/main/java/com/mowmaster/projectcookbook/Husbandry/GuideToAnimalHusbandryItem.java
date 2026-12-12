@@ -32,7 +32,7 @@ import java.util.List;
  * quality, today's feeding, fattening, genetics, breed, stress, pasture), or how husbandry works when not looking at
  * one. Bees are the bee smoker's to read (Apiarist/SmokerItem).
  */
-public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
+public class GuideToAnimalHusbandryItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     private static final String KEY = "husbandry." + PCReferences.MODID + ".";
 
     public GuideToAnimalHusbandryItem(Properties properties) {
@@ -46,11 +46,13 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         // Bees are read with a bee smoker (each skill has its own tool), not the guide
         // (and turtles with the landing net: Aquaculture)
         Animal animal = lookedAtLivestock(level, player, found -> !(found instanceof net.minecraft.world.entity.animal.bee.Bee)
                 && !com.mowmaster.projectcookbook.Aquaculture.AquacultureEvents.isAquaticAnimal(found));
-        if (animal == null) return ReadingPaper.of(howTo());
+        // Not looking at a farm animal: nothing (how husbandry works is in the cookbook's Tools)
+        if (animal == null) return null;
         return ReadingPaper.of(describe(animal));
     }
 
@@ -169,7 +171,7 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
     }
 
     /** Not looking at a farm animal: how husbandry works. */
-    private static List<Component> howTo() {
+    public static List<Component> howTo() {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("item." + PCReferences.MODID + ".guide_to_animal_husbandry").withStyle(ChatFormatting.BOLD));
         lines.add(line("guide.look").withStyle(ChatFormatting.GRAY));
@@ -177,5 +179,42 @@ public class GuideToAnimalHusbandryItem extends Item implements IReadableItem {
             lines.add(line("guide.how." + topic));
         }
         return lines;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "husbandry";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        Animal animal = lookedAtLivestock(level, player, found -> !(found instanceof net.minecraft.world.entity.animal.bee.Bee)
+                && !com.mowmaster.projectcookbook.Aquaculture.AquacultureEvents.isAquaticAnimal(found));
+        return animal == null ? null : compactCreature(animal, false);
+    }
+
+    /**
+     * A farm animal (or fish) in the top HUD: its care, then today's care as icons, faded until done: wheat fed, a brush
+     * brushed (seagrass for a fish with plants enough around it), a bed calm, boots roamed far enough; and its fat, an apple
+     * a level (golden for 2, enchanted golden for 3; none when lean).
+     */
+    public static List<com.mowmaster.projectcookbook.Hud.HudLine> compactCreature(Entity creature, boolean fish) {
+        AnimalCare care = HusbandryEvents.care(creature);
+        if (care == null) return List.of(com.mowmaster.projectcookbook.Hud.HudLine.of(line("guide.untagged").withStyle(ChatFormatting.DARK_GRAY)));
+        var icons = com.mowmaster.projectcookbook.Hud.HudLine.builder()
+                .text(Component.translatable(KEY + "compact.care", care.care()).withStyle(ChatFormatting.DARK_GREEN))
+                .icon(new ItemStack(net.minecraft.world.item.Items.WHEAT), care.fedToday())
+                .icon(new ItemStack(fish ? net.minecraft.world.item.Items.SEAGRASS : net.minecraft.world.item.Items.BRUSH), care.brushedToday())
+                .icon(new ItemStack(net.minecraft.world.item.Items.BED.red()), care.stress() < AnimalCare.STRESS_UNEASY);
+        boolean bee = creature instanceof net.minecraft.world.entity.animal.bee.Bee;
+        if (care.hasAnchor()) icons.icon(new ItemStack(net.minecraft.world.item.Items.LEATHER_BOOTS), care.freeRange(bee));
+        if (care.fatness() >= 3) icons.icon(new ItemStack(net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE), true);
+        else if (care.fatness() == 2) icons.icon(new ItemStack(net.minecraft.world.item.Items.GOLDEN_APPLE), true);
+        else if (care.fatness() == 1) icons.icon(new ItemStack(net.minecraft.world.item.Items.APPLE), true);
+        return List.of(icons.build());
     }
 }

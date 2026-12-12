@@ -44,7 +44,7 @@ public class Config {
     // The cookbook drawn at the side of the screen while held (Client/CookbookHud)
     public static final ModConfigSpec.EnumValue<com.mowmaster.mowlib.client.HudAnchor> COOKBOOK_ANCHOR = BUILDER
             .comment("Where on the screen the held cookbook is drawn")
-            .defineEnum("cookbookAnchor", com.mowmaster.mowlib.client.HudAnchor.MIDDLE_RIGHT);
+            .defineEnum("cookbookAnchor", com.mowmaster.mowlib.client.HudAnchor.MIDDLE_LEFT);
     public static final ModConfigSpec.IntValue COOKBOOK_X = BUILDER
             .comment("Moves the held cookbook right (negative: left), in GUI pixels")
             .defineInRange("cookbookX", 0, -2000, 2000);

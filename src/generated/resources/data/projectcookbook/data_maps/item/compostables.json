@@ -68,13 +68,178 @@
     "minecraft:tall_grass": {
       "element": "nitrogen"
     },
+    "projectcookbook:apple_slice": {
+      "element": "potassium"
+    },
+    "projectcookbook:cayenne_pepper": {
+      "element": "potassium"
+    },
+    "projectcookbook:cayenne_powder": {
+      "element": "phosphorus"
+    },
+    "projectcookbook:celery": {
+      "element": "potassium"
+    },
+    "projectcookbook:chili_pepper": {
+      "element": "potassium"
+    },
+    "projectcookbook:chopped_celery": {
+      "element": "potassium"
+    },
+    "projectcookbook:crushed_basil": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:crushed_fennel": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:crushed_marjoram": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:crushed_oregano": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:crushed_parsley": {
+      "element": "nitrogen"
+    },
     "projectcookbook:crushed_red_grapes": {
       "element": "potassium"
+    },
+    "projectcookbook:crushed_red_pepper": {
+      "element": "phosphorus"
+    },
+    "projectcookbook:crushed_rosemary": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:crushed_sage": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:crushed_thyme": {
+      "element": "nitrogen"
     },
     "projectcookbook:crushed_white_grapes": {
       "element": "potassium"
     },
+    "projectcookbook:diced_carrot": {
+      "element": "potassium"
+    },
+    "projectcookbook:diced_onion": {
+      "element": "potassium"
+    },
+    "projectcookbook:diced_tomatoes": {
+      "element": "potassium"
+    },
+    "projectcookbook:dried_apple": {
+      "element": "potassium"
+    },
+    "projectcookbook:dried_basil": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:dried_cayenne_pepper": {
+      "element": "phosphorus"
+    },
+    "projectcookbook:dried_chili_pepper": {
+      "element": "phosphorus"
+    },
+    "projectcookbook:dried_fennel": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:dried_glow_berries": {
+      "element": "potassium"
+    },
+    "projectcookbook:dried_herbs": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:dried_marjoram": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:dried_melon": {
+      "element": "potassium"
+    },
+    "projectcookbook:dried_oregano": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:dried_parsley": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:dried_rosemary": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:dried_sage": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:dried_sweet_berries": {
+      "element": "potassium"
+    },
+    "projectcookbook:dried_thyme": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:fresh_basil": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:fresh_fennel": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:fresh_marjoram": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:fresh_oregano": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:fresh_parsley": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:fresh_rosemary": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:fresh_sage": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:fresh_thyme": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:garlic": {
+      "element": "potassium"
+    },
+    "projectcookbook:ground_black_pepper": {
+      "element": "phosphorus"
+    },
+    "projectcookbook:ground_herbs": {
+      "element": "nitrogen"
+    },
+    "projectcookbook:hop_cones": {
+      "element": "potassium"
+    },
+    "projectcookbook:minced_garlic": {
+      "element": "potassium"
+    },
+    "projectcookbook:onion": {
+      "element": "potassium"
+    },
+    "projectcookbook:peppercorns": {
+      "element": "potassium"
+    },
     "projectcookbook:pomace": {
+      "element": "potassium"
+    },
+    "projectcookbook:red_grapes": {
+      "element": "potassium"
+    },
+    "projectcookbook:rice": {
+      "element": "potassium"
+    },
+    "projectcookbook:saffron": {
+      "element": "potassium"
+    },
+    "projectcookbook:sliced_onion": {
+      "element": "potassium"
+    },
+    "projectcookbook:tomato": {
+      "element": "potassium"
+    },
+    "projectcookbook:tomato_slices": {
+      "element": "potassium"
+    },
+    "projectcookbook:white_grapes": {
       "element": "potassium"
     }
   }

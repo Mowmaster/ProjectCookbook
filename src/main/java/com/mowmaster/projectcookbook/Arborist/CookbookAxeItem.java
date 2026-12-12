@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * log fells the whole tree, leaves and all (sneak to chop just the one log; TreeEvents). Right-click a log to strip it:
  * it gives wood chips of that wood, with the tree's quality.
  */
-public class CookbookAxeItem extends Item implements com.mowmaster.mowlib.reading.IReadableItem {
+public class CookbookAxeItem extends Item implements com.mowmaster.mowlib.reading.IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     public CookbookAxeItem(Properties properties) {
         super(properties);
     }
@@ -34,6 +34,7 @@ public class CookbookAxeItem extends Item implements com.mowmaster.mowlib.readin
     /** Held: the tree (or soil) being looked at, on the reading HUD, as the Cookbook hoes show it. */
     @Override
     public com.mowmaster.mowlib.reading.@Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         return com.mowmaster.mowlib.reading.ReadingPaper.of(com.mowmaster.projectcookbook.Farming.SoilReadings.lookedAtLines(player));
     }
 
@@ -73,5 +74,20 @@ public class CookbookAxeItem extends Item implements com.mowmaster.mowlib.readin
             if (player != null) Skills.award(player, Skill.ARBORIST, 1);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "farming";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public java.util.@Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        var soil = com.mowmaster.projectcookbook.Farming.SoilReadings.lookedAtCompactLines(player);
+        return soil.isEmpty() ? null : soil;
     }
 }

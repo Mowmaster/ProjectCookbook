@@ -48,6 +48,16 @@ public class PCTooltipEvents {
     public static void onItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty()) return;
+        // Until the player has found the mod (held the cookbook or a tool: Hud/Discovery), it keeps quiet: no lines of
+        // ours, and our items show just their names
+        if (event.getEntity() != null && !com.mowmaster.projectcookbook.Hud.Discovery.isDiscovered(event.getEntity())) {
+            if (BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(PCReferences.MODID) && event.getToolTip().size() > 1) {
+                Component name = event.getToolTip().getFirst();
+                event.getToolTip().clear();
+                event.getToolTip().add(name);
+            }
+            return;
+        }
         List<Component> lines = new ArrayList<>();
 
         // Only stacks that have a quality; plain vanilla items (Poor by default) don't get the line.

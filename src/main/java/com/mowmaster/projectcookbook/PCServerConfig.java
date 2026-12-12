@@ -10,5 +10,10 @@ public class PCServerConfig {
             .comment("Whether food left burning on a stove sets the stove on fire")
             .define("kitchenFires", true);
 
+    /** Where tools' readings show until a player changes it with the activate key (Hud/ToolHud). */
+    public static final ModConfigSpec.EnumValue<com.mowmaster.projectcookbook.Hud.ToolHud.Mode> TOOL_HUD_DEFAULT = BUILDER
+            .comment("Where tools' readings show until a player changes it (MowLib's activate key while holding the tool): FULL (the paper on the left) or COMPACT (a few lines in the top HUD)")
+            .defineEnum("toolHudDefault", com.mowmaster.projectcookbook.Hud.ToolHud.Mode.FULL);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

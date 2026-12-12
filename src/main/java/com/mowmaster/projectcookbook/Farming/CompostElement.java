@@ -24,6 +24,15 @@ public enum CompostElement implements StringRepresentable {
         return name;
     }
 
+    /** Its colour wherever it's named or shown as a number: nitrogen blue, phosphorus gold, potassium purple. */
+    public net.minecraft.ChatFormatting color() {
+        return switch (this) {
+            case NITROGEN -> net.minecraft.ChatFormatting.BLUE;
+            case PHOSPHORUS -> net.minecraft.ChatFormatting.GOLD;
+            case POTASSIUM -> net.minecraft.ChatFormatting.LIGHT_PURPLE;
+        };
+    }
+
     /** The texture of a layer of this (also used as entity textures by the bin's renderer). */
     public Identifier texture() {
         return Identifier.fromNamespaceAndPath(PCReferences.MODID, "textures/block/compost_" + name + ".png");

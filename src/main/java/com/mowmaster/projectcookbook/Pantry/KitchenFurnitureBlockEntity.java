@@ -129,6 +129,8 @@ public class KitchenFurnitureBlockEntity extends BlockEntity implements IReadabl
     /** The reading HUD: what's in the slot looked at, and how many (nothing while the door is shut). */
     @Override
     public @Nullable ReadingPaper read(ReadingContext context) {
+        // The cookbook has the left side while it's held
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.cookbookHeld(context.player())) return null;
         if (!context.state().getOptionalValue(BlockStateProperties.OPEN).orElse(false)) return null;
         ItemStack stack = at(KitchenFurnitureBlock.slotAt(context.state(), context.pos(), context.hit().getLocation()));
         String key = "kitchen_furniture." + PCReferences.MODID + ".";

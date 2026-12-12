@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.BeehiveBlock;
  * your other hand and use it), each puff smokes a hive (or an apiary) for a while, so harvesting it doesn't anger the
  * bees. Held, it shows how the hive you look at is doing on the reading HUD (HiveReadings), or a bee's care.
  */
-public class SmokerItem extends Item implements IReadableItem {
+public class SmokerItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     /** Puffs of smoke a wood chip gives. */
     public static final int PUFFS_PER_CHIP = 2;
 
@@ -145,6 +145,7 @@ public class SmokerItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         java.util.List<Component> lines = new java.util.ArrayList<>();
         lines.add(Component.translatable("tooltip." + PCReferences.MODID + ".smoker_fuel", fuel(stack), tier.capacity()).withStyle(net.minecraft.ChatFormatting.GRAY));
         // A bee: its care, as the husbandry guide shows other animals'
@@ -175,5 +176,24 @@ public class SmokerItem extends Item implements IReadableItem {
     @Override
     public int getBarColor(ItemStack stack) {
         return 0x8C8C8C;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "apiary";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public java.util.@Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        // A bee: its care; a hive or apiary: its honey, and whether it's been smoked (the server's answer says)
+        net.minecraft.world.entity.animal.Animal bee = com.mowmaster.projectcookbook.Husbandry.GuideToAnimalHusbandryItem.lookedAtLivestock(level, player,
+                found -> found instanceof net.minecraft.world.entity.animal.bee.Bee);
+        if (bee != null) return com.mowmaster.projectcookbook.Husbandry.GuideToAnimalHusbandryItem.compactCreature(bee, false);
+        BlockPos hive = HiveReadings.lookedAt(player);
+        return hive == null ? null : HiveReadings.compact(level, hive);
     }
 }

@@ -29,7 +29,7 @@ import java.util.Set;
  * fermenting jar that's fermenting (vinegar, fish, grains, pickles), a cooking pot of jam, jelly, fruit butter or fruit
  * in syrup (whether it has set yet), and a curing rack drying fruit. Not looking at one, it explains them.
  */
-public class PreserversNotebookItem extends Item implements IReadableItem {
+public class PreserversNotebookItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     /** The jar stages that are fermenting (the hydrometer reads the rest: brewing). */
     public static final Set<FermentingJarBlockEntity.Stage> FERMENTING = Set.of(FermentingJarBlockEntity.Stage.VINEGAR, FermentingJarBlockEntity.Stage.FISH,
             FermentingJarBlockEntity.Stage.GRAIN, FermentingJarBlockEntity.Stage.PICKLE);
@@ -50,10 +50,15 @@ public class PreserversNotebookItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
-        ReadingPaper target = readTarget(level, player);
-        if (target != null) return target;
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
+        // Not looking at a preserve: nothing (how it's used is in the cookbook's Tools)
+        return readTarget(level, player);
+    }
+
+    /** How it's used (the cookbook's Tools tab). */
+    public static List<Component> howTo() {
         String key = "notebook." + PCReferences.MODID + ".";
-        return ReadingPaper.of(List.of(
+        return List.of(
                 Component.translatable("item." + PCReferences.MODID + ".preservers_notebook").withStyle(ChatFormatting.BOLD),
                 Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
                 Component.translatable(key + "jam"),
@@ -64,7 +69,7 @@ public class PreserversNotebookItem extends Item implements IReadableItem {
                 Component.translatable(key + "vinegar"),
                 Component.translatable(key + "fish"),
                 Component.translatable(key + "grain"),
-                Component.translatable(key + "pickles")));
+                Component.translatable(key + "pickles"));
     }
 
     /**
@@ -117,5 +122,20 @@ public class PreserversNotebookItem extends Item implements IReadableItem {
     @Override
     public boolean readWhenHeld(ItemStack stack) {
         return true;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "preserving";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        ReadingPaper target = readTarget(level, player);
+        return target == null ? null : com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(target.lines(), 2);
     }
 }

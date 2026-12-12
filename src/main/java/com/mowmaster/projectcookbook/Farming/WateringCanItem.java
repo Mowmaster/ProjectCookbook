@@ -40,7 +40,7 @@ import java.util.List;
  * netherite), 100 mB a block for 10 water, skipping soil that's already full. It holds 9 waterings of its area,
  * rounded up to a bucket (netherite: 100 buckets). Sneak to place it; placed, pipes can fill it (WateringCanBlockEntity).
  */
-public class WateringCanItem extends BlockItem implements IReadableItem {
+public class WateringCanItem extends BlockItem implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     public static final int BUCKET = 1000;
     public static final int MB_PER_BLOCK = 100;
     public static final int WATER_PER_BLOCK = 10;
@@ -164,6 +164,7 @@ public class WateringCanItem extends BlockItem implements IReadableItem {
 
     @Override
     public @org.jspecify.annotations.Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         List<Component> lines = new ArrayList<>();
         lines.add(waterLine(stack));
         lines.addAll(SoilReadings.lookedAtLines(player));
@@ -190,5 +191,20 @@ public class WateringCanItem extends BlockItem implements IReadableItem {
     @Override
     public int getBarColor(ItemStack stack) {
         return 0x3F76E4;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "farming";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @org.jspecify.annotations.Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        var soil = SoilReadings.lookedAtCompactLines(player);
+        return soil.isEmpty() ? null : soil;
     }
 }

@@ -45,8 +45,10 @@ import java.util.Set;
  * <li>Quality sets how long they last, between a least and a most; a dish of many different ingredients, or of aged
  *     ones (cured meats, aged cheese), lasts towards the most. Poor food may do nothing at all.</li>
  * <li>Anything poisonous in it turns every effect into its opposite.</li>
+ * <li>Raw ingredients (meat, fish, eggs, milk, farmed produce) eaten as they are do nothing; foraged foods do.</li>
  * <li>Eating an effect you already have keeps the better level and adds to its time, up to the most this food could
- *     give (FoodEffects.stack).</li>
+ *     give; a weaker one adds less: half its time a level below, a quarter two below, none three or more below
+ *     (FoodEffects.stack).</li>
  * </ul>
  */
 public final class FoodEffects {
@@ -199,6 +201,9 @@ public final class FoodEffects {
 
     public static Result compute(ItemStack stack, @Nullable Level level) {
         if (stack.isEmpty()) return Result.NONE;
+        // A raw ingredient eaten as it is does nothing: only what's made from it does (foraged foods aren't raw)
+        FoodEffect own = entry(stack.getItem());
+        if (own != null && own.raw()) return Result.NONE;
         Mix mix = gather(stack);
         if (mix.isEmpty()) return Result.NONE;
         int quality = quality(stack, level);
@@ -280,7 +285,12 @@ public final class FoodEffects {
             if (amplifier > existing.getAmplifier()) eater.addEffect(new MobEffectInstance(effect.getEffect(), MobEffectInstance.INFINITE_DURATION, amplifier));
             return;
         }
-        int duration = existing.getDuration() + effect.getDuration();
+        // A weaker one adds less of its time: half a level below, a quarter two below, none three or more below (so a
+        // strong dish can't be stretched out with lots of weak ones)
+        int below = existing.getAmplifier() - effect.getAmplifier();
+        int added = below <= 0 ? effect.getDuration() : below == 1 ? effect.getDuration() / 2 : below == 2 ? effect.getDuration() / 4 : 0;
+        if (added <= 0) return;
+        int duration = existing.getDuration() + added;
         if (most != MobEffectInstance.INFINITE_DURATION) duration = Math.min(duration, Math.max(existing.getDuration(), most));
         eater.addEffect(new MobEffectInstance(effect.getEffect(), duration, amplifier, effect.isAmbient(), effect.isVisible(), effect.showIcon()));
     }
@@ -318,6 +328,64 @@ public final class FoodEffects {
     public static Holder<MobEffect> opposite(Holder<MobEffect> effect) {
         if (!effect.value().isBeneficial()) return effect;
         return profile(effect).flatMap(EffectProfile::opposite).orElse(MobEffects.NAUSEA);
+    }
+
+    // ---- Every effect food gives (the cookbook's Effects tab) ----
+
+    /**
+     * Every effect food can give: those of ingredients (and each milk's), what they grow into, and their opposites in
+     * poisoned food, by id. The data maps are synced, so the client has them too.
+     */
+    public static List<Holder<MobEffect>> all() {
+        Map<Identifier, Holder<MobEffect>> effects = new java.util.TreeMap<>();
+        java.util.function.Consumer<Holder<MobEffect>> add = effect -> {
+            Holder<MobEffect> registered = registered(effect);
+            registered.unwrapKey().ifPresent(key -> effects.put(key.identifier(), registered));
+        };
+        for (FoodEffect entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.FOOD_EFFECTS).values()) entry.effect().ifPresent(add);
+        for (MilkKind milk : MilkKind.values()) add.accept(milk.foodEffect());
+        for (Holder<MobEffect> base : List.copyOf(effects.values())) {
+            profile(base).ifPresent(profile -> {
+                profile.evolved().ifPresent(add);
+                profile.opposite().ifPresent(add);
+            });
+        }
+        return List.copyOf(effects.values());
+    }
+
+    /** Whether food can give this effect (all). */
+    public static boolean isFoodEffect(Holder<MobEffect> effect) {
+        Identifier id = registered(effect).unwrapKey().map(key -> key.identifier()).orElse(null);
+        if (id == null) return false;
+        for (Holder<MobEffect> food : all()) if (food.unwrapKey().map(key -> key.identifier().equals(id)).orElse(false)) return true;
+        return false;
+    }
+
+    /** The ingredients that bring this effect (projectcookbook:food_effects; dairy by its milk), by id. */
+    public static List<Item> foundIn(Holder<MobEffect> effect) {
+        MobEffect wanted = effect.value();
+        List<Item> items = new ArrayList<>();
+        for (var entry : BuiltInRegistries.ITEM.getDataMap(PCDataMaps.FOOD_EFFECTS).entrySet()) {
+            FoodEffect food = entry.getValue();
+            boolean gives = food.effect().map(holder -> holder.value() == wanted).orElse(false);
+            if (!gives && food.milk()) for (MilkKind milk : MilkKind.values()) gives |= milk.foodEffect().value() == wanted;
+            if (gives) items.add(BuiltInRegistries.ITEM.getValueOrThrow(entry.getKey()));
+        }
+        items.sort(java.util.Comparator.comparing(item -> BuiltInRegistries.ITEM.getKey(item).toString()));
+        return items;
+    }
+
+    /** Remembers an effect a player has had, for the cookbook's Effects tab (server). */
+    public static void discover(net.minecraft.server.level.ServerPlayer player, Holder<MobEffect> effect) {
+        Identifier id = registered(effect).unwrapKey().map(key -> key.identifier()).orElse(null);
+        if (id == null) return;
+        List<Identifier> known = player.getData(com.mowmaster.projectcookbook.Registry.PCAttachments.KNOWN_EFFECTS);
+        if (known.contains(id) || !isFoodEffect(effect)) return;
+        List<Identifier> more = new ArrayList<>(known);
+        more.add(id);
+        player.setData(com.mowmaster.projectcookbook.Registry.PCAttachments.KNOWN_EFFECTS, List.copyOf(more));
+        player.syncData(com.mowmaster.projectcookbook.Registry.PCAttachments.KNOWN_EFFECTS);
+        player.sendOverlayMessage(Component.translatable("cookbook." + PCReferences.MODID + ".effect_discovered", effect.value().getDisplayName()).withStyle(ChatFormatting.DARK_AQUA));
     }
 
     // ---- Durations ----

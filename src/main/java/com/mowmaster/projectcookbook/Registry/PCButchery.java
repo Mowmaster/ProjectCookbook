@@ -42,9 +42,6 @@ public class PCButchery {
         return List.of(BUTCHER_KNIFE_WOOD, BUTCHER_KNIFE_STONE, BUTCHER_KNIFE_COPPER, BUTCHER_KNIFE_IRON, BUTCHER_KNIFE_GOLD, BUTCHER_KNIFE_NETHERITE);
     }
 
-    /** Held in the off hand, shows where to cut on hanging carcasses (Client/CarcassRenderer). */
-    public static final DeferredItem<Item> GUIDE_TO_BUTCHERING = ITEMS.registerSimpleItem("guide_to_butchering", properties -> properties.stacksTo(1));
-
     /** A carcass picked up; which mob (and how it looked) is in projectcookbook:carcass. */
     public static final DeferredItem<Item> CARCASS = ITEMS.registerSimpleItem("carcass", properties -> properties.stacksTo(1));
 

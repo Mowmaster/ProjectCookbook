@@ -20,7 +20,7 @@ import java.util.List;
  * farmland or crop being looked at (nutrients, moisture, tilling, last crop, the quality a grown crop there would have;
  * Soil.describe, from the server through SoilReadings), or how advanced farming works when looking at anything else.
  */
-public class GuideToFarmingItem extends Item implements IReadableItem {
+public class GuideToFarmingItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     private static final String KEY = "soil." + PCReferences.MODID + ".guide.";
 
     public GuideToFarmingItem(Properties properties) {
@@ -33,14 +33,35 @@ public class GuideToFarmingItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         List<Component> soil = SoilReadings.lookedAtLines(player);
-        if (!soil.isEmpty()) return ReadingPaper.of(soil);
+        // Not looking at soil: nothing (how farming works is in the cookbook's Tools)
+        return soil.isEmpty() ? null : ReadingPaper.of(soil);
+    }
+
+    /** How farming works (the cookbook's Tools tab). */
+    public static List<Component> howTo() {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("item." + PCReferences.MODID + ".guide_to_farming").withStyle(ChatFormatting.BOLD));
         lines.add(Component.translatable(KEY + "look").withStyle(ChatFormatting.GRAY));
         for (String topic : new String[] {"hoe", "nutrients", "crops", "rotation", "water", "compost", "spread", "fallow", "fertilizer", "sticks", "breeding", "skill"}) {
             lines.add(Component.translatable(KEY + topic));
         }
-        return ReadingPaper.of(lines);
+        return lines;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "farming";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        var soil = SoilReadings.lookedAtCompactLines(player);
+        return soil.isEmpty() ? null : soil;
     }
 }

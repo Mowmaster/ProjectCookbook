@@ -93,7 +93,6 @@ public class PCBasicModelProvider extends ModelProvider {
         for (var knife : PCCooking.chefKnives()) {
             itemModels.itemModelOutput.accept(knife.get(), ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(PCReferences.MODID, "item/" + knife.getId().getPath())));
         }
-        itemModels.generateFlatItem(PCButchery.GUIDE_TO_BUTCHERING.get(), ModelTemplates.FLAT_ITEM);
         for (var meat : PCButchery.italianMeats()) itemModels.generateFlatItem(meat.get(), ModelTemplates.FLAT_ITEM);
         for (Item item : new Item[] {PCButchery.CARCASS.get(), PCButchery.RAW_BACON.get(), PCButchery.COOKED_BACON.get(),
                 PCButchery.JERKY.get(), PCButchery.SALT_PORK.get(), PCButchery.DRIED_FISH.get(), PCButchery.BLOOD_BUCKET.get(), PCButchery.BLOOD_BOTTLE.get(),

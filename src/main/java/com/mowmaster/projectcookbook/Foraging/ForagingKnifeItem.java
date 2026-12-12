@@ -38,7 +38,7 @@ import java.util.List;
  * breaking the plant with a knife gives a little more, but it's gone. Held, it reads the plant looked at: what it gives,
  * whether it's ready or how long until it regrows, and the best quality you can cut.
  */
-public class ForagingKnifeItem extends Item implements IReadableItem {
+public class ForagingKnifeItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     public ForagingKnifeItem(Properties properties) {
         super(properties);
     }
@@ -89,6 +89,7 @@ public class ForagingKnifeItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         String key = "forage." + PCReferences.MODID + ".";
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
         if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
@@ -108,7 +109,14 @@ public class ForagingKnifeItem extends Item implements IReadableItem {
                 return ReadingPaper.of(lines);
             }
         }
-        return ReadingPaper.of(List.of(
+        // Not looking at something to forage: nothing (how it's used is in the cookbook's Tools)
+        return null;
+    }
+
+    /** How foraging works (the cookbook's Tools tab), the best quality this player and knife can get. */
+    public static List<Component> howTo(Player player, ItemStack stack) {
+        String key = "forage." + PCReferences.MODID + ".";
+        return List.of(
                 Component.translatable(key + "title").withStyle(ChatFormatting.BOLD),
                 Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
                 Component.translatable(key + "cut"),
@@ -117,11 +125,34 @@ public class ForagingKnifeItem extends Item implements IReadableItem {
                 Component.translatable(key + "greens"),
                 Component.translatable(key + "mushrooms"),
                 Component.translatable(key + "nuts"),
-                Component.translatable(key + "shoots")));
+                Component.translatable(key + "shoots"));
     }
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
         return true;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "foraging";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        // When it regrows, or a green tick once it's ready
+        HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return null;
+        BlockPos pos = blockHit.getBlockPos();
+        if (Foraging.forage(level.getBlockState(pos)) == null) return null;
+        long left = ForageRecords.ticksLeft(level, pos);
+        String key = "forage." + PCReferences.MODID + ".";
+        return List.of(com.mowmaster.projectcookbook.Hud.HudLine.of(left <= 0
+                ? Component.literal("\u2714 ").append(Component.translatable(key + "ready_compact")).withStyle(ChatFormatting.DARK_GREEN)
+                : Component.translatable(key + "regrowing", time(left)).withStyle(ChatFormatting.GOLD)));
     }
 }

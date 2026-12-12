@@ -52,6 +52,30 @@ public class PCAttachments {
                     .serialize(com.mowmaster.projectcookbook.Brewing.Tipsy.AlcoholData.CODEC.fieldOf("alcohol"))
                     .build());
 
+    /** Where each kind of tool's readings show for a player: full on the left, or compact at the top (Hud/ToolHud; saved, kept, synced). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<java.util.Map<String, com.mowmaster.projectcookbook.Hud.ToolHud.Mode>>> TOOL_HUD = ATTACHMENTS.register("tool_hud",
+            () -> AttachmentType.<java.util.Map<String, com.mowmaster.projectcookbook.Hud.ToolHud.Mode>>builder(() -> java.util.Map.of())
+                    .serialize(com.mowmaster.projectcookbook.Hud.ToolHud.CODEC.fieldOf("modes"))
+                    .copyOnDeath()
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.fromCodec(com.mowmaster.projectcookbook.Hud.ToolHud.CODEC))
+                    .build());
+
+    /** The food effects a player has had (Food/FoodEffects: they unlock in the cookbook's Effects tab; saved, kept, synced). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<java.util.List<net.minecraft.resources.Identifier>>> KNOWN_EFFECTS = ATTACHMENTS.register("known_effects",
+            () -> AttachmentType.<java.util.List<net.minecraft.resources.Identifier>>builder(() -> java.util.List.of())
+                    .serialize(net.minecraft.resources.Identifier.CODEC.listOf().fieldOf("effects"))
+                    .copyOnDeath()
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.fromCodec(net.minecraft.resources.Identifier.CODEC.listOf()))
+                    .build());
+
+    /** Whether a player has found the mod: held the cookbook or a tool (Hud/Discovery; saved, kept, synced). */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> DISCOVERED = ATTACHMENTS.register("discovered",
+            () -> AttachmentType.builder(() -> false)
+                    .serialize(com.mojang.serialization.Codec.BOOL.fieldOf("discovered"))
+                    .copyOnDeath()
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.BOOL)
+                    .build());
+
     /** A player's experience in each skill (Skills). */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<SkillData>> SKILLS = ATTACHMENTS.register("skills",
             () -> AttachmentType.builder(() -> new SkillData())

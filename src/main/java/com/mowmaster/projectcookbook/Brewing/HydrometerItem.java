@@ -21,7 +21,7 @@ import java.util.List;
  * could make and has made, how far along it is, and when it can be filtered. Not looking at one, it explains the
  * general mead recipe.
  */
-public class HydrometerItem extends Item implements IReadableItem {
+public class HydrometerItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     public HydrometerItem(Properties properties) {
         super(properties);
     }
@@ -33,10 +33,15 @@ public class HydrometerItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
-        ReadingPaper target = readTarget(level, player);
-        if (target != null) return target;
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
+        // Not looking at a jar, cask or still: nothing (how it's used is in the cookbook's Tools)
+        return readTarget(level, player);
+    }
+
+    /** How it's used (the cookbook's Tools tab): what it reads, and the brews. */
+    public static List<Component> howTo() {
         String key = "hydrometer." + PCReferences.MODID + ".";
-        return ReadingPaper.of(List.of(
+        return List.of(
                 Component.translatable("item." + PCReferences.MODID + ".hydrometer").withStyle(ChatFormatting.BOLD),
                 Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
                 Component.translatable(key + "mead"),
@@ -46,7 +51,7 @@ public class HydrometerItem extends Item implements IReadableItem {
                 Component.translatable(key + "still"),
                 Component.translatable(key + "yeast"),
                 Component.translatable(key + "fruit"),
-                Component.translatable(key + "filter")));
+                Component.translatable(key + "filter"));
     }
 
     /** What it reads in the block looked at (a jar, cask or still), or null if it isn't looking at one (the cookbook reads these too). */
@@ -75,5 +80,21 @@ public class HydrometerItem extends Item implements IReadableItem {
     @Override
     public boolean readWhenHeld(ItemStack stack) {
         return true;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "brewing";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        // What's in it, how much, and how long it's aged
+        ReadingPaper target = readTarget(level, player);
+        return target == null ? null : com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(target.lines(), 3);
     }
 }

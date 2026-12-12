@@ -47,9 +47,9 @@ public class CompostItem extends Item {
     public static net.minecraft.network.chat.Component describe(CompostContents compost) {
         net.minecraft.network.chat.MutableComponent text = net.minecraft.network.chat.Component.empty();
         String key = "compost." + com.mowmaster.projectcookbook.PCReferences.MODID + ".";
-        if (compost.nitrogen() > 0) text.append(net.minecraft.network.chat.Component.translatable(key + "nitrogen", compost.nitrogen()).withStyle(net.minecraft.ChatFormatting.GREEN)).append(" ");
-        if (compost.phosphorus() > 0) text.append(net.minecraft.network.chat.Component.translatable(key + "phosphorus", compost.phosphorus()).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)).append(" ");
-        if (compost.potassium() > 0) text.append(net.minecraft.network.chat.Component.translatable(key + "potassium", compost.potassium()).withStyle(net.minecraft.ChatFormatting.GOLD));
+        if (compost.nitrogen() > 0) text.append(net.minecraft.network.chat.Component.translatable(key + "nitrogen", compost.nitrogen()).withStyle(CompostElement.NITROGEN.color())).append(" ");
+        if (compost.phosphorus() > 0) text.append(net.minecraft.network.chat.Component.translatable(key + "phosphorus", compost.phosphorus()).withStyle(CompostElement.PHOSPHORUS.color())).append(" ");
+        if (compost.potassium() > 0) text.append(net.minecraft.network.chat.Component.translatable(key + "potassium", compost.potassium()).withStyle(CompostElement.POTASSIUM.color()));
         return text;
     }
 

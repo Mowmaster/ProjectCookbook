@@ -26,9 +26,11 @@ import java.util.Optional;
  *                    a seasoning blend is made of
  * @param seasoning   an herb or spice: it goes in by the unit, a pinch for the whole batch, and every serving gets all of it;
  *                    each level of its effect takes four times as much as the last (1 unit I, 4 II, 16 III, 64 IV)
+ * @param raw         a raw ingredient (meat, fish, eggs, milk, farmed produce): eaten as it is it does nothing; only what's
+ *                    made from it brings its effect (foraged foods aren't raw: they're eaten as found)
  */
 public record FoodEffect(Optional<Holder<MobEffect>> effect, boolean milk, float potency, float duration, boolean poisonous, List<Holder<Item>> ingredients,
-                         boolean seasoning) {
+                         boolean seasoning, boolean raw) {
     public static final Codec<FoodEffect> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BuiltInRegistries.MOB_EFFECT.holderByNameCodec().optionalFieldOf("effect").forGetter(FoodEffect::effect),
             Codec.BOOL.optionalFieldOf("milk", false).forGetter(FoodEffect::milk),
@@ -36,32 +38,38 @@ public record FoodEffect(Optional<Holder<MobEffect>> effect, boolean milk, float
             Codec.floatRange(0.0F, 4.0F).optionalFieldOf("duration", 1.0F).forGetter(FoodEffect::duration),
             Codec.BOOL.optionalFieldOf("poisonous", false).forGetter(FoodEffect::poisonous),
             BuiltInRegistries.ITEM.holderByNameCodec().listOf().optionalFieldOf("ingredients", List.of()).forGetter(FoodEffect::ingredients),
-            Codec.BOOL.optionalFieldOf("seasoning", false).forGetter(FoodEffect::seasoning)
+            Codec.BOOL.optionalFieldOf("seasoning", false).forGetter(FoodEffect::seasoning),
+            Codec.BOOL.optionalFieldOf("raw", false).forGetter(FoodEffect::raw)
     ).apply(instance, FoodEffect::new));
 
     public static FoodEffect of(Holder<MobEffect> effect, float potency, float duration) {
-        return new FoodEffect(Optional.of(FoodEffects.registered(effect)), false, potency, duration, false, List.of(), false);
+        return new FoodEffect(Optional.of(FoodEffects.registered(effect)), false, potency, duration, false, List.of(), false, false);
     }
 
     /** An herb or spice (see seasoning). */
     public static FoodEffect seasoning(Holder<MobEffect> effect, float potency, float duration) {
-        return new FoodEffect(Optional.of(FoodEffects.registered(effect)), false, potency, duration, false, List.of(), true);
+        return new FoodEffect(Optional.of(FoodEffects.registered(effect)), false, potency, duration, false, List.of(), true, false);
     }
 
     /** A blend of herbs or spices, going in by the unit (Italian seasoning). */
     public static FoodEffect blend(List<Holder<Item>> herbs) {
-        return new FoodEffect(Optional.empty(), false, 1.0F, 1.0F, false, herbs, true);
+        return new FoodEffect(Optional.empty(), false, 1.0F, 1.0F, false, herbs, true, false);
+    }
+
+    /** The same, as a raw ingredient (see raw). */
+    public FoodEffect asRaw() {
+        return new FoodEffect(effect, milk, potency, duration, poisonous, ingredients, seasoning, true);
     }
 
     public static FoodEffect dairy(float potency, float duration) {
-        return new FoodEffect(Optional.empty(), true, potency, duration, false, List.of(), false);
+        return new FoodEffect(Optional.empty(), true, potency, duration, false, List.of(), false, false);
     }
 
     public static FoodEffect poison() {
-        return new FoodEffect(Optional.empty(), false, 1.0F, 1.0F, true, List.of(), false);
+        return new FoodEffect(Optional.empty(), false, 1.0F, 1.0F, true, List.of(), false, false);
     }
 
     public static FoodEffect madeOf(List<Holder<Item>> ingredients) {
-        return new FoodEffect(Optional.empty(), false, 1.0F, 1.0F, false, ingredients, false);
+        return new FoodEffect(Optional.empty(), false, 1.0F, 1.0F, false, ingredients, false, false);
     }
 }

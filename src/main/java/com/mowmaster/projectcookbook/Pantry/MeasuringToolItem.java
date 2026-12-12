@@ -35,7 +35,7 @@ import java.util.function.Consumer;
  * Its model shows it empty, levelled or heaped (custom_model_data's first float: 0, 1, 2), the fill in the
  * ingredient's colour (its first colour).
  */
-public class MeasuringToolItem extends Item implements IReadableItem {
+public class MeasuringToolItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     private final int baseUnits;
     private final int scoopUnits;
 
@@ -95,6 +95,7 @@ public class MeasuringToolItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         PantryContainer container = lookedAt(level, player);
         String key = "pantry." + PCReferences.MODID + ".";
         if (container != null) {
@@ -106,14 +107,21 @@ public class MeasuringToolItem extends Item implements IReadableItem {
                     held.item().get().getName(new ItemStack(held.item().get()))).withStyle(ChatFormatting.GRAY));
             return ReadingPaper.of(lines);
         }
-        return ReadingPaper.of(List.of(
+        // Not looking at a kitchen container: nothing (how it's used is in the cookbook's Tools)
+        return null;
+    }
+
+    /** How the measuring tools are used (the cookbook's Tools tab). */
+    public static List<Component> howTo() {
+        String key = "pantry." + PCReferences.MODID + ".";
+        return List.of(
                 Component.translatable(key + "title").withStyle(ChatFormatting.BOLD),
                 Component.translatable(key + "look").withStyle(ChatFormatting.GRAY),
                 Component.translatable(key + "help_scoop"),
                 Component.translatable(key + "help_level"),
                 Component.translatable(key + "help_pour"),
                 Component.translatable(key + "help_jars"),
-                Component.translatable(key + "help_label")));
+                Component.translatable(key + "help_label"));
     }
 
     /** The kitchen container the player looks at: a set-down jar, a jar on a rack, a canister or a bag. */
@@ -139,5 +147,21 @@ public class MeasuringToolItem extends Item implements IReadableItem {
     @Override
     public boolean readWhenHeld(ItemStack stack) {
         return true;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "pantry";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        // The spice in what's looked at, and how much
+        PantryContainer container = lookedAt(level, player);
+        return container == null ? null : com.mowmaster.projectcookbook.Hud.HudLine.fromPaper(Pantry.readings(container), 1);
     }
 }

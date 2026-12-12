@@ -255,9 +255,37 @@ public final class Soil {
         return Component.translatable("soil." + PCReferences.MODID + "." + key, args);
     }
 
+    /** A nutrient in its own colour (nitrogen blue, phosphorus gold, potassium purple: CompostElement.color). */
     private static Component nutrient(String key, int value) {
-        ChatFormatting color = value >= 70 ? ChatFormatting.DARK_GREEN : value >= SoilData.NATURAL ? ChatFormatting.GOLD : ChatFormatting.RED;
-        return line(key, value).withStyle(color);
+        return line(key, value).withStyle(CompostElement.valueOf(key.toUpperCase()).color());
+    }
+
+    /**
+     * The top HUD's soil lines (Hud: compact), the server's to work out like describe: the three nutrients on one line in
+     * their colours; the water (the client puts a raindrop by it) and the crop's growth; the crop's genes, if it has any.
+     * Empty for anything that isn't advanced soil (a log's tree: the client shortens the paper instead).
+     */
+    public static List<Component> describeCompact(Level level, BlockPos farmland) {
+        List<Component> lines = new ArrayList<>();
+        if (com.mowmaster.projectcookbook.Arborist.Trees.isLog(level.getBlockState(farmland))) return lines;
+        SoilData soil = get(level, farmland);
+        if (soil == null) return lines;
+        lines.add(Component.empty()
+                .append(Component.literal("N " + soil.nitrogen()).withStyle(CompostElement.NITROGEN.color())).append("  ")
+                .append(Component.literal("P " + soil.phosphorus()).withStyle(CompostElement.PHOSPHORUS.color())).append("  ")
+                .append(Component.literal("K " + soil.potassium()).withStyle(CompostElement.POTASSIUM.color())));
+        MutableComponent water = Component.literal(water(level, farmland, soil) + "%").withStyle(ChatFormatting.DARK_AQUA);
+        BlockState above = level.getBlockState(farmland.above());
+        CropSticksBlockEntity sticks = level.getBlockEntity(farmland.above()) instanceof CropSticksBlockEntity found && found.crop() != null ? found : null;
+        GenePlant plant = sticks != null ? sticks.plant() : GenePlant.of(above);
+        if (plant != null) {
+            int age = sticks != null ? Math.min(sticks.age(), plant.maxAge()) : plant.ageOf(above);
+            water.append(Component.literal("  ").append(line("compact_growth", age, plant.maxAge()).withStyle(ChatFormatting.DARK_GREEN)));
+        }
+        lines.add(water);
+        CropGenes genes = sticks != null ? sticks.genes() : PlantedGenes.get(level, farmland.above());
+        if (genes != null) lines.add(line("genes", genes.describe()));
+        return lines;
     }
 
     /** The lines about the soil at a position, or an empty list if it isn't farmland. */

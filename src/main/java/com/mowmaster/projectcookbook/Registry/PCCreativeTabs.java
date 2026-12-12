@@ -23,6 +23,8 @@ public class PCCreativeTabs {
             .title(Component.translatable("itemGroup." + PCReferences.MODID + ".foods"))
             .icon(() -> new ItemStack(PCButchery.COOKED_RIBEYE.get()))
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_BREAD_SOURDOUGH.get());
                 output.accept(PCCooking.FRIED_EGG.get());
                 output.accept(PCCooking.APPLE_SLICE.get());
@@ -56,6 +58,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get()))
             .withTabsBefore(FOODS.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_FLOUR_WHEAT_WHOLE.get());
                 for (var milled : PCPantry.millingItems()) output.accept(milled.get());
                 for (var prepared : PCCooking.preparedItems()) output.accept(prepared.get());
@@ -92,6 +96,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get()))
             .withTabsBefore(INGREDIENTS.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 output.accept(FirstDraftItemRegistry.FIRSTDRAFT_SALT.get());
             })
             .build());
@@ -102,8 +108,9 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCButchery.BUTCHER_KNIFE_IRON.get()))
             .withTabsBefore(SEASONINGS.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 for (var knife : PCButchery.butcherKnives()) output.accept(knife.get());
-                output.accept(PCButchery.GUIDE_TO_BUTCHERING.get());
                 output.accept(PCButchery.MEAT_HOOK_ITEM.get());
                 output.accept(PCButchery.BLOOD_BASIN_ITEM.get());
                 output.accept(PCButchery.CURING_RACK_ITEM.get());
@@ -120,6 +127,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCHusbandry.FATTENING_GRAIN_MIX.get()))
             .withTabsBefore(BUTCHERY.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 output.accept(PCHusbandry.ANIMAL_TAG.get());
                 output.accept(PCHusbandry.GUIDE_TO_ANIMAL_HUSBANDRY.get());
                 output.accept(PCHusbandry.FATTENING_GRAIN_MIX.get());
@@ -134,6 +143,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCFarming.COMPOST.get()))
             .withTabsBefore(HUSBANDRY.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 output.accept(PCFarming.GUIDE_TO_FARMING.get());
                 for (var hoe : PCFarming.hoes()) output.accept(hoe.get());
                 output.accept(PCFarming.COMPOST_BIN_ITEM.get());
@@ -169,6 +180,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCCooking.STOVE_COMMON_ITEM.get()))
             .withTabsBefore(FARMING.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 for (var station : PCCooking.stationItems()) output.accept(station.get());
                 output.accept(PCCooking.COOKING_OIL.get());
                 output.accept(PCCooking.SYN_GAS.get());
@@ -197,6 +210,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCBlocks.PLATE_ITEMS.get(PlateTier.PORCELAIN).get()))
             .withTabsBefore(KITCHEN.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 for (PlateTier tier : PlateTier.values()) output.accept(PCBlocks.PLATE_ITEMS.get(tier).get());
                 output.accept(PCBlocks.UNFIRED_CLAY_PLATE.get());
                 output.accept(PCBlocks.UNFIRED_PORCELAIN_PLATE.get());
@@ -211,6 +226,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCBrewing.FERMENTING_JAR_ITEM.get()))
             .withTabsBefore(DINING.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 output.accept(PCBrewing.FERMENTING_JAR_ITEM.get());
                 output.accept(PCBrewing.CRUSHING_TUB_ITEM.get());
                 output.accept(PCBrewing.FRUIT_PRESS_ITEM.get());
@@ -251,6 +268,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCApiarist.SMOKER_IRON.get()))
             .withTabsBefore(BREWING.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 for (var smoker : PCApiarist.smokers()) output.accept(smoker.get());
                 output.accept(net.minecraft.world.item.Items.BEEHIVE);
                 output.accept(PCApiarist.APIARY_ITEM.get());
@@ -263,6 +282,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCDairy.CHEESE_WEDGE.get()))
             .withTabsBefore(APIARIST.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 for (var item : PCDairy.all()) output.accept(item.get());
             })
             .build());
@@ -273,6 +294,8 @@ public class PCCreativeTabs {
             .icon(() -> com.mowmaster.projectcookbook.Fermenting.VinegarItem.of(com.mowmaster.projectcookbook.Fermenting.VinegarKind.CIDER, 0))
             .withTabsBefore(DAIRY.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 output.accept(PCFermenting.MOTHER_OF_VINEGAR.get());
                 for (var kind : com.mowmaster.projectcookbook.Fermenting.VinegarKind.values()) output.accept(com.mowmaster.projectcookbook.Fermenting.VinegarItem.of(kind, 0));
                 output.accept(PCFermenting.FISH_SAUCE.get());
@@ -293,6 +316,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCAquaculture.LANDING_NET.get()))
             .withTabsBefore(FERMENTING.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 for (var item : PCAquaculture.all()) output.accept(item.get());
             })
             .build());
@@ -303,6 +328,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCForaging.KNIFE_IRON.get()))
             .withTabsBefore(AQUACULTURE.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 for (var knife : PCForaging.knives()) output.accept(knife.get());
                 for (var food : PCForaging.wildFoods()) output.accept(food.get());
             })
@@ -314,6 +341,8 @@ public class PCCreativeTabs {
             .icon(() -> new ItemStack(PCPreserving.SWEET_BERRY_JAM.get()))
             .withTabsBefore(FORAGING.key())
             .displayItems((parameters, output) -> {
+                // Nothing (so the tab is hidden) until the player has found the mod (Hud/Discovery)
+                if (!com.mowmaster.projectcookbook.Hud.Discovery.clientDiscovered) return;
                 for (var item : PCPreserving.all()) output.accept(item.get());
             })
             .build());

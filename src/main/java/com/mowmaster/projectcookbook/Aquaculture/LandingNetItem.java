@@ -49,7 +49,7 @@ import java.util.List;
  * <li>Right-click a block with a fish in the net to let it out there.</li>
  * </ul>
  */
-public class LandingNetItem extends Item implements IReadableItem {
+public class LandingNetItem extends Item implements IReadableItem, com.mowmaster.projectcookbook.Hud.IToolHud {
     public static final int STRESS_PER_SECONDS = 4;
     public static final int HURT_AFTER_SECONDS = 60;
     public static final int DIES_AFTER_SECONDS = 180;
@@ -171,6 +171,7 @@ public class LandingNetItem extends Item implements IReadableItem {
 
     @Override
     public @Nullable ReadingPaper read(ItemStack stack, Level level, Player player) {
+        if (com.mowmaster.projectcookbook.Hud.ToolHud.compact(player, HUD_KEY)) return null;
         List<Component> lines = new ArrayList<>();
         NettedFish inNet = netted(stack);
         if (inNet != null && inNet.entityType() != null) {
@@ -187,12 +188,29 @@ public class LandingNetItem extends Item implements IReadableItem {
             lines.addAll(GuideToAnimalHusbandryItem.describe(turtle));
             return ReadingPaper.of(lines);
         }
-        lines.addAll(AquaReadings.howTo());
-        return ReadingPaper.of(lines);
+        // Not looking at a fish: only what's in the net, if anything (how it's used is in the cookbook's Tools)
+        return lines.isEmpty() ? null : ReadingPaper.of(lines);
     }
 
     @Override
     public boolean readWhenHeld(ItemStack stack) {
         return true;
+    }
+
+    // ---- Compact HUD (Hud/ToolHud: MowLib's activate key flips this kind of tool between the paper and the top HUD) ----
+
+    public static final String HUD_KEY = "aquaculture";
+
+    @Override
+    public String hudKey() {
+        return HUD_KEY;
+    }
+
+    @Override
+    public @Nullable List<com.mowmaster.projectcookbook.Hud.HudLine> compact(ItemStack stack, Level level, Player player) {
+        net.minecraft.world.entity.Mob fish = AquacultureEvents.lookedAtFish(level, player);
+        if (fish != null) return GuideToAnimalHusbandryItem.compactCreature(fish, true);
+        Animal turtle = GuideToAnimalHusbandryItem.lookedAtLivestock(level, player, AquacultureEvents::isAquaticAnimal);
+        return turtle == null ? null : GuideToAnimalHusbandryItem.compactCreature(turtle, false);
     }
 }

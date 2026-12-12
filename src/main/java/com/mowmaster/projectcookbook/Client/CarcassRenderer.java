@@ -139,12 +139,13 @@ public class CarcassRenderer<T extends Entity> extends EntityRenderer<T, Carcass
     }
 
     /**
-     * With a Guide to Butchering in the off hand: a box for each part of the carcass that still has cuts (the one
-     * aimed at in yellow), labelled with the cut and how many are left; before skinning, one box saying to skin it.
+     * With a butcher's knife in either hand: a box for each part of the carcass that still has cuts (the one aimed at in
+     * yellow); before skinning, one box round it all. Which cut is which, and how many are left, are on the knife's HUD
+     * (ItemButchersKnife), so the boxes carry no text.
      */
     private static void extractGuide(HangingCarcassEntity carcass, State state) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || !minecraft.player.getOffhandItem().is(PCButchery.GUIDE_TO_BUTCHERING.get())) return;
+        if (minecraft.player == null || !com.mowmaster.projectcookbook.Butchery.ItemButchersKnife.isHeld(minecraft.player)) return;
         if (minecraft.player.distanceToSqr(carcass) > GUIDE_DISTANCE * GUIDE_DISTANCE) return;
         CarcassData data = carcass.data();
         if (data == null) return;
@@ -174,8 +175,6 @@ public class CarcassRenderer<T extends Entity> extends EntityRenderer<T, Carcass
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         for (GuideBox box : state.guide) {
             collector.submitShapeOutline(poseStack, Shapes.create(box.box()), RenderTypes.lines(), box.color(), 2.0F, false);
-            Vec3 labelAt = new Vec3(box.box().maxX + 0.35, (box.box().minY + box.box().maxY) / 2.0 - 0.25, (box.box().minZ + box.box().maxZ) / 2.0);
-            collector.submitNameTag(poseStack, labelAt, 0, box.label().copy().withColor(box.color() & 0xFFFFFF), false, LightCoordsUtil.FULL_BRIGHT, camera);
         }
         if (state.mob == null) return;
         poseStack.pushPose();

@@ -36,6 +36,7 @@ public final class SoilReadings {
 
     private static @Nullable BlockPos answeredPos;
     private static List<Component> answeredLines = List.of();
+    private static List<Component> answeredCompact = List.of();
 
     /** The lines for a farmland position, if the server has answered about it. */
     public static List<Component> linesFor(@Nullable BlockPos farmland) {
@@ -69,6 +70,33 @@ public final class SoilReadings {
         return linesFor(lookedAtReadable(player));
     }
 
+    /**
+     * The top HUD's lines for what's looked at (Hud: compact): advanced soil's from the server (Soil.describeCompact:
+     * nutrients; water with a raindrop, and growth; genes); anything else's paper, without its title.
+     */
+    public static List<com.mowmaster.projectcookbook.Hud.HudLine> lookedAtCompactLines(Player player) {
+        BlockPos pos = lookedAtReadable(player);
+        HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
+        boolean bin = hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
+                && player.level().getBlockEntity(blockHit.getBlockPos()) instanceof CompostBinBlockEntity;
+        List<com.mowmaster.projectcookbook.Hud.HudLine> lines = new java.util.ArrayList<>();
+        if (!bin && pos != null && pos.equals(answeredPos) && !answeredCompact.isEmpty()) {
+            for (int i = 0; i < answeredCompact.size(); i++) {
+                // The second line is the water: a raindrop (a water bottle) by it
+                if (i == 1) lines.add(com.mowmaster.projectcookbook.Hud.HudLine.builder()
+                        .icon(net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION, net.minecraft.world.item.alchemy.Potions.WATER), true)
+                        .text(answeredCompact.get(i)).build());
+                else lines.add(com.mowmaster.projectcookbook.Hud.HudLine.of(answeredCompact.get(i)));
+            }
+            return lines;
+        }
+        List<Component> paper = lookedAtLines(player);
+        for (int i = 1; i < paper.size() && lines.size() < 3; i++) {
+            if (!paper.get(i).getString().isBlank()) lines.add(com.mowmaster.projectcookbook.Hud.HudLine.of(paper.get(i)));
+        }
+        return lines;
+    }
+
     /** Whether a player holds something that reads soil (the guide, or a Cookbook hoe). */
     public static boolean readsSoil(Player player) {
         return GuideToFarmingItem.isHeld(player) || player.getMainHandItem().getItem() instanceof CookbookHoeItem || player.getOffhandItem().getItem() instanceof CookbookHoeItem
@@ -91,15 +119,16 @@ public final class SoilReadings {
             Player player = context.player();
             BlockPos pos = request.pos();
             if (!readsSoil(player) || player.distanceToSqr(Vec3.atCenterOf(pos)) > MAX_DISTANCE * MAX_DISTANCE || !player.level().isLoaded(pos)) return;
-            context.reply(new Answer(pos, Soil.describe(player.level(), pos, player)));
+            context.reply(new Answer(pos, Soil.describe(player.level(), pos, player), Soil.describeCompact(player.level(), pos)));
         }
     }
 
-    public record Answer(BlockPos pos, List<Component> lines) implements CustomPacketPayload {
+    public record Answer(BlockPos pos, List<Component> lines, List<Component> compact) implements CustomPacketPayload {
         public static final Type<Answer> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PCReferences.MODID, "soil_answer"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Answer> STREAM_CODEC = StreamCodec.composite(
                 BlockPos.STREAM_CODEC, Answer::pos,
                 ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list(32)), Answer::lines,
+                ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list(8)), Answer::compact,
                 Answer::new);
 
         @Override
@@ -110,6 +139,7 @@ public final class SoilReadings {
         static void handle(Answer answer, IPayloadContext context) {
             answeredPos = answer.pos();
             answeredLines = List.copyOf(answer.lines());
+            answeredCompact = List.copyOf(answer.compact());
         }
     }
 

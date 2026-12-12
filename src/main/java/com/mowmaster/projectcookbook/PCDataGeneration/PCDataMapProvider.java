@@ -1074,6 +1074,16 @@ public class PCDataMapProvider extends DataMapProvider {
         for (Item item : List.of(Items.KELP, Items.DRIED_KELP, Items.STICK, Items.SUGAR_CANE)) {
             compost.add(item.builtInRegistryHolder(), potassium, false);
         }
+        // Our plants (seeds are in c:seeds, above): leafy herbs fresh or dried give nitrogen, spices phosphorus, and produce,
+        // grapes, hop cones, dried fruit and cut produce potassium
+        for (var item : com.mowmaster.projectcookbook.Farming.PlantItems.freshHerbs()) compost.add(item.get().builtInRegistryHolder(), nitrogen, false);
+        for (var item : com.mowmaster.projectcookbook.Farming.PlantItems.driedHerbs()) compost.add(item.get().builtInRegistryHolder(), nitrogen, false);
+        for (var item : com.mowmaster.projectcookbook.Farming.PlantItems.spices()) compost.add(item.get().builtInRegistryHolder(), phosphorus, false);
+        for (var item : com.mowmaster.projectcookbook.Farming.PlantItems.crops()) {
+            if (com.mowmaster.projectcookbook.Farming.PlantItems.freshHerbs().contains(item)) continue;
+            compost.add(item.get().builtInRegistryHolder(), potassium, false);
+        }
+        for (var item : com.mowmaster.projectcookbook.Farming.PlantItems.driedAndCut()) compost.add(item.get().builtInRegistryHolder(), potassium, false);
     }
 
     private void husbandry() {
@@ -1177,8 +1187,38 @@ public class PCDataMapProvider extends DataMapProvider {
     // Proteins strengthen, dairy makes you resilient, vegetables help with the world around you, fruit helps you get
     // around, grains help you get what you're after (one tool each), herbs heal, spices boost your attributes. Every cut of a creature shares its effect (potency by cut: raw less, prime cuts more);
     // dairy goes by its milk; each vegetable, grain and fruit has its own. Aged, cured and fermented things last longer.
+    /** Raw ingredients: eaten as they are they give no effect, only what's made from them does (foraged foods aren't raw). */
+    private static java.util.Set<Item> RAW = java.util.Set.of();
+
+    private static java.util.Set<Item> rawIngredients() {
+        java.util.Set<Item> raw = new java.util.HashSet<>(List.of(Items.BEEF, Items.PORKCHOP, Items.CHICKEN, Items.MUTTON, Items.RABBIT,
+                Items.COD, Items.SALMON, Items.TROPICAL_FISH, Items.EGG, Items.MILK_BUCKET, Items.CARROT, Items.POTATO, Items.BEETROOT,
+                Items.PUMPKIN, Items.MELON_SLICE, Items.WHEAT));
+        for (var cut : List.of(PCButchery.BRISKET, PCButchery.RIBEYE, PCButchery.SIRLOIN, PCButchery.T_BONE, PCButchery.VEAL_CHOP, PCButchery.VEAL_CUTLET,
+                PCButchery.VEAL_SHANK, PCButchery.GROUND_BEEF, PCButchery.RAW_BACON, PCButchery.PORK_LOIN, PCButchery.RAW_HAM, PCButchery.PORK_CHEEK,
+                PCButchery.PORK_BELLY, PCButchery.CHICKEN_BREAST, PCButchery.DRUMSTICK, PCButchery.LAMB_RACK, PCButchery.LEG_OF_LAMB,
+                PCButchery.LAMB_SHOULDER, PCButchery.MUTTON_CHOP, PCButchery.LEG_OF_MUTTON)) {
+            raw.add(cut.get());
+        }
+        // Raw fish cuts (caviar is eaten as it is), sea creatures' raw meat, turtle and shark
+        for (var kind : com.mowmaster.projectcookbook.Aquaculture.FishKind.values()) {
+            for (var cut : com.mowmaster.projectcookbook.Aquaculture.FishCut.values()) {
+                var item = com.mowmaster.projectcookbook.Registry.PCAquaculture.cut(kind, cut);
+                if (item != null && cut != com.mowmaster.projectcookbook.Aquaculture.FishCut.CAVIAR) raw.add(item.get());
+            }
+        }
+        for (var meat : com.mowmaster.projectcookbook.Registry.PCAquaculture.creatureMeats().keySet()) raw.add(meat.get());
+        raw.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.TURTLE_MEAT.get());
+        raw.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_MEAT.get());
+        raw.add(com.mowmaster.projectcookbook.Registry.PCAquaculture.SHARK_FIN.get());
+        // Farmed produce, fresh herbs and grapes
+        for (var item : com.mowmaster.projectcookbook.Farming.PlantItems.crops()) raw.add(item.get());
+        return raw;
+    }
+
     private void foodEffects() {
         var effects = builder(PCDataMaps.FOOD_EFFECTS);
+        RAW = rawIngredients();
 
         // ---- Proteins ----
         // Cow (and veal): Strength
@@ -1370,11 +1410,15 @@ public class PCDataMapProvider extends DataMapProvider {
     }
 
     private static void effect(Builder<FoodEffect, Item> builder, Holder<MobEffect> effect, float potency, float duration, Item... items) {
-        for (Item item : items) builder.add(item.builtInRegistryHolder(), FoodEffect.of(effect, potency, duration), false);
+        for (Item item : items) builder.add(item.builtInRegistryHolder(), rawIf(item, FoodEffect.of(effect, potency, duration)), false);
     }
 
     private static void dairy(Builder<FoodEffect, Item> builder, float potency, float duration, Item... items) {
-        for (Item item : items) builder.add(item.builtInRegistryHolder(), FoodEffect.dairy(potency, duration), false);
+        for (Item item : items) builder.add(item.builtInRegistryHolder(), rawIf(item, FoodEffect.dairy(potency, duration)), false);
+    }
+
+    private static FoodEffect rawIf(Item item, FoodEffect effect) {
+        return RAW.contains(item) ? effect.asRaw() : effect;
     }
 
     /** A creature's raw and cooked meats, in pairs (raw at three quarters). */
@@ -1401,7 +1445,7 @@ public class PCDataMapProvider extends DataMapProvider {
 
     /** Herbs and spices: by the unit, for the whole batch (Food/FoodEffect.seasoning). */
     private static void seasoning(Builder<FoodEffect, Item> builder, Holder<MobEffect> effect, float potency, float duration, Item... items) {
-        for (Item item : items) builder.add(item.builtInRegistryHolder(), FoodEffect.seasoning(effect, potency, duration), false);
+        for (Item item : items) builder.add(item.builtInRegistryHolder(), rawIf(item, FoodEffect.seasoning(effect, potency, duration)), false);
     }
 
     /** An herb fresh (8 units, a quarter each), dried (4 units, a half each, keeps longer) and crushed (1 unit, stronger). */

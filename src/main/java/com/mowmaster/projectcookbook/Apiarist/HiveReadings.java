@@ -94,6 +94,28 @@ public final class HiveReadings {
         return lines;
     }
 
+    /**
+     * The top HUD's lines for a hive or apiary (Hud: compact): its honey (the client has it), and whether the hive's been
+     * smoked (from the server's answer, once it's come).
+     */
+    public static List<com.mowmaster.projectcookbook.Hud.HudLine> compact(Level level, BlockPos pos) {
+        String key = "hive." + PCReferences.MODID + ".";
+        List<com.mowmaster.projectcookbook.Hud.HudLine> lines = new ArrayList<>();
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ApiaryBlock) {
+            lines.add(com.mowmaster.projectcookbook.Hud.HudLine.of(Component.translatable(key + "apiary_honey", state.getValue(ApiaryBlock.HONEY), ApiaryBlock.MAX_HONEY).withStyle(ChatFormatting.GOLD)));
+        } else if (state.hasProperty(BeehiveBlock.HONEY_LEVEL)) {
+            lines.add(com.mowmaster.projectcookbook.Hud.HudLine.of(Component.translatable(key + "honey", state.getValue(BeehiveBlock.HONEY_LEVEL), BeehiveBlock.MAX_HONEY_LEVELS).withStyle(ChatFormatting.GOLD)));
+        }
+        for (Component line : linesFor(pos)) {
+            if (line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents translatable
+                    && (translatable.getKey().equals(key + "smoked") || translatable.getKey().equals(key + "not_smoked"))) {
+                lines.add(com.mowmaster.projectcookbook.Hud.HudLine.of(line));
+            }
+        }
+        return lines;
+    }
+
     /** A block's name in the list: marked (yellow, with an arrow) if it's the one looked at. */
     private static Component name(Component name, boolean lookedAt) {
         return lookedAt ? Component.literal("\u25B6 ").append(name).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)

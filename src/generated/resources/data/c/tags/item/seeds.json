@@ -1,0 +1,28 @@
+{
+  "values": [
+    "projectcookbook:garlic_seeds",
+    "projectcookbook:onion_seeds",
+    "projectcookbook:celery_seeds",
+    "projectcookbook:rice_seeds",
+    "projectcookbook:tomato_seeds",
+    "projectcookbook:chili_pepper_seeds",
+    "projectcookbook:cayenne_pepper_seeds",
+    "projectcookbook:black_pepper_seeds",
+    "projectcookbook:saffron_seeds",
+    "projectcookbook:basil_seeds",
+    "projectcookbook:oregano_seeds",
+    "projectcookbook:rosemary_seeds",
+    "projectcookbook:thyme_seeds",
+    "projectcookbook:parsley_seeds",
+    "projectcookbook:sage_seeds",
+    "projectcookbook:marjoram_seeds",
+    "projectcookbook:fennel_seeds",
+    "projectcookbook:carrot_seeds",
+    "projectcookbook:potato_seeds",
+    "projectcookbook:sweet_berry_seeds",
+    "projectcookbook:glow_berry_seeds",
+    "projectcookbook:hops_rhizome",
+    "projectcookbook:red_grape_cutting",
+    "projectcookbook:white_grape_cutting"
+  ]
+}

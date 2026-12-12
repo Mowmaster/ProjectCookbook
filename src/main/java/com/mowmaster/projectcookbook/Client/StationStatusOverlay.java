@@ -35,13 +35,8 @@ public class StationStatusOverlay {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null || minecraft.gui.screen() != null || minecraft.level.getGameTime() % 4 != 0) return;
-        // A carcass on a meat hook: its state, and the cut under the crosshair
-        if (minecraft.hitResult instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof HangingCarcassEntity carcass) {
-            CarcassData data = carcass.data();
-            CutRegion aimed = data != null && carcass.isSkinned() ? data.regionAt(carcass.alongBody(entityHit.getLocation().y)) : null;
-            minecraft.gui.hud.setOverlayMessage(carcass.status(aimed), false);
-            return;
-        }
+        // A carcass on a meat hook: nothing here; a butcher's knife reads it on the HUD (ItemButchersKnife)
+        if (minecraft.hitResult instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof HangingCarcassEntity) return;
         // A tagged farm animal: a short summary (the Guide to Animal Husbandry shows the rest on the reading HUD)
         if (minecraft.hitResult instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof Animal animal && HusbandryEvents.care(animal) != null) {
             if (!GuideToAnimalHusbandryItem.isHeld(minecraft.player)) minecraft.gui.hud.setOverlayMessage(careStatus(animal), false);

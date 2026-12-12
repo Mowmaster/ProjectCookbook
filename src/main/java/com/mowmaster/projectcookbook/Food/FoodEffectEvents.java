@@ -181,6 +181,12 @@ public final class FoodEffectEvents {
         }));
     }
 
+    // An effect a player gets for the first time unlocks in the cookbook's Effects tab (if food can give it)
+    @SubscribeEvent
+    public static void onEffectAdded(MobEffectEvent.Added event) {
+        if (event.getEntity() instanceof ServerPlayer player) FoodEffects.discover(player, event.getEffectInstance().getEffect());
+    }
+
     // Insight: a quarter more experience a level
     @SubscribeEvent
     public static void onXpChange(PlayerXpEvent.XpChange event) {

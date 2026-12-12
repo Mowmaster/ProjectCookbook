@@ -1,0 +1,24 @@
+{
+  "values": [
+    "projectcookbook:garlic",
+    "projectcookbook:onion",
+    "projectcookbook:celery",
+    "projectcookbook:rice",
+    "projectcookbook:tomato",
+    "projectcookbook:chili_pepper",
+    "projectcookbook:cayenne_pepper",
+    "projectcookbook:peppercorns",
+    "projectcookbook:saffron",
+    "projectcookbook:fresh_basil",
+    "projectcookbook:fresh_oregano",
+    "projectcookbook:fresh_rosemary",
+    "projectcookbook:fresh_thyme",
+    "projectcookbook:fresh_parsley",
+    "projectcookbook:fresh_sage",
+    "projectcookbook:fresh_marjoram",
+    "projectcookbook:fresh_fennel",
+    "projectcookbook:hop_cones",
+    "projectcookbook:red_grapes",
+    "projectcookbook:white_grapes"
+  ]
+}

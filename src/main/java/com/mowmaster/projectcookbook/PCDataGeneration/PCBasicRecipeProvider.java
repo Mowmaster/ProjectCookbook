@@ -867,17 +867,18 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .save(output, PCReferences.MODID + ".poultry_mash");
     }
 
+    // An axe's shape without its bottom stick (fits the 2x2 grid; it would clash with a sword as two material and a stick)
     private void butcherKnife(Item knife, TagKey<Item> material, Item unlockedBy) {
-        shapeless(RecipeCategory.COMBAT, knife, 1)
-                .requires(material)
-                .requires(material)
-                .requires(Items.STICK)
+        shaped(RecipeCategory.COMBAT, knife)
+                .pattern("XX").pattern("XS")
+                .define('X', material).define('S', Items.STICK)
                 .unlockedBy(getHasName(unlockedBy), has(material))
                 .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(knife).getPath());
     }
 
     private void butchery() {
-        // Butcher's knives: two of the tier's tool material and a stick; netherite is an upgrade of the iron knife
+        // Butcher's knives: three of the tier's tool material and a stick, like an axe without its bottom stick; netherite is an
+        // upgrade of the iron knife
         butcherKnife(PCButchery.BUTCHER_KNIFE_WOOD.get(), ItemTags.WOODEN_TOOL_MATERIALS, Items.OAK_PLANKS);
         butcherKnife(PCButchery.BUTCHER_KNIFE_STONE.get(), ItemTags.STONE_TOOL_MATERIALS, Items.COBBLESTONE);
         butcherKnife(PCButchery.BUTCHER_KNIFE_COPPER.get(), ItemTags.COPPER_TOOL_MATERIALS, Items.COPPER_INGOT);
@@ -887,11 +888,6 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                         tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.COMBAT, PCButchery.BUTCHER_KNIFE_NETHERITE.get())
                 .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                 .save(output, PCReferences.MODID + ".butcher_knife_netherite_smithing");
-        shapeless(RecipeCategory.MISC, PCButchery.GUIDE_TO_BUTCHERING.get(), 1)
-                .requires(Items.BOOK)
-                .requires(Items.BONE)
-                .unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
-                .save(output, PCReferences.MODID + ".guide_to_butchering");
         shapeless(RecipeCategory.MISC, PCButchery.MEAT_HOOK_ITEM.get(), 1)
                 .requires(Items.IRON_INGOT)
                 .requires(Items.IRON_CHAIN)

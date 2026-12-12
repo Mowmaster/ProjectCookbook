@@ -26,6 +26,7 @@ public class PCDataGenerator
 
         generator.addProvider(true, new PCBasicModelProvider(packOutput));
         generator.addProvider(true, new PCDataMapProvider(packOutput, lookupProvider));
+        generator.addProvider(true, new PCItemTagProvider(packOutput, lookupProvider));
     }
 
     @SubscribeEvent
