@@ -1,11 +1,14 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "projectcookbook:cooking_pot_gold",
-    "#minecraft:gold_tool_materials",
-    "#minecraft:gold_tool_materials",
-    "#minecraft:gold_tool_materials"
+  "key": {
+    "H": "projectcookbook:stock_pot_iron",
+    "M": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "MMM",
+    "MHM",
+    "MMM"
   ],
   "result": {
     "id": "projectcookbook:stock_pot_gold"

@@ -74,14 +74,18 @@ public final class Freshness {
 
     /** Warm food as warm as it gets (a warmer box): the food's full warm time from now. Returns false if it isn't a warm food. */
     public static boolean warmToMax(ItemStack stack, Level level) {
+        if (!isWarmFood(stack)) return false;
         ServingTemperature serving = servingTemperature(stack);
-        if (serving == null || serving.temperature() != Temperature.HOT) return false;
         stack.set(PCDataComponents.FRESH.get(), new FreshState(Temperature.HOT, expiry(level, serving.seconds())));
         return true;
     }
 
-    /** Whether a warmer box takes this food (it's best served warm). */
+    /**
+     * Whether a warmer box takes this food: it's best served warm, and was cooked at one of our stations (Food/Prepared;
+     * food from a vanilla furnace, smoker or campfire never comes out warm).
+     */
     public static boolean isWarmFood(ItemStack stack) {
+        if (!Prepared.is(stack)) return false;
         ServingTemperature serving = servingTemperature(stack);
         return serving != null && serving.temperature() == Temperature.HOT;
     }

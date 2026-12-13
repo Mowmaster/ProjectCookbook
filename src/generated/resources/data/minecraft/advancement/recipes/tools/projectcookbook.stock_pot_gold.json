@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cooking_pot_gold": {
+    "has_stock_pot_iron": {
       "conditions": {
         "items": [
           {
-            "items": "projectcookbook:cooking_pot_gold"
+            "items": "projectcookbook:stock_pot_iron"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_cooking_pot_gold"
+      "has_stock_pot_iron"
     ]
   ],
   "rewards": {

@@ -57,7 +57,7 @@ public class DrinkItem extends Item {
         stack.set(PCDataComponents.DRINK.get(), drink);
         if (amount < DrinkContainers.BOTTLE) stack.set(PCDataComponents.DRINK_AMOUNT.get(), Math.max(1, amount));
         stack.set(DataComponents.DYED_COLOR, new DyedItemColor(Ageing.of(drink, day).color()));
-        return QualityHelper.withLevel(stack, drink.quality());
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(stack, drink.quality()));
     }
 
     @Override

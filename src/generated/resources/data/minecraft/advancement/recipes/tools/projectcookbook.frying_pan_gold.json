@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_material": {
+    "has_frying_pan_iron": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:gold_tool_materials"
+            "items": "projectcookbook:frying_pan_iron"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_material"
+      "has_frying_pan_iron"
     ]
   ],
   "rewards": {

@@ -239,7 +239,7 @@ public final class GrainBatch {
             case BOZA -> PCFermenting.BOZA.get();
             case TARHANA -> PCFermenting.TARHANA_DOUGH.get();
         });
-        return QualityHelper.withLevel(out, quality());
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(out, quality()));
     }
 
     public boolean finished() {

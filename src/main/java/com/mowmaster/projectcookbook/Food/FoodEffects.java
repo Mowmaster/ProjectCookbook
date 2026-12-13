@@ -201,7 +201,10 @@ public final class FoodEffects {
 
     public static Result compute(ItemStack stack, @Nullable Level level) {
         if (stack.isEmpty()) return Result.NONE;
-        // A raw ingredient eaten as it is does nothing: only what's made from it does (foraged foods aren't raw)
+        // Only food made at one of our workstations or machines does anything (Food/Prepared): not food from a vanilla
+        // furnace, smoker or campfire, crafted, foraged or harvested
+        if (!Prepared.is(stack)) return Result.NONE;
+        // A raw ingredient eaten as it is does nothing: only what's made from it does
         FoodEffect own = entry(stack.getItem());
         if (own != null && own.raw()) return Result.NONE;
         Mix mix = gather(stack);

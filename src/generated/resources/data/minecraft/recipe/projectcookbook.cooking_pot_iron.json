@@ -1,11 +1,14 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "#minecraft:iron_tool_materials",
-    "#minecraft:iron_tool_materials",
-    "#minecraft:iron_tool_materials",
-    "minecraft:bowl"
+  "key": {
+    "H": "projectcookbook:cooking_pot_copper",
+    "M": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "MMM",
+    "MHM",
+    "MMM"
   ],
   "result": {
     "id": "projectcookbook:cooking_pot_iron"

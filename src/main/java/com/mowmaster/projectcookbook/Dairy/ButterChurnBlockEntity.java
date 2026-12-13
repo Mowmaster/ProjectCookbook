@@ -142,7 +142,7 @@ public class ButterChurnBlockEntity extends BlockEntity implements ITintHolder {
     /** The butter comes: it pops out on top, and the buttermilk stays in. */
     private void finish(ServerLevel level, BlockPos pos) {
         int quality = Math.min(quality(), capLevel);
-        ItemStack butter = QualityHelper.withLevel(new ItemStack(cultured ? PCDairy.CULTURED_BUTTER.get() : PCDairy.BUTTER.get(), Math.max(1, units / 2)), quality);
+        ItemStack butter = com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(new ItemStack(cultured ? PCDairy.CULTURED_BUTTER.get() : PCDairy.BUTTER.get(), Math.max(1, units / 2)), quality));
         buttermilk = units;
         buttermilkQuality = quality;
         units = 0;
@@ -176,7 +176,7 @@ public class ButterChurnBlockEntity extends BlockEntity implements ITintHolder {
         if (buttermilk <= 0) return ItemStack.EMPTY;
         buttermilk--;
         changed();
-        return QualityHelper.withLevel(new ItemStack(PCDairy.BUTTERMILK.get()), buttermilkQuality);
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(new ItemStack(PCDairy.BUTTERMILK.get()), buttermilkQuality));
     }
 
     public float progress() {

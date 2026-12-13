@@ -1,10 +1,14 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "#minecraft:copper_tool_materials",
-    "#minecraft:copper_tool_materials",
-    "minecraft:stick"
+  "key": {
+    "H": "projectcookbook:frying_pan_stone",
+    "M": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "MMM",
+    "MHM",
+    "MMM"
   ],
   "result": {
     "id": "projectcookbook:frying_pan_copper"

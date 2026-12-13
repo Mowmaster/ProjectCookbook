@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_material": {
+    "has_cooking_pot_copper": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:iron_tool_materials"
+            "items": "projectcookbook:cooking_pot_copper"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_material"
+      "has_cooking_pot_copper"
     ]
   ],
   "rewards": {

@@ -26,7 +26,7 @@ public class VinegarItem extends Item {
         bottle.set(PCDataComponents.VINEGAR_KIND.get(), kind);
         // Its colour, for the item model's liquid layer
         bottle.set(DataComponents.DYED_COLOR, new DyedItemColor(kind.color()));
-        return QualityHelper.withLevel(bottle, quality);
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(bottle, quality));
     }
 
     @Override

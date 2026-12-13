@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_material": {
+    "has_frying_pan_stone": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:copper_tool_materials"
+            "items": "projectcookbook:frying_pan_stone"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_material"
+      "has_frying_pan_stone"
     ]
   ],
   "rewards": {

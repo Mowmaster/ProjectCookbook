@@ -521,6 +521,7 @@ public class Cooktop {
     /** As above, with the stars it gains or loses given (food cooked by degrees: CookingSlot.qualityChange). */
     public static ItemStack cooked(ItemStack result, int ingredientLevel, int qualityChange, Level level, float warmth) {
         QualityHelper.withLevel(result, Math.max(0, ingredientLevel + qualityChange));
+        com.mowmaster.projectcookbook.Food.Prepared.mark(result);
         Freshness.markCooked(result);
         Freshness.update(result, level);
         Freshness.scaleWarmth(result, level, warmth);
@@ -1041,6 +1042,7 @@ public class Cooktop {
             if (isGoo(potResult)) {
                 // Goo: no doneness bonus, no strength, the poorest quality (but still warm from the pot)
                 served = goo(recipeServings());
+                com.mowmaster.projectcookbook.Food.Prepared.mark(served);
                 Freshness.markCooked(served);
                 Freshness.update(served, level);
                 Freshness.scaleWarmth(served, level, warmth());

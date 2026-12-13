@@ -254,7 +254,7 @@ public final class DairyBatch {
     public ItemStack curds(int count, long now) {
         ItemStack curds = new ItemStack(PCDairy.CURDS.get(), count);
         if (kind != MilkKind.COW) curds.set(com.mowmaster.projectcookbook.Registry.PCDataComponents.MILK_KIND.get(), kind);
-        return com.mowmaster.projectcookbook.Quality.QualityHelper.withLevel(curds, quality(now));
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(com.mowmaster.projectcookbook.Quality.QualityHelper.withLevel(curds, quality(now)));
     }
 
     // ---- The dairy thermometer's reading ----

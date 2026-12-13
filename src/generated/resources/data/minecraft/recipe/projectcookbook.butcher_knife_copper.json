@@ -2,12 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "S": "minecraft:stick",
-    "X": "#minecraft:copper_tool_materials"
+    "H": "projectcookbook:butcher_knife_stone",
+    "M": "minecraft:copper_ingot"
   },
   "pattern": [
-    "XX",
-    "XS"
+    "MMM",
+    "MHM",
+    "MMM"
   ],
   "result": {
     "id": "projectcookbook:butcher_knife_copper"

@@ -114,7 +114,7 @@ public final class DairyJar {
         if (stack.is(Items.GLASS_BOTTLE) || stack.is(Items.BOWL)) {
             if (stack.is(Items.GLASS_BOTTLE) && batch.canSkim(now)) {
                 if (server) {
-                    ItemStack cream = QualityHelper.withLevel(batch.skim(), batch.quality(now));
+                    ItemStack cream = com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(batch.skim(), batch.quality(now)));
                     give(player, hand, stack, cream);
                     jar.dairyChanged();
                     level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8F, 1.2F);
@@ -127,7 +127,7 @@ public final class DairyJar {
             }
             if (server) {
                 int grains = batch.grainsOnFirstServing(now, level.getRandom());
-                ItemStack served = Skills.cap(QualityHelper.withLevel(batch.serve(now, clay), batch.quality(now)), player, Skill.BREWING);
+                ItemStack served = Skills.cap(com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(batch.serve(now, clay), batch.quality(now))), player, Skill.BREWING);
                 give(player, hand, stack, served);
                 if (grains > 0) {
                     Block.popResource(level, pos.above(), new ItemStack(PCDairy.KEFIR_GRAINS.get(), grains));

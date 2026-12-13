@@ -56,8 +56,21 @@ public final class Trees {
         return isLog(state) && WoodTypes.woodOf(state.getBlock()).equals(wood);
     }
 
-    /** A tree's logs and leaves, from one of its logs. */
-    public record Tree(BlockPos base, List<BlockPos> logs, List<BlockPos> leaves) {}
+    /** A tree's logs and leaves, from one of its logs, and its roots (a mangrove's) if it has any. */
+    public record Tree(BlockPos base, List<BlockPos> logs, List<BlockPos> leaves, List<BlockPos> roots) {
+        /** Everything wooden that comes down with it: its logs and its roots. */
+        public int wood() {
+            return logs.size() + roots.size();
+        }
+    }
+
+    /** Most roots felled with a tree. */
+    private static final int MAX_ROOTS = 512;
+
+    /** A tree's roots: a mangrove's, muddy or not. */
+    public static boolean isRoots(BlockState state) {
+        return state.is(Blocks.MANGROVE_ROOTS) || state.is(Blocks.MUDDY_MANGROVE_ROOTS);
+    }
 
     /**
      * The tree a log belongs to: the logs of its wood (stripped ones too) touching it (diagonally too, as branches grow)
@@ -88,6 +101,27 @@ public final class Trees {
                 queue.add(below);
             }
         }
+        // Roots: any touching the logs (diagonally too), and the roots touching those, at any height (they grow down)
+        List<BlockPos> roots = new ArrayList<>();
+        ArrayDeque<BlockPos> rootQueue = new ArrayDeque<>();
+        for (BlockPos at : logs) {
+            for (BlockPos next : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) {
+                if (!seen.contains(next) && isRoots(level.getBlockState(next))) {
+                    seen.add(next.immutable());
+                    rootQueue.add(next.immutable());
+                }
+            }
+        }
+        while (!rootQueue.isEmpty() && roots.size() < MAX_ROOTS) {
+            BlockPos at = rootQueue.poll();
+            roots.add(at);
+            for (BlockPos next : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) {
+                if (!seen.contains(next) && isRoots(level.getBlockState(next))) {
+                    seen.add(next.immutable());
+                    rootQueue.add(next.immutable());
+                }
+            }
+        }
         // Leaves: outwards from the logs, each step one further from a log
         List<BlockPos> leaves = new ArrayList<>();
         ArrayDeque<BlockPos> leafQueue = new ArrayDeque<>();
@@ -111,7 +145,7 @@ public final class Trees {
                 }
             }
         }
-        return new Tree(base, logs, leaves);
+        return new Tree(base, logs, leaves, roots);
     }
 
     private static int distance(BlockState leaves) {

@@ -56,7 +56,7 @@ public class CrushingTubBlockEntity extends BlockEntity {
     private static ItemStack resultOf(ItemStack stack) {
         BrewCrush recipe = crush(stack);
         if (recipe == null) return ItemStack.EMPTY;
-        return QualityHelper.copyLevel(stack, recipe.result().create());
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.copyLevel(stack, recipe.result().create()));
     }
 
     /** Fruit of one kind, and only if what it crushes into can go with what's already crushed. */

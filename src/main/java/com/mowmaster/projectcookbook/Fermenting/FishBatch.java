@@ -189,7 +189,7 @@ public final class FishBatch {
 
     public ItemStack drawSauce() {
         drawn++;
-        return QualityHelper.withLevel(new ItemStack(PCFermenting.FISH_SAUCE.get()), quality());
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(new ItemStack(PCFermenting.FISH_SAUCE.get()), quality()));
     }
 
     public boolean canTakeFish(long now) {
@@ -200,7 +200,7 @@ public final class FishBatch {
     public ItemStack takeFish() {
         drawn++;
         Item made = fish.containsKey(BuiltInRegistries.ITEM.getKey(Items.SALMON)) ? PCFermenting.RAKFISK.get() : PCFermenting.SURSTROMMING.get();
-        return QualityHelper.withLevel(new ItemStack(made), quality());
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(new ItemStack(made), quality()));
     }
 
     /** Whether it's all been taken. */

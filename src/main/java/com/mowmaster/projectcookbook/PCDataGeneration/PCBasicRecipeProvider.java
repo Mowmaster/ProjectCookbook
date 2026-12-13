@@ -461,36 +461,35 @@ public class PCBasicRecipeProvider extends RecipeProvider {
                 .save(output, PCReferences.MODID + ".oven_warmer_exquisite");
     }
 
-    /** Pans: 2 of the material and a stick. Pots: 3 and a bowl. Stock pots: a pot of the same material and 3 more. Netherite: smithing upgrades of iron. */
+    /**
+     * Stone cookware first: a pan from 4 planks and a stick (shaped, so it isn't a sword), a pot from 3 stone and a bowl,
+     * a stock pot from a stone pot and 3 more stone. Then, like our tools, each tier is the one before ringed with 8 of
+     * its material (copper, iron, gold), and netherite a smithing upgrade of gold.
+     */
     private void cookware() {
-        Map<CookwareMaterial, TagKey<Item>> materials = Map.of(
-                CookwareMaterial.STONE, ItemTags.STONE_TOOL_MATERIALS,
-                CookwareMaterial.COPPER, ItemTags.COPPER_TOOL_MATERIALS,
-                CookwareMaterial.IRON, ItemTags.IRON_TOOL_MATERIALS,
-                CookwareMaterial.GOLD, ItemTags.GOLD_TOOL_MATERIALS);
-        for (Map.Entry<CookwareMaterial, TagKey<Item>> entry : materials.entrySet()) {
-            CookwareMaterial material = entry.getKey();
-            TagKey<Item> tag = entry.getValue();
-            Item pan = PCCooking.cookware(CookwareType.PAN, material).get();
-            Item pot = PCCooking.cookware(CookwareType.POT, material).get();
-            Item stock = PCCooking.cookware(CookwareType.STOCK_POT, material).get();
-            shapeless(RecipeCategory.TOOLS, pan, 1)
-                    .requires(tag).requires(tag).requires(Items.STICK)
-                    .unlockedBy("has_material", has(tag))
-                    .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(pan).getPath());
-            shapeless(RecipeCategory.TOOLS, pot, 1)
-                    .requires(tag).requires(tag).requires(tag).requires(Items.BOWL)
-                    .unlockedBy("has_material", has(tag))
-                    .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(pot).getPath());
-            shapeless(RecipeCategory.TOOLS, stock, 1)
-                    .requires(pot).requires(tag).requires(tag).requires(tag)
-                    .unlockedBy(getHasName(pot), has(pot))
-                    .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(stock).getPath());
-        }
+        Item stonePan = PCCooking.cookware(CookwareType.PAN, CookwareMaterial.STONE).get();
+        Item stonePot = PCCooking.cookware(CookwareType.POT, CookwareMaterial.STONE).get();
+        Item stoneStock = PCCooking.cookware(CookwareType.STOCK_POT, CookwareMaterial.STONE).get();
+        shaped(RecipeCategory.TOOLS, stonePan)
+                .pattern("WW ").pattern("WWS")
+                .define('W', ItemTags.WOODEN_TOOL_MATERIALS).define('S', Items.STICK)
+                .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(stonePan).getPath());
+        shapeless(RecipeCategory.TOOLS, stonePot, 1)
+                .requires(ItemTags.STONE_TOOL_MATERIALS).requires(ItemTags.STONE_TOOL_MATERIALS).requires(ItemTags.STONE_TOOL_MATERIALS).requires(Items.BOWL)
+                .unlockedBy("has_material", has(ItemTags.STONE_TOOL_MATERIALS))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(stonePot).getPath());
+        shapeless(RecipeCategory.TOOLS, stoneStock, 1)
+                .requires(stonePot).requires(ItemTags.STONE_TOOL_MATERIALS).requires(ItemTags.STONE_TOOL_MATERIALS).requires(ItemTags.STONE_TOOL_MATERIALS)
+                .unlockedBy(getHasName(stonePot), has(stonePot))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(stoneStock).getPath());
         for (CookwareType type : CookwareType.values()) {
-            Item iron = PCCooking.cookware(type, CookwareMaterial.IRON).get();
+            ringedHoe(PCCooking.cookware(type, CookwareMaterial.COPPER).get(), PCCooking.cookware(type, CookwareMaterial.STONE).get(), Items.COPPER_INGOT);
+            ringedHoe(PCCooking.cookware(type, CookwareMaterial.IRON).get(), PCCooking.cookware(type, CookwareMaterial.COPPER).get(), Items.IRON_INGOT);
+            ringedHoe(PCCooking.cookware(type, CookwareMaterial.GOLD).get(), PCCooking.cookware(type, CookwareMaterial.IRON).get(), Items.GOLD_INGOT);
+            Item gold = PCCooking.cookware(type, CookwareMaterial.GOLD).get();
             Item netherite = PCCooking.cookware(type, CookwareMaterial.NETHERITE).get();
-            SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(iron),
+            SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(gold),
                             tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, netherite)
                     .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
                     .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(netherite).getPath() + "_smithing");
@@ -868,26 +867,16 @@ public class PCBasicRecipeProvider extends RecipeProvider {
     }
 
     // An axe's shape without its bottom stick (fits the 2x2 grid; it would clash with a sword as two material and a stick)
-    private void butcherKnife(Item knife, TagKey<Item> material, Item unlockedBy) {
-        shaped(RecipeCategory.COMBAT, knife)
-                .pattern("XX").pattern("XS")
-                .define('X', material).define('S', Items.STICK)
-                .unlockedBy(getHasName(unlockedBy), has(material))
-                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(knife).getPath());
-    }
-
     private void butchery() {
-        // Butcher's knives: three of the tier's tool material and a stick, like an axe without its bottom stick; netherite is an
-        // upgrade of the iron knife
-        butcherKnife(PCButchery.BUTCHER_KNIFE_WOOD.get(), ItemTags.WOODEN_TOOL_MATERIALS, Items.OAK_PLANKS);
-        butcherKnife(PCButchery.BUTCHER_KNIFE_STONE.get(), ItemTags.STONE_TOOL_MATERIALS, Items.COBBLESTONE);
-        butcherKnife(PCButchery.BUTCHER_KNIFE_COPPER.get(), ItemTags.COPPER_TOOL_MATERIALS, Items.COPPER_INGOT);
-        butcherKnife(PCButchery.BUTCHER_KNIFE_IRON.get(), ItemTags.IRON_TOOL_MATERIALS, Items.IRON_INGOT);
-        butcherKnife(PCButchery.BUTCHER_KNIFE_GOLD.get(), ItemTags.GOLD_TOOL_MATERIALS, Items.GOLD_INGOT);
-        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(PCButchery.BUTCHER_KNIFE_IRON.get()),
-                        tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.COMBAT, PCButchery.BUTCHER_KNIFE_NETHERITE.get())
-                .unlocks(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
-                .save(output, PCReferences.MODID + ".butcher_knife_netherite_smithing");
+        // Butcher's knives: the wooden one from planks and a stick, like an axe without its bottom stick; then, like our
+        // tools, each tier ringed with 8 of its material, netherite a smithing upgrade of gold
+        shaped(RecipeCategory.COMBAT, PCButchery.BUTCHER_KNIFE_WOOD.get())
+                .pattern("XX").pattern("XS")
+                .define('X', ItemTags.WOODEN_TOOL_MATERIALS).define('S', Items.STICK)
+                .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                .save(output, PCReferences.MODID + "." + BuiltInRegistries.ITEM.getKey(PCButchery.BUTCHER_KNIFE_WOOD.get()).getPath());
+        tieredPath(List.<Item>of(PCButchery.BUTCHER_KNIFE_WOOD.get(), PCButchery.BUTCHER_KNIFE_STONE.get(), PCButchery.BUTCHER_KNIFE_COPPER.get(),
+                PCButchery.BUTCHER_KNIFE_IRON.get(), PCButchery.BUTCHER_KNIFE_GOLD.get(), PCButchery.BUTCHER_KNIFE_NETHERITE.get()));
         shapeless(RecipeCategory.MISC, PCButchery.MEAT_HOOK_ITEM.get(), 1)
                 .requires(Items.IRON_INGOT)
                 .requires(Items.IRON_CHAIN)

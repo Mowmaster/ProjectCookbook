@@ -62,7 +62,7 @@ public class CheeseWheelItem extends Item {
     public static ItemStack of(Cheese cheese) {
         ItemStack wheel = new ItemStack(PCDairy.CHEESE_WHEEL.get());
         wheel.set(PCDataComponents.CHEESE.get(), cheese);
-        return QualityHelper.withLevel(wheel, cheese.qualityNow(cheese.madeDay(), false, false));
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(wheel, cheese.qualityNow(cheese.madeDay(), false, false)));
     }
 
     /** "Goat Cheese Wheel" (its age and state are in the tooltip), or what its label says. */
@@ -107,7 +107,7 @@ public class CheeseWheelItem extends Item {
      */
     public static ItemStack cutWedge(ItemStack wheel, long today) {
         refresh(wheel, today);
-        ItemStack wedge = QualityHelper.withLevel(new ItemStack(wedgeItem(wheel)), QualityHelper.getLevel(wheel));
+        ItemStack wedge = com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(new ItemStack(wedgeItem(wheel)), QualityHelper.getLevel(wheel)));
         // A smoked wheel's wedges are smoked too
         if (wheel.has(PCDataComponents.SMOKED.get())) wedge.set(PCDataComponents.SMOKED.get(), wheel.get(PCDataComponents.SMOKED.get()));
         // A label on the side the slices come off is cut away with the first wedge

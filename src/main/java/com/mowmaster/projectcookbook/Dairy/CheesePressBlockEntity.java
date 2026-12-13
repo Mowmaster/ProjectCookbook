@@ -111,7 +111,7 @@ public class CheesePressBlockEntity extends BlockEntity {
     /** Takes all the curds back out (the salt is lost). */
     public ItemStack takeCurds() {
         if (curds <= 0) return ItemStack.EMPTY;
-        ItemStack out = QualityHelper.withLevel(new ItemStack(PCDairy.CURDS.get(), curds), quality());
+        ItemStack out = com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(new ItemStack(PCDairy.CURDS.get(), curds), quality()));
         if (kind != MilkKind.COW) out.set(PCDataComponents.MILK_KIND.get(), kind);
         curds = 0;
         qualitySum = 0;

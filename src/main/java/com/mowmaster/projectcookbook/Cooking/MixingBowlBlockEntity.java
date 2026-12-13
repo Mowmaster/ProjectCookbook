@@ -228,6 +228,7 @@ public class MixingBowlBlockEntity extends BlockEntity {
         int count = Math.max(1, Math.min(64, Math.round(made.getValue().servings() * scale(made.getValue(), items))));
         ItemStack result = new ItemStack(BuiltInRegistries.ITEM.getValue(made.getKey()), count);
         QualityHelper.withLevel(result, QualityHelper.computeCraftedLevel(items));
+        com.mowmaster.projectcookbook.Food.Prepared.mark(result);
         // Whose milk it was made with, and its liquid, for its food effects
         com.mowmaster.projectcookbook.Food.DishMilk.mark(result, com.mowmaster.projectcookbook.Food.DishMilk.of(liquidMilk, items), liquid);
         ingredients.clear();

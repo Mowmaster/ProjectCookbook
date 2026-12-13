@@ -176,7 +176,7 @@ public final class PickleBatch {
         Identifier id = items.get(taken++);
         Item input = BuiltInRegistries.ITEM.getValue(id);
         ItemStack result = resultFor(new ItemStack(input), vinegar).map(holder -> new ItemStack(holder.value())).orElse(new ItemStack(input));
-        return QualityHelper.withLevel(result, quality());
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(result, quality()));
     }
 
     public boolean finished() {

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:smithing_transform",
   "addition": "#minecraft:netherite_tool_materials",
-  "base": "projectcookbook:cooking_pot_iron",
+  "base": "projectcookbook:cooking_pot_gold",
   "result": {
     "id": "projectcookbook:cooking_pot_netherite"
   },

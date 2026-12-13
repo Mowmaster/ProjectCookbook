@@ -195,6 +195,7 @@ public record SmokedFood(SmokingRecipe.Kind kind, float days, float cook, float 
         if (food == null) return;
         if (stack.getItem() instanceof CheeseWheelItem) CheeseWheelItem.refresh(stack, today);
         else QualityHelper.withLevel(stack, QualityTier.clampLevel(food.baseQuality + food.qualityChange()));
+        com.mowmaster.projectcookbook.Food.Prepared.mark(stack);
         Consumable normal = stack.getItem().components().get(DataComponents.CONSUMABLE);
         if (normal != null) {
             float factor = food.eatTimeFactor();

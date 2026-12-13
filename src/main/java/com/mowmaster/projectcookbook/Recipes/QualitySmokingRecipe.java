@@ -1,6 +1,5 @@
 package com.mowmaster.projectcookbook.Recipes;
 
-import com.mowmaster.projectcookbook.Food.Freshness;
 import com.mowmaster.projectcookbook.Quality.QualityHelper;
 import com.mowmaster.projectcookbook.Registry.PCRecipeSerializers;
 import net.minecraft.world.item.ItemStack;
@@ -20,8 +19,8 @@ public class QualitySmokingRecipe extends SmokingRecipe {
 
     @Override
     public ItemStack assemble(SingleRecipeInput input) {
-        // Hot foods come out fresh; the warm timer starts once they leave the furnace (Food/Freshness).
-        return Freshness.markCooked(QualityHelper.copyLevel(input.item(), super.assemble(input)));
+        // Not one of our stations: no warm-meal freshness (Food/Freshness) and no food effects (Food/Prepared)
+        return QualityHelper.copyLevel(input.item(), super.assemble(input));
     }
 
     // SmokingRecipe declares RecipeSerializer<SmokingRecipe>; ours makes QualitySmokingRecipe instances, which are SmokingRecipes.

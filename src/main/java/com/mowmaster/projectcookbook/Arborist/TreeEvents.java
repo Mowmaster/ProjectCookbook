@@ -205,7 +205,7 @@ public final class TreeEvents {
     private static final java.util.Map<Player, Chopping> CHOPPING = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
     /**
-     * A Cookbook axe felling a tree (not sneaking) chops slower the more logs the tree has: its own speed up to 5 logs,
+     * A Cookbook axe felling a tree (not sneaking) chops slower the more wood the tree has (logs, and a mangrove's roots): its own speed up to 5 logs,
      * then slower in a straight line up to 300 logs, which take as long as breaking obsidian (its hardness over the log's).
      * Runs on both sides, so the crack animation matches.
      */
@@ -223,7 +223,7 @@ public final class TreeEvents {
         if (last != null && last.pos().equals(pos) && now - last.time() < 20) {
             logs = last.logs();
         } else {
-            logs = Trees.find(level, pos).logs().size();
+            logs = Trees.find(level, pos).wood();
             CHOPPING.put(player, new Chopping(pos.immutable(), now, logs));
         }
         if (logs <= EASY_LOGS) return;
@@ -252,11 +252,13 @@ public final class TreeEvents {
             for (BlockPos log : tree.logs()) {
                 if (!log.equals(pos)) level.destroyBlock(log, true, player);
             }
+            // A mangrove's roots come up with it
+            for (BlockPos root : tree.roots()) level.destroyBlock(root, true, player);
         } finally {
             felling = null;
         }
         TreeRecords.remove(level, tree.base());
-        Skills.award(player, Skill.ARBORIST, Math.min(10, 1 + tree.logs().size() / 4));
+        Skills.award(player, Skill.ARBORIST, Math.min(10, 1 + tree.wood() / 4));
     }
 
     // ---- Leaves' drops ----

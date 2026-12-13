@@ -56,7 +56,7 @@ public class SmokingHookBlockEntity extends BlockEntity {
             hook.airTicks += STEP;
             if (hook.airTicks >= curing.ticks()) {
                 int quality = com.mowmaster.projectcookbook.Quality.QualityHelper.getLevel(hook.item);
-                hook.item = com.mowmaster.projectcookbook.Quality.QualityHelper.withLevel(curing.result().create(), quality + 1);
+                hook.item = com.mowmaster.projectcookbook.Food.Prepared.mark(com.mowmaster.projectcookbook.Quality.QualityHelper.withLevel(curing.result().create(), quality + 1));
                 hook.airTicks = 0;
                 hook.changed();
             } else {

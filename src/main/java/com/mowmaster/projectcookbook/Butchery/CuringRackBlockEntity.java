@@ -117,7 +117,7 @@ public class CuringRackBlockEntity extends BlockEntity {
             if (slots.get(i).isDone()) {
                 CuringSlot slot = slots.remove(i);
                 changed();
-                return QualityHelper.withLevel(slot.result().create(), QualityHelper.getLevel(slot.input().create()) + 1);
+                return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.withLevel(slot.result().create(), QualityHelper.getLevel(slot.input().create()) + 1));
             }
         }
         if (slots.isEmpty()) return ItemStack.EMPTY;

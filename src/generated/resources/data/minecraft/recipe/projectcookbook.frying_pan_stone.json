@@ -1,10 +1,13 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "#minecraft:stone_tool_materials",
-    "#minecraft:stone_tool_materials",
-    "minecraft:stick"
+  "key": {
+    "S": "minecraft:stick",
+    "W": "#minecraft:wooden_tool_materials"
+  },
+  "pattern": [
+    "WW ",
+    "WWS"
   ],
   "result": {
     "id": "projectcookbook:frying_pan_stone"

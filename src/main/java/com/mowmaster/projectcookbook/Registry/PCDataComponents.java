@@ -48,6 +48,10 @@ public class PCDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ServingDishContents>> SERVING_DISH_CONTENTS = COMPONENTS.registerComponentType("serving_dish_contents",
             builder -> builder.persistent(ServingDishContents.CODEC).networkSynchronized(ServingDishContents.STREAM_CODEC));
 
+    /** Food made at one of our workstations or machines: only that gives food effects (Food/Prepared). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> PREPARED = COMPONENTS.registerComponentType("prepared",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+
     /** A messy plate, left after a meal; washed off in a water cauldron. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> DIRTY = COMPONENTS.registerComponentType("dirty",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));

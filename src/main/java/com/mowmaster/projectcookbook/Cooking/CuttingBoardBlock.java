@@ -87,6 +87,7 @@ public class CuttingBoardBlock extends BaseEntityBlock implements com.mowmaster.
                         pieces = new ItemStack(com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.wedgeItem(item), com.mowmaster.projectcookbook.Dairy.CheeseWheelItem.wedgesLeft(item));
                     }
                     QualityHelper.withLevel(pieces, quality);
+                    com.mowmaster.projectcookbook.Food.Prepared.mark(pieces);
                     board.cutOne();
                     Block.popResource(level, pos.above(), pieces);
                     stack.hurtAndBreak(1, player, hand);

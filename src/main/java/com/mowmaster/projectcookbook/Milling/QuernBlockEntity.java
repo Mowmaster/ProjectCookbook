@@ -87,7 +87,7 @@ public class QuernBlockEntity extends CBSyncedBlockEntity implements IModelSlots
         if (recipe == null) return ItemStack.EMPTY;
         ItemStack result = recipe.result().create();
         result.setCount(recipe.yield(QualityHelper.getLevel(input)));
-        return QualityHelper.copyLevel(input, result);
+        return com.mowmaster.projectcookbook.Food.Prepared.mark(QualityHelper.copyLevel(input, result));
     }
 
     /** Starts a turn if there's something to grind and it isn't already turning. True if it started. */
