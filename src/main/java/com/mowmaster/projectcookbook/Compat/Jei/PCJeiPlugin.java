@@ -20,6 +20,7 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IExtraIngredientRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -74,6 +75,19 @@ public class PCJeiPlugin implements IModPlugin {
     }
 
     // ---- Stations ----
+
+    /**
+     * Every one of our items. JEI lists what the creative tabs show, and ours stay empty until the player finds the mod
+     * (Hud/Discovery), so without this JEI would show none of them.
+     */
+    @Override
+    public void registerExtraIngredients(IExtraIngredientRegistration registration) {
+        List<ItemStack> ours = new ArrayList<>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            if (BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(PCReferences.MODID)) ours.add(new ItemStack(item));
+        }
+        registration.addExtraItemStacks(ours);
+    }
 
     private static List<ItemLike> cookware(CookwareType type) {
         List<ItemLike> items = new ArrayList<>();
